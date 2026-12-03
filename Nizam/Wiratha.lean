@@ -186,7 +186,7 @@ def bilaWirth : List String := [
   "Nabt.Derivation", "Nabt.LearnedModelData", "Nabt.MaqayisRules", "Nabt.Obligations", "Nabt.PhonologicalModes",
   "Nabt.ProductiveForms", "Nabt.Program", "Nabt.PropertyEvidence", "Nabt.RationalInquiry", "Nabt.RecursiveLicensedAlgebra",
   "Nabt.RuleLearning", "Nabt.SemanticInference", "Nabt.Shakhsiyya3Rules", "Nabt.Transition",
-  "Nizam.Asas", "Nizam.Damj", "Nizam.Qiyas", "Nizam.WahdatJadwal",
+  "Nizam.Asas", "Nizam.Damj", "Nizam.Jada", "Nizam.Qiyas", "Nizam.WahdatJadwal",
   "SLGE.AwamilTable", "SLGE.Core", "SLGE.MadlulAwwalan", "SLGE.TarkibLit"]
 
 /-! ### فحصُ `bilaWirth` قطعًا

@@ -9316,5 +9316,35 @@
   "milaf": "Qari/Mudir.lean",
   "min": "      | [h, suwar] => some (h, (suwar.splitOn \" \").filter (· ≠ \"\"))\n",
   "ila": "      | [h, suwar] => some (h, [suwar])\n"
+ },
+ {
+  "ism": "P1680_jada_tahdith_yasar_la_yaamal",
+  "milaf": "Nizam/Jada.lean",
+  "min": "    | .inr a, p => (p.1, R.tahdith a p.2)\n",
+  "ila": "    | .inr a, p => (p.1, p.2)\n"
+ },
+ {
+  "ism": "P1681_yamin_yusqit_tahdith",
+  "milaf": "Nizam/Jada.lean",
+  "min": "  | .inl a :: w => a :: yamin w\n",
+  "ila": "  | .inl a :: w => yamin w\n"
+ },
+ {
+  "ism": "P1682_mutakafi_bila_tajriba",
+  "milaf": "Nizam/Jada.lean",
+  "min": "def Mutakafi (N : Nizam) (s t : N.S) : Prop := ∀ (w : List N.A) (q : N.Q), N.sual q (run N w s) = N.sual q (run N w t)\n",
+  "ila": "def Mutakafi (N : Nizam) (s t : N.S) : Prop := ∀ (q : N.Q), N.sual q s = N.sual q t\n"
+ },
+ {
+  "ism": "P1683_badil_maan_16",
+  "milaf": "Nizam/Jada.lean",
+  "min": "es.length = 4 ∧ es.length ≠ 4 * 4 := by\n",
+  "ila": "es.length = 4 * 4 := by\n"
+ },
+ {
+  "ism": "P1684_arbaa_naqisa",
+  "milaf": "Nizam/Jada.lean",
+  "min": "def arbaa : List (Bool × Bool) := [(false, false), (false, true), (true, false), (true, true)]\n",
+  "ila": "def arbaa : List (Bool × Bool) := [(false, false), (false, true), (true, false)]\n"
  }
 ]
