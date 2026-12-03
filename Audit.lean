@@ -69,6 +69,7 @@ import Nizam.Mudir
 import Faahis.Lib
 import Nizam.Damj
 import Nizam.Aqd
+import Nizam.Jada
 import Nizam.Phi
 import Madlul.Ishtirak
 import Madlul.Tarjih
@@ -5561,3 +5562,36 @@ import Madlul.NTP.SilsilaMaajim
 #print axioms Jisr.MarjaMutabaqa.adad_mutabaqa
 #print axioms Jisr.MarjaMutabaqa.khilaf_sinfan
 #print axioms Jisr.MarjaMutabaqa.mawadi_khilaf_alif
+
+-- مبرهنةُ الجداء للذاكرة الدنيا (Nizam/Jada.lean؛ أمرُ المالك 2026-12-03 «اريد منك ان تثبت مبرهنات lean في Mashru»)
+#print axioms Nizam.Jada.run_cons
+#print axioms Nizam.Jada.mutakafi_equiv
+#print axioms Nizam.Jada.mutakafi_tahdith
+#print axioms Nizam.Jada.run_jada
+#print axioms Nizam.Jada.yamin_map_inl
+#print axioms Nizam.Jada.yasar_map_inr
+#print axioms Nizam.Jada.mutakafi_jada
+#print axioms Nizam.Jada.min_ila
+#print axioms Nizam.Jada.ila_min
+#print axioms Nizam.Jada.ila_inj
+#print axioms Nizam.Jada.ila_khatwa_yamin
+#print axioms Nizam.Jada.ila_khatwa_yasar
+#print axioms Nizam.Jada.ila_sual_yamin
+#print axioms Nizam.Jada.ila_sual_yasar
+#print axioms Nizam.Jada.length_zawj
+#print axioms Nizam.Jada.mem_zawj
+#print axioms Nizam.Jada.nodup_map_inj
+#print axioms Nizam.Jada.nodup_zawj
+#print axioms Nizam.Jada.taadad_zawj
+#print axioms Nizam.Jada.taadad_map_inj
+#print axioms Nizam.Jada.taadad_tul
+#print axioms Nizam.Jada.taadad_jada
+#print axioms Nizam.Jada.adad_jada
+#print axioms Nizam.Jada.mutakafi_badilYamin
+#print axioms Nizam.Jada.mutakafi_badilYasar
+#print axioms Nizam.Jada.mutakafi_badilMaan
+#print axioms Nizam.Jada.taadad_arbaa
+#print axioms Nizam.Jada.adad_arbaa
+#print axioms Nizam.Jada.badil_adad_yamin
+#print axioms Nizam.Jada.badil_adad_yasar
+#print axioms Nizam.Jada.badil_adad_maan
