@@ -44,6 +44,7 @@ import Aql.Idaa
 import Aql.QawaninDalala
 import Aql.Naql
 import Aql.Maratib
+import Aql.NizamMarifi
 import Aql.AlaqaMajaz
 import Aql.SalamaMaqbul
 import Dal.Tamthil
@@ -5759,3 +5760,17 @@ import Aql.TalaqqiFikri
 #print axioms Aql.TalaqqiFikri.mawqif_iff
 #print axioms Aql.TalaqqiFikri.lughawi_la_yakfi
 #print axioms Aql.TalaqqiFikri.shahid_wai
+#print axioms NizamMarifi.NizamMarifi.asl_rutba_sifr
+#print axioms NizamMarifi.NizamMarifi.asl_musajjal
+#print axioms NizamMarifi.NizamMarifi.maqbul_murakhkhas
+#print axioms NizamMarifi.NizamMarifi.sifr_musajjal
+#print axioms NizamMarifi.NizamMarifi.maqbul_sifr_musajjal
+#print axioms NizamMarifi.NizamMarifi.hukm_P_iff
+#print axioms NizamMarifi.NizamMarifi.hukm_la_mumtani
+#print axioms NizamMarifi.NizamMarifi.la_mafhum_bila_waqi
+#print axioms NizamMarifi.NizamMarifi.mafhum_waqi
+#print axioms NizamMarifi.basmaAlaqat_sadiqa
+#print axioms NizamMarifi.shabaka_aslB
+#print axioms NizamMarifi.shabaka_yaqbal
+#print axioms NizamMarifi.shahid_shabaka
+#print axioms NizamMarifi.shabaka_la_mafhum
