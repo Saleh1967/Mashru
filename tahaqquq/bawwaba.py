@@ -128,6 +128,8 @@
       والمخالفُ والغائبُ والمرشَّحُ بأسمائها، وجدولا الجنس والمثال يُبنيان ببصمتيهما المختومتين، والسجلُّ لا يتغيّر؛ بلا شبكة، دائمًا.
   ٥ت١٣. A116 المستورد (tahaqquq/test_a116.py؛ Saleh1967/Alghanem formal/a116 بإيداعه 9d8fa03): الجداولُ الأربعةُ والثلاثون في jadawil/a116
       وملفّا البيانات = مُخرَجُ a116-jadwal من Lean المبنيّ في Mashru بايتًا (مطابَق)، دائمًا.
+  ٥ت١٤. محرّكُ المصفوفات المعرفيّة (tahaqquq/test_tafkir.py؛ Aql/TafkirMuharrik.lean والأداة tafkir): أسطرُ لقطات العرض الأربع وسطرُ الأسرار =
+      مخرجُ ملفّ المالك نفسِه (`knowledge_matrix_engine.py --demo`، نسختُه المثبّتة ببصمتها) محوَّلًا (مطابَقٌ على الشاهد)، دائمًا.
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
       مثلُ ٥ص، وبصمةُ الشفرة كلُّ ملفٍّ فيه ثابتٌ يبلغه حسابُ natijaHala (SHIFRA، ويحسبها Lean من البيئة المبنيّة فتُقارَن بها)، بحقلٍ مسؤولٍ في
       كلّ حالة (القوّة أو القيد)، دائمًا؛
@@ -206,6 +208,8 @@ def ghayr_mahsum_ikhtibar(x, code):
 # اختباراتُ البند ٦ بترتيبها بعد lake build: قائمةٌ واحدة يقرؤها tafrat_juz.py أيضًا، فلا تفترق الأداتان.
 IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_bawwaba.py",
+    # مبكّرًا: ثانيةٌ واحدة، ولا يبلغه إلّا Aql/Tafkir*.lean، فلا يغيّر قاتلَ طفرةٍ قبله.
+    "tahaqquq/test_tafkir.py",
     "mawsua/test_mawsua.py",
     "mudaat/test_idaa.py",
     "tahaqquq/test_qari.py",
@@ -264,7 +268,7 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_sual.py",
     "tahaqquq/test_jalb.py",
     "tahaqquq/test_a116.py",
-    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات الأحدَ عشر، فلا يجري إلّا على ما نجا ممّا قبله.
+    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات الاثني عشر، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_wiratha.py",
     # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_hisab.py",
@@ -1248,6 +1252,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت١٣ {out.strip().splitlines()[-1] if out.strip() else 'A116: ?'}")
     if code != 0:
         fails.append("اختبار A116 المستورد فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_tafkir.py"])
+    report.append(f"٥ت١٤ {out.strip().splitlines()[-1] if out.strip() else 'محرّك المصفوفات المعرفيّة: ?'}")
+    if code != 0:
+        fails.append("اختبار محرّك المصفوفات المعرفيّة فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
     report.append(f"٥ص١٤ {out.strip().splitlines()[-1] if out.strip() else 'ضابط أثر العقد: ?'}")
     if code != 0:

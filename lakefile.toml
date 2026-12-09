@@ -1,6 +1,6 @@
 name = "mashru"
 version = "0.1.0"
-defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal"]
+defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal", "tafkir"]
 
 [[lean_lib]]
 name = "A116"
@@ -77,6 +77,10 @@ root = "Qari.QanunJadwal"
 [[lean_exe]]
 name = "mudir"
 root = "Qari.Mudir"
+
+[[lean_exe]]
+name = "tafkir"
+root = "Qari.Tafkir"
 
 [[lean_exe]]
 name = "a116-jadwal"
