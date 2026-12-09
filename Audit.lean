@@ -5657,3 +5657,7 @@ import Madlul.NTP.SilsilaMaajim
 #print axioms Aql.TafkirMuharrik.murakhkhasa_muqaddamatuha
 #print axioms Aql.TafkirMuharrik.sahb_la_yurakhkhis_qaida
 #print axioms Aql.TafkirMuharrik.sahb_la_yustantij
+#print axioms Aql.TafkirMuharrik.faal_sahb_nafsuh
+#print axioms Aql.TafkirMuharrik.sahb_yuqif_mafhum
+#print axioms Aql.TafkirMuharrik.sahb_yuqif_qaida
+#print axioms Aql.TafkirMuharrik.sahb_yuqif_istintaj

@@ -9412,5 +9412,11 @@
   "milaf": "Aql/TafkirMuharrik.lean",
   "min": "    if (halaMafhum h wuqud [] cid).1 == \"licensed\" then [] else\n",
   "ila": "    if true then [] else\n"
+ },
+ {
+  "ism": "P1696_shahid_faal_la_yufhas",
+  "milaf": "Aql/TafkirMuharrik.lean",
+  "min": "  (if (shawahidFaala h c.shawahid).isEmpty then [\"active_witness\"] else [])\n",
+  "ila": "  ([] : List String)\n"
  }
 ]

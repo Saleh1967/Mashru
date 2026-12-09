@@ -12,23 +12,39 @@
   * الاحتمالاتُ بسطٌ طبيعيّ على مقامٍ مشترك (`maqam`) لا أعدادٌ عائمة: 0.92 و0.08 ← 92 و8 على 100. فالفجوةُ «invalid_probability» لا تقع
     إلّا بزيادة البسط على المقام (لا احتمالَ سالبًا في هذا التمثيل)، والتطبيعُ مساواةٌ تامّة لا بفارق 1e-9.
   * العودُ في `halaMafhum` بوقود (`wuqud`)؛ وفي الملفّ بمجموعة `seen` وحدها. الوقودُ في `lagta` عددُ المفاهيم وزيادةُ اثنين؛ وأنّه يكفي لكلّ
-    حالة لم يُبرهَن (يُبرهَن على الشاهد بمطابقة المخرجين).
+    حالة لم يُبرهَن (مطابَقٌ على شاهد العرض في `tahaqquq/test_tafkir.py`).
   * مفهومٌ مجهولٌ في الهدف يرفع في الملفّ KeyError في `choose_next_concept`؛ وهنا مرشَّحٌ بفعل «register_concept» ودرجةٍ صفر. وقاعدةٌ
     مجهولة في `rule_status` (KeyError هناك) هنا «missing» بفجوة «unknown_rule:…».
   * الدرجةُ عددٌ طبيعيّ (الأولويّةُ طبيعيّة في الشاهد: 1 و3 و10).
-  * `strip()` في الملفّ يحذف بياضَ Unicode؛ و«الحدُّ فارغ» هنا كلُّ حروفه `Char.isWhitespace` (البياضُ الأسكيّ).
+  * `strip()` في الملفّ يحذف بياضَ Unicode؛ و«الحدُّ فارغ» هنا كلُّ حروفه `Char.isWhitespace` (المسافةُ والجدولةُ وأسطرُ الرجوع وحدها).
   * سحبُ شاهدٍ غيرِ مسجَّل يرفع في الملفّ KeyError؛ وهنا يُضاف إلى المسحوب.
+  * `add_evidence` لم يُنقل: الشواهدُ قائمةٌ تُبنى مباشرةً. وفي الملفّ الشاهدُ المُدخَلُ غيرَ فاعلٍ يُسجَّل مسحوبًا، فيخرج له «review_withdrawal_and_replace»؛
+    وهنا الشاهدُ بـ`faal := false` لا يدخل المسحوب، فيخرج «retrieve_or_replace_witness».
+  * إدخالُ مفهومٍ بمعرّفٍ قائم يستبدله في الملفّ (قاموس)، ويُلحقه `idkhalMafhum` فيبقى الأوّلُ هو المقروء (`find?`).
+  * التاريخُ الغائب `none`؛ و`some ""` غيرُ «""» في الملفّ: الملفّ يتجاوز النصَّ الفارغ، وهنا يُقارن به (فـ`ila := some ""` يُخرج «scope_after_validity»).
+  * الحقولُ التي لا تقرؤها دالّةٌ في الملفّ لم تُنقل: `claim_id` و`description` و`source` و`observed_at` و`location` و`status` في الشاهد، و`label` في
+    المفهوم، و`mode` في القاعدة، و`context` و`calibrated` في المتّجه، و`entities` و`event` و`roles` و`conditions` و`observed_at` و`location` في الحالة.
   * أسرارُ العرض العشرة (`assert` في `demo`) دالّةٌ `asrar` لا مبرهنة: جُرّب `asrar = true` بـ`decide +kernel` في الجلسة فوقف اختزالُ
     النواة عند `asrar` (وأيُّ عمليّةٍ أوقفته لم يُعزل)؛ فيطبعها التنفيذيّ `tafkir` ويفحصها الاختبار.
 
-  **المبرهن** (26؛ 23 لكلّ، 3 تعريفيّة: `la_istintaj_bila_rukhsa`، `isEmpty_false`، `halaQaida_of_nil`):
-  * الرخصةُ والتقويم: القاعدةُ المرخَّصة لها شاهدٌ فاعل وموضعُها في نطاقها (`murakhkhasa_fi_nitaqiha`، `halaQaida_licensed`)؛ ولا قفزَ فوق مفهومٍ سابقٍ غيرِ مرخَّص
-    (`murakhkhasa_muqaddamatuha`)؛ ولا استنتاجَ من قاعدةٍ غير مرخَّصة (`la_istintaj_bila_rukhsa`)؛ والمانعُ الثابتُ مقدَّمٌ على الشروط (`mani_muqaddam`)؛ والشرطُ المجهولُ يبقى
-    مجهولًا لا منعًا ولا استنتاجًا (`majhul_yabqa_majhul`)؛ والاستنتاجُ ⟺ الرخصةُ والشروطُ كلُّها مشهودةٌ ولا مانع (`istintaj_iff`).
-  * السحبُ لا يزيد رخصةً: ما رُخّص بعد سحب شاهدٍ مرخَّصٌ قبله، مفهومًا (`sahb_la_yurakhkhis_mafhum`) وقاعدةً
-    (`sahb_la_yurakhkhis_qaida`) واستنتاجًا (`sahb_la_yustantij`) — فالسحبُ لا يُرخّص شيئًا صامتًا (وصفُ الملفّ: «never silently license»).
+  **المبرهن** (30؛ 26 لكلّ، و4 تعريفيّة: `la_istintaj_bila_rukhsa`، `isEmpty_false`، `halaQaida_of_nil`، `faal_sahb_nafsuh`):
+  * الرخصةُ والتقويم: القاعدةُ المرخَّصة لها شاهدٌ فاعل وموضعُها في نطاقها (`murakhkhasa_fi_nitaqiha`، `halaQaida_licensed`)، ومقدّماتُها كلُّها مفاهيمُ
+    مرخَّصة (`murakhkhasa_muqaddamatuha`؛ مواصفةُ المالك §10.1 «ترخيص مقدماتها»)؛ ولا استنتاجَ من قاعدةٍ غير مرخَّصة (`la_istintaj_bila_rukhsa`)؛
+    والمانعُ الثابتُ مقدَّمٌ على الشروط (`mani_muqaddam`)؛ والشرطُ المجهولُ يبقى مجهولًا لا منعًا ولا استنتاجًا (`majhul_yabqa_majhul`)؛ والاستنتاجُ ⟺
+    الرخصةُ والشروطُ كلُّها مشهودةٌ ولا مانع (`istintaj_iff`).
+  * السحب: (أ) يوقف ما يعتمد عليه في مسارٍ واحد من الاعتماد المباشر، عبر مفهومٍ من مقدّمات القاعدة — مفهومٌ كلُّ شاهدٍ فاعلٍ له هو المسحوبُ لا
+    يُرخَّص بعده (`sahb_yuqif_mafhum`)، ولا قاعدةٌ ذلك المفهومُ من مقدّماتها (`sahb_yuqif_qaida`)، ولا يُستنتج منها: تقويمُها «unlicensed» بلا نتيجة
+    (`sahb_yuqif_istintaj`)؛ وهذا §11 «سحب شاهد يوقف كل استنتاج يعتمد عليه» في هذا المسار وحده. ولم يُبرهَن الإيقافُ في غيره: قاعدةٌ كلُّ شاهدٍ فاعلٍ
+    لها هو المسحوب (فجوةُ «active_rule_witness»)، ومتّجهٌ أو حالةٌ مخصوصةٌ شاهدُهما المسحوب، وما بعد الاعتماد المباشر. (ب) ولا يُنشئ رخصة: ما رُخّص بعد السحب مرخَّصٌ قبله، مفهومًا وقاعدةً واستنتاجًا
+    (`sahb_la_yurakhkhis_mafhum`، `sahb_la_yurakhkhis_qaida`، `sahb_la_yustantij`).
+  * **لا يُبرهَن هنا** قيدُ §12 «لا يقفز النظام فوق مفهوم سابق غير مرخص» على اختيار المفهوم التالي. وفي الحال المشغَّلة في الجلسة (بعد بناء العرض
+    يُعطَّل شاهدُ «thermal» وحده، وأولويّتُه 3 وأولويّةُ «phase-change» 10) اختار `choose_next_concept` «phase-change» بفعل «retrieve_or_replace_witness»
+    ودرجةِ 12 وسببِ «prerequisite:thermal:active_witness»: لأنّ درجتَه (10 وزيادةُ 2) أعلى من درجة «thermal» (3 وزيادةُ 2)، ولا فرعَ في الاختيار يقدّم
+    المقدّمة. و`altali` على الحال نفسِها (`taeen h "w-heat" false`) يُخرج مثلَه (`#eval` في الجلسة، لا مبرهنة). وعدُّ ذلك قفزًا يخالف §12 قراءةُ
+    البنّاء. وفي الملفّ بأولويّة «thermal» 11 اختيرت «thermal» بدرجة 13، وبأولويّته 10 تعادلت الدرجاتُ عند 12 (ومعها
+    «rule-scope:R-melt») فاختيرت «phase-change» بترتيب الاسم (شُغّل في الجلسة).
   * مساعداتٌ: `mem_rattib`، `rattib_eq_nil`، `shawahidFaala_ne_nil`، `mawani_ne_nil`، `naqisa_ne_nil`، `find?_taeen`، `faal_sahb`،
-    `shawahidFaala_sahb`، `isEmpty_false`، `naqsMafhum_sahb`، `tabaa_eq_nil`، `halaMafhum_licensed`، `halaMafhum_naqs`،
+    `faal_sahb_nafsuh`، `shawahidFaala_sahb`، `isEmpty_false`، `naqsMafhum_sahb`، `tabaa_eq_nil`، `halaMafhum_licensed`، `halaMafhum_naqs`،
     `muqaddamatQaida_eq_nil`، `fajawatQaida_sahb`، `halaQaida_of_nil`.
   ومطابقةُ المخرجين كاملين على لقطات العرض الأربع: `tahaqquq/test_tafkir.py` (الأداة `tafkir` مقابل الملفّ نفسِه بنسخته المثبّتة) — مطابَق
   على الشاهد لا لكلّ مدخل.
@@ -627,7 +643,8 @@ theorem halaQaida_of_nil (h : Hala) (wq : Nat) (rid makan tarikh : String) (r : 
       ((if r.hala == "licensed" || r.hala == "selected" then "licensed" else r.hala), []) := by
   unfold halaQaida; rw [hr]; dsimp only; rw [hz]; rfl
 
-/-- **لا قفزَ فوق مفهومٍ سابقٍ غيرِ مرخَّص** (مواصفةُ المالك §12، القاعدة ١): القاعدةُ المرخَّصة مقدّماتُها كلُّها مفاهيمُ مرخَّصة. -/
+/-- **مقدّماتُ القاعدة المرخَّصة مفاهيمُ مرخَّصة** (مواصفةُ المالك §10.1: «ترخيص مقدماتها»). وليست قيدَ §12 «لا يقفز» على اختيار المفهوم
+    التالي: ذاك لا يُبرهن هنا. -/
 theorem murakhkhasa_muqaddamatuha (h : Hala) (wq : Nat) (rid makan tarikh : String)
     (hs : (halaQaida h wq rid makan tarikh).1 = "licensed") :
     ∃ r, h.qawaid.find? (·.id == rid) = some r ∧ ∀ cid ∈ r.muqaddamat, (halaMafhum h wq [] cid).1 = "licensed" := by
@@ -650,6 +667,51 @@ theorem sahb_la_yustantij (h : Hala) (e : String) (wq : Nat) (rid makan tarikh :
   rw [istintaj_iff] at hi ⊢
   obtain ⟨hs, r, hr, hm, hc⟩ := hi
   exact ⟨sahb_la_yurakhkhis_qaida h e wq rid makan tarikh hs, r, hr, hm, hc⟩
+
+theorem faal_sahb_nafsuh (h : Hala) (e : String) : faal (sahb h e) e = false := by
+  simp [faal, sahb]
+
+/-- **سحبُ الشاهد يوقف رخصةَ المفهوم الذي يعتمد عليه** اعتمادًا مباشرًا: مفهومٌ كلُّ شاهدٍ فاعلٍ له هو الشاهدُ المسحوب لا يُرخَّص بعد سحبه. وإيقافُ
+الاستنتاج (§11: «سحب شاهد يوقف كل استنتاج يعتمد عليه») في `sahb_yuqif_istintaj`. -/
+theorem sahb_yuqif_mafhum (h : Hala) (e : String) (n : Nat) (seen : List String) (cid : String) (c : Mafhum)
+    (hc : h.mafahim.find? (·.id == cid) = some c) (hw : ∀ r ∈ c.shawahid, faal h r = true → r = e) :
+    (halaMafhum (sahb h e) (n + 1) seen cid).1 ≠ "licensed" := by
+  intro hl
+  rw [halaMafhum_licensed] at hl
+  obtain ⟨c', hc', _, hn, _⟩ := hl
+  have hcc : c' = c := by
+    have : (sahb h e).mafahim = h.mafahim := rfl
+    rw [this, hc] at hc'; exact (Option.some.inj hc').symm
+  subst hcc
+  have hz : shawahidFaala (sahb h e) c'.shawahid = [] := by
+    rw [shawahidFaala, List.filter_eq_nil_iff]
+    intro r hr hf
+    have hre := hw r hr (faal_sahb h e r hf)
+    subst hre
+    rw [faal_sahb_nafsuh] at hf; exact absurd hf (by decide)
+  unfold naqsMafhum at hn; rw [hz] at hn; simp at hn
+
+/-- **وتوقف القاعدةَ التي هو من مقدّماتها:** قاعدةٌ من مقدّماتها مفهومٌ كلُّ شاهدٍ فاعلٍ له هو المسحوب لا تُرخَّص بعد السحب. -/
+theorem sahb_yuqif_qaida (h : Hala) (e : String) (n : Nat) (rid makan tarikh : String) (r : Qaida) (cid : String) (c : Mafhum)
+    (hr : h.qawaid.find? (·.id == rid) = some r) (hm : cid ∈ r.muqaddamat)
+    (hc : h.mafahim.find? (·.id == cid) = some c) (hw : ∀ x ∈ c.shawahid, faal h x = true → x = e) :
+    (halaQaida (sahb h e) (n + 1) rid makan tarikh).1 ≠ "licensed" := by
+  intro hl
+  obtain ⟨r', hr', hall⟩ := murakhkhasa_muqaddamatuha (sahb h e) (n + 1) rid makan tarikh hl
+  have hrr : r' = r := by
+    have : (sahb h e).qawaid = h.qawaid := rfl
+    rw [this, hr] at hr'; exact (Option.some.inj hr').symm
+  subst hrr
+  exact sahb_yuqif_mafhum h e n [] cid c hc hw (hall cid hm)
+
+/-- **والسحبُ يوقف الاستنتاجَ من تلك القاعدة** (§11: «سحب شاهد يوقف كل استنتاج يعتمد عليه»، في مسار مفهومٍ من مقدّماتها): بفروض
+`sahb_yuqif_qaida` يكون تقويمُ القاعدة بعد السحب «unlicensed» بلا نتيجة. -/
+theorem sahb_yuqif_istintaj (h : Hala) (e : String) (n : Nat) (rid makan tarikh : String) (ws : List String) (r : Qaida) (cid : String)
+    (c : Mafhum) (hr : h.qawaid.find? (·.id == rid) = some r) (hm : cid ∈ r.muqaddamat)
+    (hc : h.mafahim.find? (·.id == cid) = some c) (hw : ∀ x ∈ c.shawahid, faal h x = true → x = e) :
+    (taqyim (sahb h e) (n + 1) rid makan tarikh ws).hala = "unlicensed" ∧
+      (taqyim (sahb h e) (n + 1) rid makan tarikh ws).natija = none :=
+  la_istintaj_bila_rukhsa (sahb h e) (n + 1) rid makan tarikh ws (sahb_yuqif_qaida h e n rid makan tarikh r cid c hr hm hc hw)
 
 /-- أسرارُ عرض الملفّ العشرة (`assert` في `demo`)، محسوبةً على لقطات `shahidLaqatat`. -/
 def asrar : Bool :=

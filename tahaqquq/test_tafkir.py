@@ -5,12 +5,14 @@
 لقطاتِ العرض الأربع كاملةً، لا أنّه يساوي الملفَّ على كلّ مدخل.
 ١. بصمةُ النسخة المثبّتة هي بصمةُ الملفّ المرفوع في الجلسة (2026-12-09).
 ٢. أسطرُ `tafkir` هي أسطرُ الملفّ محوَّلةً، سطرًا سطرًا وبترتيبها، وسطرُ الأسرار «checks passed» (والملفُّ يطبع "checks": "passed" بعد أسراره).
-٣. حراسٌ مكتوبةٌ باليد من نصّ العرض في الملفّ (لا من مخرج أيٍّ منهما): السحبُ فعلُه «review_withdrawal_and_replace»، وتغيّرُ النطاق
-   يقدّم «rule-scope:R-melt» وفجوتُه «scope_location» وحدها، والمتّجهُ في غير موضعه «missing».
+٣. **حرّاسُ تراجعٍ** على مخرجٍ رآه البنّاء، لا توقّعاتٌ مستقلّة: معانيها من أسرار العرض في الملفّ (السحبُ فعلُه «review_withdrawal_and_replace»،
+   وتغيّرُ النطاق يقدّم «rule-scope:R-melt» وفجوتُه «scope_location» وحدها)، لكنّ أسطرَها بصيغة الأداة ودرجتِها وفجوتِها (12، «active_witness»)
+   كُتبت بعد رؤية مخرج `tafkir`؛ والمتّجهُ في غير موضعه «missing» ليس في أسرار العرض. فهي تحرس هذه الأسطرَ من التغيّر لا غير.
 
-الطفرات وقاتلُها (بـtafrat_juz.py على شجرة العمل قبل إيداع الفرع، 11 من 11؛ والفرقُ بعدها هذا الرأسُ وحده): يقتلها البناء — P1685–P1689
-(Aql/Tafkir.lean)، وP1690 وP1691 وP1695 (Aql/TafkirMuharrik.lean)؛ ويقتلها هذا الاختبار — P1692 (درجةُ الإصلاح +3)، وP1693 (المتّجهُ بلا فحص
-الموضع)، وP1694 (أسرارٌ معطوبة: يُطبع «checks failed»).
+الطفرات وقاتلُها (بـtafrat_juz.py على شجرة العمل فوق 08978c3 بتصحيحات المراجعة الثالثة، 08:55 UTC، قبل إيداعها، 12 من 12؛ والفرقُ بعدها هذا
+الرأسُ وحده): يقتلها
+البناء — P1685–P1689 (Aql/Tafkir.lean)، وP1690 وP1691 وP1695 وP1696 (Aql/TafkirMuharrik.lean)؛ ويقتلها هذا الاختبار — P1692 (درجةُ الإصلاح +3)،
+وP1693 (المتّجهُ بلا فحص الموضع)، وP1694 (أسرارٌ معطوبة: يُطبع «checks failed»).
 التشغيل: python3 -I tahaqquq/test_tafkir.py
 """
 import hashlib
@@ -81,7 +83,7 @@ def main():
     tahaqqaq(len(makhraj) == len(mutawaqqa), f"٢ عددُ الأسطر {len(makhraj)} ≠ {len(mutawaqqa)}")
     for i, (a, b) in enumerate(zip(makhraj, mutawaqqa)):
         tahaqqaq(a == b, f"٢ السطر {i + 1}: {a!r} ≠ {b!r}")
-    # ٣
+    # ٣ حرّاسُ تراجع (كُتبت بعد رؤية المخرج)
     s = set(makhraj)
     tahaqqaq("withdrawn_witness\tnext\tmissing\tphase-change\treview_withdrawal_and_replace\t12\tactive_witness" in s,
              "٣ فعلُ السحب")
