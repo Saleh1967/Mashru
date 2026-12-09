@@ -70,6 +70,8 @@ import Faahis.Lib
 import Nizam.Damj
 import Nizam.Aqd
 import Nizam.Jada
+import Aql.Tafkir
+import Aql.TafkirMuharrik
 import Nizam.Phi
 import Madlul.Ishtirak
 import Madlul.Tarjih
@@ -5595,3 +5597,63 @@ import Madlul.NTP.SilsilaMaajim
 #print axioms Nizam.Jada.badil_adad_yamin
 #print axioms Nizam.Jada.badil_adad_yasar
 #print axioms Nizam.Jada.badil_adad_maan
+
+-- محاكاةُ العمليّة العقليّة: الطريقةُ وتمامُها والأساليبُ والوسائل (Aql/Tafkir.lean؛ قولُ المالك 2026-12-09 «اعمل محاكاة للعملية العقلية …»)
+#print axioms Aql.Tafkir.mufassira_mufassira
+#print axioms Aql.Tafkir.amaliyya_tariqa
+#print axioms Aql.Tafkir.tamam_altariqa
+#print axioms Aql.Tafkir.amaliyya_iff
+#print axioms Aql.Tafkir.aqliyya_tariqa
+#print axioms Aql.Tafkir.taqsim_kull_amaliyya
+#print axioms Aql.Tafkir.asalib_amaliyya
+#print axioms Aql.Tafkir.jami_ne_nil
+#print axioms Aql.Tafkir.la_jawab_muallaq
+#print axioms Aql.Tafkir.mem_tatbiq
+#print axioms Aql.Tafkir.tatbiq_murakhkhas
+#print axioms Aql.Tafkir.istinbat_salim
+#print axioms Aql.Tafkir.istiqra_la_yurakhkhis
+#print axioms Aql.Tafkir.tafsir_la_yurakhkhis
+#print axioms Aql.Tafkir.tafsir_yahfaz_badail
+#print axioms Aql.Tafkir.qiyas_salim
+#print axioms Aql.Tafkir.la_qiyas_bila_illa
+#print axioms Aql.Tafkir.farq_bishahidayn
+#print axioms Aql.Tafkir.rukhsa_jami
+#print axioms Aql.Tafkir.la_hukm_yunaqid_alhiss
+#print axioms Aql.Tafkir.kull_namat_lahu_wasila
+#print axioms Aql.Tafkir.burhan_wa_ism_la_yusbitan_mahsus
+#print axioms Aql.Tafkir.hiss_la_yusbit_suri
+#print axioms Aql.Tafkir.qaida_min_jamad
+#print axioms Aql.Tafkir.jawla1_istinbat_istiqra
+#print axioms Aql.Tafkir.jawla2_tanaqud
+#print axioms Aql.Tafkir.jawla3_qiyas
+#print axioms Aql.Tafkir.jawla4_mani
+#print axioms Aql.Tafkir.jawla5_tafsir
+#print axioms Aql.Tafkir.jawla6_bila_hiss
+#print axioms Aql.Tafkir.jawla7_talab
+-- محرّكُ المصفوفات المعرفيّة منقولًا من ملفّ المالك (Aql/TafkirMuharrik.lean؛ القولُ نفسُه)
+#print axioms Aql.TafkirMuharrik.mem_rattib
+#print axioms Aql.TafkirMuharrik.rattib_eq_nil
+#print axioms Aql.TafkirMuharrik.shawahidFaala_ne_nil
+#print axioms Aql.TafkirMuharrik.halaQaida_licensed
+#print axioms Aql.TafkirMuharrik.murakhkhasa_fi_nitaqiha
+#print axioms Aql.TafkirMuharrik.la_istintaj_bila_rukhsa
+#print axioms Aql.TafkirMuharrik.mawani_ne_nil
+#print axioms Aql.TafkirMuharrik.naqisa_ne_nil
+#print axioms Aql.TafkirMuharrik.mani_muqaddam
+#print axioms Aql.TafkirMuharrik.majhul_yabqa_majhul
+#print axioms Aql.TafkirMuharrik.istintaj_iff
+#print axioms Aql.TafkirMuharrik.find?_taeen
+#print axioms Aql.TafkirMuharrik.faal_sahb
+#print axioms Aql.TafkirMuharrik.shawahidFaala_sahb
+#print axioms Aql.TafkirMuharrik.isEmpty_false
+#print axioms Aql.TafkirMuharrik.naqsMafhum_sahb
+#print axioms Aql.TafkirMuharrik.tabaa_eq_nil
+#print axioms Aql.TafkirMuharrik.halaMafhum_licensed
+#print axioms Aql.TafkirMuharrik.sahb_la_yurakhkhis_mafhum
+#print axioms Aql.TafkirMuharrik.halaMafhum_naqs
+#print axioms Aql.TafkirMuharrik.muqaddamatQaida_eq_nil
+#print axioms Aql.TafkirMuharrik.fajawatQaida_sahb
+#print axioms Aql.TafkirMuharrik.halaQaida_of_nil
+#print axioms Aql.TafkirMuharrik.murakhkhasa_muqaddamatuha
+#print axioms Aql.TafkirMuharrik.sahb_la_yurakhkhis_qaida
+#print axioms Aql.TafkirMuharrik.sahb_la_yustantij

@@ -9346,5 +9346,71 @@
   "milaf": "Nizam/Jada.lean",
   "min": "def arbaa : List (Bool × Bool) := [(false, false), (false, true), (true, false), (true, true)]\n",
   "ila": "def arbaa : List (Bool × Bool) := [(false, false), (false, true), (true, false)]\n"
+ },
+ {
+  "ism": "P1685_tariqa_bila_hiss",
+  "milaf": "Aql/Tafkir.lean",
+  "min": "  if a.hiss && a.dimagh then\n",
+  "ila": "  if a.dimagh then\n"
+ },
+ {
+  "ism": "P1686_tariqa_kull_almaalumat",
+  "milaf": "Aql/Tafkir.lean",
+  "min": "else q.qis w (mufassira t w a.maalumat)\n",
+  "ila": "else q.qis w a.maalumat\n"
+ },
+ {
+  "ism": "P1687_jami_bila_talab",
+  "milaf": "Aql/Tafkir.lean",
+  "min": "  if ghayrImtina w ms = [] then [.talab w.fard] else ghayrImtina w ms\n",
+  "ila": "  ghayrImtina w ms\n"
+ },
+ {
+  "ism": "P1688_istiqra_yurakhkhis",
+  "milaf": "Aql/Tafkir.lean",
+  "min": "then some (.muqtarah (.kulliyya g p) .istiqra (shuhud ms g p true).length) else none",
+  "ila": "then some (.murakhkhas (.kulliyya g p) .istiqra) else none"
+ },
+ {
+  "ism": "P1689_qiyas_bila_asl",
+  "milaf": "Aql/Tafkir.lean",
+  "min": "    if c' = c ∧ b ≠ w.fard ∧ Maaluma.hala b e true ∈ ms ∧ (e, true) ∈ w.mahsus ∧ (c, false) ∉ w.mahsus then\n",
+  "ila": "    if c' = c ∧ b ≠ w.fard ∧ (e, true) ∈ w.mahsus ∧ (c, false) ∉ w.mahsus then\n"
+ },
+ {
+  "ism": "P1690_mani_la_yahjub",
+  "milaf": "Aql/TafkirMuharrik.lean",
+  "min": "      { hala := \"blocked\", mawani :=",
+  "ila": "      { hala := \"undetermined\", mawani :="
+ },
+ {
+  "ism": "P1691_sahb_yuid",
+  "milaf": "Aql/TafkirMuharrik.lean",
+  "min": "  { h with shawahid := h.shawahid.map (fun s => if s.id == e then { s with faal := false } else s), masuhub := h.masuhub ++ [e] }\n",
+  "ila": "  { h with shawahid := h.shawahid.map (fun s => if s.id == e then { s with faal := true } else s), masuhub := h.masuhub }\n"
+ },
+ {
+  "ism": "P1692_ziyada_thalatha",
+  "milaf": "Aql/TafkirMuharrik.lean",
+  "min": "\"license_parent_first\"].contains fiil then 2 else 0",
+  "ila": "\"license_parent_first\"].contains fiil then 3 else 0"
+ },
+ {
+  "ism": "P1693_mutajih_bila_makan",
+  "milaf": "Aql/TafkirMuharrik.lean",
+  "min": "    (if v.makan == makan || v.makan == \"*\" then [] else [\"scope_location\"]) ++\n",
+  "ila": "    ([] : List String) ++\n"
+ },
+ {
+  "ism": "P1694_asrar_mutab",
+  "milaf": "Aql/TafkirMuharrik.lean",
+  "min": "      masuhub.tali.fiil == \"review_withdrawal_and_replace\" &&\n",
+  "ila": "      masuhub.tali.fiil == \"retrieve_or_replace_witness\" &&\n"
+ },
+ {
+  "ism": "P1695_muqaddamat_la_tufhas",
+  "milaf": "Aql/TafkirMuharrik.lean",
+  "min": "    if (halaMafhum h wuqud [] cid).1 == \"licensed\" then [] else\n",
+  "ila": "    if true then [] else\n"
  }
 ]

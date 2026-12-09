@@ -23,7 +23,7 @@ import SLGE.Syllable
 - رتبةُ الملفّ درجةُ اشتقاقه (`rutba_daraja`)، فالقاعدةُ متدرّجة (`mutadarrija`)، وما رتبتُه صفرٌ لا يُرخَّص إلّا أصلًا (`rutba_sifr_asl` من `Aql/Qaida.lean`).
 - ترتيبُ البناء سلسلةٌ يقبلها فاحصُ القاعدة نفسُه (`Qaida.fahs`) فيُثبت كلَّ ملفّ (`bina_maqbul`)، فكلُّ ملفٍّ مرخَّص على أصولها
   (`kull_wahda_murakhkhasa`) — على هذا الجدول، ويصدق على كلّ جدولِ استيرادٍ بلا دَور.
-- وما لا يرث شيئًا قائمةٌ مسمّاة (`bilaWirth`، 78: 53 ومعها جذورُ A116 الخمسةُ والعشرون، 2026-11-20)، تطابقها رتبةُ الصفر على هذا الجدول (`bilaWirth_iff`). وملفٌّ جديدٌ يُعاد له توليدُ الجدول (يفحصه ١ و٢
+- وما لا يرث شيئًا قائمةٌ مسمّاة (`bilaWirth`، 80: 53 ومعها جذورُ A116 الخمسةُ والعشرون، 2026-11-20، و`Nizam.Jada` 2026-12-03، و`Aql.TafkirMuharrik` 2026-12-09)، تطابقها رتبةُ الصفر على هذا الجدول (`bilaWirth_iff`). وملفٌّ جديدٌ يُعاد له توليدُ الجدول (يفحصه ١ و٢
   في الاختبار)، ثمّ لا يُبنى `bilaWirth_iff` إن لم يستورد من المشروع شيئًا حتى يُضاف اسمُه.
 - **الأصلُ قرارُ المالك، ولم يُبنَ:** الأصلُ في `bina_maqbul` و`kull_wahda_murakhkhasa` ما رتبتُه صفرٌ كلُّه (`aslB`، بالتعريف)، ومنه ما تعدّه الوثيقةُ
   غيرَ أصل (`Jisr.BabFa` …). والمبنيُّ لقراره `rutba_sifr` (على هذا الجدول، لأنّ فرضَها `mutadarrija`): أيًّا كانت الأصولُ ‎`a`‎، ما رتبتُه صفرٌ لا يُرخَّص إلّا منها؛ فما يعدّه يتيمًا لا يُرخَّص حتى
@@ -175,7 +175,7 @@ def bilaWirth : List String := [
   "A116.MaqayisData", "A116.NaqlData", "A116.Qarar", "A116.QarinaData", "A116.Qism", "A116.Recovery",
   "A116.Silsila", "A116.Stages", "A116.Tadwir", "A116.Tanith", "A116.TashkilData", "A116.TawafiqMasfufaData",
   "A116.WadData",
-  "Aql.Qaida", "Aql.WaqiRibtJadwal",
+  "Aql.Qaida", "Aql.TafkirMuharrik", "Aql.WaqiRibtJadwal",
   "Dal.Adad", "Dal.AqsamAlism", "Dal.AqsamAllafz", "Dal.Khaliya", "Dal.WaqfSibawayhi",
   "Faahis.SijillMakhtum",
   "Jisr.AqsamDalMadlul", "Jisr.AwamilJadwal", "Jisr.AwamilUslub", "Jisr.BabFa", "Jisr.BaqiJaza", "Jisr.MajariKalim",
