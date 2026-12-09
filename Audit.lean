@@ -162,6 +162,7 @@ import Madlul.NTP.SilsilaMaajim
 import Madlul.NTP.Mukhassas
 import Aql.SimAql
 import Aql.Muhakat
+import Aql.TalaqqiFikri
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -5750,3 +5751,11 @@ import Aql.Muhakat
 #print axioms Aql.Muhakat.madh_dhamm_kharij
 #print axioms Aql.Muhakat.ghayr_madh_dakhil
 #print axioms Aql.Muhakat.shahid_dayn
+#print axioms Aql.TalaqqiFikri.mutadarrija
+#print axioms Aql.TalaqqiFikri.asl_iff
+#print axioms Aql.TalaqqiFikri.fahm_iff
+#print axioms Aql.TalaqqiFikri.naqs_shart
+#print axioms Aql.TalaqqiFikri.mustawa_la_yakfi
+#print axioms Aql.TalaqqiFikri.mawqif_iff
+#print axioms Aql.TalaqqiFikri.lughawi_la_yakfi
+#print axioms Aql.TalaqqiFikri.shahid_wai

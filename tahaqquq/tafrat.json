@@ -9580,5 +9580,29 @@
   "milaf": "scripts/muhakat_dayn.py",
   "min": "    return {\"hala\": \"murashshahun\" if rs else \"la_murashshah\", \"jadhr\": None, \"shuhud\": [], \"ms\": [\"laFikr\"],\n",
   "ila": "    return {\"hala\": \"murashshahun\" if rs else \"la_murashshah\", \"jadhr\": None, \"shuhud\": [], \"ms\": [\"zanni\"],\n"
+ },
+ {
+  "ism": "P1660_talaqqi_bila_tasawwur",
+  "milaf": "Aql/TalaqqiFikri.lean",
+  "min": "\"فهم-فكري\", [maalumat f, mustawa f, waqi f, tasawwur f]",
+  "ila": "\"فهم-فكري\", [maalumat f, mustawa f, waqi f]"
+ },
+ {
+  "ism": "P1661_talaqqi_fahm_rutba_sifr",
+  "milaf": "Aql/TalaqqiFikri.lean",
+  "min": "  | fahmLughawi _ | fahmFikri _ => 1",
+  "ila": "  | fahmLughawi _ => 1\n  | fahmFikri _ => 0"
+ },
+ {
+  "ism": "P1662_talaqqi_mawqif_min_lugha",
+  "milaf": "Aql/TalaqqiFikri.lean",
+  "min": "\"موقف\", [fahmFikri f], mawqif f",
+  "ila": "\"موقف\", [lugha f], mawqif f"
+ },
+ {
+  "ism": "P1663_talaqqi_shahid_tasawwur",
+  "milaf": "Aql/TalaqqiFikri.lean",
+  "min": "  | tasawwur _ => false\n  | p => aslKamil p",
+  "ila": "  | p => aslKamil p"
  }
 ]
