@@ -132,7 +132,7 @@
       وملفّا البيانات = مُخرَجُ a116-jadwal من Lean المبنيّ في Mashru بايتًا (مطابَق)، دائمًا.
   ٥ت١٤. محرّكُ المصفوفات المعرفيّة (tahaqquq/test_tafkir.py؛ Aql/TafkirMuharrik.lean والأداة tafkir): أسطرُ لقطات العرض الأربع وسطرُ الأسرار =
       مخرجُ ملفّ المالك نفسِه (`knowledge_matrix_engine.py --demo`، نسختُه المثبّتة ببصمتها) محوَّلًا (مطابَقٌ على الشاهد)، دائمًا.
-  ٥ت١٤. محاكاةُ قواعد العمليّة العقليّة (tahaqquq/test_muhakat.py؛ Aql/Muhakat.lean والمرآة scripts/muhakat_dayn.py): جدولُ السقوف من Lean (#eval) =
+  ٥ت١٧. محاكاةُ قواعد العمليّة العقليّة (tahaqquq/test_muhakat.py؛ Aql/Muhakat.lean والمرآة scripts/muhakat_dayn.py): جدولُ السقوف من Lean (#eval) =
       توقّعٌ يدويّ من نصوص التفكير وج3 = المرآة، دائمًا؛ وآيةُ الدَّين (البقرة 282) على المودَعات المختومة إن حضرت: الجملُ والكلماتُ، والوجودُ قطعيٌّ
       حقيقة، والحكمُ بالمدح والذمّ خارجَ النطاق، ولا معنى قطعيّ، والدوافعُ الأربعة مخرجٌ واحد (INV-01)، وأسطرُ الشواهد عناوينُ موادّها، والملخّصُ = natija_1.json.
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
@@ -170,7 +170,7 @@
       scripts/bina_wahdat.py بايتًا، وملفّاتُه وحداتُ الحزمة في lakefile.toml، ومحلّلُ رؤوس Lean نفسُه على كلّ ملفٍّ يطابق استيرادَه، والحساباتُ الصنفيّة في كلّ وحدةٍ على البيئة هي
       jinatKhassa لها؛ والتدرّجُ والترخيصُ والوراثة مبرهنةٌ على هذا الجدول في Nizam/Wiratha.lean، والترخيصُ يصدق على كلّ
       جدولِ استيرادٍ بلا دَور.
-  ٥ت١٤. NTP على المخصّص (tahaqquq/test_ntp_mukhassas.py؛ Madlul/NTP/Mukhassas.lean؛ أمرُ المالك 2026-11-21، 13:57): «شبكة NTP من المخصص»
+  ٥ت١٦. NTP على المخصّص (tahaqquq/test_ntp_mukhassas.py؛ Madlul/NTP/Mukhassas.lean؛ أمرُ المالك 2026-11-21، 13:57): «شبكة NTP من المخصص»
       مختومةٌ وفي jalb.py مولِّدُها؛ وأسطرُ شاهد Lean أسطرٌ في الجدول ونصوصُها في المخصّص عند إزاحاتها؛ و«صنّف» في mudir يطابق قراءةَ بايثون
       للجدول على شاهدَين وعيّنة؛ وبلا مودَعٍ «مودَعٌ غائب».
   ٥ت١٥. SIM-AQL (tahaqquq/test_sim_aql.py؛ Aql/SimAql.lean؛ أمرُ المالك 2026-11-22، 17:14): «التفكير — نصّ المكتبة الشاملة» مختومٌ ويُجلب؛
@@ -285,10 +285,9 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_sual.py",
     "tahaqquq/test_jalb.py",
     "tahaqquq/test_a116.py",
-    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات الاثني عشر، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_tawzif.py",
     "tahaqquq/test_muhakat.py",
-    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات الأحدَ عشر، فلا يجري إلّا على ما نجا ممّا قبله.
+    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات الاثني عشر، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_wiratha.py",
     # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_hisab.py",
@@ -1300,7 +1299,7 @@ def bunud_2_5(report, fails):
     if code != 0:
         fails.append("اختبار تجربة الجواب فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_ntp_mukhassas.py"])
-    report.append(f"٥ت١٤ {out.strip().splitlines()[-1] if out.strip() else 'NTP على المخصّص: ?'}")
+    report.append(f"٥ت١٦ {out.strip().splitlines()[-1] if out.strip() else 'NTP على المخصّص: ?'}")
     if code != 0:
         fails.append("اختبار NTP على المخصّص فشل:\n" + out[-1500:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_sim_aql.py"])
@@ -1320,7 +1319,7 @@ def bunud_2_5(report, fails):
     if code != 0:
         fails.append("اختبار محرّك المصفوفات المعرفيّة فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_muhakat.py"])
-    report.append(f"٥ت١٤ {out.strip().splitlines()[-1] if out.strip() else 'محاكاة العقل: ?'}")
+    report.append(f"٥ت١٧ {out.strip().splitlines()[-1] if out.strip() else 'محاكاة العقل: ?'}")
     if code != 0:
         fails.append("اختبار محاكاة العقل فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
