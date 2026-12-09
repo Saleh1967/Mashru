@@ -1,16 +1,17 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 455,
-  "muwazzafa": 263,
+  "wahdat": 456,
+  "muwazzafa": 264,
   "ghayr_muwazzafa": 192,
-  "mudaat": 45,
+  "mudaat": 46,
   "mudaat_ghayr_mustamala": 2,
-  "mudaat_la_tujlab": 20,
+  "mudaat_la_tujlab": 21,
   "tanfidhiyyat": {
    "a116-jadwal": 156,
    "athar": 74,
    "faahis": 13,
+   "mizan": 8,
    "mudir": 92,
    "nabtBridge": 20,
    "qanunJadwal": 4,
@@ -234,6 +235,7 @@
   "jisr_dal.tsv",
   "makan.tsv",
   "mirsat.tsv",
+  "mizan_anmat18.txt",
   "nisab_asnaf.tsv",
   "nizam_fizya.tsv",
   "nizam_riyadiyyat.tsv",
@@ -793,6 +795,7 @@
   "Aql.Qaida": [
    "athar",
    "faahis",
+   "mizan",
    "mudir",
    "nabtBridge",
    "qari",
@@ -1143,7 +1146,11 @@
   ],
   "Madlul.Jamad": [
    "athar",
+   "mizan",
    "rabt"
+  ],
+  "Madlul.MizanSarfi": [
+   "mizan"
   ],
   "Madlul.NTP.Muallij": [
    "mudir"
@@ -1169,6 +1176,7 @@
   "Madlul.QismaJadwal": [],
   "Madlul.Shabaka": [
    "athar",
+   "mizan",
    "rabt"
   ],
   "Madlul.Tarjih": [],
@@ -1182,11 +1190,13 @@
   "Madlul.TasisDalala": [],
   "Madlul.Tayin": [
    "athar",
+   "mizan",
    "mudir",
    "rabt"
   ],
   "Madlul.Wiratha": [
    "athar",
+   "mizan",
    "mudir",
    "rabt"
   ],
@@ -1471,6 +1481,7 @@
   ],
   "SLGE.MadlulAwwalan": [
    "athar",
+   "mizan",
    "mudir",
    "qari",
    "rabt",
@@ -1599,6 +1610,7 @@
    "mustamil": [
     "Jisr/JadwalLuzum.lean",
     "Madlul/Fard116Data.lean",
+    "Madlul/MizanSarfi.lean",
     "Madlul/NTP/SilsilaMaajim.lean",
     "Madlul/TasisDalala.lean",
     "scripts/bina_jadawil_rabt.py",
@@ -1620,6 +1632,7 @@
     "tahaqquq/test_luzum.py",
     "tahaqquq/test_makan.py",
     "tahaqquq/test_mirsat.py",
+    "tahaqquq/test_mizan.py",
     "tahaqquq/test_muhakat.py",
     "tahaqquq/test_qisma.py",
     "tahaqquq/test_shabaka.py",
@@ -1673,6 +1686,8 @@
     "Jisr/MajariKalim.lean",
     "Jisr/NafyFil.lean",
     "Jisr/SakkJumla.lean",
+    "Madlul/MizanSarfi.lean",
+    "Qari/Mizan.lean",
     "tahaqquq/dawabit/athar/fahs_cases.py",
     "tahaqquq/dawabit/fa/fahs_cases.py",
     "tahaqquq/dawabit/ibdal/fahs_cases.py",
@@ -1694,6 +1709,7 @@
     "tahaqquq/test_majari.py",
     "tahaqquq/test_makan.py",
     "tahaqquq/test_mirsat.py",
+    "tahaqquq/test_mizan.py",
     "tahaqquq/test_nafy.py",
     "tahaqquq/test_nisab_asnaf.py",
     "tahaqquq/test_qawaid.py",
@@ -2283,6 +2299,17 @@
     "scripts/bina_qisma.py",
     "tahaqquq/bawwaba.py",
     "tahaqquq/test_qisma.py"
+   ]
+  },
+  "mizan_anmat18.txt": {
+   "ism": "الميزان الصرفي ومصفوفة الأنماط الثمانية عشر — مرفق المالك",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": [
+    "Madlul/MizanSarfi.lean",
+    "mudaat/test_idaa.py",
+    "tahaqquq/test_mizan.py"
    ]
   }
  }

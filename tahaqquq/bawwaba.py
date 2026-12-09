@@ -135,6 +135,8 @@
   ٥ت١٧. محاكاةُ قواعد العمليّة العقليّة (tahaqquq/test_muhakat.py؛ Aql/Muhakat.lean والمرآة scripts/muhakat_dayn.py): جدولُ السقوف من Lean (#eval) =
       توقّعٌ يدويّ من نصوص التفكير وج3 = المرآة، دائمًا؛ وآيةُ الدَّين (البقرة 282) على المودَعات المختومة إن حضرت: الجملُ والكلماتُ، والوجودُ قطعيٌّ
       حقيقة، والحكمُ بالمدح والذمّ خارجَ النطاق، ولا معنى قطعيّ، والدوافعُ الأربعة مخرجٌ واحد (INV-01)، وأسطرُ الشواهد عناوينُ موادّها، والملخّصُ = natija_1.json.
+  ٥ت١٨. الميزانُ الصرفيّ (tahaqquq/test_mizan.py؛ Madlul/MizanSarfi.lean والأداة mizan): جداولُ Lean الثلاثة = جداولُ مكتوبةٌ باليد من أسطر
+      الكتاب واللسان والمرفق المختوم، ومخرجُ mizan = حسابٌ مستقلٌّ منها، والمرفقُ مختومٌ ببصمته، دائمًا؛ والأسطرُ على المودَعات إن حضرت.
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
       مثلُ ٥ص، وبصمةُ الشفرة كلُّ ملفٍّ فيه ثابتٌ يبلغه حسابُ natijaHala (SHIFRA، ويحسبها Lean من البيئة المبنيّة فتُقارَن بها)، بحقلٍ مسؤولٍ في
       كلّ حالة (القوّة أو القيد)، دائمًا؛
@@ -224,6 +226,8 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_bawwaba.py",
     # مبكّرًا: ثانيةٌ واحدة، ولا يبلغه إلّا Aql/Tafkir*.lean، فلا يغيّر قاتلَ طفرةٍ قبله.
     "tahaqquq/test_tafkir.py",
+    # مبكّرًا: ثانيةٌ واحدة، ولا يبلغه إلّا Madlul/MizanSarfi.lean وQari/Mizan.lean.
+    "tahaqquq/test_mizan.py",
     "mawsua/test_mawsua.py",
     "mudaat/test_idaa.py",
     "tahaqquq/test_qari.py",
@@ -1322,6 +1326,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت١٧ {out.strip().splitlines()[-1] if out.strip() else 'محاكاة العقل: ?'}")
     if code != 0:
         fails.append("اختبار محاكاة العقل فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_mizan.py"])
+    report.append(f"٥ت١٨ {out.strip().splitlines()[-1] if out.strip() else 'الميزان الصرفي: ?'}")
+    if code != 0:
+        fails.append("اختبار الميزان الصرفي فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
     report.append(f"٥ص١٤ {out.strip().splitlines()[-1] if out.strip() else 'ضابط أثر العقد: ?'}")
     if code != 0:
