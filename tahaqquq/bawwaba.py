@@ -90,6 +90,8 @@
       يدويّة على الصفوف الثلاثين، دائمًا؛ والاقتباساتُ في أسطرها إن حضر المودَع.
   ٥ر٣. التواترُ بشجرة النقل (tahaqquq/test_tawatur.py): شجرةُ مصادر المعاجم الأربعة وأسانيدُها في Madlul/NTP/SilsilaMaajim.lean،
       وتنفيذٌ مستقلٌّ للأسلاف والاستقلال والعدّ بتوقّعاتٍ يدويّة من الخُطَب، دائمًا؛ والأسانيدُ في أسطرها إن حضر المودَع.
+  ٥ر٤. جدولُ القسمة (tahaqquq/test_qisma.py): Madlul/QismaJadwal.lean مخرجُ scripts/bina_qisma.py، وبصمتُه بصمةُ qisma.tsv المختومة،
+      وتوقّعاتٌ يدويّة على الجذور والآباء والوسم، ومبرهناتُ Madlul/Qisma.lean مدقّقة، دائمًا؛ والجدولُ والنصوصُ في أسطرها إن حضر المودَع.
   ٥ص٨. ضابطُ «صكّ الجملة» المجمَّد (tahaqquq/test_sakk.py؛ الكتاب والمغني والقطر والألفية والشخصيّة ج1 وج3): مثلُ ٥ص على
       Jisr/SakkJumla.lean، وذهبُ NABT الخمسُ والعشرون منقولًا يدويًّا يطابق dhahab25، وبملفّ NABT نفسِه إن حضر.
   ٥ص١٢. ضابطُ أبنية اسمَي الفاعل والمفعول المجمَّد (tahaqquq/test_abniya.py؛ الألفية س594–607 والقطر س358 وس365): مثلُ ٥ص على
@@ -130,6 +132,9 @@
       وملفّا البيانات = مُخرَجُ a116-jadwal من Lean المبنيّ في Mashru بايتًا (مطابَق)، دائمًا.
   ٥ت١٤. محرّكُ المصفوفات المعرفيّة (tahaqquq/test_tafkir.py؛ Aql/TafkirMuharrik.lean والأداة tafkir): أسطرُ لقطات العرض الأربع وسطرُ الأسرار =
       مخرجُ ملفّ المالك نفسِه (`knowledge_matrix_engine.py --demo`، نسختُه المثبّتة ببصمتها) محوَّلًا (مطابَقٌ على الشاهد)، دائمًا.
+  ٥ت١٧. محاكاةُ قواعد العمليّة العقليّة (tahaqquq/test_muhakat.py؛ Aql/Muhakat.lean والمرآة scripts/muhakat_dayn.py): جدولُ السقوف من Lean (#eval) =
+      توقّعٌ يدويّ من نصوص التفكير وج3 = المرآة، دائمًا؛ وآيةُ الدَّين (البقرة 282) على المودَعات المختومة إن حضرت: الجملُ والكلماتُ، والوجودُ قطعيٌّ
+      حقيقة، والحكمُ بالمدح والذمّ خارجَ النطاق، ولا معنى قطعيّ، والدوافعُ الأربعة مخرجٌ واحد (INV-01)، وأسطرُ الشواهد عناوينُ موادّها، والملخّصُ = natija_1.json.
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
       مثلُ ٥ص، وبصمةُ الشفرة كلُّ ملفٍّ فيه ثابتٌ يبلغه حسابُ natijaHala (SHIFRA، ويحسبها Lean من البيئة المبنيّة فتُقارَن بها)، بحقلٍ مسؤولٍ في
       كلّ حالة (القوّة أو القيد)، دائمًا؛
@@ -165,6 +170,14 @@
       scripts/bina_wahdat.py بايتًا، وملفّاتُه وحداتُ الحزمة في lakefile.toml، ومحلّلُ رؤوس Lean نفسُه على كلّ ملفٍّ يطابق استيرادَه، والحساباتُ الصنفيّة في كلّ وحدةٍ على البيئة هي
       jinatKhassa لها؛ والتدرّجُ والترخيصُ والوراثة مبرهنةٌ على هذا الجدول في Nizam/Wiratha.lean، والترخيصُ يصدق على كلّ
       جدولِ استيرادٍ بلا دَور.
+  ٥ت١٦. NTP على المخصّص (tahaqquq/test_ntp_mukhassas.py؛ Madlul/NTP/Mukhassas.lean؛ أمرُ المالك 2026-11-21، 13:57): «شبكة NTP من المخصص»
+      مختومةٌ وفي jalb.py مولِّدُها؛ وأسطرُ شاهد Lean أسطرٌ في الجدول ونصوصُها في المخصّص عند إزاحاتها؛ و«صنّف» في mudir يطابق قراءةَ بايثون
+      للجدول على شاهدَين وعيّنة؛ وبلا مودَعٍ «مودَعٌ غائب».
+  ٥ت١٥. SIM-AQL (tahaqquq/test_sim_aql.py؛ Aql/SimAql.lean؛ أمرُ المالك 2026-11-22، 17:14): «التفكير — نصّ المكتبة الشاملة» مختومٌ ويُجلب؛
+      ونقولُ رأس SimAql.lean في أسطرها من tafkir.txt وa2.txt بنصّها؛ وسطرُ SIM-AQL في «صنّف» من mudir.
+  ٥خ٤. التوظيف (tahaqquq/test_tawzif.py؛ scripts/bina_tawzif.py؛ أمرُ المالك 2026-11-21، 13:57 «لا اريد ان تبقي اي مختوم او مودع او جدول او lean
+      خارج التوظيف مطلقا»): tahaqquq/tawzif.json مخرجُ المولِّد بايتًا — لكلّ وحدةٍ من مكتبات lakefile.toml التنفيذيّاتُ التي تبلغها بسلسلة import، ولكلّ
+      مودَعٍ الكودُ الذي يذكر ملفَّه وهل يُجلب على CI؛ والسقّاطة: ما ليس موظَّفًا الآن في قوائم tahaqquq/tawzif_asas.json بالاسم، فلا يدخل جديدٌ خارج التوظيف.
   ٥غ. سرعة الفاحص (tahaqquq/test_sura.py؛ س1، 2026-10-24): مضاعفةُ مخزنٍ مولَّد لا تزيد زمنَ المعالج على ثلاثة أضعاف، للفحص وللسؤال —
       يمنع البحثَ الخطّيّ في الأصول أو القوانين (التربيعيّ)، ولا يثبت الخطّيّة. وهو آخرُ IKHTIBARAT_TAFRAT.
   ٦. كلّ طفرة في tafrat.json تُقتل: تُفشل البناء بخطأ Lean في ملفٍّ وسطر (`KHATA_BINA`) أو تُفشل اختبارًا برمزٍ موجب. طفرة تعيش = اختبارٌ مرآة.
@@ -186,6 +199,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+MAJALLAT_MAHZURAT = ("A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "Faahis", "Qari")
 # القتلُ بالبناء يُثبته خطأُ Lean في ملفٍّ وسطر؛ وخروجُ lake بغير صفرٍ بلا هذا (قتلُ المعالج لنفاد الذاكرة يُخرجه هكذا) حالٌ ثالثة: لا قتلٌ
 # ولا حياة. وكذلك اختبارٌ قُتل بإشارة (رمزٌ سالب). قاعدةٌ واحدة يقرؤها tafrat_juz.py أيضًا.
 KHATA_BINA = r"^error: (\S+?):\d+"
@@ -252,6 +266,7 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_tadqiq_tamm.py",
     "tahaqquq/test_tasis.py",
     "tahaqquq/test_tawatur.py",
+    "tahaqquq/test_qisma.py",
     "tahaqquq/test_tahsil.py",
     "tahaqquq/test_al_lam.py",
     "tahaqquq/test_silsila.py",
@@ -265,9 +280,13 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_nabt_tadqiq.py",
     "tahaqquq/test_sabq_tajmid.py",
     "tahaqquq/test_mudir.py",
+    "tahaqquq/test_ntp_mukhassas.py",
+    "tahaqquq/test_sim_aql.py",
     "tahaqquq/test_sual.py",
     "tahaqquq/test_jalb.py",
     "tahaqquq/test_a116.py",
+    "tahaqquq/test_tawzif.py",
+    "tahaqquq/test_muhakat.py",
     # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات الاثني عشر، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_wiratha.py",
     # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
@@ -283,8 +302,35 @@ def run(cmd, cwd=ROOT, timeout=1800):
 
 
 def strip_comments(src):
-    src = re.sub(r"/-.*?-/", "", src, flags=re.S)
-    return re.sub(r"--.*", "", src)
+    """يحذف تعليقات Lean ويُبقي ما سواها. التعليقُ الكتليّ متداخل (`/- … /- … -/ … -/`)، و`/-` و`--` داخل سلسلةٍ نصّيّة
+    ("…") ليسا تعليقًا؛ فالسلسلةُ تبقى بحروفها. كانت الصيغةُ السابقة (تعبيران نمطيّان) تقطع المتداخلَ عند أوّل `-/`،
+    وتبدأ تعليقًا من `"/-"` في سلسلة فتبتلع ما بعدها حتّى أوّل `-/` — ومنه `sorry` في البند ٢."""
+    out, i, n, umq = [], 0, len(src), 0
+    while i < n:
+        if umq:
+            if src.startswith("/-", i):
+                umq += 1; i += 2
+            elif src.startswith("-/", i):
+                umq -= 1; i += 2
+            else:
+                if src[i] == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+        c = src[i]
+        if c == '"':
+            j = i + 1
+            while j < n and src[j] != '"' and src[j] != "\n":
+                j += 2 if src[j] == "\\" else 1
+            out.append(src[i:j + 1]); i = j + 1
+        elif src.startswith("/-", i):
+            umq = 1; i += 2
+        elif src.startswith("--", i):
+            while i < n and src[i] != "\n":
+                i += 1
+        else:
+            out.append(c); i += 1
+    return "".join(out)
 
 
 def load_baseline(path):
@@ -898,16 +944,20 @@ def qism_tafrat(tafrat, i, n):
 def bunud_2_5(report, fails):
     """البنود ٢–٥د: تُكتب في report وfails. تُترك كلُّها مع --tafrat-faqat (وظائفُ الطفرات المتوازية على CI)."""
     bad = []
-    for d in ("Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "Faahis", "Qari"):
+    # A116 مكتبةٌ في lakefile.toml وفي defaultTargets، وتعدّها test_tadqiq_tamm.py وtest_wiratha.py وbina_wahdat.py؛ وجذرا A116.lean
+    # وNabt.lean خارج المجلّدات. فالمسحُ على الحزمة كلّها لا على تسعة مجلّداتٍ منها.
+    milaffat = [os.path.join(ROOT, f) for f in ("A116.lean", "Nabt.lean") if os.path.exists(os.path.join(ROOT, f))]
+    for d in MAJALLAT_MAHZURAT:
         for root, _, fs in os.walk(os.path.join(ROOT, d)):
-            for f in fs:
-                if f.endswith(".lean"):
-                    src = strip_comments(open(os.path.join(root, f), encoding="utf-8").read())
-                    for w in ("sorry", "native_decide"):
-                        if re.search(rf"\b{w}\b", src):
-                            bad.append(f"{f}: {w}")
-                    if re.search(r"^\s*axiom\s", src, re.M):
-                        bad.append(f"{f}: axiom")
+            milaffat += [os.path.join(root, f) for f in fs if f.endswith(".lean")]
+    for p in milaffat:
+        f = os.path.relpath(p, ROOT)
+        src = strip_comments(open(p, encoding="utf-8").read())
+        for w in ("sorry", "native_decide"):
+            if re.search(rf"\b{w}\b", src):
+                bad.append(f"{f}: {w}")
+        if re.search(r"^\s*axiom\s", src, re.M):
+            bad.append(f"{f}: axiom")
     report.append(f"٢ المحظورات: {len(bad)}")
     if bad:
         fails.append("محظورات: " + "، ".join(bad))
@@ -1220,6 +1270,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ر٣ {out.strip().splitlines()[-1] if out.strip() else 'التواتر بشجرة النقل: ?'}")
     if code != 0:
         fails.append("اختبار التواتر بشجرة النقل فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_qisma.py"])
+    report.append(f"٥ر٤ {out.strip().splitlines()[-1] if out.strip() else 'جدول القسمة: ?'}")
+    if code != 0:
+        fails.append("اختبار جدول القسمة فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_tahsil.py"])
     report.append(f"٥ت٢ {out.strip().splitlines()[-1] if out.strip() else 'التحصيل: ?'}")
     if code != 0:
@@ -1244,6 +1298,14 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت١١ {out.strip().splitlines()[-1] if out.strip() else 'تجربة الجواب: ?'}")
     if code != 0:
         fails.append("اختبار تجربة الجواب فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_ntp_mukhassas.py"])
+    report.append(f"٥ت١٦ {out.strip().splitlines()[-1] if out.strip() else 'NTP على المخصّص: ?'}")
+    if code != 0:
+        fails.append("اختبار NTP على المخصّص فشل:\n" + out[-1500:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_sim_aql.py"])
+    report.append(f"٥ت١٥ {out.strip().splitlines()[-1] if out.strip() else 'SIM-AQL: ?'}")
+    if code != 0:
+        fails.append("اختبار SIM-AQL فشل:\n" + out[-1500:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_jalb.py"])
     report.append(f"٥ت١٢ {out.strip().splitlines()[-1] if out.strip() else 'جلب المودَعات: ?'}")
     if code != 0:
@@ -1256,6 +1318,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت١٤ {out.strip().splitlines()[-1] if out.strip() else 'محرّك المصفوفات المعرفيّة: ?'}")
     if code != 0:
         fails.append("اختبار محرّك المصفوفات المعرفيّة فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_muhakat.py"])
+    report.append(f"٥ت١٧ {out.strip().splitlines()[-1] if out.strip() else 'محاكاة العقل: ?'}")
+    if code != 0:
+        fails.append("اختبار محاكاة العقل فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
     report.append(f"٥ص١٤ {out.strip().splitlines()[-1] if out.strip() else 'ضابط أثر العقد: ?'}")
     if code != 0:
@@ -1300,6 +1366,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥خ٣ {out.strip().splitlines()[-1] if out.strip() else 'الوراثةُ الصنفيّة: ?'}")
     if code != 0:
         fails.append("اختبار الوراثة الصنفيّة فشل:\n" + out[-1500:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_tawzif.py"])
+    report.append(f"٥خ٤ {out.strip().splitlines()[-1] if out.strip() else 'التوظيف: ?'}")
+    if code != 0:
+        fails.append("اختبار التوظيف فشل:\n" + out[-1500:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_hisab.py"])
     report.append(f"٥خ٢ {out.strip().splitlines()[-1] if out.strip() else 'الحسابُ الصنفيّ: ?'}")
     if code != 0:

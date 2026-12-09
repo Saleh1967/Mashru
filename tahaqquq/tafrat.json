@@ -9418,5 +9418,251 @@
   "milaf": "Aql/TafkirMuharrik.lean",
   "min": "  (if (shawahidFaala h c.shawahid).isEmpty then [\"active_witness\"] else [])\n",
   "ila": "  ([] : List String)\n"
+ },
+ {
+  "ism": "P1650_strip_ghayr_mutadakhil",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "        elif src.startswith(\"/-\", i):\n            umq = 1; i += 2\n",
+  "ila": "        elif False:\n            pass\n"
+ },
+ {
+  "ism": "P1651_mahzurat_bila_A116",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "MAJALLAT_MAHZURAT = (\"A116\", \"Nabt\",",
+  "ila": "MAJALLAT_MAHZURAT = (\"Nabt\","
+ },
+ {
+  "ism": "P1652_tawzif_bila_taaddi",
+  "milaf": "scripts/bina_tawzif.py",
+  "min": "        st += istirad(jadhr, x)\n",
+  "ila": "        st += []\n"
+ },
+ {
+  "ism": "P1653_jalb_istimal",
+  "milaf": "scripts/bina_tawzif.py",
+  "min": " if f in t and not p.endswith(\"jalb.py\"))}",
+  "ila": " if f in t)}"
+ },
+ {
+  "ism": "P1654_saqqata_bil_adad",
+  "milaf": "tahaqquq/test_tawzif.py",
+  "min": "    return sorted(set(hali) - set(asas))\n",
+  "ila": "    return [] if len(hali) <= len(asas) else sorted(set(hali) - set(asas))\n"
+ },
+ {
+  "ism": "P1655_ghayr_musamma_naqis",
+  "milaf": "Madlul/NTP/Mukhassas.lean",
+  "min": "def ghayrMusamma : List String := [\"بلا نسبة صريحة\", \"غيره\", \"غير واحد\"]",
+  "ila": "def ghayrMusamma : List String := [\"غيره\", \"غير واحد\"]"
+ },
+ {
+  "ism": "P1656_masar_la_yasad",
+  "milaf": "Madlul/NTP/Mukhassas.lean",
+  "min": "      | some a => masar sh k a\n",
+  "ila": "      | some _ => []\n"
+ },
+ {
+  "ism": "P1657_silsila_qail_mughlaqa",
+  "milaf": "Madlul/NTP/Mukhassas.lean",
+  "min": "def shajaraQail : Shajara := fun n => if n < 1000 then SilsilaMaajim.shajara n else none",
+  "ila": "def shajaraQail : Shajara := fun n => if n < 1000 then SilsilaMaajim.shajara n else some []"
+ },
+ {
+  "ism": "P1658_qari_yaqlib_lafz_qail",
+  "milaf": "Qari/Mudir.lean",
+  "min": "      | [\"zawj\", r, j, l, q, m] => some ⟨r.toNat!, j.toNat!, l, q, m.toNat!⟩",
+  "ila": "      | [\"zawj\", r, j, l, q, m] => some ⟨r.toNat!, j.toNat!, q, l, m.toNat!⟩"
+ },
+ {
+  "ism": "P1659_sannif_bila_badail",
+  "milaf": "Nizam/Mudir.lean",
+  "min": "  | .tanfidh .sannif _ => jamBadil l\n",
+  "ila": "  | .tanfidh .sannif _ => jam l\n"
+ },
+ {
+  "ism": "P1660_muwallid_yusqit_ab",
+  "milaf": "scripts/bina_ntp_mukhassas.py",
+  "min": "\"-\" if j[\"parent\"] is None else j[\"parent\"]",
+  "ila": "\"-\""
+ },
+ {
+  "ism": "P1661_athar_yanqul_sifa",
+  "milaf": "Aql/SimAql.lean",
+  "min": "  | _, .athar => .laFikr\n",
+  "ila": "  | _, .athar => .zanni\n"
+ },
+ {
+  "ism": "P1662_siyaj_bila_tasfiya",
+  "milaf": "Aql/SimAql.lean",
+  "min": "  if bahthQati then [] else ar.filter (·.rutba == .qati)\n",
+  "ila": "  if bahthQati then [] else ar\n"
+ },
+ {
+  "ism": "P1663_zanni_la_yuradd",
+  "milaf": "Aql/SimAql.lean",
+  "min": "    | some rai => if r = .qati then .taliq .taarudMutasawi else .mardud t.qawl rai.nass\n",
+  "ila": "    | some _ => if r = .qati then .taliq .taarudMutasawi else .hukm t.qawl t.jiha r (s7 t.jiha r)\n"
+ },
+ {
+  "ism": "P1664_jazim_bila_wujud",
+  "milaf": "Aql/SimAql.lean",
+  "min": "def s7 (j : Jiha) (r : Rutba) : Tasdiq := if j = .wujud ∧ r = .qati then .jazim else .zannRajih",
+  "ila": "def s7 (j : Jiha) (r : Rutba) : Tasdiq := if r = .qati then .jazim else .zannRajih"
+ },
+ {
+  "ism": "P1665_amiq_yansa",
+  "milaf": "Aql/SimAql.lean",
+  "min": "  | k + 1 => amiq tabaqa k ++ tabaqa (k + 1)\n",
+  "ila": "  | k + 1 => tabaqa (k + 1)\n"
+ },
+ {
+  "ism": "P1666_jadd_bila_amal",
+  "milaf": "Aql/SimAql.lean",
+  "min": "  | some g => a.mariyya && a.aamal.any (· ≥ g)\n",
+  "ila": "  | some g => a.mariyya || a.aamal.any (· ≥ g)\n"
+ },
+ {
+  "ism": "P1667_madmun_wujud",
+  "milaf": "Madlul/NTP/Mukhassas.lean",
+  "min": "  ⟨\"سؤال المالك\", s!\"«{w}» تحت عقدته في المخصّص\", .kunh,",
+  "ila": "  ⟨\"سؤال المالك\", s!\"«{w}» تحت عقدته في المخصّص\", .wujud,"
+ },
+ {
+  "ism": "P1668_fahs_nuqul_yaqbal_kull",
+  "milaf": "tahaqquq/test_sim_aql.py",
+  "min": "        if i < 0:\n            return False\n",
+  "ila": "        if i < -1:\n            return False\n"
+ },
+ {
+  "ism": "P1697_muhakat_sifa_athar_zanni",
+  "milaf": "Aql/Muhakat.lean",
+  "min": "  | .sifa, .athar => .laFikr\n",
+  "ila": "  | .sifa, .athar => .zanni\n"
+ },
+ {
+  "ism": "P1698_muhakat_wujud_athar_zanni",
+  "milaf": "Aql/Muhakat.lean",
+  "min": "  | .wujud, .athar => .qati\n",
+  "ila": "  | .wujud, .athar => .zanni\n"
+ },
+ {
+  "ism": "P1699_muhakat_hukm_bila_haris",
+  "milaf": "Aql/Muhakat.lean",
+  "min": "  if s.jiha = .madhDhamm then .kharijNitaq else .bi (rutbaHukm p s.jiha s.qanat ms)\n",
+  "ila": "  .bi (rutbaHukm p s.jiha s.qanat ms)\n"
+ },
+ {
+  "ism": "P1700_muhakat_iltiqa_max",
+  "milaf": "Aql/Muhakat.lean",
+  "min": "def iltiqa (a b : Rutba) : Rutba := if a.val ≤ b.val then a else b\n",
+  "ila": "def iltiqa (a b : Rutba) : Rutba := if a.val ≤ b.val then b else a\n"
+ },
+ {
+  "ism": "P1701_muhakat_ray_fi_zanni",
+  "milaf": "Aql/Muhakat.lean",
+  "min": "  | .ray => !bahthQati && m.rutba == .qati\n",
+  "ila": "  | .ray => !bahthQati\n"
+ },
+ {
+  "ism": "P1702_muhakat_mira_ismail",
+  "milaf": "scripts/muhakat_dayn.py",
+  "min": "            return \"qati\" if ismail else \"zanni\"\n",
+  "ila": "            return \"qati\"\n"
+ },
+ {
+  "ism": "P1703_muhakat_sel_la_yuqsam",
+  "milaf": "scripts/muhakat_dayn.py",
+  "min": "    return [j.split() for j in s.split(\"<sel>\") if j.strip()]\n",
+  "ila": "    return [s.split()]\n"
+ },
+ {
+  "ism": "P1704_muhakat_la_murashshah_zanni",
+  "milaf": "scripts/muhakat_dayn.py",
+  "min": "    return {\"hala\": \"murashshahun\" if rs else \"la_murashshah\", \"jadhr\": None, \"shuhud\": [], \"ms\": [\"laFikr\"],\n",
+  "ila": "    return {\"hala\": \"murashshahun\" if rs else \"la_murashshah\", \"jadhr\": None, \"shuhud\": [], \"ms\": [\"zanni\"],\n"
+ },
+ {
+  "ism": "P1705_talaqqi_bila_tasawwur",
+  "milaf": "Aql/TalaqqiFikri.lean",
+  "min": "\"فهم-فكري\", [maalumat f, mustawa f, waqi f, tasawwur f]",
+  "ila": "\"فهم-فكري\", [maalumat f, mustawa f, waqi f]"
+ },
+ {
+  "ism": "P1706_talaqqi_fahm_rutba_sifr",
+  "milaf": "Aql/TalaqqiFikri.lean",
+  "min": "  | fahmLughawi _ | fahmFikri _ => 1",
+  "ila": "  | fahmLughawi _ => 1\n  | fahmFikri _ => 0"
+ },
+ {
+  "ism": "P1707_talaqqi_mawqif_min_lugha",
+  "milaf": "Aql/TalaqqiFikri.lean",
+  "min": "\"موقف\", [fahmFikri f], mawqif f",
+  "ila": "\"موقف\", [lugha f], mawqif f"
+ },
+ {
+  "ism": "P1708_talaqqi_shahid_tasawwur",
+  "milaf": "Aql/TalaqqiFikri.lean",
+  "min": "  | tasawwur _ => false\n  | p => aslKamil p",
+  "ila": "  | p => aslKamil p"
+ },
+ {
+  "ism": "P1709_nizam_asl_bila_rutba",
+  "milaf": "Aql/NizamMarifi.lean",
+  "min": "  n.rutba p == 0 && Idaa.aslMusajjal n.sanad? (n.sijill.map Prod.fst) p\n",
+  "ila": "  Idaa.aslMusajjal n.sanad? (n.sijill.map Prod.fst) p\n"
+ },
+ {
+  "ism": "P1710_nizam_hukm_imtina_min_ghiyab",
+  "milaf": "Aql/NizamMarifi.lean",
+  "min": "def hukm (n : NizamMarifi P) (c : Iddia P) : Nizam.Phi.K3 := if n.yaqbal c then .P else .U\n",
+  "ila": "def hukm (n : NizamMarifi P) (c : Iddia P) : Nizam.Phi.K3 := if n.yaqbal c then .P else .N\n"
+ },
+ {
+  "ism": "P1711_nizam_martaba_bila_sijill",
+  "milaf": "Aql/NizamMarifi.lean",
+  "min": "  Maratib.martabatMaana m (Maratib.shuhudMutabara n.sijill sh)\n",
+  "ila": "  Maratib.martabatMaana m sh\n"
+ },
+ {
+  "ism": "P1712_shabaka_sijill_waqi",
+  "milaf": "Aql/NizamMarifi.lean",
+  "min": "  sijill := [(basmaAlaqat, .maalumatSabiqa)]\n",
+  "ila": "  sijill := [(basmaAlaqat, .waqiMakhtum)]\n"
+ },
+ {
+  "ism": "P1713_shabaka_sanad_li_kull_qawl",
+  "milaf": "Aql/NizamMarifi.lean",
+  "min": "  sanad? q := if sh.aslB q then some basmaAlaqat else none\n",
+  "ila": "  sanad? _ := some basmaAlaqat\n"
+ },
+ {
+  "ism": "P1670_qisma_ibil_jamad",
+  "milaf": "Madlul/Qisma.lean",
+  "min": "  | \"الإبل\" => some .hayawan\n",
+  "ila": "  | \"الإبل\" => some .jamad\n"
+ },
+ {
+  "ism": "P1671_qisma_mawdi_maqlub",
+  "milaf": "Madlul/Qisma.lean",
+  "min": "if hayat (fusul q) = .naam then \"أحياء\" else \"أشياء\"",
+  "ila": "if hayat (fusul q) = .la then \"أحياء\" else \"أشياء\""
+ },
+ {
+  "ism": "P1672_qisma_nujum_taht_kawn",
+  "milaf": "scripts/bina_qisma.py",
+  "min": "(11, \"النجوم\", \"الكواكب\",",
+  "ila": "(11, \"النجوم\", \"الكون\","
+ },
+ {
+  "ism": "P1673_qisma_wasm_bila_malik",
+  "milaf": "scripts/bina_qisma.py",
+  "min": "\"قول المالك؛ \" + TAYIN_AB),\n    (6,",
+  "ila": "TAYIN_AB),\n    (6,"
+ },
+ {
+  "ism": "P1674_qisma_ghayb_mahsus",
+  "milaf": "scripts/bina_qisma.py",
+  "min": "(4, \"ما وراء الكون\", \"\", \"لا\",",
+  "ila": "(4, \"ما وراء الكون\", \"\", \"نعم\","
  }
 ]

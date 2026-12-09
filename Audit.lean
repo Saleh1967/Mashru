@@ -6,6 +6,7 @@ import Dal.AqsamAllafz
 import Madlul.Dalala
 import Madlul.AqsamAlmadlul
 import Madlul.Tayin
+import Madlul.Qisma
 import Madlul.Tashfir
 import Madlul.TashfirSullam
 import Madlul.TashfirMadda
@@ -44,6 +45,7 @@ import Aql.Idaa
 import Aql.QawaninDalala
 import Aql.Naql
 import Aql.Maratib
+import Aql.NizamMarifi
 import Aql.AlaqaMajaz
 import Aql.SalamaMaqbul
 import Dal.Tamthil
@@ -159,6 +161,10 @@ import Madlul.NTP.Muallij
 import Madlul.NTP.Wasl
 import Madlul.NTP.Silsila
 import Madlul.NTP.SilsilaMaajim
+import Madlul.NTP.Mukhassas
+import Aql.SimAql
+import Aql.Muhakat
+import Aql.TalaqqiFikri
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -3233,6 +3239,65 @@ import Madlul.NTP.SilsilaMaajim
 #print axioms NTP.SilsilaMaajim.natija
 #print axioms NTP.SilsilaMaajim.adad_arbaa
 #print axioms NTP.SilsilaMaajim.zayt_bi_sijill_la_bi_shajara
+-- Mukhassas: Madlul/NTP/Mukhassas.lean (NTP على شبكة المخصّص المختوم، أمرُ المالك 2026-11-21)
+#print axioms NTP.Mukhassas.masar_awwal
+#print axioms NTP.Mukhassas.masar_tul
+#print axioms NTP.Mukhassas.masar_ab
+#print axioms NTP.Mukhassas.nafsuhu_badil
+#print axioms NTP.Mukhassas.qail_maftuh
+#print axioms NTP.Mukhassas.shuhud_qail
+#print axioms NTP.Mukhassas.akbar_maftuh
+#print axioms NTP.Mukhassas.adadS_maftuh
+#print axioms NTP.Mukhassas.la_yuqbal_bi_shajara
+#print axioms NTP.Mukhassas.length_mutamayyiz_le
+#print axioms NTP.Mukhassas.adad_le_qailun
+#print axioms NTP.Mukhassas.rutba_zann
+#print axioms NTP.Mukhassas.shahid_masar
+#print axioms NTP.Mukhassas.shahid_balja
+#print axioms NTP.Mukhassas.shahid_faza
+-- SimAql: Aql/SimAql.lean (SIM-AQL على «التفكير» وش٣، أمرُ المالك 2026-11-22)
+#print axioms Aql.SimAql.iltiqa_l
+#print axioms Aql.SimAql.iltiqa_r
+#print axioms Aql.SimAql.iltiqa_comm
+#print axioms Aql.SimAql.iltiqaKull_adna
+#print axioms Aql.SimAql.saqf_fard
+#print axioms Aql.SimAql.saqf_takhayyul
+#print axioms Aql.SimAql.saqf_shuur
+#print axioms Aql.SimAql.saqf_athar
+#print axioms Aql.SimAql.saqf_hiss_sifa
+#print axioms Aql.SimAql.saqf_ghayb
+#print axioms Aql.SimAql.saqf_ahad
+#print axioms Aql.SimAql.muwafaqa_martaba
+#print axioms Aql.SimAql.dafi_la_yuaththir
+#print axioms Aql.SimAql.wasm_la_yamnah
+#print axioms Aql.SimAql.think_ok
+#print axioms Aql.SimAql.madh_mamnu
+#print axioms Aql.SimAql.laysa_fikran
+#print axioms Aql.SimAql.fard_takhayyul_shuur
+#print axioms Aql.SimAql.hiss_wahdahu
+#print axioms Aql.SimAql.jazim_wujud
+#print axioms Aql.SimAql.s6_adna
+#print axioms Aql.SimAql.siyaj_qati
+#print axioms Aql.SimAql.siyaj_zanni_qati
+#print axioms Aql.SimAql.siyaj_zanni_yubqi
+#print axioms Aql.SimAql.qati_yaghlib
+#print axioms Aql.SimAql.qatiyyan_taliq
+#print axioms Aql.SimAql.haqiqa_wujud
+#print axioms Aql.SimAql.amiq_ratib
+#print axioms Aql.SimAql.mustanir_amiq
+#print axioms Aql.SimAql.sathi_amiq
+#print axioms Aql.SimAql.iddia_la_yakfi
+#print axioms Aql.SimAql.bila_ghaya_la_jadd
+#print axioms Aql.SimAql.bila_amal_la_jadd
+#print axioms Aql.SimAql.dun_almustawa
+#print axioms Aql.SimAql.khitta_sahiha
+#print axioms Aql.SimAql.siyasi_kamil
+#print axioms Aql.SimAql.siyasi_taliq
+#print axioms Aql.SimAql.shahid_sawt
+#print axioms Aql.SimAql.shahid_sifa_athar
+#print axioms Aql.SimAql.shahid_rai
+#print axioms NTP.Mukhassas.simaql_wujud_jazim
+#print axioms NTP.Mukhassas.simaql_madmun_zann
 -- Mudir: Nizam/Mudir.lean
 #print axioms Nizam.Mudir.bila_maqam_la_qisma
 #print axioms Nizam.Mudir.amr_iff_malik
@@ -5661,3 +5726,62 @@ import Madlul.NTP.SilsilaMaajim
 #print axioms Aql.TafkirMuharrik.sahb_yuqif_mafhum
 #print axioms Aql.TafkirMuharrik.sahb_yuqif_qaida
 #print axioms Aql.TafkirMuharrik.sahb_yuqif_istintaj
+#print axioms Aql.Muhakat.saqf_fard
+#print axioms Aql.Muhakat.saqf_madh_dhamm
+#print axioms Aql.Muhakat.saqf_sifa_hiss
+#print axioms Aql.Muhakat.saqf_athar_sifa
+#print axioms Aql.Muhakat.saqf_wujud_hissi
+#print axioms Aql.Muhakat.qati_qanat
+#print axioms Aql.Muhakat.sifa_qati_mutawatir
+#print axioms Aql.Muhakat.siyasa_khana_wahida
+#print axioms Aql.Muhakat.saqf_yuwafiq_martaba
+#print axioms Aql.Muhakat.iltiqa_la_yazid
+#print axioms Aql.Muhakat.iltiqa_comm
+#print axioms Aql.Muhakat.iltiqa_assoc
+#print axioms Aql.Muhakat.foldl_iltiqa_le
+#print axioms Aql.Muhakat.rutba_la_taalu_saqf
+#print axioms Aql.Muhakat.rutba_la_taalu_muqaddima
+#print axioms Aql.Muhakat.sifa_hiss_la_qati
+#print axioms Aql.Muhakat.haqiqa_wujud
+#print axioms Aql.Muhakat.naql_laysa_haqiqa
+#print axioms Aql.Muhakat.siyaj_la_ray_zanni
+#print axioms Aql.Muhakat.siyaj_qati_bila_ray
+#print axioms Aql.Muhakat.siyaj_yabqi_qati
+#print axioms Aql.Muhakat.siyaj_la_fard
+#print axioms Aql.Muhakat.siyaj_yabqi_maaluma
+#print axioms Aql.Muhakat.dafi_la_yughayyir
+#print axioms Aql.Muhakat.madh_dhamm_kharij
+#print axioms Aql.Muhakat.ghayr_madh_dakhil
+#print axioms Aql.Muhakat.shahid_dayn
+#print axioms Aql.TalaqqiFikri.mutadarrija
+#print axioms Aql.TalaqqiFikri.asl_iff
+#print axioms Aql.TalaqqiFikri.fahm_iff
+#print axioms Aql.TalaqqiFikri.naqs_shart
+#print axioms Aql.TalaqqiFikri.mustawa_la_yakfi
+#print axioms Aql.TalaqqiFikri.mawqif_iff
+#print axioms Aql.TalaqqiFikri.lughawi_la_yakfi
+#print axioms Aql.TalaqqiFikri.shahid_wai
+#print axioms NizamMarifi.NizamMarifi.asl_rutba_sifr
+#print axioms NizamMarifi.NizamMarifi.asl_musajjal
+#print axioms NizamMarifi.NizamMarifi.maqbul_murakhkhas
+#print axioms NizamMarifi.NizamMarifi.sifr_musajjal
+#print axioms NizamMarifi.NizamMarifi.maqbul_sifr_musajjal
+#print axioms NizamMarifi.NizamMarifi.hukm_P_iff
+#print axioms NizamMarifi.NizamMarifi.hukm_la_mumtani
+#print axioms NizamMarifi.NizamMarifi.la_mafhum_bila_waqi
+#print axioms NizamMarifi.NizamMarifi.mafhum_waqi
+#print axioms NizamMarifi.basmaAlaqat_sadiqa
+#print axioms NizamMarifi.shabaka_aslB
+#print axioms NizamMarifi.shabaka_yaqbal
+#print axioms NizamMarifi.shahid_shabaka
+#print axioms NizamMarifi.shabaka_la_mafhum
+#print axioms Madlul.Qisma.hayy_iff
+#print axioms Madlul.Qisma.la_tayin_la_mawdi
+#print axioms Madlul.Qisma.shajara_sahiha
+#print axioms Madlul.Qisma.asma_mutamayiza
+#print axioms Madlul.Qisma.judhur
+#print axioms Madlul.Qisma.ghayb_la_abna
+#print axioms Madlul.Qisma.ghayb_la_tayin
+#print axioms Madlul.Qisma.ahya
+#print axioms Madlul.Qisma.ashya
+#print axioms Madlul.Qisma.la_hukm
