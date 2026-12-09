@@ -1,5 +1,5 @@
 {
  "mubarhanat": 5268,
  "tarikh": "2026-11-22",
- "sabab": "5226←5268: مخرج `lake env lean Audit.lean` على فرع claude/sim-aql (جلسة 2026-11-22): 5268 سطرًا كلُّها في المسموح — 40 مبرهنةً في Aql/SimAql.lean ومبرهنتان في Madlul/NTP/Mukhassas.lean (simaql_wujud_jazim، simaql_madmun_zann). وقبلها 2844←5226 على claude/tawzif-ntp."
+ "sabab": "5226←5268: مخرج `lake env lean Audit.lean` على فرع claude/sim-aql (جلسة 2026-11-22): 5268 سطرًا كلُّها في المسموح — 40 مبرهنةً في Aql/SimAql.lean ومبرهنتان في Madlul/NTP/Mukhassas.lean (simaql_wujud_jazim، simaql_madmun_zann). وقبلها 2844←5226 على claude/tawzif-ntp. — وقبله، في فرع aql/muhakat-dayn (#140): 2844←5238 بعد مرور البوّابة محلّيًّا بلا طفرات على فرع aql/muhakat-dayn (2026-11-22، فوق f23f635): Aql/Muhakat.lean +27؛ والباقي (5211 = 5238 − 27) عددُ ما في Audit.lean عند f23f635، ولم يُرفع إليه الأساسُ بعد استيراد A116 وما بعده. وقبله: 2814←2844 بعد مرور البوّابة محلّيًّا على فرع madlul/nawat-tawlid (2026-11-17، فوق d3c73bd): Madlul/Nawat.lean +9، Jisr/Tawlid.lean +15، Jisr/TawlidDabit.lean +2، Jisr/TawlidQiyas.lean +4"
 }
