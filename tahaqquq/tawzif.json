@@ -1,11 +1,11 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 447,
-  "muwazzafa": 262,
-  "ghayr_muwazzafa": 185,
-  "mudaat": 44,
-  "mudaat_ghayr_mustamala": 3,
+  "wahdat": 455,
+  "muwazzafa": 263,
+  "ghayr_muwazzafa": 192,
+  "mudaat": 45,
+  "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 20,
   "tanfidhiyyat": {
    "a116-jadwal": 156,
@@ -17,6 +17,7 @@
    "qari": 62,
    "rabt": 85,
    "silsila": 48,
+   "tafkir": 2,
    "tahsil": 7,
    "tarkib": 51
   }
@@ -29,8 +30,12 @@
   "Aql.Isnad",
   "Aql.Makan",
   "Aql.Mirsat",
+  "Aql.Muhakat",
   "Aql.Naql",
+  "Aql.NizamMarifi",
   "Aql.SababShartMani",
+  "Aql.Tafkir",
+  "Aql.TalaqqiFikri",
   "Aql.TashfirAwwaliyyat",
   "Aql.TashfirAzmina",
   "Aql.TashfirMakan",
@@ -119,6 +124,8 @@
   "Madlul.JadwalLuzumNaql",
   "Madlul.Naht",
   "Madlul.NahtData",
+  "Madlul.Qisma",
+  "Madlul.QismaJadwal",
   "Madlul.Tarjih",
   "Madlul.Tashfir",
   "Madlul.TashfirHawass",
@@ -202,6 +209,7 @@
   "Nizam.AtharQiyas",
   "Nizam.Baqi",
   "Nizam.Damj",
+  "Nizam.Jada",
   "Nizam.Phi",
   "Nizam.QawaidB",
   "Nizam.Qiyas",
@@ -210,7 +218,6 @@
  ],
  "mudaat_ghayr_mustamala": [
   "A116_Marja.pdf",
-  "a3.doc",
   "badiha.docx"
  ],
  "mudaat_la_tujlab": [
@@ -780,7 +787,9 @@
    "rabt"
   ],
   "Aql.Mirsat": [],
+  "Aql.Muhakat": [],
   "Aql.Naql": [],
+  "Aql.NizamMarifi": [],
   "Aql.Qaida": [
    "athar",
    "faahis",
@@ -805,6 +814,11 @@
   "Aql.SimAql": [
    "mudir"
   ],
+  "Aql.Tafkir": [],
+  "Aql.TafkirMuharrik": [
+   "tafkir"
+  ],
+  "Aql.TalaqqiFikri": [],
   "Aql.TashfirAwwaliyyat": [],
   "Aql.TashfirAzmina": [],
   "Aql.TashfirMakan": [],
@@ -1151,6 +1165,8 @@
   "Madlul.Nawat": [
    "rabt"
   ],
+  "Madlul.Qisma": [],
+  "Madlul.QismaJadwal": [],
   "Madlul.Shabaka": [
    "athar",
    "rabt"
@@ -1320,6 +1336,7 @@
   "Nizam.AtharQiyas": [],
   "Nizam.Baqi": [],
   "Nizam.Damj": [],
+  "Nizam.Jada": [],
   "Nizam.Mudir": [
    "mudir"
   ],
@@ -1585,6 +1602,8 @@
     "Madlul/NTP/SilsilaMaajim.lean",
     "Madlul/TasisDalala.lean",
     "scripts/bina_jadawil_rabt.py",
+    "scripts/bina_qisma.py",
+    "scripts/muhakat_dayn.py",
     "shabaka/ayyina_jadhr.py",
     "shabaka/fard116.py",
     "shabaka/hiss.py",
@@ -1601,6 +1620,8 @@
     "tahaqquq/test_luzum.py",
     "tahaqquq/test_makan.py",
     "tahaqquq/test_mirsat.py",
+    "tahaqquq/test_muhakat.py",
+    "tahaqquq/test_qisma.py",
     "tahaqquq/test_shabaka.py",
     "tahaqquq/test_tasis.py",
     "tahaqquq/test_tawatur.py"
@@ -1626,12 +1647,14 @@
     "Madlul/Fard116Data.lean",
     "Madlul/NTP/SilsilaMaajim.lean",
     "Madlul/TasisDalala.lean",
+    "scripts/muhakat_dayn.py",
     "shabaka/fard116.py",
     "shabaka/jadwal_luzum.py",
     "shabaka/naht.py",
     "shabaka/tarjih.py",
     "tahaqquq/test_fard116.py",
     "tahaqquq/test_luzum.py",
+    "tahaqquq/test_muhakat.py",
     "tahaqquq/test_tasis.py",
     "tahaqquq/test_tawatur.py"
    ]
@@ -1816,6 +1839,7 @@
    "mustamil": [
     "A116/AjnasMukhassas.lean",
     "A116/QiraaMadlul.lean",
+    "Madlul/Qisma.lean",
     "Madlul/TashfirKhawass.lean",
     "Madlul/Tayin.lean",
     "Madlul/Wiratha.lean",
@@ -1865,6 +1889,7 @@
    "naw": "معلومات-سابقة",
    "yujlab": false,
    "mustamil": [
+    "Aql/NizamMarifi.lean",
     "Madlul/Shabaka.lean",
     "tahaqquq/bawwaba.py",
     "tahaqquq/test_shabaka.py"
@@ -1986,7 +2011,9 @@
    "hala": "مختوم",
    "naw": "معلومات-سابقة",
    "yujlab": false,
-   "mustamil": []
+   "mustamil": [
+    "Aql/Tafkir.lean"
+   ]
   },
   "badiha.docx": {
    "ism": "سرعة البديهة",
@@ -2072,8 +2099,10 @@
    "yujlab": true,
    "mustamil": [
     "mudaat/test_idaa.py",
+    "scripts/muhakat_dayn.py",
     "scripts/qiyas_intrubiya.py",
     "tahaqquq/test_intrubiya.py",
+    "tahaqquq/test_muhakat.py",
     "tahaqquq/test_qiyas_intrubiya.py"
    ]
   },
@@ -2169,11 +2198,15 @@
     ".github/workflows/bawwaba.yml",
     "Aql/Aqliyya.lean",
     "Aql/Awwaliyyat.lean",
+    "Aql/Tafkir.lean",
     "Jisr/SakkJumla.lean",
     "Madlul/Hawass.lean",
+    "Madlul/Qisma.lean",
     "Madlul/Tayin.lean",
     "mudaat/test_idaa.py",
+    "scripts/bina_qisma.py",
     "tahaqquq/dawabit/sakk/fahs_cases.py",
+    "tahaqquq/test_qisma.py",
     "tahaqquq/test_sakk.py"
    ]
   },
@@ -2188,6 +2221,7 @@
     "Aql/Naql.lean",
     "Aql/SababShartMani.lean",
     "Aql/SimAql.lean",
+    "Aql/Tafkir.lean",
     "Dal/AqsamAlism.lean",
     "Dal/AqsamAllafz.lean",
     "Jisr/NisabAsnaf.lean",
@@ -2235,6 +2269,20 @@
     "mudaat/test_idaa.py",
     "tahaqquq/bawwaba.py",
     "tahaqquq/test_sim_aql.py"
+   ]
+  },
+  "qisma.tsv": {
+   "ism": "جدول القسمة — القطعة الأولى (الكون والإنسان والحياة)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": true,
+   "mustamil": [
+    "Madlul/Qisma.lean",
+    "Madlul/QismaJadwal.lean",
+    "mudaat/test_idaa.py",
+    "scripts/bina_qisma.py",
+    "tahaqquq/bawwaba.py",
+    "tahaqquq/test_qisma.py"
    ]
   }
  }
