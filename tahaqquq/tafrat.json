@@ -9704,7 +9704,19 @@
  {
   "ism": "P1720_mizan_lazim_infaala",
   "milaf": "Madlul/MizanSarfi.lean",
-  "min": "(.infaala, 16662,",
-  "ila": "(.infaala, 16663,"
+  "min": "(.infaala, .mutawaa, 16662,",
+  "ila": "(.infaala, .mutawaa, 16663,"
+ },
+ {
+  "ism": "P1721_mizan_lafz_faala",
+  "milaf": "Madlul/MizanSarfi.lean",
+  "min": ".faala => \"فَعَّلَ\"",
+  "ila": ".faala => \"فَعَّلَ\""
+ },
+ {
+  "ism": "P1722_mizan_lazim_maana",
+  "milaf": "Madlul/MizanSarfi.lean",
+  "min": "(.tafaala, .musharakaLazima, 16582,",
+  "ila": "(.tafaala, .binaa, 16582,"
  }
 ]

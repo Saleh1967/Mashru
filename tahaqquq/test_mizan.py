@@ -1,16 +1,17 @@
 """اختبارُ الميزان الصرفيّ: `Madlul/MizanSarfi.lean` والأداة `mizan` (`Qari/Mizan.lean`).
 
-١. دائمًا، بلا مودَع:
-   أ. جداولُ Lean الثلاثة (`asanid`، `asanidMilaf`، `lazimKitab`) = جداولُ مكتوبةٌ هنا باليد من أسطر المصادر (الكتاب، اللسان، المرفق)، صفًّا صفًّا
-      بالوزن والمعنى والملفّ والسطر واللفظ.
-   ب. مخرجُ `.lake/build/bin/mizan` = ما يُحسب في بايثون من الجداول المكتوبة هنا: المعاني بأسطرها، وما في المرفق لا في المصادر، وما في المصادر
-      لا في المرفق، والتحويلاتُ من خريطةٍ مكتوبةٍ هنا (حسابٌ مستقلٌّ عن تعريفات Lean، وتوقّعُه من الجداول اليدويّة).
-   ج. المرفقُ مختومٌ في `mudaat/sijill.json` ببصمته (4d67e67d…) «معلومات-سابقة»، ومبرهناتُ الملفّ الثماني بأسمائها في Audit.lean.
-٢. بالمودَع (إن حضر في MUDAA_DIR أو .mudaa): كلُّ لفظٍ في سطره من `sibawayhi.txt` و`lisan.txt` بعد مطابقة بصمتيهما المختومتين، ومن
-   `mizan_anmat18.txt` بعد مطابقة بصمته؛ ولا يجلبه `mudaat/jalb.py`، فيُتخطّى على CI ويُذكر.
-الطفرات: P1714–P1720 في tafrat.json. قاتلُها بـ`tahaqquq/tafrat_juz.py` على شجرة الفرع madlul/mizan-sarfi قبل إيداعه الأوّل (2026-12-10، 7 من 7):
-   هذا الاختبار لـP1714 (سطرُ أفعَلَ) وP1718 (مقابلةُ الأداة) وP1719 (لفظُ انفعَلَ) وP1720 (سطرُ لزوم انفعَلَ)؛ والبناءُ لـP1715 (`uslubWazn_qiyam`)
-   وP1716 (`kitab_azyad`) وP1717 (`milaf_bila_sanad`).
+١. دائمًا، بلا مودَع (مرآة: الجداولُ هنا منسوخةٌ باليد من جداول Lean ومن أسطر المصادر، فتكشف تغييرَ أحدهما بلا الآخر، ولا تشهد على صحّتهما):
+   أ. جداولُ Lean الثلاثة (`asanid`، `asanidMilaf`، `lazimKitab`) = الجداولُ هنا، صفًّا صفًّا بالوزن والمعنى والملفّ والسطر واللفظ.
+   ب. مخرجُ `.lake/build/bin/mizan` = ما يُحسب في بايثون من الجداول هنا: المعاني بأسطرها، وما في المرفق لا في الأسانيد، وما في الأسانيد
+      لا في المرفق، والتحويلاتُ من خريطةٍ هنا.
+   ج. المرفقُ مختومٌ في `mudaat/sijill.json` ببصمته (4d67e67d…) «معلومات-سابقة»، ومبرهناتُ الملفّ الثماني بأسمائها في Audit.lean، وكلُّ اقتباسٍ
+      في `NUQUL` حاضرٌ في ملفّ Lean (رأسه أو توثيق تعريفاته).
+٢. بالمودَع (إن حضر في MUDAA_DIR أو .mudaa)، بعد مطابقة البصمة المختومة لكلّ ملفّ — وهذا وحده شاهدٌ من خارج الشفرة:
+   - كلُّ لفظٍ في `asanid` و`lazimKitab` في سطره من `sibawayhi.txt`، وكلُّ لفظٍ في `asanidMilaf` ولفظُ كلّ وزنٍ في سطره من `mizan_anmat18.txt`؛
+   - وكلُّ اقتباسٍ في `NUQUL` في أسطره موصولةً (بحذف بادئات OpenITI وعلامات الصفحة والمخطوط)؛
+   - وما يُدّعى غيابُه عن الكتاب (`GHAIB`) غائبٌ عن نصّه موصولًا.
+   ولا يجلب `mudaat/jalb.py` المرفقَ، فيُتخطّى على CI ويُذكر.
+الطفرات: P1714–P1722 في tafrat.json؛ وقاتلُها بـ`tahaqquq/tafrat_juz.py` في وصف طلب الدمج.
 التشغيل: python3 -I tahaqquq/test_mizan.py
 """
 import hashlib
@@ -30,35 +31,47 @@ def check(cond, msg):
 
 
 AWZAN = ["mujarrad", "faula", "afala", "faala", "faaala", "infaala", "iftaala", "tafaala", "istafala"]
-LAFZ = {"mujarrad": "فَعَلَ / فَعِلَ", "faula": "فَعُلَ", "afala": "أَفْعَلَ", "faala": "فَعَّلَ", "faaala": "فَاعَلَ",
+LAFZ = {"mujarrad": "فَعَلَ / فَعِلَ", "faula": "فَعُلَ", "afala": "أَفْعَلَ", "faala": "فَعَّلَ", "faaala": "فَاعَلَ",
         "infaala": "اِنْفَعَلَ", "iftaala": "اِفْتَعَلَ", "tafaala": "تَفَاعَلَ", "istafala": "اِسْتَفْعَلَ"}
 ISM = {"huduth": "الحدث", "thubut": "الغريزة", "tadiya": "التصيير", "takthir": "التكثير", "nisba": "النسبة",
-       "musharakaMutaaddiya": "المشاركة المتعدية", "binaa": "بناءٌ بلا مشاركة", "musharakaLazima": "المشاركة اللازمة",
+       "musharakaMutaaddiya": "المشاركة المتعدية", "binaa": "بناءٌ بلا معنى الباب", "musharakaLazima": "المشاركة اللازمة",
        "mutawaa": "المطاوعة", "ittikhadh": "الاتخاذ", "iktisab": "الاكتساب", "tazahur": "التظاهر", "wijdan": "الوجدان",
-       "talab": "الطلب", "sayrura": "الصيرورة", "tadarruj": "التدرج الجماعي", "sayruraItiqadiyya": "الصيرورة الاعتقادية"}
-# المعنى الذي له تحويلٌ في Madlul/Shabaka.lean (Uslub): الحدثُ مجرّد، والتصييرُ تعدية، و«فاعلته» مشاركة، والمطاوعةُ، والطلب.
+       "talab": "الطلب", "taarid": "التعريض", "jaalLahu": "الجعل له", "sahib": "الصيرورة صاحبا", "istihqaq": "الاستحقاق",
+       "hin": "الدخول في الحين", "tahawwul": "التحول", "tadarruj": "التدرج الجماعي",
+       "sayruraItiqadiyya": "الصيرورة الاعتقادية"}
+# المعنى الذي له تحويلٌ في Madlul/Shabaka.lean (Uslub).
 TAHWIL = {"huduth": "المجرد", "tadiya": "التعدية", "musharakaMutaaddiya": "المشاركة", "mutawaa": "المطاوعة", "talab": "الطلب"}
 
-# من أسطر المصادر كما قرأها البنّاء بالأداة (الكتاب س332–340، س16436–16663؛ اللسان س77693).
 KITAB = [
     ("mujarrad", "huduth", "sibawayhi.txt", 340, "لأنه إنما يذكر ليدل على الحدث"),
     ("faula", "thubut", "sibawayhi.txt", 16450, "غريزة كقولك خف وثقل ولا تعديهما إلى شيء"),
     ("afala", "tadiya", "sibawayhi.txt", 16437, "فإذا أخبرت أن غيره صيره إلى شيء من هذا قلت أخرجه"),
+    ("afala", "taarid", "sibawayhi.txt", 16479, "على أن تعرضه لأمر وذلك قولك أقتلته أي عرضته للقتل"),
+    ("afala", "jaalLahu", "sibawayhi.txt", 16480, "وأقبرته جعلت له قبرا"),
+    ("afala", "sahib", "sibawayhi.txt", 16483, "وتقول أجرب الرجل وأنحز وأحال أي صار صاحب"),
+    ("afala", "istihqaq", "sibawayhi.txt", 16488, "وأقطع أي قد استحق أن"),
+    ("afala", "wijdan", "sibawayhi.txt", 16491, "أحمدته فتقول وجدته مستحقا للحمد مني"),
+    ("afala", "hin", "sibawayhi.txt", 16519, "في حين صبح ومساء وسحر"),
     ("faala", "tadiya", "sibawayhi.txt", 16441, "فرح وفرحته وإن شئت قلت أفرحته"),
-    ("faala", "takthir", "sibawayhi.txt", 16581, "بمنزلة غلقت الأبواب أراد أن يكثر العمل"),
     ("faala", "nisba", "sibawayhi.txt", 16471, "فسقته وزنيته أي سميته بالزنى والفسق"),
+    ("faala", "takthir", "sibawayhi.txt", 16530, "فإذا أردت كثرة العمل قلت كسرته وقطعته"),
     ("faaala", "musharakaMutaaddiya", "sibawayhi.txt", 16569, "إذا قلت فاعلته فقد كان من غيرك إليك مثل ما كان منك إليه"),
     ("faaala", "binaa", "sibawayhi.txt", 16577, "فاعلت لا تريد بها عمل اثنين"),
     ("infaala", "mutawaa", "sibawayhi.txt", 16544, "كسرته فانكسر"),
+    ("infaala", "binaa", "sibawayhi.txt", 16663, "وهذا موضع قد يستعمل فيه انفعلت وليس مما"),
     ("iftaala", "mutawaa", "sibawayhi.txt", 16545, "وغممته فاغتم"),
+    ("iftaala", "musharakaLazima", "sibawayhi.txt", 16584, "وقد يشركه افتعلنا فتريد بهما معنى واحدا"),
     ("iftaala", "ittikhadh", "sibawayhi.txt", 16633, "اشتوى القوم أي اتخذوا شواء"),
+    ("iftaala", "binaa", "sibawayhi.txt", 16635, "وقد يبنى على افتعل ما لا يراد به شيء من ذلك"),
     ("iftaala", "iktisab", "sibawayhi.txt", 16638, "وأما اكتسب فهو التصرف والطلب والاجتهاد"),
-    ("tafaala", "musharakaLazima", "sibawayhi.txt", 16582, "يكون إلا وأنت تريد فعل اثنين فصاعدا ولا يجوز أن يكون معملا في مفعول"),
-    ("tafaala", "tazahur", "sibawayhi.txt", 16588, "وقد يجيء تفاعلت ليريك أنه في حال ليس فيها"),
     ("tafaala", "mutawaa", "sibawayhi.txt", 16550, "وفي فاعلته فتفاعل وذلك نحو ناولته فتناول"),
+    ("tafaala", "musharakaLazima", "sibawayhi.txt", 16582, "يكون إلا وأنت تريد فعل اثنين فصاعدا ولا يجوز أن يكون معملا في مفعول"),
+    ("tafaala", "binaa", "sibawayhi.txt", 16586, "وقد يجيء تفاعلت على غير هذا كما جاء عاقبته ونحوها ولا تريد بها"),
+    ("tafaala", "tazahur", "sibawayhi.txt", 16588, "وقد يجيء تفاعلت ليريك أنه في حال ليس فيها"),
     ("istafala", "wijdan", "sibawayhi.txt", 16594, "تقول استجدته أي أصبته جيدا"),
+    ("istafala", "binaa", "sibawayhi.txt", 16595, "وقد يجيء استفعلت على غير هذا المعنى"),
     ("istafala", "talab", "sibawayhi.txt", 16597, "وتقول استعطيت أي طلبت العطية"),
-    ("istafala", "sayrura", "lisan.txt", 77693, "واستحجر الطين: صار"),
+    ("istafala", "tahawwul", "sibawayhi.txt", 16605, "من حال إلى حال هكذا وذلك قولك استنوق الجمل"),
 ]
 # العمودُ الثاني من جدول المرفق (أسطرُه 8–16).
 MILAF = [
@@ -75,13 +88,48 @@ MILAF = [
     ("istafala", "talab", "mizan_anmat18.txt", 16, "قابلية الطلب"),
     ("istafala", "sayruraItiqadiyya", "mizan_anmat18.txt", 16, "أو الصيرورة الاعتقادية"),
 ]
-LAZIM = [("faula", 16450, "ولا تعديهما إلى شيء"), ("infaala", 16662, "ليس في الكلام انفعلته"),
-         ("tafaala", 16582, "ولا يجوز أن يكون معملا في مفعول")]
+LAZIM = [("faula", "thubut", 16450, "ولا تعديهما إلى شيء"), ("infaala", "mutawaa", 16662, "ليس في الكلام انفعلته"),
+         ("tafaala", "musharakaLazima", 16582, "ولا يجوز أن يكون معملا في مفعول")]
+# اقتباساتُ رأس Lean وتوثيقه: (الملفّ، أوّلُ سطر، آخرُ سطر، النصّ).
+NUQUL = [
+    ("sibawayhi.txt", 332, 332, "هذا باب الفاعل الذي يتعداه فعله إلى مفعول"),
+    ("sibawayhi.txt", 339, 340, "الفعل الذي لا يتعدى"),
+    ("sibawayhi.txt", 16436, 16436, "هذا باب افتراق فعلت وأفعلت في الفعل للمعنى"),
+    ("sibawayhi.txt", 16449, 16450, "فكأنهما غريزة"),
+    ("sibawayhi.txt", 16449, 16449, "سرع وبطؤ"),
+    ("sibawayhi.txt", 16471, 16471, "سميته"),
+    ("sibawayhi.txt", 16472, 16472, "سقيته ورعيته أي قلت له سقاك الله ورعاك الله"),
+    ("sibawayhi.txt", 16498, 16498, "وقد يجيء فعلت وأفعلت المعنى فيهما واحد"),
+    ("sibawayhi.txt", 16500, 16500, "قد يجيء الشيء على أفعلت لا يستعمل غيره"),
+    ("sibawayhi.txt", 16507, 16507, "وأغفلت إذا أخبرت أنك تركت شيئا ووصلت غفلتك إليه"),
+    ("sibawayhi.txt", 16529, 16529, "هذا باب دخول فعلت على فعلت لا يشركه في ذلك أفعلت"),
+    ("sibawayhi.txt", 16543, 16543, "هذا باب ما طاوع الذي فعله على فعل وهو يكون على انفعل وافتعل"),
+    ("sibawayhi.txt", 16569, 16569, "فاعلته فقد كان من غيرك إليك مثل ما كان منك إليه"),
+    ("sibawayhi.txt", 16576, 16577, "وقد تجيء فاعلت لا تريد بها عمل اثنين"),
+    ("sibawayhi.txt", 16582, 16582, "فعل اثنين فصاعدا"),
+    ("sibawayhi.txt", 16582, 16583, "لا يتعدى الفعل إلى منصوب"),
+    ("sibawayhi.txt", 16587, 16588, "تقاضيته وتعاطيت منه أمرا قبيحا"),
+    ("sibawayhi.txt", 16611, 16611, "وقد دخل استفعل ههنا قالوا تعظم واستعظم"),
+    ("sibawayhi.txt", 16638, 16638, "اكتسب"),
+    ("sibawayhi.txt", 16661, 16661, "كما أن فعلت لا يتعدى إلى مفعول"),
+    ("sibawayhi.txt", 16665, 16666, "وأي المعنيين عنيت فإنه لا يجيء فيه انفعلته"),
+    ("lisan.txt", 77693, 77693, "واستحجر الطين: صار"),
+    ("mizan_anmat18.txt", 7, 7, "الدالة الصرفية (نوع القابلية \\(\\Pi \\))"),
+    ("mizan_anmat18.txt", 12, 12, "قابلية التبادل والتفاعل الثنائي"),
+    ("mizan_anmat18.txt", 12, 12, "كل منهما فاعل ومفعول في آنٍ"),
+    ("mizan_anmat18.txt", 15, 15, "تاء المشاركة/التظاهر"),
+    ("mizan_anmat18.txt", 16, 16, "قابلية الطلب أو التقدير الذهني"),
+    ("mizan_anmat18.txt", 16, 16, "أو الحكم بصفة قائمة"),
+    ("mizan_anmat18.txt", 18, 18, "الضابط السيبويهي"),
+    ("mizan_anmat18.txt", 176, 176, "مرفوض ببوابة القابلية"),
+]
+# ما يُدّعى غيابُه عن الكتاب في رأس Lean.
+GHAIB = ["افتعلت وانفعلت", "التدرج", "تزايد"]
 BASMA_MILAF = "4d67e67d62abef968e45214c818b884bd1f0d037dca06b5e257e9ca50b059cdc"
-MUBARHANAT = ["afala_naql", "infaala_naql", "sharik_mafool", "uslubWazn_qiyam", "milaf_bila_sanad", "kitab_azyad",
+MUBARHANAT = ["afala_naql", "infaala_naql", "sharik_mafool", "uslubWazn_qiyam", "milaf_bila_sanad", "asanid_la_milaf",
               "lazim_kitab", "asanid_mutamayyiza"]
 
-# ١أ. جداولُ Lean = الجداولُ المكتوبة هنا.
+# ١أ. جداولُ Lean = الجداولُ هنا.
 lean = open(os.path.join(ROOT, "Madlul", "MizanSarfi.lean"), encoding="utf-8").read()
 
 
@@ -94,13 +142,13 @@ def jadwal(ism):
             re.findall(r'⟨\.(\w+), \.(\w+), "([^"]+)", (\d+), "([^"]+)"⟩', m.group(1))]
 
 
-check(jadwal("asanid") == KITAB, "asanid في Lean لا يطابق جدولَ المصادر المكتوب هنا")
-check(jadwal("asanidMilaf") == MILAF, "asanidMilaf في Lean لا يطابق جدولَ المرفق المكتوب هنا")
+check(jadwal("asanid") == KITAB, "asanid في Lean لا يطابق الجدولَ هنا")
+check(jadwal("asanidMilaf") == MILAF, "asanidMilaf في Lean لا يطابق الجدولَ هنا")
 m = re.search(r"^def lazimKitab : .*?:= \[\n(.*?)\]\n", lean, re.S | re.M)
-lz = [(a, int(b), c) for a, b, c in re.findall(r'\(\.(\w+), (\d+), "([^"]+)"\)', m.group(1))] if m else []
-check(lz == LAZIM, "lazimKitab في Lean لا يطابق جدولَ اللزوم المكتوب هنا")
+lz = [(a, b, int(c), d) for a, b, c, d in re.findall(r'\(\.(\w+), \.(\w+), (\d+), "([^"]+)"\)', m.group(1))] if m else []
+check(lz == LAZIM, "lazimKitab في Lean لا يطابق الجدولَ هنا")
 
-# ١ب. مخرجُ mizan = الحسابُ هنا من الجداول اليدويّة.
+# ١ب. مخرجُ mizan = الحسابُ هنا من الجداول هنا.
 
 
 def wasl(xs):
@@ -117,12 +165,12 @@ for w in AWZAN:
         LAFZ[w],
         "كتاب: " + wasl([f"{ISM[r[1]]}@{r[2]}:{r[3]}" for r in k]),
         "مرفق: " + wasl([f"{ISM[r[1]]}@{r[3]}" for r in f]),
-        "في المرفق لا في المصادر: " + wasl([ISM[x] for x in fm if x not in km]),
-        "في المصادر لا في المرفق: " + wasl([ISM[x] for x in km if x not in fm]),
+        "في المرفق لا في الأسانيد: " + wasl([ISM[x] for x in fm if x not in km]),
+        "في الأسانيد لا في المرفق: " + wasl([ISM[x] for x in km if x not in fm]),
         "تحويلات: " + wasl([TAHWIL[x] for x in km if x in TAHWIL]),
     ]))
-for w, n, _ in LAZIM:
-    tawaqqu.append(f"لازم\t{LAFZ[w]}\tsibawayhi.txt:{n}")
+for w, mn, n, _ in LAZIM:
+    tawaqqu.append(f"لازم\t{LAFZ[w]}\t{ISM[mn]}\tsibawayhi.txt:{n}")
 exe = os.path.join(ROOT, ".lake", "build", "bin", "mizan")
 if not os.path.exists(exe):
     fails.append("لا ثنائيَّ mizan: شغّل lake build mizan")
@@ -131,11 +179,8 @@ else:
     out = r.stdout.rstrip("\n").split("\n")
     check(r.returncode == 0 and out == tawaqqu,
           "مخرجُ mizan لا يطابق الحسابَ هنا:\n" + "\n".join(f"  - {a}\n  + {b}" for a, b in zip(tawaqqu, out) if a != b))
-    # ما يشهد به الحسابُ هنا (لا يُقرأ من Lean): ما في المرفق ولا سطرَ له، وما زاد في المصادر.
-    check([w for w in AWZAN if [r[1] for r in MILAF if r[0] == w and r[1] not in [x[1] for x in KITAB if x[0] == w]]]
-          == ["tafaala", "istafala"], "ما في المرفق بلا سند")
 
-# ١ج. الختمُ والتدقيق.
+# ١ج. الختمُ والتدقيق والاقتباسات في الرأس.
 sijill = json.load(open(os.path.join(ROOT, "mudaat", "sijill.json"), encoding="utf-8"))["sijill"]
 mk = {x["milaf"]: x for x in sijill}
 q = mk.get("mizan_anmat18.txt", {})
@@ -145,14 +190,27 @@ audit = open(os.path.join(ROOT, "Audit.lean"), encoding="utf-8").read()
 for n in MUBARHANAT:
     check(f"#print axioms Madlul.MizanSarfi.{n}\n" in audit, f"{n} ليست في Audit.lean")
     check(re.search(r"^theorem " + n + r"\b", lean, re.M) is not None, f"{n} ليست مبرهنةً في الملفّ")
+lean1 = re.sub(r"\s+", " ", lean)
+for _, _, _, t in NUQUL:
+    check(t in lean1, f"«{t}» ليس في ملفّ Lean (رأسه أو توثيقه)")
 
 # ٢. بالمودَع.
 d = os.environ.get("MUDAA_DIR") or os.path.join(ROOT, ".mudaa")
 tukhatta = []
-for milaf, rows in [("sibawayhi.txt", [r for r in KITAB if r[2] == "sibawayhi.txt"] +
-                     [(w, None, "sibawayhi.txt", n, t) for w, n, t in LAZIM]),
-                    ("lisan.txt", [r for r in KITAB if r[2] == "lisan.txt"]),
-                    ("mizan_anmat18.txt", MILAF)]:
+
+
+def mawsul(asatir, a, b):
+    """الأسطرُ a..b موصولةً بحذف بادئات OpenITI (~~، #، |) وعلامات الصفحة (PageV..P..) والمخطوط (ms..)."""
+    xs = []
+    for s in asatir[a - 1:b]:
+        s = re.sub(r"^(~~|# )", "", s)
+        s = re.sub(r"\s*\b(PageV\d+P\d+|ms\d+)\b", "", s)
+        xs.append(s.strip())
+    return " ".join(xs)
+
+
+nusus = {}
+for milaf in ["sibawayhi.txt", "lisan.txt", "mizan_anmat18.txt"]:
     p = os.path.join(d, milaf)
     if not os.path.exists(p):
         tukhatta.append(milaf)
@@ -161,9 +219,26 @@ for milaf, rows in [("sibawayhi.txt", [r for r in KITAB if r[2] == "sibawayhi.tx
     if hashlib.sha256(b).hexdigest() != mk[milaf]["sha256"]:
         fails.append(f"{milaf}: البصمةُ غيرُ المختومة")
         continue
-    asatir = b.decode("utf-8").split("\n")
-    for r in rows:
-        check(r[4] in asatir[r[3] - 1], f"{milaf} س{r[3]}: «{r[4]}» ليس في السطر")
+    nusus[milaf] = b.decode("utf-8").split("\n")
+
+if "sibawayhi.txt" in nusus:
+    asatir = nusus["sibawayhi.txt"]
+    for r in KITAB:
+        check(r[4] in asatir[r[3] - 1], f"sibawayhi.txt س{r[3]}: «{r[4]}» ليس في السطر")
+    for w, mn, n, t in LAZIM:
+        check(t in asatir[n - 1], f"sibawayhi.txt س{n}: «{t}» ليس في السطر")
+    kull = mawsul(asatir, 1, len(asatir))
+    for t in GHAIB:
+        check(t not in kull, f"«{t}» في الكتاب، والرأسُ يدّعي غيابَه")
+if "mizan_anmat18.txt" in nusus:
+    asatir = nusus["mizan_anmat18.txt"]
+    for r in MILAF:
+        check(r[4] in asatir[r[3] - 1], f"mizan_anmat18.txt س{r[3]}: «{r[4]}» ليس في السطر")
+    for i, w in enumerate(AWZAN):
+        check(LAFZ[w] in asatir[7 + i], f"mizan_anmat18.txt س{8 + i}: لفظُ الوزن «{LAFZ[w]}» ليس في السطر بايتًا")
+for milaf, a, b, t in NUQUL:
+    if milaf in nusus:
+        check(t in mawsul(nusus[milaf], a, b), f"{milaf} س{a}–{b}: «{t}» ليس في الأسطر موصولةً")
 
 if fails:
     print("فشل:")
@@ -171,4 +246,4 @@ if fails:
         print(" ", x)
     sys.exit(1)
 print("الميزان الصرفي: الجداولُ والمخرجُ والختمُ مطابقة" +
-      (f"؛ وتُخطّي ما غاب: {'، '.join(tukhatta)}" if tukhatta else "؛ والأسطرُ على المودَعات"))
+      (f"؛ وتُخطّي ما غاب: {'، '.join(tukhatta)}" if tukhatta else "؛ والأسطرُ والاقتباساتُ على المودَعات"))

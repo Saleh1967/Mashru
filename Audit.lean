@@ -5792,6 +5792,6 @@ import Aql.TalaqqiFikri
 #print axioms Madlul.MizanSarfi.sharik_mafool
 #print axioms Madlul.MizanSarfi.uslubWazn_qiyam
 #print axioms Madlul.MizanSarfi.milaf_bila_sanad
-#print axioms Madlul.MizanSarfi.kitab_azyad
+#print axioms Madlul.MizanSarfi.asanid_la_milaf
 #print axioms Madlul.MizanSarfi.lazim_kitab
 #print axioms Madlul.MizanSarfi.asanid_mutamayyiza

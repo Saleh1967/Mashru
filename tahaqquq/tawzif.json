@@ -1610,7 +1610,6 @@
    "mustamil": [
     "Jisr/JadwalLuzum.lean",
     "Madlul/Fard116Data.lean",
-    "Madlul/MizanSarfi.lean",
     "Madlul/NTP/SilsilaMaajim.lean",
     "Madlul/TasisDalala.lean",
     "scripts/bina_jadawil_rabt.py",
