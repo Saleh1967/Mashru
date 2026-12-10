@@ -9664,5 +9664,59 @@
   "milaf": "scripts/bina_qisma.py",
   "min": "(4, \"ما وراء الكون\", \"\", \"لا\",",
   "ila": "(4, \"ما وراء الكون\", \"\", \"نعم\","
+ },
+ {
+  "ism": "P1714_mizan_satr_afala",
+  "milaf": "Madlul/MizanSarfi.lean",
+  "min": "\"sibawayhi.txt\", 16437,",
+  "ila": "\"sibawayhi.txt\", 16436,"
+ },
+ {
+  "ism": "P1715_mizan_uslub_tadiya",
+  "milaf": "Madlul/MizanSarfi.lean",
+  "min": "| .tadiya => some .tadiya",
+  "ila": "| .tadiya => some .mujarrad"
+ },
+ {
+  "ism": "P1716_mizan_binaa",
+  "milaf": "Madlul/MizanSarfi.lean",
+  "min": "  ⟨.faaala, .binaa, \"sibawayhi.txt\", 16576, 16577, \"وقد تجيء فاعلت لا تريد بها عمل اثنين ولكنهم بنوا عليه الفعل كما بنوه على أفعلت\"⟩,\n",
+  "ila": ""
+ },
+ {
+  "ism": "P1717_mizan_milaf_tadarruj",
+  "milaf": "Madlul/MizanSarfi.lean",
+  "min": "⟨.tafaala, .tadarruj,",
+  "ila": "⟨.tafaala, .musharakaLazima,"
+ },
+ {
+  "ism": "P1718_mizan_exe_lam",
+  "milaf": "Qari/Mizan.lean",
+  "min": "let lam := ((maaniMilaf w).filter fun x => !(maaniKitab w).contains x)",
+  "ila": "let lam := ((maaniMilaf w).filter fun x => (maaniKitab w).contains x)"
+ },
+ {
+  "ism": "P1719_mizan_nass_infaala",
+  "milaf": "Madlul/MizanSarfi.lean",
+  "min": ".infaala, .mutawaa, \"sibawayhi.txt\", 16543, 16543, \"هذا باب ما طاوع",
+  "ila": ".infaala, .mutawaa, \"sibawayhi.txt\", 16543, 16543, \"هذا باب ما طاع"
+ },
+ {
+  "ism": "P1720_mizan_lazim_infaala",
+  "milaf": "Madlul/MizanSarfi.lean",
+  "min": "(.infaala, .mutawaa, 16665, 16666,",
+  "ila": "(.infaala, .mutawaa, 16664, 16666,"
+ },
+ {
+  "ism": "P1721_mizan_lafz_faala",
+  "milaf": "Madlul/MizanSarfi.lean",
+  "min": ".faala => \"فَعَّلَ\"",
+  "ila": ".faala => \"فَعَّلَ\""
+ },
+ {
+  "ism": "P1722_mizan_lazim_maana",
+  "milaf": "Madlul/MizanSarfi.lean",
+  "min": "(.tafaala, .musharakaLazima, 16581,",
+  "ila": "(.tafaala, .binaa, 16581,"
  }
 ]
