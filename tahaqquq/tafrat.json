@@ -9664,5 +9664,95 @@
   "milaf": "scripts/bina_qisma.py",
   "min": "(4, \"ما وراء الكون\", \"\", \"لا\",",
   "ila": "(4, \"ما وراء الكون\", \"\", \"نعم\","
+ },
+ {
+  "ism": "P1723_bitat_qima_uss",
+  "milaf": "Nizam/Bitat.lean",
+  "min": "  | b :: bs => b.toNat * 2 ^ bs.length + qima bs",
+  "ila": "  | b :: bs => b.toNat * 2 ^ (bs.length + 1) + qima bs"
+ },
+ {
+  "ism": "P1724_bitat_rafd_128",
+  "milaf": "Nizam/Bitat.lean",
+  "min": "theorem rafd_116_127 (n : Nat) (h1 : 116 ≤ n) (h2 : n < 128)",
+  "ila": "theorem rafd_116_127 (n : Nat) (h1 : 115 ≤ n) (h2 : n < 128)"
+ },
+ {
+  "ism": "P1725_nand_ikhtar_badal",
+  "milaf": "Nizam/Nand.lean",
+  "min": "def ikhtar (s a b : Ibara n) : Ibara n := nand (nand s a) (nand (la s) b)",
+  "ila": "def ikhtar (s a b : Ibara n) : Ibara n := nand (nand s b) (nand (la s) a)"
+ },
+ {
+  "ism": "P1726_nand_shannon_far",
+  "milaf": "Nizam/Nand.lean",
+  "min": "ikhtar (madkhal 0) (rafa (shannon n (fun x => f (ilhaq true x))))",
+  "ila": "ikhtar (madkhal 0) (rafa (shannon n (fun x => f (ilhaq false x))))"
+ },
+ {
+  "ism": "P1727_nand_harf_maqlub",
+  "milaf": "Nizam/Nand.lean",
+  "min": "  if a i then madkhal i else la (madkhal i)",
+  "ila": "  if a i then la (madkhal i) else madkhal i"
+ },
+ {
+  "ism": "P1728_nand_hirasa_115",
+  "milaf": "Nizam/Nand.lean",
+  "min": "def hirasaF (x : Fin 7 → Bool) : Bool := decide (Nizam.Bitat.qima (qaimaBitat x) < 116)",
+  "ila": "def hirasaF (x : Fin 7 → Bool) : Bool := decide (Nizam.Bitat.qima (qaimaBitat x) < 115)"
+ },
+ {
+  "ism": "P1729_aqd_far_bila_shart",
+  "milaf": "Nizam/AqdTamthil.lean",
+  "min": "      (∀ s, g' (e s) = g s) → Mutabiq e p p' → Mutabiq e q q' → Mutabiq e (far g p q) (far g' p' q')",
+  "ila": "      Mutabiq e p p' → Mutabiq e q q' → Mutabiq e (far g p q) (far g' p' q')"
+ },
+ {
+  "ism": "P1730_aqd_naqis_mahjub",
+  "milaf": "Nizam/AqdTamthil.lean",
+  "min": "    | mahjub i => mahjub i\n    | naqis i => naqis i\n  | far g p q, s => if g s then shaghghilS p s else shaghghilS q s",
+  "ila": "    | mahjub i => mahjub i\n    | naqis i => mahjub i\n  | far g p q, s => if g s then shaghghilS p s else shaghghilS q s"
+ },
+ {
+  "ism": "P1731_iisal_majhul_hajb",
+  "milaf": "Nizam/Iisal.lean",
+  "min": "then ⟨.taliq, \"representationGap\", none, .tamthilFaqat⟩",
+  "ila": "then ⟨.hajb, \"representationGap\", none, .tamthilFaqat⟩"
+ },
+ {
+  "ism": "P1732_iisal_bila_fahs",
+  "milaf": "Nizam/Iisal.lean",
+  "min": "  check c.hamula && c.tabaiyyat.all nashit",
+  "ila": "  c.tabaiyyat.all nashit"
+ },
+ {
+  "ism": "P1733_iisal_sahb_la_yuqif",
+  "milaf": "Nizam/Iisal.lean",
+  "min": "fun d => nashit d && !(d == d₀)",
+  "ila": "fun d => nashit d"
+ },
+ {
+  "ism": "P1734_qari_tayin_maqlub",
+  "milaf": "Qari/Bitat.lean",
+  "min": "  fun x => tab.getD (Nizam.Bitat.qima ((List.finRange k).map x)) false",
+  "ila": "  fun x => tab.getD (Nizam.Bitat.qima ((List.finRange k).map x).reverse) false"
+ },
+ {
+  "ism": "P1735_qari_rafd_127",
+  "milaf": "Qari/Bitat.lean",
+  "min": "  else if n < 128 then s!\"{n}\\tمرفوض\"",
+  "ila": "  else if n < 127 then s!\"{n}\\tمرفوض\""
+ },
+ {
+  "ism": "P1736_qari_dnf_hadd_3",
+  "milaf": "Qari/Bitat.lean",
+  "min": "  if k > 4 then return",
+  "ila": "  if k > 3 then return"
+ },
+ {
+  "ism": "P1737_qari_bit_maqlub",
+  "milaf": "Qari/Bitat.lean",
+  "min": "String.ofList (bs.map fun b => if b then '1' else '0')",
+  "ila": "String.ofList (bs.map fun b => if b then '0' else '1')"
  }
 ]

@@ -1,15 +1,16 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 455,
-  "muwazzafa": 263,
-  "ghayr_muwazzafa": 192,
+  "wahdat": 459,
+  "muwazzafa": 268,
+  "ghayr_muwazzafa": 191,
   "mudaat": 45,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 20,
   "tanfidhiyyat": {
    "a116-jadwal": 156,
    "athar": 74,
+   "bitat": 8,
    "faahis": 13,
    "mudir": 92,
    "nabtBridge": 20,
@@ -45,7 +46,6 @@
   "Aql.WaqiShawahid",
   "Dal.AqsamAlism",
   "Dal.AqsamAllafz",
-  "Dal.Tamthil",
   "Dal.WaqfSibawayhi",
   "Dal.WaqfSibawayhiDawabit",
   "Dal.WaqfSibawayhiQiyas",
@@ -837,6 +837,7 @@
   "Aql.WaqiRibtJadwal": [],
   "Aql.WaqiShawahid": [],
   "Dal.Adad": [
+   "bitat",
    "nabtBridge"
   ],
   "Dal.AqsamAlism": [],
@@ -851,6 +852,7 @@
   ],
   "Dal.Khaliya": [
    "athar",
+   "bitat",
    "faahis",
    "mudir",
    "nabtBridge",
@@ -893,7 +895,9 @@
    "tahsil",
    "tarkib"
   ],
-  "Dal.Tamthil": [],
+  "Dal.Tamthil": [
+   "bitat"
+  ],
   "Dal.WaqfSibawayhi": [],
   "Dal.WaqfSibawayhiDawabit": [],
   "Dal.WaqfSibawayhiQiyas": [],
@@ -1323,6 +1327,9 @@
   "Nizam.Aqd": [
    "qari"
   ],
+  "Nizam.AqdTamthil": [
+   "bitat"
+  ],
   "Nizam.Asas": [
    "mudir",
    "qari"
@@ -1335,10 +1342,19 @@
   "Nizam.AtharDawabit": [],
   "Nizam.AtharQiyas": [],
   "Nizam.Baqi": [],
+  "Nizam.Bitat": [
+   "bitat"
+  ],
   "Nizam.Damj": [],
+  "Nizam.Iisal": [
+   "bitat"
+  ],
   "Nizam.Jada": [],
   "Nizam.Mudir": [
    "mudir"
+  ],
+  "Nizam.Nand": [
+   "bitat"
   ],
   "Nizam.Phi": [],
   "Nizam.QawaidB": [],

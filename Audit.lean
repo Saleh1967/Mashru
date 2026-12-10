@@ -165,6 +165,10 @@ import Madlul.NTP.Mukhassas
 import Aql.SimAql
 import Aql.Muhakat
 import Aql.TalaqqiFikri
+import Nizam.Bitat
+import Nizam.Nand
+import Nizam.AqdTamthil
+import Nizam.Iisal
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -5785,3 +5789,88 @@ import Aql.TalaqqiFikri
 #print axioms Madlul.Qisma.ahya
 #print axioms Madlul.Qisma.ashya
 #print axioms Madlul.Qisma.la_hukm
+
+-- البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال (مواصفةُ المالك «slge.a116-formal/1.0»، 2026-12-10؛ Nizam/Bitat.lean، Nizam/Nand.lean، Nizam/AqdTamthil.lean، Nizam/Iisal.lean)
+#print axioms Nizam.Bitat.toNat_le_one
+#print axioms Nizam.Bitat.qima_snoc
+#print axioms Nizam.Bitat.istiqra_akhir
+#print axioms Nizam.Bitat.horner_snoc
+#print axioms Nizam.Bitat.qima_horner
+#print axioms Nizam.Bitat.qima_lt
+#print axioms Nizam.Bitat.length_bitat
+#print axioms Nizam.Bitat.toNat_mod_two
+#print axioms Nizam.Bitat.qima_bitat_mod
+#print axioms Nizam.Bitat.qima_bitat
+#print axioms Nizam.Bitat.bitat_qima
+#print axioms Nizam.Bitat.bitat_injective
+#print axioms Nizam.Bitat.sitta_saba
+#print axioms Nizam.Bitat.khaliya7_length
+#print axioms Nizam.Bitat.qima_khaliya7
+#print axioms Nizam.Bitat.minBitat7_khaliya7
+#print axioms Nizam.Bitat.khaliya7_minBitat7
+#print axioms Nizam.Bitat.rafd_116_127
+#print axioms Nizam.Bitat.khaliya7_injective
+#print axioms Nizam.Bitat.nodup_map_of_injective
+#print axioms Nizam.Bitat.sitta_la_takfi
+#print axioms Nizam.Bitat.khaliyaBitat_injective
+#print axioms Nizam.Bitat.khaliyaBitat_yustaradd
+#print axioms Nizam.Bitat.fakkF_val
+#print axioms Nizam.Bitat.adadF_fakkF
+#print axioms Nizam.Bitat.map_val_inj
+#print axioms Nizam.Bitat.fakkF_adadF
+#print axioms Nizam.Bitat.adadF_snoc
+#print axioms Nizam.Bitat.amthila_adadF
+#print axioms Nizam.Nand.Ibara.qayyim_la
+#print axioms Nizam.Nand.Ibara.qayyim_wa
+#print axioms Nizam.Nand.Ibara.qayyim_aw
+#print axioms Nizam.Nand.Ibara.qayyim_ikhtar
+#print axioms Nizam.Nand.Ibara.adadNand_ikhtar
+#print axioms Nizam.Nand.Ibara.qayyim_rafa
+#print axioms Nizam.Nand.Ibara.adadNand_rafa
+#print axioms Nizam.Nand.ilhaq_zero
+#print axioms Nizam.Nand.ilhaq_succ
+#print axioms Nizam.Nand.ilhaq_ras
+#print axioms Nizam.Nand.shannon_sahih
+#print axioms Nizam.Nand.shannon_adad
+#print axioms Nizam.Nand.mem_kull
+#print axioms Nizam.Nand.qayyim_harf
+#print axioms Nizam.Nand.qayyim_haddQaima
+#print axioms Nizam.Nand.hadd_iff
+#print axioms Nizam.Nand.qayyim_fasl
+#print axioms Nizam.Nand.dnf_sahih
+#print axioms Nizam.Nand.dnf_adad_shahid
+#print axioms Nizam.Nand.shannon_dnf
+#print axioms Nizam.Nand.tarjim_sahih
+#print axioms Nizam.Nand.kamal
+#print axioms Nizam.Nand.hirasaKhaliya_sahih
+#print axioms Nizam.Nand.hirasaKhaliya_adad
+#print axioms Nizam.AqdTamthil.tarkib_yumaththil
+#print axioms Nizam.AqdTamthil.Barnamaj.takhatti_yahfaz
+#print axioms Nizam.AqdTamthil.Barnamaj.takrar_sifr
+#print axioms Nizam.AqdTamthil.Barnamaj.takrar_succ
+#print axioms Nizam.AqdTamthil.mutabiq_yumaththil
+#print axioms Nizam.AqdTamthil.haris_lazim
+#print axioms Nizam.AqdTamthil.tamthil_yustaradd
+#print axioms Nizam.AqdTamthil.tarmiz_yustaradd
+#print axioms Nizam.AqdTamthil.tams_la_yustaradd
+#print axioms Nizam.AqdTamthil.thabit_yahfaz
+#print axioms Nizam.AqdTamthil.lashay_yahfaz
+#print axioms Nizam.AqdTamthil.lashay_la_jawab
+#print axioms Nizam.AqdTamthil.isqat_sabab
+#print axioms Nizam.AqdTamthil.fajwa_naqis
+#print axioms Nizam.AqdTamthil.tatabu_naqis
+#print axioms Nizam.AqdTamthil.tatabu_mahjub
+#print axioms Nizam.AqdTamthil.naqis_fi_fajawat
+#print axioms Nizam.AqdTamthil.fajwa_ghayr_mukhtara
+#print axioms Nizam.AqdTamthil.mutabiq_asbab
+#print axioms Nizam.AqdTamthil.taghtiya_kharijiyya
+#print axioms Nizam.Iisal.najah_iff
+#print axioms Nizam.Iisal.ghayr_maaruf_taliq
+#print axioms Nizam.Iisal.qanun_masluk_yamna
+#print axioms Nizam.Iisal.sulta_daiman
+#print axioms Nizam.Iisal.tabaiyyat_farigha_la_tukfi
+#print axioms Nizam.Iisal.badil_yabqa
+#print axioms Nizam.Iisal.naql_sihha
+#print axioms Nizam.Iisal.sahb_la_yurakhkhis
+#print axioms Nizam.Iisal.sahb_yuqif
+#print axioms Nizam.Iisal.badil_baad_sahb
