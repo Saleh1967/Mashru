@@ -2170,8 +2170,9 @@
     و`tahaqquq/test_bitat.py` (٥ت١٩) يقابلها بصيغة المواصفة محسوبةً في بايثون، وبتقييمٍ في بايثون للتعبير المطبوع (Shannon حتى عرض 8، وDNF حتى
     عرض 3، وما فوقهما بتقييم Lean وحده)، وبعدد عُقَد Shannon من نصّ المواصفة؛
     وعددُ DNF باليد من تعريفه على عرض 0 و1 وحدهما (لا مستقلٌّ عنه)؛ ومثالا البرنامج والإيصال في الأداة مبنيّان، عرضٌ لا تطبيقٌ على مجال، محسوبان باليد
-    من تعريفهما. الطفرات P1723–P1738 (بـ`tafrat_juz.py` على 07c6205، بلا MUDAA_DIR، 16 من 16): البناءُ يقتل P1723–P1733، و`test_bitat.py` يقتل
-    P1734–P1738؛ وطفراتُ ما يستورده `Qari/Bitat` القائمةُ قبله (P182–P184، P218، P220، P414، P415، P425، P1642) شُغّلت معها فقاتلُها كما كان.
+    من تعريفهما. الطفرات P1723–P1738 (بـ`tafrat_juz.py` على d950a2c، وسجلُّه يطبع أنّ MUDAA_DIR غيرُ معيَّن و`.mudaa` غائب؛ 16 من 16): البناءُ يقتل
+    P1723–P1733، و`test_bitat.py` يقتل P1734–P1738؛ وطفراتُ ما يستورده `Qari/Bitat` القائمةُ قبله (28 في `Dal/Tamthil` و`Dal/Adad` و`A116/Model`
+    و`Aql/Qaida` و`Aql/Mawsua`) شُغّلت معها: قاتلُها البناء، إلّا P425 فـ`test_qawaid.py`؛ فوضعُ `test_bitat.py` مبكّرًا في البند ٦ لا يغيّر قاتلَ واحدةٍ منها.
   - أقربُ الموجود غيرُ ما سبق: `Dal.Tamthil` (نقلُ الآلة بترميزٍ لا يفقد)، و`A116.Tayy` و`Mawsua.Tayy`، و`Nizam.Shahada`، و`Aql.TafkirMuharrik`
     (السحبُ يوقف في مسارٍ واحد)، وفي `Nabt/`: `PersonEvidence.accepts` و`unsupported_receipt_rejected` و`blocked_receipt_rejected` (إيصالٌ بدعومٍ وحجب)،
     و`SourceSemantics.recursive_withdrawal_blocks`، و`ThinkingRules.withdrawn_information_unavailable`؛
