@@ -5810,6 +5810,11 @@ import Nizam.Iisal
 #print axioms Nizam.Bitat.khaliya7_minBitat7
 #print axioms Nizam.Bitat.rafd_116_127
 #print axioms Nizam.Bitat.khaliya7_injective
+#print axioms Nizam.Bitat.bitat_ilaBits
+#print axioms Nizam.Bitat.minBits_snoc
+#print axioms Nizam.Bitat.qima_minBits
+#print axioms Nizam.Bitat.khaliya7_tayyBits
+#print axioms Nizam.Bitat.minBitat7_tayyBits
 #print axioms Nizam.Bitat.nodup_map_of_injective
 #print axioms Nizam.Bitat.sitta_la_takfi
 #print axioms Nizam.Bitat.khaliyaBitat_injective

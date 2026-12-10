@@ -2139,10 +2139,13 @@
   غيرُ مضمومةٍ إلى الجلسة). فالبناءُ على نصّ المواصفة، بأسماء Mashru:
   - §2 و§3 كانا في Mashru: ‎e(c,h) = 4c+h‎ وعكساه في `Dal/Khaliya.lean` (`Dal.n`، `Dal.fakk`، `fakk_n`، `n_fakk`)، والعددُ التقابليّ بالأساس 116 في
     `Dal/Adad.lean` (`adad_wasl`، `fakk_adad`، `adad_fakk`)؛ و`SLGE.cellEnc`/`cellDec`؛ وترقيمُ الخلايا في `A116.Numbering` (بترتيب الجسر، الهمزةُ أوّلًا
-    والألفُ آخرًا، غيرَ ترتيب `Dal.n`) و`A116.AmaliyyaHafiza.atomNumber_append`. فبُني على `Dal`.
-  - `Nizam/Bitat.lean` (29): القيمةُ بالبتّ الأعلى أوّلًا وطيُّ هورنر (`qima_horner`)، والعكسان لكلّ عرض (`qima_bitat`، `bitat_qima`)، و‎2⁶ < 116 ≤ 2⁷‎،
+    والألفُ آخرًا، غيرَ ترتيب `Dal.n`) و`A116.AmaliyyaHafiza.atomNumber_append`؛ والخليّةُ سبعةَ بتّاتٍ الأدنى أوّلًا في `Mawsua.tayyBits`
+    (`Aql/Mawsua.lean`؛ وعليه `tayySifrWahid` و`sifrWahid_la_yudi`)، وحقلُ رمزٍ من سبعة بتّات في فهرس جدول القانون (`Nizam/Aqd.lean`، `fahras`).
+    فبُني على `Dal`، ووُصل بـ`Mawsua.tayyBits`.
+  - `Nizam/Bitat.lean` (34): القيمةُ بالبتّ الأعلى أوّلًا وطيُّ هورنر (`qima_horner`)، والعكسان لكلّ عرض (`qima_bitat`، `bitat_qima`)، و‎2⁶ < 116 ≤ 2⁷‎،
     وردُّ كلّ رقمٍ من 116 إلى 127 (`rafd_116_127`)، ولا ترميزَ متباينًا للخلايا بستّة بتّات (`sitta_la_takfi`)، والجسرُ إلى `Dal.Khaliya`
-    (`khaliyaBitat_yustaradd`)، والعددُ على `Fin 116` بقانون المواصفة ‎N(xs ++ [a]) = 116·N(xs) + a + 1‎ (`adadF_snoc`) وأمثلتِها (`amthila_adadF`).
+    (`khaliyaBitat_yustaradd`)؛ وهو قلبُ `Mawsua.tayyBits` لا قناةٌ ثانية: ‎bitat w n = (ilaBits w n).reverse‎ (`bitat_ilaBits`)، و`khaliya7_tayyBits`
+    و`minBitat7_tayyBits` (وعمادُها `qima_minBits`)؛ والعددُ على `Fin 116` بقانون المواصفة ‎N(xs ++ [a]) = 116·N(xs) + a + 1‎ (`adadF_snoc`) وأمثلتِها (`amthila_adadF`).
   - `Nizam/Nand.lean` (24): التعبيرُ ثابتٌ أو مدخلٌ أو NAND؛ والنفيُ والعطفُ والفصلُ والاختيارُ بـ NAND بهويّاتها؛ ومترجمُ Shannon (`shannon_sahih`) وحجمُ
     شجرته ‎+ 4 = 4·2ⁿ‎ (`shannon_adad`؛ حجمُ هذه الشجرة لا أصغرُ دائرة)؛ ومترجمُ DNF (`dnf_sahih`) واتّفاقُهما (`shannon_dnf`)؛ والاكتمالُ لكلّ ‎n، m‎
     (`kamal`)؛ وحارسُ الخليّة شجرةَ NAND من 508 عقدة (`hirasaKhaliya_sahih`، `hirasaKhaliya_adad`). وشجرةُ DNF هنا تتضاعف مع كلّ حدٍّ وكلّ حرف (النفيُ
@@ -2157,14 +2160,21 @@
     صحيحةُ الشكل، تُعلَّق `representationGap`، و`qanun_masluk_yamna`)، والسلطةُ تمثيلٌ فقط (`sulta_daiman`: ضمانٌ بالنوع لا مبرهنةٌ عن `iisal`)، والشهادةُ
     ‎Check ∧ Active‎ (`tabaiyyat_farigha_la_tukfi`، `badil_yabqa`، `naql_sihha`)، والسحب (`sahb_la_yurakhkhis`، `sahb_yuqif`، `badil_baad_sahb`)؛ وقراءةُ
     القانون المسحوب أو المتغيّر قيمةً كاذبةً قراءةُ البنّاء. لا يستورد من المشروع شيئًا، فاسمُه في `bilaWirth`.
-  - 85 مبرهنة (مسلّماتُها الثلاث)، بالمعيار الموحَّد بقراءة البنّاء: 55 لكلّ، و23 تعريفيّة، و7 على الشاهد (أربعٌ منها خارجَ حرف المعيار:
-    `hirasaKhaliya_adad`، `haris_lazim`، `tams_la_yustaradd`، `fajwa_ghayr_mukhtara`).
+  - 90 مبرهنة (مسلّماتُها الثلاث)، بالمعيار الموحَّد بقراءة البنّاء: 62 لكلّ، و21 تعريفيّة (في Nand: `qayyim_la`، `qayyim_wa`، `qayyim_aw`،
+    `qayyim_ikhtar`، `ilhaq_zero`، `ilhaq_succ`، `ilhaq_ras`؛ وفي AqdTamthil: `yahfaz_iff`، `takhatti_yahfaz`، `takrar_sifr`، `takrar_succ`،
+    `lashay_yahfaz`، `lashay_la_jawab`، `fajwa_naqis`، `tatabu_naqis`، `tatabu_mahjub`؛ وفي Iisal: `najah_iff`، `ghayr_maaruf_taliq`،
+    `qanun_masluk_yamna`، `sulta_daiman`، `tabaiyyat_farigha_la_tukfi`)، و7 على الشاهد (`sitta_saba`، `amthila_adadF`، `dnf_adad_shahid`،
+    و`hirasaKhaliya_adad` و`haris_lazim` و`tams_la_yustaradd` و`fajwa_ghayr_mukhtara` خارجَ حرف المعيار). و`toNat_le_one` و`horner_snoc`
+    و`badil_yabqa` و`adadNand_ikhtar` لكلّ: تستدعي `decide` على Bool أو مبرهنةً مسمّاةً خارج القائمة أو `omega`.
   - الأداة `bitat` (`Qari/Bitat.lean`) تحسب من النموذج (`bitat`، `minBitat7`، `Dal.fakk`، `shannon`، `dnf`)، وتطبع تعبيرَي NAND بصيغةٍ بادئة؛
-    و`tahaqquq/test_bitat.py` (٥ت١٩) يقابلها بصيغة المواصفة محسوبةً في بايثون، وبتقييمٍ في بايثون للتعبير المطبوع، وبعدد عُقَد Shannon من نصّ المواصفة؛
+    و`tahaqquq/test_bitat.py` (٥ت١٩) يقابلها بصيغة المواصفة محسوبةً في بايثون، وبتقييمٍ في بايثون للتعبير المطبوع (Shannon حتى عرض 8، وDNF حتى
+    عرض 3، وما فوقهما بتقييم Lean وحده)، وبعدد عُقَد Shannon من نصّ المواصفة؛
     وعددُ DNF باليد من تعريفه على عرض 0 و1 وحدهما (لا مستقلٌّ عنه)؛ ومثالا البرنامج والإيصال في الأداة مبنيّان، عرضٌ لا تطبيقٌ على مجال، محسوبان باليد
     من تعريفهما. الطفرات P1723–P1738 (بـ`tafrat_juz.py` على 07c6205، بلا MUDAA_DIR، 16 من 16): البناءُ يقتل P1723–P1733، و`test_bitat.py` يقتل
     P1734–P1738؛ وطفراتُ ما يستورده `Qari/Bitat` القائمةُ قبله (P182–P184، P218، P220، P414، P415، P425، P1642) شُغّلت معها فقاتلُها كما كان.
-  - أقربُ الموجود غيرُ ما سبق: `Dal.Tamthil` (نقلُ الآلة بترميزٍ لا يفقد)، و`A116.Tayy` و`Mawsua.Tayy`، و`Nizam.Shahada`، و`Aql.TafkirMuharrik` (السحب)؛
+  - أقربُ الموجود غيرُ ما سبق: `Dal.Tamthil` (نقلُ الآلة بترميزٍ لا يفقد)، و`A116.Tayy` و`Mawsua.Tayy`، و`Nizam.Shahada`، و`Aql.TafkirMuharrik`
+    (السحبُ يوقف في مسارٍ واحد)، وفي `Nabt/`: `PersonEvidence.accepts` و`unsupported_receipt_rejected` و`blocked_receipt_rejected` (إيصالٌ بدعومٍ وحجب)،
+    و`SourceSemantics.recursive_withdrawal_blocks`، و`ThinkingRules.withdrawn_information_unavailable`؛
     و`A116.Shannon` لحدّ شانون في نظريّة المعلومات لا لتفريع Shannon.
   - **لم يُبنَ:** §8–§10 (المستخرِجُ ومصدرُ Python وقادحُ `_sequence` واختباراتُه الثلاثة والثلاثون): المصدرُ لم يُرفع؛ و§11 (شهادةُ البرنامج الكامل)؛ وترتيبُ
     الحوامل والحالات من `REGISTRY.json` (في Mashru جدولُ المخارج `Dal/Makharij.lean`)؛ وتغطيةُ أيّ مجال. والوحداتُ خارج المحرّك. وREADME والخارطة لم
@@ -4339,3 +4349,18 @@
   (٨) وضبطتُ بنفسي قبله: شغّلتُ الأداةَ على DNF بعرض 10، ثمّ الاختبارَ بعرض 5، فلم تنتهيا (الشجرةُ أسّيّة) فأوقفتُهما؛ وحُدّ DNF بعرض 4 بعد قياسه.
   القاعدة: قبل كتابة ما كان في Mashru لقطعةٍ من مواصفة يُبحث بالأداة في `A116/` و`SLGE/` و`Dal/` عن عقدٍ أو ترميزٍ بالمعنى نفسِه لا بالاسم؛ ولا يُكتب
   «مستقلّ» في رأس اختبارٍ لعمودٍ تحسبه الأداةُ ولا يحسبه النموذج.
+  **وفي المراجعة الثانية** (على `cbc4673`، قبل الدفع): (٩) **تكرارٌ لـ(٢) في الإيداع الذي سجّله، ولقاعدته أضيقُ من الحاجة:** ترميزُ الخليّة سبعةَ بتّاتٍ
+  قائمٌ في `Aql/Mawsua.lean` (`Mawsua.tayyBits`، الأدنى أوّلًا، وعليه `tayySifrWahid`)، وحقلُ رمزٍ من سبعة بتّات في `Nizam/Aqd.lean`؛ فبنيتُ قناةً
+  بالترتيب المعاكس بلا ذكرهما، لأنّ القاعدةَ التي كتبتُها حصرت البحثَ في `A116/` و`SLGE/` و`Dal/`. صارت `khaliya7` قلبَ `tayyBits` بمبرهنة
+  (`bitat_ilaBits`، `khaliya7_tayyBits`، `minBitat7_tayyBits`). (١٠) **تكرارٌ لـ2026-12-09 (١١):** كتبتُ في رأس `Nizam/Iisal.lean` أنّ `Aql.TafkirMuharrik`
+  يوقف ما اعتمد عليه اعتمادًا مباشرًا، وهي العبارةُ المسجَّلةُ خطأً هناك (مسارٌ واحد)؛ وفاتتني نظائرُ `Nabt/` (`PersonEvidence.accepts`،
+  `SourceSemantics.recursive_withdrawal_blocks`، `ThinkingRules.withdrawn_information_unavailable`). (١١) CLAIM_ABOVE_ITS_SUPPORT: «55 لكلّ و23
+  تعريفيّة» بلا أسماء ولا يُعاد بحرف المعيار؛ وبه 21 تعريفيّة، وصار العدُّ بأسمائها. (١٢) DONE_BEFORE_CHECKS: تعليقُ `IKHTIBARAT_TAFRAT` في `8a10772`
+  قال إنّ `test_bitat.py` لا يبلغه إلّا ملفّاتُ القطعة، وفي إغلاقه `Dal/Khaliya` و`Dal/Adad` و`Dal/Tamthil` وعليها طفراتٌ قائمة؛ صُحّح في `07c6205` ولم
+  يُسجَّل؛ وفي `07c6205` نفسِه (21:55) كُتب قاتلُ الطفرات المجاورة ومعه «السجلُّ في CLAUDE.md» قبل تشغيلها (22:02) — تكرارٌ لقاعدة 2026-10-25.
+  (١٣) البوّابةُ على `07c6205` لا على `cbc4673` الذي كان HEAD. (١٤) «بلا MUDAA_DIR ولا .mudaa» في رأس الاختبار ولا يحمله سجلُّ التشغيل. (١٥) وصفُ
+  ٥ت١٩ قال إنّ الاختبار يقيّم التعبيرين في بايثون بلا حدّ العرض. (١٦) **تكرارٌ لـ2026-11-01 (١٠):** ثلاثةُ اقتباساتٍ من المواصفة مقطوعةُ الطرف بلا
+  «…» (`Nizam/Nand.lean`، `Nizam/AqdTamthil.lean`، `Nizam/Iisal.lean`). (١٧) محا رفعُ خطّ الأساس في `cbc4673` رفعَ `8a10772` من السلسلة (من جنس
+  2026-10-21 (١)). صُحّح الكلُّ في الإيداع الذي يلي `cbc4673`، وأُعيدت الطفراتُ وطفراتُ ما يبلغه `Qari/Bitat` على الإيداع الجديد بسجلٍّ يطبع البيئة.
+  القاعدة (تحلّ محلَّ قاعدة الفقرة الأولى): ما كان في Mashru يُبحث له بالمعنى في وحدات المشروع كلّها (`grep` على `*.lean` كلّه، ومنه `Aql/` و`Nabt/`
+  و`Nizam/`)، لا في مجلّداتٍ مسمّاة؛ وسجلُّ الطفرات يطبع المجلّدَ والبيئةَ في رأسه قبل أن يُكتب عنه «بلا MUDAA_DIR».

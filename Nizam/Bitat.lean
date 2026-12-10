@@ -1,5 +1,6 @@
 import Dal.Khaliya
 import Dal.Adad
+import Aql.Mawsua
 
 /-!
 # البتّات: قيمتُها الأعلى أوّلًا، وطيُّ هورنر، وسبعةُ بتّاتٍ للخليّة، والعددُ التقابليّ على `Fin 116`
@@ -17,6 +18,11 @@ import Dal.Adad
 * §3 من المرفق، العددُ بالأساس التقابليّ 116 (الخليّةُ ‎a‎ برقم ‎a + 1‎): `Dal.Adad.adad` و`fakk_adad` و`adad_fakk` و`adad_wasl`
   (`Dal/Adad.lean`)، على `List Nat` بحارس المجال (‎x < 116‎). وهنا تُنقل إلى `List (Fin 116)` فيصير التقابلُ بلا حارس
   (`adadF_fakkF`، `fakkF_adadF`)، وقانونُ المرفق ‎N(xs ++ [a]) = 116·N(xs) + a + 1‎ نتيجةٌ لـ `adad_wasl` (`adadF_snoc`).
+* والخليّةُ سبعةَ بتّات: `Mawsua.tayyBits : Tayy (Fin 116) (List Bool)` (`Aql/Mawsua.lean`؛ `ilaBits` و`minBits` و`minBits_ilaBits`)،
+  البتُّ الأدنى أوّلًا، يردّ ما قيمتُه 116 فما فوق؛ وعليه `tayyKhaliya` و`tayySifrWahid` و`sifrWahid_la_yudi`، ويسمّيه CLAUDE.md
+  «قناة تشفير الدالّ وحده الثنائيّة». وما هنا قلبُه (`bitat_ilaBits`، `khaliya7_tayyBits`، `minBitat7_tayyBits`)، لا قناةٌ ثانية؛ والزائدُ هنا الترتيبُ الأعلى
+  أوّلًا الذي تكتب به المواصفة، وطيُّ هورنر، و`bitat_qima` لكلّ قائمة، و`rafd_116_127` لكلّ رقم، و`sitta_la_takfi`. وفي `Nizam/Aqd.lean`
+  حقلُ رمزٍ من سبعة بتّات في فهرس جدول القانون (‎[حالة:7][رمز:7]‎، `fahras`)، ورمزُه دون 117.
 * وفي A116 المستورد: `A116.Numbering.atomNumber` ترقيمٌ للسلاسل متباينٌ وشامل (`atomNumber_injective`، `atomNumber_surjective`)، وقانونُ
   الوصل ‎F(u ++ v) = 116^|v|·F(u) + F(v)‎ (`A116.AmaliyyaHafiza.atomNumber_append`)؛ وترتيبُ الحوامل فيه ترتيبُ الجسر (الهمزةُ أوّلًا
   والألفُ آخرًا، `swapCarrier`) لا ترتيبُ `Dal` — فأعدادُه غيرُ أعداد `Dal.Adad` على السلسلة نفسِها، ولا مبرهنةَ هنا تصلهما.
@@ -30,6 +36,8 @@ import Dal.Adad
 ٣. الخليّةُ سبعةُ بتّات: ‎2⁶ < 116 ≤ 2⁷‎ (`sitta_saba`)؛ `khaliya7` و`minBitat7` تقابلٌ بين `Fin 116` والقوائم السباعيّة التي قيمتُها
    دون 116 (`minBitat7_khaliya7`، `khaliya7_minBitat7`)؛ والأرقامُ 116–127 مرفوضةٌ خلايا، كلُّ رقمٍ منها لا مثالٌ واحد
    (`rafd_116_127`)؛ ولا ترميزَ متباينًا للخلايا بستّة بتّات (`sitta_la_takfi`، برهانُ الحمام).
+٣أ. الصلةُ بـ`Mawsua.tayyBits`: ‎bitat w n = (ilaBits w n).reverse‎ لكلّ ‎w، n‎ (`bitat_ilaBits`)، فـ`khaliya7` قلبُ طيّه (`khaliya7_tayyBits`)،
+   و`minBitat7` فكُّه على القائمة المقلوبة (`minBitat7_tayyBits`، وعمادُها ‎qima bs = minBits bs.reverse‎: `qima_minBits`).
 ٤. الجسرُ إلى خليّة Mashru: `khaliyaBitat` = ‎khaliya7 ∘ Dal.n‎، متباينةٌ (`khaliyaBitat_injective`) ويستردّ فكُّها الخليّةَ
    (`khaliyaBitat_yustaradd`).
 
@@ -221,6 +229,47 @@ theorem sitta_la_takfi (f : Fin 116 → List Bool) (hl : ∀ k, (f k).length = 6
     have := qima_lt (f k); rw [hl k] at this; simpa [g] using this
   have := hn.length_le_of_subset hs
   simp at this
+
+/-! ## ٣أ. الصلةُ بالترميز القائم `Mawsua.tayyBits` (البتُّ الأدنى أوّلًا) -/
+
+/-- `bitat` (الأعلى أوّلًا) قلبُ `Mawsua.ilaBits` (الأدنى أوّلًا)، لكلّ عرضٍ وكلّ عدد. -/
+theorem bitat_ilaBits (w : Nat) : ∀ n, bitat w n = (Mawsua.ilaBits w n).reverse := by
+  induction w with
+  | zero => intro n; rfl
+  | succ w ih => intro n; simp only [bitat, Mawsua.ilaBits, List.reverse_cons, ih]
+
+/-- قيمةُ `minBits` حين يُضاف بتٌّ في آخر القائمة (الأعلى). -/
+theorem minBits_snoc (xs : List Bool) (b : Bool) :
+    Mawsua.minBits (xs ++ [b]) = Mawsua.minBits xs + 2 ^ xs.length * b.toNat := by
+  induction xs with
+  | nil => cases b <;> simp [Mawsua.minBits]
+  | cons a as ih =>
+    simp only [List.cons_append, Mawsua.minBits, ih, List.length_cons, Nat.pow_succ]
+    generalize Mawsua.minBits as = m
+    generalize 2 ^ as.length = p
+    rw [Nat.mul_add, ← Nat.mul_assoc, Nat.mul_comm 2 p]
+    omega
+
+/-- قيمةُ القائمة الأعلى أوّلًا هي `minBits` قلبِها. -/
+theorem qima_minBits (bs : List Bool) : qima bs = Mawsua.minBits bs.reverse := by
+  induction bs with
+  | nil => rfl
+  | cons b bs ih =>
+    rw [List.reverse_cons, minBits_snoc, ← ih, List.length_reverse, Nat.mul_comm (2 ^ bs.length) b.toNat]
+    simp only [qima]; omega
+
+/-- `khaliya7` قلبُ طيّ `Mawsua.tayyBits`. -/
+theorem khaliya7_tayyBits (k : Fin 116) : khaliya7 k = (Mawsua.tayyBits.tawi k).reverse :=
+  bitat_ilaBits 7 k.val
+
+/-- `minBitat7` هو فكُّ `Mawsua.tayyBits` على القائمة المقلوبة. -/
+theorem minBitat7_tayyBits (bs : List Bool) : minBitat7 bs = Mawsua.tayyBits.fakk bs.reverse := by
+  simp only [minBitat7, Mawsua.tayyBits, List.length_reverse, ← qima_minBits]
+  by_cases hl : bs.length = 7
+  · by_cases hq : qima bs < 116
+    · simp [hl, hq]
+    · simp [hl, hq]
+  · simp [hl]
 
 /-! ## ٤. الجسرُ إلى خليّة Mashru -/
 

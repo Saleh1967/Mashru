@@ -10,7 +10,7 @@
   "tanfidhiyyat": {
    "a116-jadwal": 156,
    "athar": 74,
-   "bitat": 52,
+   "bitat": 54,
    "faahis": 13,
    "mudir": 92,
    "nabtBridge": 20,
@@ -825,6 +825,7 @@
   ],
   "Aql.Mawsua": [
    "athar",
+   "bitat",
    "faahis",
    "nabtBridge",
    "qari",
@@ -836,6 +837,7 @@
   "Aql.NizamMarifi": [],
   "Aql.Qaida": [
    "athar",
+   "bitat",
    "faahis",
    "mudir",
    "nabtBridge",
