@@ -1,15 +1,16 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 455,
-  "muwazzafa": 263,
-  "ghayr_muwazzafa": 192,
+  "wahdat": 459,
+  "muwazzafa": 268,
+  "ghayr_muwazzafa": 191,
   "mudaat": 45,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 20,
   "tanfidhiyyat": {
    "a116-jadwal": 156,
    "athar": 74,
+   "bitat": 54,
    "faahis": 13,
    "mudir": 92,
    "nabtBridge": 20,
@@ -45,7 +46,6 @@
   "Aql.WaqiShawahid",
   "Dal.AqsamAlism",
   "Dal.AqsamAllafz",
-  "Dal.Tamthil",
   "Dal.WaqfSibawayhi",
   "Dal.WaqfSibawayhiDawabit",
   "Dal.WaqfSibawayhiQiyas",
@@ -251,10 +251,12 @@
   ],
   "A116.Alif": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.AmaliyyaHafiza": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Amil": [
    "a116-jadwal"
@@ -283,10 +285,12 @@
    "a116-jadwal"
   ],
   "A116.Boundary": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Cells": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Certificate": [
@@ -297,14 +301,17 @@
   ],
   "A116.ContinueCount": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Count": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Dal": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Dalalat": [
    "a116-jadwal"
@@ -317,10 +324,12 @@
   ],
   "A116.Exhaust": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.ExhaustPause": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Fasl": [
    "a116-jadwal"
@@ -330,10 +339,12 @@
   ],
   "A116.Field112": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Fold": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Fractal": [
@@ -362,14 +373,17 @@
   ],
   "A116.Grade": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Hadd": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Hajah": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Hamza": [
    "a116-jadwal"
@@ -430,7 +444,8 @@
    "a116-jadwal"
   ],
   "A116.Ilal": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Iltiqa": [
    "a116-jadwal"
@@ -443,7 +458,8 @@
    "mudir"
   ],
   "A116.Ishtiqaq": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Istiqama": [
    "a116-jadwal",
@@ -456,16 +472,19 @@
    "a116-jadwal"
   ],
   "A116.Jisr": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.JisrCount": [
    "a116-jadwal"
   ],
   "A116.JisrWazaif": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Junction": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Khawass": [
@@ -477,6 +496,7 @@
   ],
   "A116.Ladder": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Lazim": [
@@ -486,7 +506,8 @@
    "a116-jadwal"
   ],
   "A116.Ledger": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.LineEmpty": [
    "a116-jadwal"
@@ -544,10 +565,12 @@
   ],
   "A116.Model": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Mudari": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Mufrad": [
    "a116-jadwal",
@@ -563,33 +586,41 @@
    "a116-jadwal"
   ],
   "A116.Neutral": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Nizam": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.NizamHadd": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.NizamLine": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.NizamTree": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Numbering": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Pause": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.PauseCount": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Qabil": [
@@ -621,21 +652,26 @@
    "a116-jadwal"
   ],
   "A116.Qufl": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Recovery": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Residue": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.RootGrade": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Rubai": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Sawabiq": [
    "a116-jadwal"
@@ -662,10 +698,12 @@
    "a116-jadwal"
   ],
   "A116.Sijill": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.SijillData": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Silsila": [
    "a116-jadwal"
@@ -678,6 +716,7 @@
   ],
   "A116.Stages": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Tadwir": [
@@ -699,7 +738,8 @@
    "mudir"
   ],
   "A116.Tasrif": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Tawafiq": [
    "a116-jadwal"
@@ -724,13 +764,15 @@
   ],
   "A116.Ternary": [
    "a116-jadwal",
+   "bitat",
    "mudir"
   ],
   "A116.Umum": [
    "a116-jadwal"
   ],
   "A116.Unicode": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Wad": [
    "a116-jadwal"
@@ -742,10 +784,12 @@
    "a116-jadwal"
   ],
   "A116.Wazn": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "A116.Zawaid": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "bitat"
   ],
   "Aql.AdawatMaani": [],
   "Aql.AlaqaMajaz": [],
@@ -781,6 +825,7 @@
   ],
   "Aql.Mawsua": [
    "athar",
+   "bitat",
    "faahis",
    "nabtBridge",
    "qari",
@@ -792,6 +837,7 @@
   "Aql.NizamMarifi": [],
   "Aql.Qaida": [
    "athar",
+   "bitat",
    "faahis",
    "mudir",
    "nabtBridge",
@@ -837,6 +883,7 @@
   "Aql.WaqiRibtJadwal": [],
   "Aql.WaqiShawahid": [],
   "Dal.Adad": [
+   "bitat",
    "nabtBridge"
   ],
   "Dal.AqsamAlism": [],
@@ -851,6 +898,7 @@
   ],
   "Dal.Khaliya": [
    "athar",
+   "bitat",
    "faahis",
    "mudir",
    "nabtBridge",
@@ -893,7 +941,9 @@
    "tahsil",
    "tarkib"
   ],
-  "Dal.Tamthil": [],
+  "Dal.Tamthil": [
+   "bitat"
+  ],
   "Dal.WaqfSibawayhi": [],
   "Dal.WaqfSibawayhiDawabit": [],
   "Dal.WaqfSibawayhiQiyas": [],
@@ -1323,6 +1373,9 @@
   "Nizam.Aqd": [
    "qari"
   ],
+  "Nizam.AqdTamthil": [
+   "bitat"
+  ],
   "Nizam.Asas": [
    "mudir",
    "qari"
@@ -1335,10 +1388,19 @@
   "Nizam.AtharDawabit": [],
   "Nizam.AtharQiyas": [],
   "Nizam.Baqi": [],
+  "Nizam.Bitat": [
+   "bitat"
+  ],
   "Nizam.Damj": [],
+  "Nizam.Iisal": [
+   "bitat"
+  ],
   "Nizam.Jada": [],
   "Nizam.Mudir": [
    "mudir"
+  ],
+  "Nizam.Nand": [
+   "bitat"
   ],
   "Nizam.Phi": [],
   "Nizam.QawaidB": [],

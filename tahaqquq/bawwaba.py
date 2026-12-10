@@ -135,6 +135,12 @@
   ٥ت١٧. محاكاةُ قواعد العمليّة العقليّة (tahaqquq/test_muhakat.py؛ Aql/Muhakat.lean والمرآة scripts/muhakat_dayn.py): جدولُ السقوف من Lean (#eval) =
       توقّعٌ يدويّ من نصوص التفكير وج3 = المرآة، دائمًا؛ وآيةُ الدَّين (البقرة 282) على المودَعات المختومة إن حضرت: الجملُ والكلماتُ، والوجودُ قطعيٌّ
       حقيقة، والحكمُ بالمدح والذمّ خارجَ النطاق، ولا معنى قطعيّ، والدوافعُ الأربعة مخرجٌ واحد (INV-01)، وأسطرُ الشواهد عناوينُ موادّها، والملخّصُ = natija_1.json.
+  ٥ت١٩. البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال (tahaqquq/test_bitat.py؛ Nizam/Bitat.lean وNizam/Nand.lean وNizam/AqdTamthil.lean وNizam/Iisal.lean
+      والأداة bitat؛ مواصفةُ المالك slge.a116-formal/1.0، 2026-12-10): الخليّةُ بتّاتٍ والعددُ والفكّ = صيغةُ المواصفة بحسابٍ في بايثون؛
+      وتعبيرا NAND بالمترجمين (Shannon حتى عرض 8، وDNF حتى عرض 3) وحارسُ الخليّة يقيّمها الاختبارُ في بايثون فتطابق الجدول، وما فوق ذلك
+      (DNF بعرض 4، وShannon بعرض 12) يطابقه بتقييم Lean وحده؛ وعددُ عُقَد Shannon ‎4·2^k − 4‎ (نصُّ المواصفة)،
+      وعددُ DNF باليد من تعريفه على عرض 0 و1 وحدهما؛ ومثالا البرنامج بالأسباب والإيصال المبنيّان في الأداة محسوبان باليد، دائمًا.
+      (٥ت١٨ محجوزٌ لطلب #148 المفتوح.)
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
       مثلُ ٥ص، وبصمةُ الشفرة كلُّ ملفٍّ فيه ثابتٌ يبلغه حسابُ natijaHala (SHIFRA، ويحسبها Lean من البيئة المبنيّة فتُقارَن بها)، بحقلٍ مسؤولٍ في
       كلّ حالة (القوّة أو القيد)، دائمًا؛
@@ -224,6 +230,10 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_bawwaba.py",
     # مبكّرًا: ثانيةٌ واحدة، ولا يبلغه إلّا Aql/Tafkir*.lean، فلا يغيّر قاتلَ طفرةٍ قبله.
     "tahaqquq/test_tafkir.py",
+    # مبكّرًا كذلك: ثانيةٌ واحدة. يبلغ ما يستورده Qari/Bitat: Nizam/Bitat وNand وAqdTamthil وIisal، وDal/Khaliya وDal/Adad وDal/Tamthil،
+    # وAql/Mawsua وAql/Qaida، وA116/AmaliyyaHafiza وما تحتها؛ وطفراتُ تلك الملفّات القائمةُ قبله شُغّلت معه بـtafrat_juz.py، وقاتلُها في CLAUDE.md
+    # (بندُ «البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال»).
+    "tahaqquq/test_bitat.py",
     "mawsua/test_mawsua.py",
     "mudaat/test_idaa.py",
     "tahaqquq/test_qari.py",
@@ -1322,6 +1332,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت١٧ {out.strip().splitlines()[-1] if out.strip() else 'محاكاة العقل: ?'}")
     if code != 0:
         fails.append("اختبار محاكاة العقل فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_bitat.py"])
+    report.append(f"٥ت١٩ {out.strip().splitlines()[-1] if out.strip() else 'البتّات وNAND: ?'}")
+    if code != 0:
+        fails.append("اختبار البتّات وNAND فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
     report.append(f"٥ص١٤ {out.strip().splitlines()[-1] if out.strip() else 'ضابط أثر العقد: ?'}")
     if code != 0:
