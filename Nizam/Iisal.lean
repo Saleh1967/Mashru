@@ -21,8 +21,9 @@
     الذي لا يعتمد عليه يبقى).
 
 **أقربُ الموجود في Mashru.** `Nizam.Shahada` (عقدُ الشهادة على الانتقال، وحكمُ الفاحص بأسباب)؛ و`Aql.TafkirMuharrik` (السحبُ يوقف
-ما يعتمد عليه في مسارٍ واحد: مفهومٌ من مقدّمات القاعدة، `sahb_yuqif_mafhum` وأختاها)؛ وفي `Nabt/`: إيصالٌ يُقبل بدعومٍ غيرِ فارغة وبلا
-حجب (`Nabt/PersonEvidence.lean`: `accepts`، و`unsupported_receipt_rejected`، و`blocked_receipt_rejected`)، وسحبٌ يوقف الشجرة
+في مسارٍ واحد: مفهومٌ من مقدّمات القاعدة كلُّ شاهدٍ فاعلٍ له هو المسحوب، `sahb_yuqif_mafhum` وأختاها)؛ وفي `Nabt/`: لا يُقبل إيصالٌ بلا دعومٍ
+أو محجوبٌ، والقبولُ يشترط معهما الهويّةَ والنشاط (`Nabt/PersonEvidence.lean`: `accepts`، و`unsupported_receipt_rejected`،
+و`blocked_receipt_rejected`)، وسحبٌ يوقف الشجرة
 (`Nabt/SourceSemantics.lean`: `recursive_withdrawal_blocks`)، ومعلومةٌ مسحوبةٌ لا تُكتسب (`Nabt/ThinkingRules.lean`:
 `withdrawn_information_unavailable`). هذا الملفُّ نموذجٌ لنصّ §7 (شفرةُ المواصفة لم تُرَ)، ولا يستورد شيئًا منها.
 

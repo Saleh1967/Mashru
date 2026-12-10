@@ -11,7 +11,7 @@ import Aql.Mawsua
 وغيرَه) ولم تُرفع، ولم توجد في المستودعات التي يبلغها البنّاء (بحثُ الشيفرة في Saleh1967 وsonaiso)؛ فما هنا مبنيٌّ من نصّ المرفق، لا
 منقولٌ من شيفرته.
 
-## ما في Mashru قبل هذا الملفّ (لا يُعاد)
+## ما في Mashru قبل هذا الملفّ (لا يُعاد، إلّا الخليّةَ سبعةَ بتّات: أُعيد تعريفُها بالترتيب الأعلى أوّلًا)
 
 * §2 من المرفق، التقابلُ ‎C = Fin 29، H = Fin 4، e(c,h) = 4c + h‎: `Dal.n` و`Dal.fakk` و`fakk_n` و`n_fakk` و`n_injective`
   (`Dal/Khaliya.lean`)؛ ونظيرُه عند المالك `SLGE.cellEnc`/`SLGE.cellDec` (`SLGE/Ladder.lean`، و`Dal.ramz_eq_cellEnc`).
@@ -19,9 +19,9 @@ import Aql.Mawsua
   (`Dal/Adad.lean`)، على `List Nat` بحارس المجال (‎x < 116‎). وهنا تُنقل إلى `List (Fin 116)` فيصير التقابلُ بلا حارس
   (`adadF_fakkF`، `fakkF_adadF`)، وقانونُ المرفق ‎N(xs ++ [a]) = 116·N(xs) + a + 1‎ نتيجةٌ لـ `adad_wasl` (`adadF_snoc`).
 * والخليّةُ سبعةَ بتّات: `Mawsua.tayyBits : Tayy (Fin 116) (List Bool)` (`Aql/Mawsua.lean`؛ `ilaBits` و`minBits` و`minBits_ilaBits`)،
-  البتُّ الأدنى أوّلًا، يردّ ما قيمتُه 116 فما فوق؛ وعليه `tayyKhaliya` و`tayySifrWahid` و`sifrWahid_la_yudi`، ويسمّيه CLAUDE.md
-  «قناة تشفير الدالّ وحده الثنائيّة». وما هنا قلبُه (`bitat_ilaBits`، `khaliya7_tayyBits`، `minBitat7_tayyBits`)، لا قناةٌ ثانية؛ والزائدُ هنا الترتيبُ الأعلى
-  أوّلًا الذي تكتب به المواصفة، وطيُّ هورنر، و`bitat_qima` لكلّ قائمة، و`rafd_116_127` لكلّ رقم، و`sitta_la_takfi`. وفي `Nizam/Aqd.lean`
+  البتُّ الأدنى أوّلًا، يردّ ما قيمتُه 116 فما فوق؛ ويُركَّب مع `tayyKhaliya` في `tayySifrWahid` (`sifrWahid_la_yudi`)، ويسمّيه CLAUDE.md
+  «قناة تشفير الدالّ وحده الثنائيّة». و`khaliya7` و`minBitat7` هنا تعريفٌ ثانٍ بالترتيب الأعلى أوّلًا، تحسب به الأداةُ `bitat` و`hirasaKhaliya`،
+  مبرهنٌ أنّه قلبُه (`bitat_ilaBits`، `khaliya7_tayyBits`، `minBitat7_tayyBits`) لا مبنيٌّ عليه؛ والزائدُ هنا الترتيبُ الأعلى أوّلًا الذي تكتب به المواصفة، وطيُّ هورنر، و`bitat_qima` لكلّ قائمة، و`rafd_116_127` لكلّ رقم، و`sitta_la_takfi`. وفي `Nizam/Aqd.lean`
   حقلُ رمزٍ من سبعة بتّات في فهرس جدول القانون (‎[حالة:7][رمز:7]‎، `fahras`)، ورمزُه دون 117.
 * وفي A116 المستورد: `A116.Numbering.atomNumber` ترقيمٌ للسلاسل متباينٌ وشامل (`atomNumber_injective`، `atomNumber_surjective`)، وقانونُ
   الوصل ‎F(u ++ v) = 116^|v|·F(u) + F(v)‎ (`A116.AmaliyyaHafiza.atomNumber_append`)؛ وترتيبُ الحوامل فيه ترتيبُ الجسر (الهمزةُ أوّلًا

@@ -232,7 +232,7 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_tafkir.py",
     # مبكّرًا كذلك: ثانيةٌ واحدة. يبلغ ما يستورده Qari/Bitat: Nizam/Bitat وNand وAqdTamthil وIisal، وDal/Khaliya وDal/Adad وDal/Tamthil،
     # وAql/Mawsua وAql/Qaida، وA116/AmaliyyaHafiza وما تحتها؛ وطفراتُ تلك الملفّات القائمةُ قبله شُغّلت معه بـtafrat_juz.py، وقاتلُها في CLAUDE.md
-    # (بندُ «البتّاتُ واكتمالُ NAND»).
+    # (بندُ «البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال»).
     "tahaqquq/test_bitat.py",
     "mawsua/test_mawsua.py",
     "mudaat/test_idaa.py",
