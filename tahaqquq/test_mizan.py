@@ -8,13 +8,16 @@
       في `NUQUL` و`NUQUL_KHAM` وكلُّ ما يُدّعى غيابُه حاضرٌ بين «» في ملفّ Lean كلّه (الرأس وتوثيق التعريفات)، وما يُنقل من `Madlul/Shabaka.lean`
       (`SHABAKA`) حاضرٌ في الملفّين.
 ٢. بالمودَع (إن حضر في MUDAA_DIR أو .mudaa)، بعد مطابقة البصمة المختومة لكلّ ملفّ — وهذا وحده شاهدٌ من خارج الشفرة:
-   - كلُّ لفظٍ في `asanid` و`lazimKitab` في سطره من `sibawayhi.txt`، وكلُّ لفظٍ في `asanidMilaf` ولفظُ كلّ وزنٍ في سطره من `mizan_anmat18.txt`؛
-   - وكلُّ اقتباسٍ في `NUQUL` في أسطره موصولةً (بحذف بادئات OpenITI وعلامات الصفحة والمخطوط)، و`NUQUL_KHAM` في سطره الخامّ؛
+   - كلُّ لفظٍ في `asanid` في سطره و`lazimKitab` في أسطره موصولةً من `sibawayhi.txt`، وكلُّ لفظٍ في `asanidMilaf` ولفظُ كلّ وزنٍ في سطره من
+     `mizan_anmat18.txt`؛
+   - وكلُّ اقتباسٍ في `NUQUL` في أسطره موصولةً (بحذف بادئات OpenITI وعلامات الصفحة والمخطوط)، و`NUQUL_KHAM` في سطره الخامّ؛ ومدى كلّ نقلٍ في `NUQUL`
+     و`lazimKitab` عابرٍ لسطرين أدنى ما يحويه (لا يحويه بلا سطره الأوّل ولا بلا الأخير). والأرقامُ المكتوبة بعد الاقتباس في نصّ Lean وCLAUDE.md لا
+     يقابلها الاختبار إلّا ما في `NUQUL`؛
    - وما يُدّعى غيابُه عن الكتاب (`GHAIB`) غائبٌ عن نصّه موصولًا، و`GHAIB_MADA` عن مداه.
    ولا يجلب `mudaat/jalb.py` المرفقَ، فيُتخطّى على CI ويُذكر.
 الطفرات: P1714–P1722 في tafrat.json. قاتلُها في رأس هذا الملفّ بعد تشغيلها بـ`tahaqquq/tafrat_juz.py` (انظر «سجلُّ الطفرات» أدناه). وبلا طفرة:
 فحوصُ ١ج على الاقتباسات (الطفرةُ في تعليقٍ ترفضها البوّابةُ ٤ب)، وفحوصُ ١ج الأخرى (قيدُ المرفق في السجلّ، وأسطرُ Audit.lean، وأنّ الأسماءَ الثمانية
-مبرهناتٌ في الملفّ)، وفحوصُ ٢ (وظائفُ tafrat بلا مودَع).
+مبرهناتٌ في الملفّ، وبصمةُ المرفق في رأس Lean)، وفحوصُ ٢ (وظائفُ tafrat بلا مودَع).
 سجلُّ الطفرات: بـ`tafrat_juz.py` على c95f5a0 بلا مودَع (MUDAA_DIR غيرُ معيَّن و.mudaa منقول، كوظائف tafrat على CI)؛ والسجلُّ `/tmp/tafrat_mizan4.log`
 في جلسة البنّاء (خارج المستودع)، وفي رأسه HEAD والبيئة: قُتلت 9 من 9 — هذا الاختبار لـP1714 وP1718 وP1719 وP1720 وP1721 (ولا يسجّل tafrat_juz أيُّ فحصٍ
 فيه قتلها)؛ والبناءُ لـP1715 وP1716 وP1717 وP1722. والمبرهنةُ المكسورة بـ`lake env lean Madlul/MizanSarfi.lean` على الطفرة: P1715 `uslubWazn_qiyam`،
@@ -65,7 +68,7 @@ KITAB = [
     ("faaala", "musharakaMutaaddiya", "sibawayhi.txt", 16569, "إذا قلت فاعلته فقد كان من غيرك إليك مثل ما كان منك إليه"),
     ("faaala", "binaa", "sibawayhi.txt", 16577, "فاعلت لا تريد بها عمل اثنين"),
     ("infaala", "mutawaa", "sibawayhi.txt", 16544, "كسرته فانكسر"),
-    ("infaala", "binaa", "sibawayhi.txt", 16663, "وهذا موضع قد يستعمل فيه انفعلت وليس مما"),
+    ("infaala", "binaa", "sibawayhi.txt", 16663, "وهذا موضع قد يستعمل فيه انفعلت"),
     ("iftaala", "mutawaa", "sibawayhi.txt", 16545, "وغممته فاغتم"),
     ("iftaala", "musharakaLazima", "sibawayhi.txt", 16584, "وقد يشركه افتعلنا فتريد بهما معنى واحدا"),
     ("iftaala", "ittikhadh", "sibawayhi.txt", 16633, "اشتوى القوم أي اتخذوا شواء"),
@@ -95,9 +98,11 @@ MILAF = [
     ("istafala", "talab", "mizan_anmat18.txt", 16, "قابلية الطلب"),
     ("istafala", "sayruraItiqadiyya", "mizan_anmat18.txt", 16, "أو الصيرورة الاعتقادية"),
 ]
-LAZIM = [("faula", "thubut", 16450, "ولا تعديهما إلى شيء"), ("infaala", "mutawaa", 16666, "يجيء فيه انفعلته"),
-         ("infaala", "binaa", 16662, "ليس في الكلام انفعلته"),
-         ("tafaala", "musharakaLazima", 16582, "ولا يجوز أن يكون معملا في مفعول")]
+# (الوزن، المعنى، أوّلُ سطر، آخرُ سطر، اللفظ).
+LAZIM = [("faula", "thubut", 16450, 16450, "ولا تعديهما إلى شيء"),
+         ("infaala", "mutawaa", 16665, 16666, "فإنه لا يجيء فيه انفعلته"),
+         ("infaala", "binaa", 16662, 16662, "ليس في الكلام انفعلته"),
+         ("tafaala", "musharakaLazima", 16582, 16582, "ولا يجوز أن يكون معملا في مفعول")]
 # اقتباساتُ رأس Lean وتوثيقه: (الملفّ، أوّلُ سطر، آخرُ سطر، النصّ).
 NUQUL = [
     ("sibawayhi.txt", 332, 332, "هذا باب الفاعل الذي يتعداه فعله إلى مفعول"),
@@ -137,7 +142,10 @@ NUQUL = [
     ("sibawayhi.txt", 16632, 16632, "هذا باب موضع افتعلت"),
     ("sibawayhi.txt", 16638, 16638, "اكتسب"),
     ("sibawayhi.txt", 16662, 16662, "فمن ذلك انفعلت ليس في الكلام انفعلته"),
-    ("sibawayhi.txt", 16662, 16663, "نحو انطلقت وانكمشت وانجردت"),
+    ("sibawayhi.txt", 16662, 16663, "نحو انطلقت وانكمشت وانجردت وانسلك"),
+    ("sibawayhi.txt", 16449, 16450, "وأما سرع وبطؤ فكأنهما غريزة"),
+    ("sibawayhi.txt", 16151, 16152, "فبنوه على فعل يفعل مثل خرج يخرج لأن هذا فعل لا يتعداك إلى غيرك"),
+    ("sibawayhi.txt", 16227, 16227, "لأنه مثله في أنه لا يتعدى الفاعل"),
     ("sibawayhi.txt", 16663, 16664, "وليس مما طاوع فعلت"),
     ("sibawayhi.txt", 16665, 16666, "وأي المعنيين عنيت فإنه لا يجيء فيه انفعلته"),
     ("lisan.txt", 77693, 77693, "واستحجر الطين: صار"),
@@ -183,7 +191,8 @@ def jadwal(ism):
 check(jadwal("asanid") == KITAB, "asanid في Lean لا يطابق الجدولَ هنا")
 check(jadwal("asanidMilaf") == MILAF, "asanidMilaf في Lean لا يطابق الجدولَ هنا")
 m = re.search(r"^def lazimKitab : .*?:= \[\n(.*?)\]\n", lean, re.S | re.M)
-lz = [(a, b, int(c), d) for a, b, c, d in re.findall(r'\(\.(\w+), \.(\w+), (\d+), "([^"]+)"\)', m.group(1))] if m else []
+lz = [(a, b, int(c), int(d), e) for a, b, c, d, e in
+      re.findall(r'\(\.(\w+), \.(\w+), (\d+), (\d+), "([^"]+)"\)', m.group(1))] if m else []
 check(lz == LAZIM, "lazimKitab في Lean لا يطابق الجدولَ هنا")
 
 # ١ب. مخرجُ mizan = الحسابُ هنا من الجداول هنا.
@@ -207,8 +216,8 @@ for w in AWZAN:
         "في الأسانيد لا في المرفق: " + wasl([ISM[x] for x in km if x not in fm]),
         "تحويلات: " + wasl([TAHWIL[x] for x in km if x in TAHWIL]),
     ]))
-for w, mn, n, _ in LAZIM:
-    tawaqqu.append(f"لازم\t{LAFZ[w]}\t{ISM[mn]}\tsibawayhi.txt:{n}")
+for w, mn, a, b, _ in LAZIM:
+    tawaqqu.append(f"لازم\t{LAFZ[w]}\t{ISM[mn]}\tsibawayhi.txt:{a if a == b else f'{a}–{b}'}")
 exe = os.path.join(ROOT, ".lake", "build", "bin", "mizan")
 if not os.path.exists(exe):
     fails.append("لا ثنائيَّ mizan: شغّل lake build mizan")
@@ -266,8 +275,10 @@ if "sibawayhi.txt" in nusus:
     asatir = nusus["sibawayhi.txt"]
     for r in KITAB:
         check(r[4] in asatir[r[3] - 1], f"sibawayhi.txt س{r[3]}: «{r[4]}» ليس في السطر")
-    for w, mn, n, t in LAZIM:
-        check(t in asatir[n - 1], f"sibawayhi.txt س{n}: «{t}» ليس في السطر")
+    for w, mn, a, b, t in LAZIM:
+        check(t in mawsul(asatir, a, b), f"sibawayhi.txt س{a}–{b}: «{t}» ليس في الأسطر موصولةً")
+        if a < b:
+            check(t not in mawsul(asatir, a + 1, b) and t not in mawsul(asatir, a, b - 1), f"sibawayhi.txt س{a}–{b}: المدى أوسعُ من «{t}»")
     kull = mawsul(asatir, 1, len(asatir))
     for t in GHAIB:
         check(t not in kull, f"«{t}» في الكتاب، والرأسُ يدّعي غيابَه")

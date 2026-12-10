@@ -9704,8 +9704,8 @@
  {
   "ism": "P1720_mizan_lazim_infaala",
   "milaf": "Madlul/MizanSarfi.lean",
-  "min": "(.infaala, .mutawaa, 16666,",
-  "ila": "(.infaala, .mutawaa, 16665,"
+  "min": "(.infaala, .mutawaa, 16665, 16666,",
+  "ila": "(.infaala, .mutawaa, 16664, 16666,"
  },
  {
   "ism": "P1721_mizan_lafz_faala",

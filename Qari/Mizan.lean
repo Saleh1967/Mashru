@@ -5,7 +5,7 @@ import Madlul.MizanSarfi
 
 تطبع جدولَ `Madlul/MizanSarfi.lean` سطرًا لكلّ وزنٍ بترتيب المرفق، حقولًا بـTAB:
 `لفظ الوزن ⇥ كتاب: معنى@ملف:سطر|… ⇥ مرفق: معنى@سطر|… ⇥ في المرفق لا في الأسانيد: معنى|… ⇥ في الأسانيد لا في المرفق: معنى|… ⇥ تحويلات: …`
-ثمّ سطرًا لكلّ وزنٍ لازمٍ في معنًى بنصّ الكتاب: `لازم ⇥ لفظ الوزن ⇥ المعنى ⇥ ملف:سطر`.
+ثمّ سطرًا لكلّ وزنٍ لازمٍ في معنًى بنصّ الكتاب: `لازم ⇥ لفظ الوزن ⇥ المعنى ⇥ ملف:سطر` (أو `ملف:أوّل–آخر` لنصٍّ في سطرين).
 ويقابلها `tahaqquq/test_mizan.py` ١ب بحسابٍ في بايثون من جداول منسوخةٍ باليد من جداول Lean: مرآةٌ تكشف خللَ الطباعة، لا شاهدٌ مستقلّ.
 -/
 
@@ -26,5 +26,6 @@ def main : IO Unit := do
     let zad := ((maaniKitab w).filter fun x => !(maaniMilaf w).contains x).map (·.ism)
     let u := (uslubWazn w).map uslubIsm
     IO.println s!"{w.lafz}\tكتاب: {wasl k}\tمرفق: {wasl m}\tفي المرفق لا في الأسانيد: {wasl lam}\tفي الأسانيد لا في المرفق: {wasl zad}\tتحويلات: {wasl u}"
-  for (w, m, n, _) in lazimKitab do
-    IO.println s!"لازم\t{w.lafz}\t{m.ism}\tsibawayhi.txt:{n}"
+  for (w, m, a, b, _) in lazimKitab do
+    let mada := if a == b then s!"{a}" else s!"{a}–{b}"
+    IO.println s!"لازم\t{w.lafz}\t{m.ism}\tsibawayhi.txt:{mada}"
