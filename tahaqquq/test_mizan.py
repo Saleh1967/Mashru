@@ -14,7 +14,10 @@
    ولا يجلب `mudaat/jalb.py` المرفقَ، فيُتخطّى على CI ويُذكر.
 الطفرات: P1714–P1722 في tafrat.json. قاتلُها في رأس هذا الملفّ بعد تشغيلها بـ`tahaqquq/tafrat_juz.py` (انظر «سجلُّ الطفرات» أدناه). وفحوصُ ١ج
 على التوثيق وفحوصُ ٢ بلا طفرة: الطفرةُ في تعليقٍ ترفضها البوّابةُ ٤ب، ووظائفُ tafrat بلا مودَع.
-سجلُّ الطفرات: (يُكتب بعد التشغيل).
+سجلُّ الطفرات: بـ`tafrat_juz.py` على 80cd124 بلا مودَع (MUDAA_DIR غيرُ معيَّن و.mudaa منقول، كوظائف tafrat على CI؛ والبيئةُ مطبوعةٌ في رأس
+السجلّ): قُتلت 9 من 9 — هذا الاختبار لـP1714 وP1718 وP1719 وP1720 وP1721 (ولا يسجّل tafrat_juz أيُّ فحصٍ فيه قتلها)؛ والبناءُ لـP1715 وP1716 وP1717
+وP1722. والمبرهنةُ المكسورة بـ`lake env lean Madlul/MizanSarfi.lean` على الطفرة: P1715 `uslubWazn_qiyam`، وP1716 `asanid_la_milaf`، وP1717
+`milaf_bila_sanad` و`asanid_la_milaf`، وP1722 `lazim_kitab`.
 التشغيل: python3 -I tahaqquq/test_mizan.py
 """
 import hashlib
