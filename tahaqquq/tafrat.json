@@ -9672,10 +9672,10 @@
   "ila": "  | b :: bs => b.toNat * 2 ^ (bs.length + 1) + qima bs"
  },
  {
-  "ism": "P1724_bitat_rafd_128",
+  "ism": "P1724_bitat_bit_maqlub",
   "milaf": "Nizam/Bitat.lean",
-  "min": "theorem rafd_116_127 (n : Nat) (h1 : 116 ≤ n) (h2 : n < 128)",
-  "ila": "theorem rafd_116_127 (n : Nat) (h1 : 115 ≤ n) (h2 : n < 128)"
+  "min": "  | w + 1, n => bitat w (n / 2) ++ [n % 2 == 1]",
+  "ila": "  | w + 1, n => bitat w (n / 2) ++ [n % 2 == 0]"
  },
  {
   "ism": "P1725_nand_ikhtar_badal",
@@ -9732,16 +9732,16 @@
   "ila": "fun d => nashit d"
  },
  {
-  "ism": "P1734_qari_tayin_maqlub",
+  "ism": "P1734_qari_jadwal_maqlub",
   "milaf": "Qari/Bitat.lean",
   "min": "  fun x => tab.getD (Nizam.Bitat.qima ((List.finRange k).map x)) false",
   "ila": "  fun x => tab.getD (Nizam.Bitat.qima ((List.finRange k).map x).reverse) false"
  },
  {
-  "ism": "P1735_qari_rafd_127",
+  "ism": "P1735_qari_kharij_127",
   "milaf": "Qari/Bitat.lean",
-  "min": "  else if n < 128 then s!\"{n}\\tمرفوض\"",
-  "ila": "  else if n < 127 then s!\"{n}\\tمرفوض\""
+  "min": "  if n < 128 then",
+  "ila": "  if n < 127 then"
  },
  {
   "ism": "P1736_qari_dnf_hadd_3",
@@ -9754,5 +9754,11 @@
   "milaf": "Qari/Bitat.lean",
   "min": "String.ofList (bs.map fun b => if b then '1' else '0')",
   "ila": "String.ofList (bs.map fun b => if b then '0' else '1')"
+ },
+ {
+  "ism": "P1738_qari_nass_thabit",
+  "milaf": "Qari/Bitat.lean",
+  "min": "  | .thabit b => if b then \"T\" else \"F\"",
+  "ila": "  | .thabit b => if b then \"F\" else \"T\""
  }
 ]

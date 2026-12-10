@@ -5864,6 +5864,8 @@ import Nizam.Iisal
 #print axioms Nizam.AqdTamthil.fajwa_ghayr_mukhtara
 #print axioms Nizam.AqdTamthil.mutabiq_asbab
 #print axioms Nizam.AqdTamthil.taghtiya_kharijiyya
+#print axioms Nizam.AqdTamthil.yahfaz_iff
+#print axioms Nizam.AqdTamthil.murakhkhas_yustaradd
 #print axioms Nizam.Iisal.najah_iff
 #print axioms Nizam.Iisal.ghayr_maaruf_taliq
 #print axioms Nizam.Iisal.qanun_masluk_yamna

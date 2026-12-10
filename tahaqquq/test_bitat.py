@@ -1,29 +1,38 @@
 """البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال (Nizam/Bitat.lean، Nizam/Nand.lean، Nizam/AqdTamthil.lean، Nizam/Iisal.lean؛
 والأداة `bitat` من Qari/Bitat.lean). مواصفةُ المالك «slge.a116-formal/1.0» (2026-12-10).
 
-التوقّعاتُ مستقلّةٌ عن شيفرة Lean: من نصّ المواصفة أو بحسابٍ في بايثون بطريقٍ غيرِ طريق Lean.
-١. الخليّة (§2 من المواصفة): كلُّ رقمٍ دون 116 بتّاتُه `format(n, "07b")` وحاملُه ‎n // 4‎ وحالتُه ‎n % 4‎ ويُستردّ؛ و116–127 مرفوضةٌ كلُّها،
-   و128 فما فوق خارج. وأمثلةٌ باليد: 0 ← 0000000، 5 ← 0000101 (حامل 1، حالة 1)، 115 ← 1110011 (حامل 28، حالة 3).
+ما يحسبه الطرفان (والأداةُ تحسب من النموذج: `bitat`، `minBitat7`، `Dal.fakk`، `Dal.n`، `shannon`، `dnf`، `hirasaKhaliya`):
+١. الخليّة (§2 من المواصفة): المتوقَّعُ من صيغة المواصفة ‎e(c,h) = 4c + h‎ بقسمةٍ في بايثون (‎c = n // 4‎، ‎h = n % 4‎) وبتّاتٌ
+   بـ`format(n, "07b")` (الأعلى أوّلًا)؛ و116–127 مرفوضةٌ (`minBitat7`)؛ و128 فما فوق «خارج»: حارسُ الأداة نفسِها، لا النموذج.
+   وأمثلةٌ باليد: 0 ← 0000000، 5 ← 0000101 (حامل 1، حالة 1)، 115 ← 1110011 (حامل 28، حالة 3).
 ٢. العدد (§3): أمثلةُ المواصفة ‎[] ↦ 0، [0] ↦ 1، [0, 0] ↦ 117‎؛ وغيرُها بالصيغة ‎Σ (aᵢ+1)·116^(طول−1−i)‎ مكتوبةً هنا؛ والفكُّ يعيد
    الخلايا؛ وخليّةٌ 116 مرفوضة (خروج 2).
-٣. NAND (§4): لجداولَ مولَّدةٍ ببذرةٍ ثابتة، عرضُها 0–4، ولجدولين بعرض 5 و12: Shannon يطابق الجدولَ على التعيينات كلّها، وعددُ عُقَده
-   ‎4·2^k − 4‎ (نصُّ المواصفة)؛ وDNF يطابقه حتى عرض 4، والمترجمان متّفقان؛ وفوق 4 لا يُحسب DNF. وعددُ عُقَد DNF على عرض 0 و1 باليد
-   من التعريف (`hadd` فوق `thabit true`، و`fasl` فوق `thabit false`، و`la a = nand a a`): «1» ← 3، «01» ← 9، «10» ← 13، «11» ← 31، و«00» ← 0.
-   والمدخلُ الخاطئ (طولٌ ليس ‎2^k‎، حرفٌ غيرُ 0/1، ‎k > 12‎) خروجٌ 2.
-٤. حارسُ الخليّة: 508 عقدة (‎4·2⁷ − 4‎)، ويطابق `minBitat7` على الأنماط الـ128، ويقبل 116.
-٥. البرنامجُ بالأسباب (§6): البرنامجُ في Qari/Bitat.lean (`mithalB`) محسوبًا باليد — ‎0 ← tamm 2‎، و‎1 ← naqis zawji‎، و‎4 ← mahjub taqsim‎،
-   وإسقاطُ السبب يوافق في الثلاث، والفجواتُ الساكنة «zawji».
-٦. الإيصال (§7): الطلباتُ الخمسةُ في Qari/Bitat.lean محسوبةً باليد بترتيب الفحص: الشكلُ، ثمّ المعرفة، ثمّ القوانين، ثمّ النتيجة؛ والسلطةُ
-   «tamthilFaqat» في كلّها.
+٣. NAND (§4): لجداولَ مولَّدةٍ ببذرةٍ ثابتة (عرضُها 0–4، وجداولُ الأصفار والآحاد) ولعرض 5 و8 و12:
+   - الجدولُ الذي تطبعه الأداة تقييمُ Lean للتعبير (`Ibara.qayyim`) على التعيينات كلّها، ويُقارَن بالجدول المُدخَل.
+   - والتقييمُ المستقلّ: التعبيرُ نفسُه بصيغةٍ بادئة (`ibara`؛ Shannon حتى عرض 8، وDNF حتى عرض 3) يحلّله الاختبارُ ويقيّمه في بايثون،
+     المدخلُ 0 أعلى بتّ، فيطابق الجدولَ المُدخَل — لا يمرّ بـ`qayyim` ولا بـ`bitat`.
+   - عددُ عُقَد Shannon ‎4·2^k − 4‎ (نصُّ المواصفة)، يُعدّ في بايثون على التعبير المطبوع أيضًا.
+   - عددُ عُقَد DNF على عرض 0 و1 باليد من تعريفات Nand.lean (`hadd` فوق `thabit true`، و`fasl` فوق `thabit false`، و`la a = nand a a`) —
+     وهو عدٌّ من التعريف لا مستقلٌّ عنه: «1» ← 3، «01» ← 9، «10» ← 13، «11» ← 31، و«00» ← 0. وعلى عرض 2 و3 لا توقّعَ مستقلٌّ للعدد:
+     الفحصُ أنّ عددَ `nand` هو عددُ عُقَد تعبير `ibara` (اتّساقٌ بين مخرجين للأداة)؛ وعلى عرض 4 لا يُفحص العدد.
+   - فوق عرض 4 لا يُحسب DNF؛ والمدخلُ الخاطئ (طولٌ ليس ‎2^k‎، حرفٌ غيرُ 0/1، عرضٌ فوق الحدّ، أمرٌ مجهول) خروجٌ 2.
+٤. حارسُ الخليّة: 508 عقدة (‎4·2⁷ − 4‎)، وجدولُه على الأنماط الـ128 «1» إذا وفقط إذا كان النمطُ دون 116 (المواصفة §2)، بتقييم Lean
+   وبتقييم بايثون للتعبير المطبوع.
+٥. البرنامجُ بالأسباب (§6): البرنامجُ المبنيّ في Qari/Bitat.lean (`mithalB`) محسوبًا باليد من تعريفه — ‎0 ← tamm 2‎، و‎1 ← naqis zawji‎،
+   و‎4 ← mahjub taqsim‎، وإسقاطُ السبب يوافق في الثلاث، والفجواتُ الساكنة «zawji». عرضٌ على مثالٍ مبنيّ، لا مجال.
+٦. الإيصال (§7): الطلباتُ الخمسةُ المبنيّةُ في Qari/Bitat.lean محسوبةً باليد من تعريف `harisMithal` بترتيب الفحص: الشكلُ، ثمّ المعرفة،
+   ثمّ القوانين، ثمّ النتيجة؛ والسلطةُ «tamthilFaqat» في كلّها (وهي بالنوع لا تكون غيرَها).
 
-ما لا يفحصه: المبرهناتُ نفسُها (يفحصها البناءُ وAudit.lean)؛ وأمثلةُ ٥ و٦ مبنيّةٌ في الأداة لا مأخوذةٌ من مجال.
-الطفراتُ وقاتلُها في CLAUDE.md وtafrat.json.
+ما لا يفحصه: المبرهناتُ نفسُها (يفحصها البناءُ وAudit.lean)؛ ولا عددَ DNF مستقلًّا فوق عرض 1.
+الطفراتُ وقاتلُها: تُكتب هنا بعد تشغيلها بـtafrat_juz.py (السطرُ التالي).
 التشغيل: python3 -I tahaqquq/test_bitat.py
 """
 import pathlib
 import random
 import subprocess
 import sys
+
+sys.setrecursionlimit(20000)
 
 JADHR = pathlib.Path(__file__).resolve().parent.parent
 BITAT = JADHR / ".lake" / "build" / "bin" / "bitat"
@@ -41,8 +50,63 @@ def tahaqqaq(shart, wasf):
 
 
 def shaghghil(*args):
-    p = subprocess.run([str(BITAT), *args], cwd=JADHR, capture_output=True, text=True, timeout=120)
+    p = subprocess.run([str(BITAT), *args], cwd=JADHR, capture_output=True, text=True, timeout=300)
     return p.returncode, p.stdout.splitlines()
+
+
+def hallil(nass):
+    """يحلّل `T`، `F`، `x<i>`، `N(أ,ب)` إلى شجرةٍ: ("T",) أو ("F",) أو ("x", i) أو ("N", أ, ب)."""
+    pos = 0
+
+    def ibara():
+        nonlocal pos
+        c = nass[pos]
+        if c in "TF":
+            pos += 1
+            return (c,)
+        if c == "x":
+            j = pos + 1
+            while j < len(nass) and nass[j].isdigit():
+                j += 1
+            i = int(nass[pos + 1:j])
+            pos = j
+            return ("x", i)
+        if nass.startswith("N(", pos):
+            pos += 2
+            a = ibara()
+            if nass[pos] != ",":
+                raise ValueError(f"فاصلةٌ متوقَّعة عند {pos}")
+            pos += 1
+            b = ibara()
+            if nass[pos] != ")":
+                raise ValueError(f"قوسٌ متوقَّع عند {pos}")
+            pos += 1
+            return ("N", a, b)
+        raise ValueError(f"حرفٌ غيرُ متوقَّع {c!r} عند {pos}")
+
+    e = ibara()
+    if pos != len(nass):
+        raise ValueError("بقيّةٌ بعد التعبير")
+    return e
+
+
+def qayyim(e, x):
+    if e[0] == "T":
+        return True
+    if e[0] == "F":
+        return False
+    if e[0] == "x":
+        return x[e[1]]
+    return not (qayyim(e[1], x) and qayyim(e[2], x))
+
+
+def adadN(e):
+    return 0 if e[0] != "N" else 1 + adadN(e[1]) + adadN(e[2])
+
+
+def jadwal_py(e, k):
+    """تقييمُ التعبير على التعيينات كلّها، والمدخلُ 0 أعلى بتّ في فهرس التعيين."""
+    return "".join("1" if qayyim(e, [(i >> (k - 1 - j)) & 1 == 1 for j in range(k)]) else "0" for i in range(2 ** k))
 
 
 def adad_yadawi(cells):
@@ -90,30 +154,53 @@ def main():
     def jadwal(k):
         return "".join(rnd.choice("01") for _ in range(2 ** k))
 
+    def ibara(*args):
+        code, out = shaghghil("ibara", *args)
+        if code != 0 or len(out) != 1:
+            return None
+        try:
+            return hallil(out[0])
+        except (ValueError, IndexError, RecursionError):
+            return None
+
     jadawil = [(k, jadwal(k)) for k in range(0, 5) for _ in range(6)]
     jadawil += [(k, "0" * 2 ** k) for k in range(0, 5)] + [(k, "1" * 2 ** k) for k in range(0, 5)]
     for k, t in jadawil:
         code, out = shaghghil("nand", str(k), t)
         tot = 2 ** k
-        ok = (code == 0 and len(out) == 3 and out[0] == f"shannon\t{4 * tot - 4}\t{tot}/{tot}"
-              and out[1].startswith("dnf\t") and out[1].endswith(f"\t{tot}/{tot}") and out[2] == f"ittifaq\t{tot}/{tot}")
+        ok = (code == 0 and len(out) == 2 and out[0] == f"shannon\t{4 * tot - 4}\t{t}"
+              and out[1].startswith("dnf\t") and out[1].endswith(f"\t{t}"))
         tahaqqaq(ok, f"٣ nand {k} {t}: {out!r}")
-    for k in (5, 12):
-        t = "".join(rnd.choice("01") for _ in range(2 ** k))
+        e = ibara("shannon", str(k), t)
+        tahaqqaq(e is not None and jadwal_py(e, k) == t and adadN(e) == 4 * tot - 4,
+                 f"٣ Shannon بتقييم بايثون {k} {t}")
+        if k <= 3:
+            e = ibara("dnf", str(k), t)
+            ok = e is not None and jadwal_py(e, k) == t and len(out) == 2 and out[1].split("\t")[1] == str(adadN(e))
+            tahaqqaq(ok, f"٣ DNF بتقييم بايثون {k} {t}")
+    for k in (5, 8, 12):
+        t = jadwal(k)
         code, out = shaghghil("nand", str(k), t)
         tot = 2 ** k
-        tahaqqaq(code == 0 and out == [f"shannon\t{4 * tot - 4}\t{tot}/{tot}", "dnf\t-\tلم يُحسب: k أكبر من 4"],
-                 f"٣ عرض {k}: {out!r}")
+        tahaqqaq(code == 0 and out == [f"shannon\t{4 * tot - 4}\t{t}", "dnf\t-\tلم يُحسب: k أكبر من 4"],
+                 f"٣ عرض {k}: {out[:1]!r}")
+        if k <= 8:
+            e = ibara("shannon", str(k), t)
+            tahaqqaq(e is not None and jadwal_py(e, k) == t and adadN(e) == 4 * tot - 4, f"٣ Shannon بتقييم بايثون عرض {k}")
     for k, t, mut in ((0, "1", 3), (0, "0", 0), (1, "01", 9), (1, "10", 13), (1, "11", 31), (1, "00", 0)):
         code, out = shaghghil("nand", str(k), t)
-        tahaqqaq(code == 0 and len(out) == 3 and out[1].split("\t")[1] == str(mut), f"٣ DNF باليد {t}: {out!r}")
-    for args in (("nand", "2", "011"), ("nand", "1", "0x"), ("nand", "13", "0"), ("nand", "a", "0")):
+        tahaqqaq(code == 0 and len(out) == 2 and out[1].split("\t")[1] == str(mut), f"٣ DNF باليد {t}: {out!r}")
+    for args in (("nand", "2", "011"), ("nand", "1", "0x"), ("nand", "13", "0"), ("nand", "a", "0"),
+                 ("ibara", "dnf", "4", "0" * 16), ("ibara", "shannon", "9", "0" * 512), ("ibara", "x", "1", "01")):
         code, _ = shaghghil(*args)
-        tahaqqaq(code == 2, f"٣ المدخلُ الخاطئ {args}")
+        tahaqqaq(code == 2, f"٣ المدخلُ الخاطئ {args[:3]}")
 
     # ٤ حارسُ الخليّة
+    mut = "".join("1" if i < 116 else "0" for i in range(128))
     code, out = shaghghil("hirasa")
-    tahaqqaq(code == 0 and out == ["hirasa\t508\t128/128\t116"], f"٤ الحارس: {out!r}")
+    tahaqqaq(code == 0 and out == [f"hirasa\t508\t{mut}"], f"٤ الحارس: {out!r}")
+    e = ibara("hirasa")
+    tahaqqaq(e is not None and jadwal_py(e, 7) == mut and adadN(e) == 508, "٤ الحارسُ بتقييم بايثون")
 
     # ٥ البرنامجُ بالأسباب
     code, out = shaghghil("barnamaj")

@@ -1,22 +1,25 @@
 import Dal.Tamthil
+import A116.AmaliyyaHafiza
 
 /-!
 # عقدُ التمثيل على البرامج: التركيب، والفرع بحارس، والاسترداد، والفجوةُ باسمها
 
 **المصدر.** مواصفةٌ رفعها المالك في الجلسة (2026-12-10، 20:59 بتوقيت عمّان؛ `A116_FORMAL_VERIFICATION_AR.md`، الإصدار
-`slge.a116-formal/1.0`، §5 و§6 و§12)، وأمرُه في الرسالة نفسِها: «نفذ في mash»، وقراءتُه «نفّذ في Mashru» قراءةُ البنّاء.
+`slge.a116-formal/1.0`، §5 و§6 و§12)، وأمرُه في الرسالة نفسِها: «نفذ في mash»، وقراءتُه نفّذ في Mashru قراءةُ البنّاء.
 ملفّاها اللذان تسمّيهما (`Composition.lean`، `RecursiveContracts.lean`) لم يُرفعا ولم يوجدا في مستودعات المالك التي بلغها
 البحث؛ فالبناءُ على نصّ المواصفة، بأسماء Mashru.
 
 **ما هنا.**
-- `Yumaththil eA eB F Fh`: عقدُ §5: ‎F̂(e_A a) = map e_B (F a)‎، والمساواةُ تشمل `none` (لا مطابقةَ على النجاح وحده).
-  `tarkib_yumaththil`: العقدُ للعمليّتين عقدٌ لتركيبهما.
+- `Yumaththil eA eB F Fh`: عقدُ §5: ‎F̂(e_A a) = map e_B (F a)‎، والمساواةُ تشمل `none` (لا مطابقةَ على النجاح وحده)؛ وهو
+  `A116.AmaliyyaHafiza.Yahfaz` على مرمِّزٍ دالّةٍ مجرّدة (`yahfaz_iff`).
+  `tarkib_yumaththil`: العقدُ للعمليّتين عقدٌ لتركيبهما (`A116.AmaliyyaHafiza.tarkib` على مرمِّزاتٍ مجرّدة).
 - `Barnamaj S`: عمليّةٌ أوّليّة باسمها، وتتابع، وفرعٌ بحارس، و`takhatti` (‎skip‎) يحفظ الحالة، وفجوةٌ باسمها؛ و`takrar`
   تكرارٌ محدودُ العدد من `takhatti` والتتابع. `Mutabiq e P P'`: البرنامجُ المرمَّز يطابق الدلاليّ، وشرطُ الفرع فيه ظاهر:
   الحارسُ المرمَّز يعطي حارسَ الدلالة على الحالة المرمَّزة. `mutabiq_yumaththil`: المطابقُ يحقّق العقد، لكلّ برنامج.
   `haris_lazim`: بلا شرط الحارس يسقط العقد (شاهد).
 - الاستردادُ (§5): `tamthil_yustaradd` — نظيرُ ما تسمّيه المواصفةُ `recoverable_representation` — بفكٍّ ‎d(e s) = some s‎؛
-  و`tarmiz_yustaradd` من `Dal.Tamthil.Tarmiz`؛ و`tams_la_yustaradd`: مرمِّزٌ يطمس الفروق يحقّق العقدَ ولا فكَّ له.
+  و`tarmiz_yustaradd` من `Dal.Tamthil.Tarmiz`، و`murakhkhas_yustaradd` من `A116.JisrWazaif.Murakhkhas`؛ و`tams_la_yustaradd`:
+  مرمِّزٌ يطمس الفروق يحقّق العقدَ ولا فكَّ له.
 - الثوابتُ (§5): `thabit_yahfaz` حفظٌ مشروطٌ بحفظ الأوّليّات؛ و`lashay_yahfaz` و`lashay_la_jawab`: ما يعيد `none` دائمًا يحفظ
   كلَّ ثابتٍ ولا يجيب.
 - الأسبابُ (§6): `shaghghilS` يعيد تامًّا، أو محجوبًا باسم العمليّة، أو ناقصًا باسم الفجوة؛ `isqat_sabab`: إسقاطُ السبب يعطي
@@ -26,8 +29,12 @@ import Dal.Tamthil
 - التغطيةُ (§12): `taghtiya_kharijiyya`، نظيرُ ما تسمّيه `external_coverage_transfer`: تنتقل التغطيةُ إلى التنفيذ المرمَّز
   **إذا** قُدّمت مقدّمةُ التغطية وصحّةُ الترجمة؛ ولا تُنتج المبرهنةُ مقدّمةَ التغطية.
 
-**أقربُ الموجود في Mashru.** `Dal.Tamthil` (نقلُ آلةٍ بترميزٍ لا يفقد: `naql_yahfaz_tashghil`)، و`Nizam.Phi` (التركيبُ الثلاثيّ)،
-و`Nizam.Shahada` (عقدُ الشهادة على الانتقال). هذا الملفّ عقدٌ على برامجَ دلالتُها `Option`، ولا يستورد غيرَ `Dal.Tamthil`.
+**أقربُ الموجود في Mashru.** عقدُ §5 نفسُه في A116 المستورد: `A116.AmaliyyaHafiza.Yahfaz J K f g` ونصُّه ‎g (J.enc a) = (f a).map K.enc‎،
+وتركيبُه `A116.AmaliyyaHafiza.tarkib`، ومعه `majal` و`rafd` و`marjii`؛ والجسرُ فيه `A116.JisrWazaif.Murakhkhas` يحمل فكًّا بمقدّمة الاسترداد
+(`radd : ∀ a, dec (enc a) = some a`). فـ`Yumaththil` هنا هو `Yahfaz` نفسُه حين يكون المرمِّزان جسرين (`yahfaz_iff`، بالتعريف)، والاسترداد
+من `radd` (`murakhkhas_yustaradd`)؛ وأُبقي `Yumaththil` على مرمِّزٍ دالّةٍ مجرّدة لأنّ §5 تحتاج مرمِّزًا يطمس الفروق ولا فكَّ له
+(`tams_la_yustaradd`)، ولا يكون جسرًا. وسواها: `Dal.Tamthil` (نقلُ آلةٍ بترميزٍ لا يفقد: `naql_yahfaz_tashghil`)، و`A116.Tayy`
+(`comp_law`: تركيبُ طيّين طيّ) و`Mawsua.Tayy`، و`Nizam.Phi` (التركيبُ الثلاثيّ)، و`Nizam.Shahada` (عقدُ الشهادة على الانتقال).
 
 **ما ليس هنا.** أنّ كلّ عمليّةٍ مطلوبةٍ موجودةٌ في المكتبة؛ ولا أنّ الحارسَ المرمَّز هو الفاصلُ الصحيحُ لمسألة المجال (§5:
 «مجرد إمكان حساب Boolean لا يثبت أنه الفاصل الصحيح»)؛ ولا اختيارُ شاهدٍ بديلٍ للفجوة (§6).
@@ -52,6 +59,11 @@ theorem tarkib_yumaththil {A B C A' B' C' : Type} {eA : A → A'} {eB : B → B'
   cases F a with
   | none => rfl
   | some b => exact hG b
+
+/-- عقدُ A116 (`A116.AmaliyyaHafiza.Yahfaz`) هو هذا العقدُ على مرمِّزَي جسرين، بالتعريف. -/
+theorem yahfaz_iff {A B A' B' : Type} (J : A116.JisrWazaif.Murakhkhas A B) (K : A116.JisrWazaif.Murakhkhas A' B')
+    (f : A → Option A') (g : B → Option B') :
+    A116.AmaliyyaHafiza.Yahfaz J K f g ↔ Yumaththil J.enc K.enc f g := Iff.rfl
 
 /-! ## ٢. البرامج -/
 
@@ -147,6 +159,12 @@ theorem tarmiz_yustaradd {S S' : Type} (E : Dal.Tamthil.Tarmiz S S')
   cases F s with
   | none => rfl
   | some t => exact congrArg some (E.fakk_tayy t)
+
+/-- الاستردادُ بجسرٍ من A116: مقدّمتُه `radd`. -/
+theorem murakhkhas_yustaradd {S S' : Type} (J : A116.JisrWazaif.Murakhkhas S S')
+    {F : S → Option S} {Fh : S' → Option S'} (h : A116.AmaliyyaHafiza.Yahfaz J J F Fh) (s : S) :
+    (Fh (J.enc s)).bind J.dec = F s :=
+  tamthil_yustaradd J.enc J.dec J.radd h s
 
 /-- مرمِّزٌ يطمس الفروق يحقّق العقدَ ولا فكَّ له: فالعقدُ وحده ليس حفظًا للهويّة. -/
 theorem tams_la_yustaradd :
