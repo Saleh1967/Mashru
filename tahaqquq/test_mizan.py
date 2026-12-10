@@ -11,7 +11,9 @@
    - وكلُّ اقتباسٍ في `NUQUL` في أسطره موصولةً (بحذف بادئات OpenITI وعلامات الصفحة والمخطوط)؛
    - وما يُدّعى غيابُه عن الكتاب (`GHAIB`) غائبٌ عن نصّه موصولًا.
    ولا يجلب `mudaat/jalb.py` المرفقَ، فيُتخطّى على CI ويُذكر.
-الطفرات: P1714–P1722 في tafrat.json؛ وقاتلُها بـ`tahaqquq/tafrat_juz.py` في وصف طلب الدمج.
+الطفرات: P1714–P1722 في tafrat.json. قاتلُها بـ`tahaqquq/tafrat_juz.py` على 0e43847 بلا مودَع (MUDAA_DIR غيرُ معيَّن و.mudaa منقول، كوظائف
+tafrat على CI؛ 9 من 9): هذا الاختبار لـP1714 وP1718 وP1719 وP1720 وP1721 (ولا يسجّل tafrat_juz أيُّ فحصٍ فيه قتلها)؛ والبناءُ لـP1715
+(`uslubWazn_qiyam`) وP1716 (`asanid_la_milaf`) وP1717 (`milaf_bila_sanad`) وP1722 (`lazim_kitab`)، وأسماءُ المبرهنات قراءةُ البنّاء لموضع الكسر. وفحوصُ ٢ لا تقتل طفرةً بلا مودَع.
 التشغيل: python3 -I tahaqquq/test_mizan.py
 """
 import hashlib
