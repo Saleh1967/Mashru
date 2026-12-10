@@ -5,7 +5,7 @@ import Madlul.MizanSarfi
 
 تطبع جدولَ `Madlul/MizanSarfi.lean` سطرًا لكلّ وزنٍ بترتيب المرفق، حقولًا بـTAB:
 `لفظ الوزن ⇥ كتاب: معنى@ملف:سطر|… ⇥ مرفق: معنى@سطر|… ⇥ في المرفق لا في الأسانيد: معنى|… ⇥ في الأسانيد لا في المرفق: معنى|… ⇥ تحويلات: …`
-ثمّ سطرًا لكلّ وزنٍ لازمٍ في معنًى بنصّ الكتاب: `لازم ⇥ لفظ الوزن ⇥ المعنى ⇥ ملف:سطر` (أو `ملف:أوّل–آخر` لنصٍّ في سطرين).
+ثمّ سطرًا لكلّ وزنٍ لازمٍ في معنًى بنصّ الكتاب: `لازم ⇥ لفظ الوزن ⇥ المعنى ⇥ ملف:سطر`. و`ملف:سطر` في الحقلين `ملف:أوّل–آخر` لنصٍّ في أكثر من سطر.
 ويقابلها `tahaqquq/test_mizan.py` ١ب بحسابٍ في بايثون من جداول منسوخةٍ باليد من جداول Lean: مرآةٌ تكشف خللَ الطباعة، لا شاهدٌ مستقلّ.
 -/
 
@@ -20,7 +20,8 @@ def wasl (xs : List String) : String := if xs.isEmpty then "-" else "|".intercal
 
 def main : IO Unit := do
   for w in awzan do
-    let k := (asanid.filter (·.wazn == w)).map fun r => s!"{r.maana.ism}@{r.masdar}:{r.satr}"
+    let k := (asanid.filter (·.wazn == w)).map fun r =>
+      s!"{r.maana.ism}@{r.masdar}:{if r.satr == r.akhir then s!"{r.satr}" else s!"{r.satr}–{r.akhir}"}"
     let m := (asanidMilaf.filter (·.wazn == w)).map fun r => s!"{r.maana.ism}@{r.satr}"
     let lam := ((maaniMilaf w).filter fun x => !(maaniKitab w).contains x).map (·.ism)
     let zad := ((maaniKitab w).filter fun x => !(maaniMilaf w).contains x).map (·.ism)

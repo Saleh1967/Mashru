@@ -9680,7 +9680,7 @@
  {
   "ism": "P1716_mizan_binaa",
   "milaf": "Madlul/MizanSarfi.lean",
-  "min": "  ⟨.faaala, .binaa, \"sibawayhi.txt\", 16577, \"فاعلت لا تريد بها عمل اثنين\"⟩,\n",
+  "min": "  ⟨.faaala, .binaa, \"sibawayhi.txt\", 16576, 16577, \"وقد تجيء فاعلت لا تريد بها عمل اثنين ولكنهم بنوا عليه الفعل كما بنوه على أفعلت\"⟩,\n",
   "ila": ""
  },
  {
@@ -9716,7 +9716,7 @@
  {
   "ism": "P1722_mizan_lazim_maana",
   "milaf": "Madlul/MizanSarfi.lean",
-  "min": "(.tafaala, .musharakaLazima, 16582,",
-  "ila": "(.tafaala, .binaa, 16582,"
+  "min": "(.tafaala, .musharakaLazima, 16581,",
+  "ila": "(.tafaala, .binaa, 16581,"
  }
 ]
