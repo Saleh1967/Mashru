@@ -174,7 +174,7 @@ def nassHamlJins (j : Jumla) (m : Murashshah) (J : JinsJadwal) (M : MithalJadwal
   | .hukm k q k' c h =>
     let sabab := s!"«{ilayh}» جذرُه {k} و{ismQism q} بالجدول، و«{musnad}» جذرُه {k'} مثالُ {ismQab c} بالجدول"
     match h with
-    | .murakhkhas => s!"  الحملُ من الجنس {wasm}: «{musnad}» على «{ilayh}» مرخَّصٌ — {sabab}، و{ismQab c} في قابليّات {ismQism q} لأنّه ينتقل ذاتيًّا (Madlul.Tayin.fusul؛ Nizam.Rabt.hamlJins_murakhkhas)\n  صفُّ نواةٍ مرشَّح (Jisr.Tawlid.satrMurashshah؛ لا يدخل النواةَ بلا إمضاء): {Jisr.Tawlid.satrMurashshah ("-".intercalate (k'.toList.map (String.singleton ·))) q}"
+    | .murakhkhas => s!"  الحملُ من الجنس {wasm}: «{musnad}» على «{ilayh}» مرخَّصٌ — {sabab}، و{ismQab c} في قابليّات {ismQism q} لأنّه ينتقل ذاتيًّا (Madlul.Tayin.fusul؛ Nizam.Rabt.hamlJins_murakhkhas)\n  نواةُ التوليد (Jisr.Tawlid.nassNawat؛ المرشَّحُ لا يدخل النواةَ بلا إمضاء): {Jisr.Tawlid.nassNawat ("-".intercalate (k'.toList.map (String.singleton ·))) q}"
     | .laHukm => s!"  الحملُ من الجنس {wasm}: «{musnad}» على «{ilayh}» لا حكم — {sabab}، و{ismQab c} ليست في قابليّات {ismQism q} (Jisr.QabiliyyaJins.laHukm_bila_qabiliyya؛ غيابُ الشاهد ليس امتناعًا)"
     | .mumtani => s!"  الحملُ من الجنس {wasm}: «{musnad}» على «{ilayh}» ممتنع — {sabab} (لا يقع: Nizam.Rabt.hamlJins_la_mumtani)"
 

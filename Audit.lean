@@ -3152,6 +3152,8 @@ import Aql.TalaqqiFikri
 #print axioms Jisr.Tawlid.mumtani_bi_shahid
 #print axioms Jisr.Tawlid.bila_miftah_la_tarkhis
 #print axioms Jisr.Tawlid.murakhkhas_la_yughayyir
+#print axioms Jisr.Tawlid.khuluww_la_tarkhis
+#print axioms Jisr.Tawlid.shahid_dhahaba
 #print axioms Jisr.Tawlid.shahid_kasara
 #print axioms Jisr.Tawlid.shahid_alima
 #print axioms Jisr.Tawlid.shahid_kharij
