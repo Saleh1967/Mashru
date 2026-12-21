@@ -1,0 +1,120 @@
+[1] مدخل «وتركه» (جذع ترك) | عقدة 1372: باب الدبيب والسكر | AWN «ترك» 00614999-v (lemma, جذر ترك)
+    نص: دها بفتيان صدق والنواقيس تضرب أبو حنيفة فإذا طارت في رأسه سورا وسؤورا وسوورا سيبويه الهمز وتركه في مثل هذا مطرد أما ترك الهمز فعلى الأصل وأما الهمز فعلى من همز دؤورا وذاك سورتها وفورتها
+    WN: neglect pretermit omit drop miss leave_out overlook overleap | leave undone or leave out; "How could I miss that typo?"; "The workers on the conveyor belt miss one out of te
+[2] مدخل «رخص» (جذع رخص) | عقدة 154: الحسن والقبح في الوجه والجسم | AWN «رخّص» 02444662-v (lemma, جذر رخص)
+    نص: بت الأحوري المخصر وقال، إنه لمؤنق وأنيق حكى الأخيرة عنه أبو علي - أي تام،   صاحب العين، الرخص والرخيص - الناعم والأنثى رخصة ورخيصة، ابن دريد، رخص رخاصة ورخوصة وكذلك ثوب رخص ورخيص، ابن
+    WN: license licence certify | authorize officially; "I am licensed to practice law in this state"
+[3] مدخل «رفعه» (جذع رفع) | عقدة 2314: اشتقاق أسماء الله عز وجل | AWN «رفع» 01579153-v (lemma, جذر رفع)
+    نص: زق وهو مخفوض بالألف واللام وقال النمر بن تولب: (سلام الإله وريحانه ... ورحمته وسماء درر) فرفعه ولعل سيبويه أراد إذا ذكر ريحانه مع سبحانه كان غير متمكن كسبحان وأما عمرك الله فهو مصدر ون
+    WN: lift | take hold of something and move it to a different location; "lift the box onto the table"
+[4] مدخل «السبه» (جذع سب) | عقدة 177: ضعف العقل | AWN «سبّ» 00866314-v (lemma, جذر سبب)
+    نص: لسا، أبو عبيد، المسبه - الذاهب العقل، وقال، مرة مسبوه الفؤاد مثل مدله العقل، غيره، والاسم السبه، أبو زيد، رجل مسهب - ذاهب العقل من لدغ حية أو عقرب وكذلك المسهب الكثير الكلام، ابن دريد، 
+    WN: curse | heap obscenities upon; "The taxi driver who felt he didn't get a high enough tip cursed the passenger"
+[5] مدخل «المصدر» (جذع مصدر) | عقدة 176: المبالغ في الأمر الجاد فيه العازم عليه | AWN «مصْدر» 07258664-n (lemma, جذر صدر)
+    نص: أبو عبيد، حدق في الأمر يجد ويجد وأجد، غيره، المصدر الجد والسم الجد فأما الذي عليه جمهور أهلل اللغة فالجد فيهما كذلك حكاه ابن السكيت وغيره من
+    WN: reference source | a publication (or a passage from a publication) that is referred to; "he carried an armful of references back 
+[6] مدخل «والنضج» (جذع نضج) | عقدة 1248: باب الحياض | AWN «نضج» 00250181-v (lemma, جذر نضج)
+    نص: ض أو الجابية وقيل هي - الفرجة بين نصائب الحوض أبو عبيد المدى - الذي ليست له نصائب والنضيج والنضج - الحوض وقال مرة هو - الصغير ابن الأعرابي سمي بذلك لأنه ينضح العطش أبو عبيد الجمع أنضاج أ
+    WN: mature maturate grow | develop and reach maturity; undergo maturation; "He matured fast"; "The child grew fast"
+[7] مدخل «نبؤ» (جذع نبؤ) | عقدة 517: نعوتها من قبل نبوها وكلتها | AWN «نبّأ» 00974173-v (lemma, جذر نبأ)
+    نص: ابن السكيت النابي من السيوف الذي لا يقطع وقد نبا نبوا قال فأما نبؤ الدمع والماء فمستعار منه يقال نبا الدمع وأنباه الجزع أبو زيد الكل والكليل السيف لا حد له 
+    WN: announce annunciate harbinger foretell herald | foreshadow or presage
+[8] مدخل «الراهن» (جذع راهن) | عقدة 764:  | AWN «راهن» 01155687-v (lemma, جذر رهن)
+    نص: ضامر وقال أجرزت النافة وهي مجرز هزلت علي هذا على السلب ابن دريد جرزها كثرة لحمها أبو عبيد الراهن المهزول وقد تقدم في الناس والفعل كالفعل أبو زيد الراهن المهزول من جميع الدواب أبو عبيد ال
+    WN: bet wager play | stake on the outcome of an issue; "I bet $100 on that new horse"; "She played all her money on the dark horse"
+[9] مدخل «العوارض» (جذع عوارض) | عقدة 496: ما يسقف به ويعمد | AWN «عَوَارِض» 05602835-n (brokenplural, جذر عرض)
+    نص:  سيدهم لاعتمادهم عليه والدعمي - الشديد الدعامة ورجل ذو دعم - أي قوة وسمن يدعمه، أبو عبيد، العوارض - خشب توضع عرضا فوق البيت المسقف، صاحب العين، العرض - خشبة توضع على البيت عرضا إذا أرادوا
+    WN: cheek | either side of the face below the eyes
+[10] مدخل «نمى» (جذع نمى) | عقدة 10: أسنان الأولاد وتسميتها من مبدأ الصغر إلى | AWN «نمّى» 00245457-v (lemma, جذر نمي)
+    نص: هو شرخ مادام رطبا، ابن دريد، وربما سمي الوليد والفطيم شرخا فأما إذا ارتفع فلا، ثابت، فإذا نمى شيئا وظهر سمنه قيل تضبب وتحلم، وأنشد هو أبو عبيد: لحينهم لحى العصا فطردنهم   إلى سنة جرذا
+    WN: grow | cause to grow or develop; "He grows vegetables in his backyard"
+[11] مدخل «وسمي» (جذع سمي) | عقدة 779:  | AWN «سمّى» 01030132-v (lemma, جذر سمي)
+    نص: ين رفضت الشيء أرفضه رفضا ورفضا تركته وفرقته ومنه الروافض وهم جند يتركون قائدهم ابن السكيت وسمي الروافض من الشيعة بذلك لأنهم تركوا زيد بن علي أبو حنيفة الهوامي الذاهبة حيث شاءت بلا راع 
+    WN: designate denominate | assign a name or title to
+[12] مدخل «النعيم» (جذع نعيم) | عقدة 1700: الخصب والسعة في العيش | AWN «نعِيم» 13987423-n (lemma, جذر نعم)
+    نص:  نشأ فلان في عيش رقيق الحواشي - أي ناعم وعيش خرم - ناعم عربية. غير واحد: النعمى والنعماء والنعيم والنعمة - الخفض والدعة والمال وجمع النعمة أنعم كشدة وأشد وقد تنعم والنعمة - التنعم والنعم
+    WN: happiness felicity | state of well-being characterized by emotions ranging from contentment to intense joy
+[13] مدخل «العدم» (جذع عدم) | عقدة 1699: ذهاب المال ونفاده | AWN «عدم» 14493145-n (lemma, جذر عدم)
+    نص:  الدهر - أحل عليه الفقر. ابن السكيت: وكذلك المعدم. صاحب العين: وهو العديم. ابن السكيت: هو العدم والعدم. قال أبو علي: هذا مطرد في المصادر. صاحب العين: وهو العدم وأصل العدم الفقر عدمت الش
+    WN: poverty poorness impoverishment | the state of having little or no money and few or no material possessions
+[14] مدخل «سيرها» (جذع سير) | عقدة 1677: العمل والصناعات | AWN «سِيَر» 04897762-n (brokenplural, جذر سير)
+    نص: نه نسج الكذاب الزور - لفقه وقد توسعوا في المثل حتى قالوا نسج الغيث النبات ونسجت الناقة في سيرها - أسرعت رفع قوائمها والمنسج والمنسج والمنسج - الخشبة والأداة التي ينسج عليها والوشاء - ال
+    WN: demeanor demeanour behavior behaviour conduct deportment | (behavioral attributes) the way a person behaves toward other people
+[15] مدخل «أعطاني» (جذع أعطا) | عقدة 158: السخاء والمروءة | AWN «أعْطى» 02261888-v (lemma, جذر عطي)
+    نص: ت وسمحت ورجل مذل النفس والكف والملث - الكريم ورجل نال - أي جواد وقوم أنوال وقد نالني نولا أعطاني وأنشد: ومن لا ينل حتى يسد خلاله يجد شهوات النفس غير قليل وإنه ليتنول بالخير وما أنوله - أ
+    WN: award present | give, especially as an honor or reward; "bestow honors and prizes at graduation"
+[16] مدخل «وتزوج» (جذع تزوج) | عقدة 733:  | AWN «تزوّج» 02488834-v (lemma, جذر زوج)
+    نص: عه أغبار ابن دريد هو الغبر والغبر وغب} ر كل شيء وغبره بقيته وتغبرت الناقة حلبت غيرتها قال وتزوج رجل من العرب امرأة قد أسنت فقيل له في ذلك فقال لعلي أتغبر منها ولدا فولدت له غبر بن غنم و
+    WN: marry get_married wed conjoin hook_up_with get_hitched_with espouse | take in marriage
+[17] مدخل «الطلي» (جذع طلي) | عقدة 2232: باب الممدود | AWN «طلْي» 00609236-n (lemma, جذر طلي)
+    نص: ء - من الخمر وكذلك الطلاء من القطران همزته منقلبة عن ياء والطلاء أيضا - الخيط الذي يشد به الطلي - وهو ولد الشاة همزته منقلبة عن ياء أو واو لأنه يقال طليت الطلي وطلوته - ربطته برجله والط
+    WN: painting house_painting | the occupation of a house painter; "house painting was the only craft he knew"
+[18] مدخل «العمل» (جذع عمل) | عقدة 826:  | AWN «عمِل» 02373015-v (lemma, جذر عمل)
+    نص: حلة ابن السكيت اليعملة القوية على السير السرعة سيبويه ولا يوصف به المذكر صاحب العين هي من العمل أبو عبيد الشوشاة السريعة والمزاق نحوها غيره هي التي يكاد يتمزق عنها جلدها من سرعتها ابن ا
+    WN: work | proceed towards a goal or along a path or through an activity; "work your way through every problem or task"; 
+[19] مدخل «رقبة» (جذع رقبة) | عقدة 1557: التنقذ والإطلاق | AWN «رقبة» 05546540-n (lemma, جذر رقب)
+    نص:  خيل نقائذ - تنقذت من أيدي الناس. ابن دريد: أطلقته فهو مطلق وطليق - سرحته. صاحب العين: فك رقبة - أطلقها من أسرها ومنه الفك في العنق وفككت الأسير أفكه فكا. ابن السكيت: قلب المعلم الصبيا
+    WN: neck cervix | the part of an organism (human or animal) that connects the head to the rest of the body; "he admired her long
+[20] مدخل «البطئ» (جذع بطئ) | عقدة 707: الضبعة والضراب | AWN «بطّأ» 00438495-v (lemma, جذر بطأ)
+    نص:  صيفا وقد تقدم ذلك في عدول السهام ابن دريد ملخ ملخا وملوخا فهو مالخ ومليخ كذلك الأصمعي هو البطئ الإلقاح أبو عبيدة هو الذي لا يلقح الضبعى ولا نسل له ابن الأعرابي هو الذي لا يلقح أصلا صاح
+    WN: decelerate slow_down | reduce the speed of; "He slowed down the car"
+[21] مدخل «أقره» (جذع أقر) | عقدة 1136: نعوت الأيام والليالي في شدة البر | AWN «أقرّ» 00817311-v (lemma, جذر قرر)
+    نص: تاء والبرد في الشتاء والصيف فأما القرة فما أصاب الإنسان منه وقر الرجل أصابه القر أبو عبيد أقره الله فهو مقرور علي مقرور على قر وإلا فلا وجه له ولا يقال قره أبو حنيفة القرقف البرد في قب
+    WN: admit acknowledge | declare to be true or admit the existence or reality or truth of; "He admitted his errors"; "She acknowledged 
+[22] مدخل «بمثله» (جذع مثل) | عقدة 1283: باب الفلوات والفيافي | AWN «مثل» 05820620-n (lemma, جذر مثل)
+    نص:  قلاة يدوم فيها السير فان قلت فهل يجوز عندك أن يكون من باب كينونة فله وجيه لا يأخذ سيبويه بمثله وهو أن تجعله كأنه سمي بما يلابس ما يعالج فيها من السير وتجعل دياميم فعاليل قلبت الياء فيه
+    WN: example illustration instance representative | an item of information that is typical of a class or group; "this patient provides a typical example of the sy
+[23] مدخل «وأيد» (جذع أيد) | عقدة 1658: النعمة يسديها الإنسان إلى صاحبه | AWN «أيّد» 02453889-v (lemma, جذر أيد)
+    نص: قال أبو علي: هو من باب استجعر الطين وأشعر الجنين - أي أنه لم يستعمل بغير الزيادة. قال: يد وأيد وأياد جمع الجمع. قال: وقال أبو عمرو جمع اليد من الإحسان أياد ومن العضو أيد فذكر ذلك لأبي 
+    WN: back endorse indorse plump_for plunk_for support | be behind; approve of; "He plumped for the Labor Party"; "I backed Kennedy in 1960"
+[24] مدخل «العزم» (جذع عزم) | عقدة 176: المبالغ في الأمر الجاد فيه العازم عليه | AWN «عزم» 00697589-v (lemma, جذر عزم)
+    نص: صمعي، أصر على الأمر - عزم وهو مني وصري وأصري وصرى وأصرى وصرى وصرى - أي عزيمة، صاحب العين، العزم - ما عقد عليه القلب من أمر يراد عزمته وعزمت عليه أعزم عزما وعزمانا وعزيمة وقيل العزيمة ال
+    WN: decide make_up_one's_mind determine | reach, make, or come to a decision about something; "We finally decided after lengthy deliberations"
+[25] مدخل «الخبر» (جذع خبر) | عقدة 1724: الخبر والحديث | AWN «خَبَر» 06316626-n (lemma, جذر خبر)
+    نص: - أيا أتانا ليلا والضاوي - الطارق. ابن السكيت: خبر وخبر يقال لأخبرن خبرك وخبرك. غير واحد: الخبر - ما أخبر به والخبر - المعرفة. ابن دريد: لي بفلان خبرة وخبرة وما لي به خبر وخبر. أبو زيد:
+    WN: predicate verb_phrase | one of the two main constituents of a sentence; the predicate contains the verb and its complements
+[26] مدخل «عمرك» (جذع عمر) | عقدة 1611: الدعاء للإنسان | AWN «عمر» 02649830-v (lemma, جذر عمر)
+    نص: ل الفراء لا يفض الله فاك - أي لا صيره فضاء لا سن فيه ويقال أبل جديدا وتمل حبيبا - أي ليطل عمرك معه يقال تمليت العيش وأنشد: لبست أبي حتى تمليت عمره وبليت   أعمامي وبليت خاليا وقال: إن ف
+    WN: populate dwell live inhabit | inhabit or live in; be an inhabitant of; "People lived in Africa millions of years ago"; "The people inhabited
+[27] مدخل «رقبت» (جذع رقبت) | عقدة 1549: الرعاية والترقب | AWN «رقبة» 05546540-n (lemma, جذر رقب)
+    نص: رعيت الشيء أرعاه رعيا. أبو عبيد: وهي الرعوى والرعيا. ابن دريد: رقبت الشيء أرقبه رقبة ورقبانا وارتقبته وترقبته ورعمت الشيء أرعمه رعما - ترقبته ومنه رعم الشمس 
+    WN: neck cervix | the part of an organism (human or animal) that connects the head to the rest of the body; "he admired her long
+[28] مدخل «ورئيس» (جذع رئيس) | عقدة 2263: ما جاء على فعول مما هو صفة في أكثر الكلا | AWN «رئِيس» 10676018-n (lemma, جذر رأس)
+    نص: ون لا يخالطه غيره بهيم وذبيح - مذبوحة ونطيح - منطوحة ووقيذ - مقتولة بالخشب وسليخ - مسلوخة ورئيس - مصابة الرأس وعنز رمي - مرمية وظبية هميج - لها جدتان على ظهرها سوى لونها ولا يكون ذلك إل
+    WN: superior higher-up superordinate | one of greater rank or station or quality
+[29] مدخل «الخرج» (جذع خرج) | عقدة 628: النعش والتكفين) ms0760 | AWN «خَرَجَ» 00358431-v (lemma, جذر خرج)
+    نص: علي قال أبو العباس أرنته حملته على الإران أبو عمرو الإران تابوت يدفن فيه النصارى أبو عبيد الخرج خشب يشد بعضه إلى بعض يحمل فيه الموتى وأنشد (على خرج كالقر تخفق أكفاني ... ) وقد تقدم البي
+    WN: die decease perish go exit pass_away expire pass kick_the_bucket cash_in_one's_chips buy_the_farm conk give-up_the_ghost drop_dead pop_off choke croak snuff_it | pass from physical life and lose all bodily attributes and functions necessary to sustain life; "She died from
+[30] مدخل «سرد» (جذع رد) | عقدة 1724: الخبر والحديث | AWN «ردّ» 00815686-v (lemma, جذر رَدَدَ)
+    نص: كثير الحديث حسن السياق له. غيره: وكذلك حدث وحديث وهو حدث ملوك ونساء - يحدثهم. صاحب العين: سرد الحديث يسرده سردا - تابعه. ابن السكيت: حكوت عنه الكلام - أي حكيت. وقال: نثوت الحديث ونثيت
+    WN: answer reply respond | react verbally; "She didn't want to answer"; "answer the question"; "We answered that we would accept the invi
+[31] مدخل «مثل» (جذع مثل) | عقدة 295: عشق النساء | AWN «مثّل» 01686956-v (lemma, جذر مثل)
+    نص:  شجرة تسمى اللبلاب تخضر ثم تصفر وتذوي، ابن السكيت، علق فلان فلانة وبه منها علاقة وعلق وفي مثل (تطرة من ذي علق) - أي من ذي حب قد علق بمن يهواه، صاحب العين، علق بها علقا وعلقها علقا وعل
+    WN: picture depict render show | show in, or as in, a picture; "This scene depicts country life"; "the face of the child is rendered with much 
+[32] مدخل «لهزه» (جذع هز) | عقدة 25: الشيب ونعوته | AWN «هزّ» 00347652-n (lemma, جذر هزز)
+    نص: خزه وخزا، الأصمعي، الوخز من الشيب القليل، وقال: رأيت في هذا العذق وخزا من خضرة، أبو عبيد، لهزه لهزا، مثل وخزه، ثابت، لهزه وخصفه وخوصه، وهو استواء البياض بالسواد، أبو حاتم: خوص رأسي وقع
+    WN: wag waggle shake | causing to move repeatedly from side to side
+[33] مدخل «والتزوير» (جذع تزوير) | عقدة 1710: الإتيان وأوقاته وحالاته | AWN «تزْوِير» 00751145-n (lemma, جذر زور)
+    نص: لفظ واحد لأنه مصدر ورجل زائر والجمع زوار. قال سيبويه: وأكثر هذا الجمع في فاعل وقد تزاوروا والتزوير - إكرام المزور الزائر. ابن دريد: جئتك زفة أو زفتين - أي مرة أو مرتين. وقال: ستل القوم ستل
+    WN: falsification misrepresentation | a willful perversion of facts
+[34] مدخل «دارك» (جذع دار) | عقدة 1519: : القرب - | AWN «دار» 01845229-v (lemma, جذر دور)
+    نص:  هذا - أي قبالته والصدد - الناحية والصدد - القصد. ابن دريد: وهو الصنت. أبو زيد: داري حذوة دارك وحذوتها وحذتها وحذاءها وحذوها. صاحب العين: حاذيت المكان - صرت بحذائه. وقال: داري منا دارك
+    WN: tour | make a tour of a certain place; "We toured the Provence this summer"
+[35] مدخل «الصرف» (جذع صرف) | عقدة 1496: صرف الدنانير والدراهم | AWN «صرْف» 01122601-n (lemma, جذر صرف)
+    نص: صاحب العين: الصرف - فضل الدرهم على الدرهم والدينار على الدينار والصرف - بيع الذهب بالفضة والتصريف في جميع ا
+    WN: expending expenditure | the act of spending money for goods or services
+[36] مدخل «الشراب» (جذع شراب) | عقدة 1365: باب المزاج والتصفية | AWN «شراب» 07881800-n (lemma, جذر شرب)
+    نص: غير واحد مزجت الشراب أمزجه مزجا فامتزج أبو حنيفة المزاج والمزج والمزج - ما مزجت به الخمر فأما الفعل فالمزج لا 
+    WN: beverage drink drinkable potable | any liquid suitable for drinking; "may I take your beverage order?"
+[37] مدخل «شكل» (جذع شكل) | عقدة 1359: باب صفة الكرم ونباته | AWN «شكّل» 01659248-v (lemma, جذر شكل)
+    نص:  غضا حتى يقطف أبو عبيد جاءنا زمن القطاف والقطاف وقد أقطف القوم - حان قطاف كرومهم أبو حاتم شكل العنب وتشكل - إذا اسود وأخذ في النضج وقال أملص الكرم - إذا لان عنبه واللامص - حافظ الكرم 
+    WN: shape form work mold mould forge | make something, usually for a specific function; "She molded the rice balls carefully"; "Form cylinders from t
+[38] مدخل «غيرها» (جذع غير) | عقدة 1289: باب الرمال منبتها وغير منبتها | AWN «غيّر» 00115157-v (lemma, جذر غير)
+    نص: لسيرافي هي طريقة في الرمل ابن دريد وبلوقة قال أبو حنيفة وقيل البلوقة تنبت الرخامي لا تنبت غيرها وأنشد لذي الرمة يصف ثور وحش: يرود الرخامي لا ترى مستطافه ببلوقة الأكثير المحافر والرخامي 
+    WN: convert | change the nature, purpose, or function of something; "convert lead into gold"; "convert hotels into jails"; "
+[39] مدخل «والشكل» (جذع شكل) | عقدة 1587: المشابهة والمماثلة | AWN «شكْل» 05064037-n (lemma, جذر شكل)
+    نص: قرانا وقد اقترن الشيئان وتقارنا وجاؤوا قرانا - أي مقترنين وقارن الشيء الشيء مقارنة وقرانا والشكل - المثل وجمعه أشكال. ابن جني: وشكول وأنشد عن أبي عبيد: شرى بمثله. أبو عبيد: تزوج فلان لمت
+    WN: shape form configuration contour conformation | any spatial attributes (especially as defined by outline); "he could barely make out their shapes"
+[40] مدخل «صفة» (جذع صفة) | عقدة 663: نعوت الخيل في الجري) ms0793 | AWN «صِفَة» 07998573-n (lemma, جذر وصف)
+    نص: ان تخاله ... إذا راح يمشي بالمدجج أحردا) صاحب العين فرس فريغ المشي هملاج وأنشد الفارسي في صفة قفر (ويكاد يهلك في تنائفه ... شأو الفريغ وعقب ذي العقب) وقد فرغ الفرس فراغة وقد تقدم أن ا
+    WN: stamp | a type or class; "more men of his stamp are needed"

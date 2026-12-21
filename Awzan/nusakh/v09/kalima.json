@@ -1,0 +1,16 @@
+{
+ "n": 15398,
+ "given:unseen": 340,
+ "form:contains": 15169,
+ "form:unique_right": 6503,
+ "form:ambiguous": 8666,
+ "given:contains": 15050,
+ "given:unique_right": 11353,
+ "given:ambiguous": 3697,
+ "time:n": 3783,
+ "time:unique_right": 2984,
+ "time:contains": 3670,
+ "form:empty": 212,
+ "train_patterns": 3005,
+ "train_closed_forms": 396
+}

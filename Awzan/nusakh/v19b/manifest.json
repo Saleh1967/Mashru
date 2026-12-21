@@ -1,0 +1,76 @@
+{
+ "ism": "hisab-116-mughlaq",
+ "nuskha": "v19",
+ "prereg": "PREREG_v19.md",
+ "naw_al_muda": "برهانٌ على القانون والقارئ المودَعين؛ وقياسٌ وصفيٌّ على المصحف المختوم (واقعٌ مختوم) وQAC وAWN (وضع)؛ ولا حكمَ فيه على معنى",
+ "lean": {
+  "malaffat": [
+   "AwzanMughlaq.lean"
+  ],
+  "tadqiq": "AuditV19.lean",
+  "mubarhanat": 441,
+  "jadida": 39,
+  "muqarana": [
+   "Muqarana23.lean (4)",
+   "QiraaNass23.lean (#eval)"
+  ]
+ },
+ "malaffat": {
+  "PREREG_v19.md": "bb1c0d3cea2e7be680813f6e8a84dce76f65a96dab9cf3c2442960d6ea605993",
+  "README_v19_AR.md": "c77252711210e17969340cd3a57525f37dbef08b3003e08411b0b25163242e82",
+  "qiyas_shadda_v19.json": "befda600cb7a18d00682a05982c9553a16205343e9a7bab6cd98ec7633c47617",
+  "qiraa_nass23_lean.txt": "8aed397bee19f9f90bac940aee829ed09338f51d1ed8209a367736a6c030bbde",
+  "lean/AwzanMughlaq.lean": "28fccb511e2c8e5a2fc889b777247ae6a7d764fd108d0ead2645f032babf2869",
+  "lean/AuditV19.lean": "a5f50b8def1c455c5a0bddef838de0272366300b5371c464a298caab8cc1ca0d",
+  "lean/auditv19.log": "34f261178139456e5ad9d9fab7035168239f4c553f19b21f76994cd0ae38d706",
+  "lean_cmp/Muqarana23.lean": "0ab910734a7a12d42b6f1f7f383f7b3dd30e6e67e1371fa1aca7d2cf76482de8",
+  "lean_cmp/QiraaNass23.lean": "fb6c81173d8928e2c72956295a316dc35079ecf6caa501f9e512fd29c97b3bc3",
+  "lean_cmp/muqarana23.log": "42bdf0403508106220601dac9f84b6d6a7d252839b5f4cfd94f68f3497f684c8",
+  "lean_cmp/qiraanass23.log": "8aed397bee19f9f90bac940aee829ed09338f51d1ed8209a367736a6c030bbde",
+  "lean_cmp/awzan23_build.log": "7662b6e66a6db463923a38f194e6db352a51fc44067e127b6dc225fd0a48fb5b"
+ },
+ "shifra": {
+  "qanun_mirror.py": "0e3e0b7414170841ded74f818dc7a40fe284ee7ef90b84f206bdc99ced2f093f",
+  "mughlaq.py": "184f7c22d32aee7cb12c9a0e34a33ef86661be5f18f8758c962f7ac4cc2266bc",
+  "test_v19.py": "7d5e022a54d9e5d7e66cd8f3decefb6daedd8fbcefc8d6304a8cc45e8ff3bee6",
+  "tafrat_v19.py": "3cec681770050d0f17a8bbd116ac1b457009e7953f3e472354028bbce280ee63",
+  "tafrat_lean_v19.py": "43eb0aaf5a5dbcfa9b83c55483689f181eab7f5c274ed9c8130cde9f6e785cbb"
+ },
+ "masadir": {
+  "Awzan23.lean (مرفق)": {
+   "masar": "/mnt/user-data/uploads/d9b9b9d5-Awzan23.lean",
+   "sha256": "bb834f6bf941e584a5cba666517a977ad6a053fd73dba01b06f4d1863f79a345"
+  },
+  "Awzan23_AR.html (مرفق)": {
+   "masar": "/mnt/user-data/uploads/53559d64-Awzan23_AR.html",
+   "sha256": "50e326c33c53e9bc0e88d88608064e8329d18917e58e8bfffc2288278eb47c94"
+  },
+  "Awzan23_Research.zip (مرفق)": {
+   "masar": "/mnt/user-data/uploads/03604a14-Awzan23_Research.zip",
+   "sha256": "e90d03517e6f95b83dfc69f36ebf98711065ee65fae56b224f80ac1c56857f59"
+  },
+  "mushaf": {
+   "masar": "/home/claude/saleh1967/alghanem/corpora/quran-simple-enhanced.txt",
+   "sha256": "37633090743d403886b334d12dd911d1994e49767faa9f2be0f01fd48b466c5a"
+  },
+  "kull.py (v18)": {
+   "masar": "/home/claude/awzan19/kull.py",
+   "sha256": "16d7b462fcf731a493fc82a4a0e8f55c6c939e84db5033299e47252efc5f7225"
+  },
+  "tashkhis_v18.json (v18)": {
+   "masar": "/home/claude/awzan19/tashkhis_v18.json",
+   "sha256": "be716bab402729ddf6f7385e815b576b8083232e6ea23ed4ca2c7c336b248265"
+  },
+  "qari_rabt116": {
+   "masar": "/home/claude/awzan16/rabt116.py",
+   "sha256": "f83dcaa60cfa6a2a3891392320e534b8faeffa65cdf7c9d597403c7b89442007"
+  },
+  "qari_ighlaq": {
+   "masar": "/home/claude/awzan7/ighlaq.py",
+   "sha256": "befe130ce2585ad2ead982914411b2727784de6e8185fc71b1c0ed3897e81856"
+  }
+ },
+ "khatm": {
+  "mushaf": "gate.api.CORPUS_SHA256"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "B1": {
+  "marfud": true,
+  "mutawaqqa": "jam",
+  "munkasira": [
+   "hifz",
+   "jam",
+   "sahb"
+  ],
+  "isaba": true
+ },
+ "B2": {
+  "marfud": true,
+  "mutawaqqa": "la_khuruj",
+  "munkasira": [
+   "la_khuruj"
+  ],
+  "isaba": true
+ },
+ "B3": {
+  "marfud": true,
+  "mutawaqqa": "bitat_rajia",
+  "munkasira": [
+   "bitat_rajia"
+  ],
+  "isaba": true
+ },
+ "B4": {
+  "marfud": true,
+  "mutawaqqa": "tatabbu",
+  "munkasira": [
+   "tatabbu"
+  ],
+  "isaba": true
+ },
+ "B5": {
+  "marfud": true,
+  "mutawaqqa": "naqat_tafkik",
+  "munkasira": [
+   "naqat_tafkik"
+  ],
+  "isaba": true
+ }
+}

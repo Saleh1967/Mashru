@@ -1,0 +1,84 @@
+{
+ "subset_of_occurrence": true,
+ "root_tokens_by_kind": {
+  "madkhal": 19329,
+  "shahid": 28411,
+  "sharh": 138606,
+  "isnad": 27609,
+  "mawsuf": 1915
+ },
+ "occurrence": {
+  "roots": 4036,
+  "pairs": 93206,
+  "books_median": 4,
+  "books_p90": 13,
+  "nodes_median": 6.0,
+  "nodes_p90": 45
+ },
+ "jins": {
+  "roots": 3359,
+  "pairs": 15231,
+  "books_median": 2,
+  "books_p90": 6,
+  "nodes_median": 2,
+  "nodes_p90": 9
+ },
+ "madkhal_only": {
+  "roots": 3358,
+  "pairs": 14590,
+  "books_median": 2.0,
+  "books_p90": 6,
+  "nodes_median": 2.0,
+  "nodes_p90": 9
+ },
+ "examples": {
+  "قوم": {
+   "occurrence_nodes": 534,
+   "jins_nodes": 135
+  },
+  "قول": {
+   "occurrence_nodes": 326,
+   "jins_nodes": 47
+  },
+  "ءبو": {
+   "occurrence_nodes": 1683,
+   "jins_nodes": 1
+  },
+  "عين": {
+   "occurrence_nodes": 1441,
+   "jins_nodes": 48
+  },
+  "سكت": {
+   "occurrence_nodes": 1122,
+   "jins_nodes": 8
+  },
+  "زيد": {
+   "occurrence_nodes": 975,
+   "jins_nodes": 6
+  },
+  "عبد": {
+   "occurrence_nodes": 155,
+   "jins_nodes": 16
+  },
+  "درد": {
+   "occurrence_nodes": 2,
+   "jins_nodes": 1
+  },
+  "كلب": {
+   "occurrence_nodes": 175,
+   "jins_nodes": 20
+  },
+  "ءبل": {
+   "occurrence_nodes": 365,
+   "jins_nodes": 48
+  },
+  "نخل": {
+   "occurrence_nodes": 110,
+   "jins_nodes": 23
+  },
+  "سيف": {
+   "occurrence_nodes": 104,
+   "jins_nodes": 17
+  }
+ }
+}

@@ -176,6 +176,7 @@ def bilaWirth : List String := [
   "A116.Silsila", "A116.Stages", "A116.Tadwir", "A116.Tanith", "A116.TashkilData", "A116.TawafiqMasfufaData",
   "A116.WadData",
   "Aql.Qaida", "Aql.TafkirMuharrik", "Aql.WaqiRibtJadwal",
+  "Awzan.Awzan", "Awzan.AwzanFasl", "Awzan.AwzanQT", "Awzan.AwzanQanunData", "Awzan.AwzanTasnif", "Awzan.AwzanWazn",
   "Dal.Adad", "Dal.AqsamAlism", "Dal.AqsamAllafz", "Dal.Khaliya", "Dal.WaqfSibawayhi",
   "Faahis.SijillMakhtum",
   "Jisr.AqsamDalMadlul", "Jisr.AwamilJadwal", "Jisr.AwamilUslub", "Jisr.BabFa", "Jisr.BaqiJaza", "Jisr.MajariKalim",
