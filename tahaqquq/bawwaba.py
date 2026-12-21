@@ -227,7 +227,7 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_bawwaba.py",
     # مبكّرًا: ثانيةٌ واحدة، ولا يبلغه إلّا Aql/Tafkir*.lean، فلا يغيّر قاتلَ طفرةٍ قبله.
     "tahaqquq/test_tafkir.py",
-    # مبكّرًا كذلك: أقلُّ من ثانية، ولا يبلغه إلّا Nizam/Kifaya.lean وQari/Dhakira.lean (لا يستوردهما غيرُ Audit.lean)، فلا يغيّر قاتلَ طفرةٍ قبله.
+    # مبكّرًا كذلك: أقلُّ من ثانية، ولا يبلغه إلّا Nizam/Jada.lean وNizam/Kifaya.lean وQari/Dhakira.lean (لا يستوردها غيرُ Audit.lean وبعضُها بعضًا)، فلا يغيّر قاتلَ طفرةٍ قبله.
     "tahaqquq/test_dhakira.py",
     "mawsua/test_mawsua.py",
     "mudaat/test_idaa.py",

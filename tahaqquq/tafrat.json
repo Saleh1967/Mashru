@@ -9748,5 +9748,29 @@
   "milaf": "Nizam/Kifaya.lean",
   "min": "(List.range k).map fun j => (j, false)",
   "ila": "(List.range k).map fun j => (j, true)"
+ },
+ {
+  "ism": "P1752_kifaya_rukhsaB_bandan",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "def rukhsaB (F : Sigha) (s : Nat) : Bool := F.all fun c =>",
+  "ila": "def rukhsaB (F : Sigha) (s : Nat) : Bool := (F.take 2).all fun c =>"
+ },
+ {
+  "ism": "P1753_dhakira_bila_saqf",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "if k == 0 || k > 8 then",
+  "ila": "if k == 0 then"
+ },
+ {
+  "ism": "P1754_dhakira_bila_band",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "if bunud.isEmpty then",
+  "ila": "if false then"
+ },
+ {
+  "ism": "P1755_dhakira_k_ghayr_adad",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "match kS.toNat? with",
+  "ila": "match some (kS.toNat?.getD 3) with"
  }
 ]
