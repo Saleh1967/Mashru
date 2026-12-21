@@ -135,6 +135,9 @@
   ٥ت١٧. محاكاةُ قواعد العمليّة العقليّة (tahaqquq/test_muhakat.py؛ Aql/Muhakat.lean والمرآة scripts/muhakat_dayn.py): جدولُ السقوف من Lean (#eval) =
       توقّعٌ يدويّ من نصوص التفكير وج3 = المرآة، دائمًا؛ وآيةُ الدَّين (البقرة 282) على المودَعات المختومة إن حضرت: الجملُ والكلماتُ، والوجودُ قطعيٌّ
       حقيقة، والحكمُ بالمدح والذمّ خارجَ النطاق، ولا معنى قطعيّ، والدوافعُ الأربعة مخرجٌ واحد (INV-01)، وأسطرُ الشواهد عناوينُ موادّها، والملخّصُ = natija_1.json.
+  ٥ت١٨. الذاكرةُ الدنيا (tahaqquq/test_dhakira.py؛ Nizam/Kifaya.lean §٦ والأداة dhakira): مستوياتُ التنقية وأعدادُها لصيغة «فَتَحَ» = ما سجّله
+      نبت ٨ (results/minimal.json، مطابَقٌ على الشاهد)، وثلاثُ صيغٍ باليد، وعلى 135 صيغةً بمفتاحٍ إلى ثلاثة = جدولُ الأزواج بالبحث عرضًا
+      (أوّلُ افتراقٍ لكلّ زوج، وعددُ المستويات، والأعداد)، والمعيبُ بخروج 2، دائمًا.
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
       مثلُ ٥ص، وبصمةُ الشفرة كلُّ ملفٍّ فيه ثابتٌ يبلغه حسابُ natijaHala (SHIFRA، ويحسبها Lean من البيئة المبنيّة فتُقارَن بها)، بحقلٍ مسؤولٍ في
       كلّ حالة (القوّة أو القيد)، دائمًا؛
@@ -224,6 +227,8 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_bawwaba.py",
     # مبكّرًا: ثانيةٌ واحدة، ولا يبلغه إلّا Aql/Tafkir*.lean، فلا يغيّر قاتلَ طفرةٍ قبله.
     "tahaqquq/test_tafkir.py",
+    # مبكّرًا كذلك: أقلُّ من ثانية، ولا يبلغه إلّا Nizam/Kifaya.lean وQari/Dhakira.lean (لا يستوردهما غيرُ Audit.lean)، فلا يغيّر قاتلَ طفرةٍ قبله.
+    "tahaqquq/test_dhakira.py",
     "mawsua/test_mawsua.py",
     "mudaat/test_idaa.py",
     "tahaqquq/test_qari.py",
@@ -287,7 +292,7 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_a116.py",
     "tahaqquq/test_tawzif.py",
     "tahaqquq/test_muhakat.py",
-    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات الاثني عشر، فلا يجري إلّا على ما نجا ممّا قبله.
+    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات الثلاثةَ عشر، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_wiratha.py",
     # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_hisab.py",
@@ -1322,6 +1327,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت١٧ {out.strip().splitlines()[-1] if out.strip() else 'محاكاة العقل: ?'}")
     if code != 0:
         fails.append("اختبار محاكاة العقل فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_dhakira.py"])
+    report.append(f"٥ت١٨ {out.strip().splitlines()[-1] if out.strip() else 'الذاكرة الدنيا: ?'}")
+    if code != 0:
+        fails.append("اختبار الذاكرة الدنيا فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
     report.append(f"٥ص١٤ {out.strip().splitlines()[-1] if out.strip() else 'ضابط أثر العقد: ?'}")
     if code != 0:

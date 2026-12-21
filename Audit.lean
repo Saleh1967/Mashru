@@ -72,6 +72,7 @@ import Faahis.Lib
 import Nizam.Damj
 import Nizam.Aqd
 import Nizam.Jada
+import Nizam.Kifaya
 import Aql.Tafkir
 import Aql.TafkirMuharrik
 import Nizam.Phi
@@ -5662,6 +5663,47 @@ import Aql.TalaqqiFikri
 #print axioms Nizam.Jada.badil_adad_yamin
 #print axioms Nizam.Jada.badil_adad_yasar
 #print axioms Nizam.Jada.badil_adad_maan
+
+-- الكفايةُ والذاكرةُ الدنيا (Nizam/Kifaya.lean؛ رسالةُ المالك 2026-12-21، 17:31: «قارن مع هذه واستنتج وطور Mashru»، مع مرفقات نبت ٨)
+#print axioms Nizam.Kifaya.kafi_min
+#print axioms Nizam.Kifaya.mk_eq_iff
+#print axioms Nizam.Kifaya.akhshan
+#print axioms Nizam.Kifaya.akhshan_min
+#print axioms Nizam.Kifaya.hadd_adna
+#print axioms Nizam.Kifaya.tul_le
+#print axioms Nizam.Kifaya.nodup_of_map
+#print axioms Nizam.Kifaya.adad_hadd
+#print axioms Nizam.Kifaya.run_fiqaQ
+#print axioms Nizam.Kifaya.run_fiqaA
+#print axioms Nizam.Kifaya.mutakafi_fiqaQ
+#print axioms Nizam.Kifaya.mutakafi_fiqaA
+#print axioms Nizam.Kifaya.kafi_fiqaQ
+#print axioms Nizam.Kifaya.kafi_fiqaA
+#print axioms Nizam.Kifaya.adad_fiqaQ
+#print axioms Nizam.Kifaya.adad_fiqaA
+#print axioms Nizam.Kifaya.mutakafi_bil_miftah
+#print axioms Nizam.Kifaya.taadad_bil_miftah
+#print axioms Nizam.Kifaya.adad_bil_miftah
+#print axioms Nizam.Kifaya.mutakafi_kamil
+#print axioms Nizam.Kifaya.mutakafi_sahbFaqat
+#print axioms Nizam.Kifaya.mutakafi_jamid
+#print axioms Nizam.Kifaya.taadad_thamaniya
+#print axioms Nizam.Kifaya.adad_kamil
+#print axioms Nizam.Kifaya.mumaththilSahb_miftah
+#print axioms Nizam.Kifaya.adad_sahbFaqat
+#print axioms Nizam.Kifaya.taadad_bool
+#print axioms Nizam.Kifaya.adad_jamid
+#print axioms Nizam.Kifaya.run_shuhud_perm
+#print axioms Nizam.Kifaya.count_add_filter
+#print axioms Nizam.Kifaya.mutakafi_shuhud
+#print axioms Nizam.Kifaya.adad_la_yakfi
+#print axioms Nizam.Kifaya.tasfiya_fatah_kamil
+#print axioms Nizam.Kifaya.tasfiya_fatah_sahb
+#print axioms Nizam.Kifaya.tasfiya_fatah_jamid
+#print axioms Nizam.Kifaya.bitHala_thamaniya
+#print axioms Nizam.Kifaya.bitHala_rukhsa
+#print axioms Nizam.Kifaya.bitHala_tahrir
+#print axioms Nizam.Kifaya.nihaya_fatah
 
 -- محاكاةُ العمليّة العقليّة: الطريقةُ وتمامُها والأساليبُ والوسائل (Aql/Tafkir.lean؛ قولُ المالك 2026-12-09 «اعمل محاكاة للعملية العقلية …»)
 #print axioms Aql.Tafkir.mufassira_mufassira
