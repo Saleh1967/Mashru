@@ -9772,5 +9772,11 @@
   "milaf": "Qari/Dhakira.lean",
   "min": "match kS.toNat? with",
   "ila": "match some (kS.toNat?.getD 3) with"
+ },
+ {
+  "ism": "P1756_dhakira_k_sifr",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "if k == 0 || k > 8 then",
+  "ila": "if k > 8 then"
  }
 ]
