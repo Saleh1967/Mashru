@@ -9922,6 +9922,8 @@
   "milaf": "Qari/Dhakira.lean",
   "min": "if k == 0 || k > 8 then",
   "ila": "if k > 8 then"
+ },
+ {
   "ism": "P1760_jabr_kull_aw",
   "milaf": "Nizam/JabrTadriji.lean",
   "min": "  | x :: y :: r => wa x (kull (y :: r))",
