@@ -85,3 +85,7 @@ root = "Qari.Tafkir"
 [[lean_exe]]
 name = "a116-jadwal"
 root = "Qari.A116Jadwal"
+
+[[lean_exe]]
+name = "jabr"
+root = "Qari.Jabr"

@@ -1,9 +1,9 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 455,
-  "muwazzafa": 263,
-  "ghayr_muwazzafa": 192,
+  "wahdat": 456,
+  "muwazzafa": 265,
+  "ghayr_muwazzafa": 191,
   "mudaat": 45,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 20,
@@ -11,6 +11,7 @@
    "a116-jadwal": 156,
    "athar": 74,
    "faahis": 13,
+   "jabr": 45,
    "mudir": 92,
    "nabtBridge": 20,
    "qanunJadwal": 4,
@@ -210,7 +211,6 @@
   "Nizam.Baqi",
   "Nizam.Damj",
   "Nizam.Jada",
-  "Nizam.Phi",
   "Nizam.QawaidB",
   "Nizam.Qiyas",
   "Nizam.WahdatJadwal",
@@ -843,6 +843,7 @@
   "Dal.AqsamAllafz": [],
   "Dal.Jumla": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -852,6 +853,7 @@
   "Dal.Khaliya": [
    "athar",
    "faahis",
+   "jabr",
    "mudir",
    "nabtBridge",
    "qari",
@@ -862,6 +864,7 @@
   ],
   "Dal.Makharij": [
    "athar",
+   "jabr",
    "mudir",
    "nabtBridge",
    "qari",
@@ -872,6 +875,7 @@
   ],
   "Dal.Qanun": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -922,6 +926,7 @@
   "Jisr.AqsamDalMadlul": [],
   "Jisr.Awamil": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -930,6 +935,7 @@
   ],
   "Jisr.AwamilJadwal": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -938,6 +944,7 @@
   ],
   "Jisr.AwamilUslub": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -969,6 +976,7 @@
   "Jisr.IbdalAlfiyyaQiyas": [],
   "Jisr.Ikhbar": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -978,6 +986,7 @@
   "Jisr.Intrubiya": [],
   "Jisr.IntrubiyaShahada": [],
   "Jisr.Iqtiran": [
+   "jabr",
    "qari"
   ],
   "Jisr.Ishara": [],
@@ -987,6 +996,7 @@
   "Jisr.JadwalLuzum": [],
   "Jisr.JisrDal": [
    "athar",
+   "jabr",
    "qari",
    "rabt",
    "silsila",
@@ -1015,6 +1025,7 @@
   "Jisr.MawsulQiyas": [],
   "Jisr.Mulhaqat": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1042,6 +1053,7 @@
   "Jisr.NassItarQiyas": [],
   "Jisr.Nisab": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1098,6 +1110,7 @@
   "Jisr.TawlidQiyas": [],
   "Jisr.Utur": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1133,11 +1146,13 @@
    "rabt"
   ],
   "Madlul.JadwalLuzumData": [
+   "jabr",
    "qari",
    "rabt"
   ],
   "Madlul.JadwalLuzumNaql": [],
   "Madlul.JadwalLuzumNaw": [
+   "jabr",
    "qari",
    "rabt"
   ],
@@ -1321,9 +1336,11 @@
   "Nabt.VerifiedReading": [],
   "Nabt.Words": [],
   "Nizam.Aqd": [
+   "jabr",
    "qari"
   ],
   "Nizam.Asas": [
+   "jabr",
    "mudir",
    "qari"
   ],
@@ -1336,11 +1353,16 @@
   "Nizam.AtharQiyas": [],
   "Nizam.Baqi": [],
   "Nizam.Damj": [],
+  "Nizam.JabrTadriji": [
+   "jabr"
+  ],
   "Nizam.Jada": [],
   "Nizam.Mudir": [
    "mudir"
   ],
-  "Nizam.Phi": [],
+  "Nizam.Phi": [
+   "jabr"
+  ],
   "Nizam.QawaidB": [],
   "Nizam.Qiyas": [],
   "Nizam.Rabt": [
@@ -1367,6 +1389,7 @@
   "Nizam.Wiratha": [],
   "SLGE.Awamil": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1375,6 +1398,7 @@
   ],
   "SLGE.AwamilTable": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1383,6 +1407,7 @@
   ],
   "SLGE.Bridge": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1391,6 +1416,7 @@
   ],
   "SLGE.Category": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1399,6 +1425,7 @@
   ],
   "SLGE.Core": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1407,6 +1434,7 @@
   ],
   "SLGE.Count": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1415,6 +1443,7 @@
   ],
   "SLGE.Hamza": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1423,6 +1452,7 @@
   ],
   "SLGE.HisabSinfi": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1431,6 +1461,7 @@
   ],
   "SLGE.Kull": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1439,6 +1470,7 @@
   ],
   "SLGE.Ladder": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1447,6 +1479,7 @@
   ],
   "SLGE.Ladder2": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1455,6 +1488,7 @@
   ],
   "SLGE.Law": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1463,6 +1497,7 @@
   ],
   "SLGE.Madlul": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1471,6 +1506,7 @@
   ],
   "SLGE.MadlulAwwalan": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1479,6 +1515,7 @@
   ],
   "SLGE.Maqam": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1487,6 +1524,7 @@
   ],
   "SLGE.Muwahhad": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1495,6 +1533,7 @@
   ],
   "SLGE.Necessity": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1503,6 +1542,7 @@
   ],
   "SLGE.Root": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1511,6 +1551,7 @@
   ],
   "SLGE.Simat": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1519,6 +1560,7 @@
   ],
   "SLGE.Simat2": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1527,6 +1569,7 @@
   ],
   "SLGE.Syllable": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1535,6 +1578,7 @@
   ],
   "SLGE.Tarkib": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1543,6 +1587,7 @@
   ],
   "SLGE.TarkibExt": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1551,6 +1596,7 @@
   ],
   "SLGE.TarkibLit": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",
@@ -1559,6 +1605,7 @@
   ],
   "SLGE.Wad": [
    "athar",
+   "jabr",
    "mudir",
    "qari",
    "rabt",

@@ -9664,5 +9664,113 @@
   "milaf": "scripts/bina_qisma.py",
   "min": "(4, \"ما وراء الكون\", \"\", \"لا\",",
   "ila": "(4, \"ما وراء الكون\", \"\", \"نعم\","
+ },
+ {
+  "ism": "P1760_jabr_kull_aw",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "  | x :: y :: r => wa x (kull (y :: r))",
+  "ila": "  | x :: y :: r => aw x (kull (y :: r))"
+ },
+ {
+  "ism": "P1761_jabr_kull_khali",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "  | [] => U\n  | [x] => x\n",
+  "ila": "  | [] => P\n  | [x] => x\n"
+ },
+ {
+  "ism": "P1762_jabr_rukhsa_aw",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "  | n + 1, u => wa (S.qanun (n + 1) u) (kull ((S.ajza n u).map (rukhsa S n)))",
+  "ila": "  | n + 1, u => aw (S.qanun (n + 1) u) (kull ((S.ajza n u).map (rukhsa S n)))"
+ },
+ {
+  "ism": "P1763_jabr_qubul_ghayr_mani",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "l.filter (fun u => decide (rukhsa S n u = P))",
+  "ila": "l.filter (fun u => decide (rukhsa S n u ≠ N))"
+ },
+ {
+  "ism": "P1764_jabr_yasar_qabl",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "  | a + 1 => if H (a + 1) then a + 1 else yasar H a",
+  "ila": "  | a + 1 => if H a then a else yasar H a"
+ },
+ {
+  "ism": "P1765_jabr_yamin_baad",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "  | b, f + 1 => if H b then b else yaminAux H (b + 1) f",
+  "ila": "  | b, f + 1 => if H (b + 1) then b + 1 else yaminAux H (b + 1) f"
+ },
+ {
+  "ism": "P1766_jabr_kalima_wasl",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "Bool := SLGE.Law.Fwaqf (SLGE.Law.run 0 (SLGE.Law.wordChain w))",
+  "ila": "Bool := SLGE.Law.Fwasl (SLGE.Law.run 0 (SLGE.Law.wordChain w))"
+ },
+ {
+  "ism": "P1767_jabr_jumla_wasl",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "Bool := SLGE.Law.Fwaqf (SLGE.Law.run 0 (SLGE.Law.sentChain s))",
+  "ila": "Bool := SLGE.Law.Fwasl (SLGE.Law.run 0 (SLGE.Law.sentChain s))"
+ },
+ {
+  "ism": "P1768_jabr_maqta_bila_alif",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "def sylOK (x : SLGE.Syl) : Bool := decide (SLGE.Valid x ∧ SLGE.Law.AlifOK x)",
+  "ila": "def sylOK (x : SLGE.Syl) : Bool := decide (SLGE.Valid x)"
+ },
+ {
+  "ism": "P1769_jabr_khaliya_hala5",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "  | 1, p => let q : Nat × Nat := p; if q.1 < 29 ∧ q.2 < 4 then P else N",
+  "ila": "  | 1, p => let q : Nat × Nat := p; if q.1 < 29 ∧ q.2 < 5 then P else N"
+ },
+ {
+  "ism": "P1770_jabr_qari_U_mumtani",
+  "milaf": "Qari/Jabr.lean",
+  "min": "  | .U => \"لا حكم\"",
+  "ila": "  | .U => \"ممتنع\""
+ },
+ {
+  "ism": "P1771_jabr_qari_jumla_bila_taqti",
+  "milaf": "Qari/Jabr.lean",
+  "min": "IO.println s!\"jumla\\t{ismK3 .U}\\tkalimaBilaTaqti\"",
+  "ila": "IO.println s!\"jumla\\t{ismK3 .N}\\tkalimaBilaTaqti\""
+ },
+ {
+  "ism": "P1772_jabr_qari_khaliya_maqluba",
+  "milaf": "Qari/Jabr.lean",
+  "min": "rukhsa slge 1 ((a / 4, a % 4) : Nat × Nat)",
+  "ila": "rukhsa slge 1 ((a % 4, a / 4) : Nat × Nat)"
+ },
+ {
+  "ism": "P1773_jabr_qari_hadd_munzah",
+  "milaf": "Qari/Jabr.lean",
+  "min": "let H : Nat → Bool := fun h => hs.contains h",
+  "ila": "let H : Nat → Bool := fun h => hs.contains (h + 1)"
+ },
+ {
+  "ism": "P1774_jabr_qari_yamin_min_a",
+  "milaf": "Qari/Jabr.lean",
+  "min": "IO.println s!\"lasq\\t{yasar H a}\\t{yamin H L b}\"",
+  "ila": "IO.println s!\"lasq\\t{yasar H a}\\t{yamin H L a}\""
+ },
+ {
+  "ism": "P1775_jabr_qari_khata_sifr",
+  "milaf": "Qari/Jabr.lean",
+  "min": "      IO.eprintln \"الاستعمال: jabr --khalaya <خلايا الكلمة مفصولةً بفاصلة>...\"\n      return 2",
+  "ila": "      IO.eprintln \"الاستعمال: jabr --khalaya <خلايا الكلمة مفصولةً بفاصلة>...\"\n      return 0"
+ },
+ {
+  "ism": "P1776_jabr_qari_kalima_juz",
+  "milaf": "Qari/Jabr.lean",
+  "min": "{ismK3 (rukhsa slge 3 w)}",
+  "ila": "{ismK3 (rukhsa slge 3 (w.take 1))}"
+ },
+ {
+  "ism": "P1777_jabr_maqta_bila_khalaya",
+  "milaf": "Nizam/JabrTadriji.lean",
+  "min": "  | 1, x => SLGE.cellsOf x",
+  "ila": "  | 1, _ => []"
  }
 ]
