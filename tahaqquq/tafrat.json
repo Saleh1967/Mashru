@@ -9772,5 +9772,23 @@
   "milaf": "Nizam/JabrTadriji.lean",
   "min": "  | 1, x => SLGE.cellsOf x",
   "ila": "  | 1, _ => []"
+ },
+ {
+  "ism": "P1778_jabr_qari_lasq_bila_tartib",
+  "milaf": "Qari/Jabr.lean",
+  "min": "      if a ≤ b ∧ b ≤ L then",
+  "ila": "      if b ≤ L then"
+ },
+ {
+  "ism": "P1779_jabr_qari_lasq_bila_L",
+  "milaf": "Qari/Jabr.lean",
+  "min": "      if a ≤ b ∧ b ≤ L then",
+  "ila": "      if a ≤ b then"
+ },
+ {
+  "ism": "P1780_jabr_qari_tahaqquq_awwal_faqat",
+  "milaf": "Qari/Jabr.lean",
+  "min": "    match ws.mapM qiraAdad with",
+  "ila": "    match (ws.take 1).mapM qiraAdad with"
  }
 ]
