@@ -1,0 +1,126 @@
+{
+ "lane_pairs": 37553,
+ "qac_stems": 49968,
+ "qac_distinct": 11523,
+ "witness_roots": 4024,
+ "lane": {
+  "inventory_patterns": 3823,
+  "test": {
+   "n": 7511,
+   "template_seen": 7026,
+   "fixed_recovered": 7026,
+   "fixed_unique": 6599,
+   "free_recovered": 7105,
+   "witness_recovered": 7105,
+   "multi_template": 2827,
+   "multi_root": 2429,
+   "witness_unique": 5901,
+   "no_alignment": 1
+  },
+  "roots_per_form": {
+   "median": 1,
+   "p90": 4,
+   "max": 19
+  },
+  "templates_per_form": {
+   "median": 1,
+   "p90": 3,
+   "max": 11
+  },
+  "roots_after_witness": {
+   "median": 1,
+   "p90": 2,
+   "max": 10
+  }
+ },
+ "qac": {
+  "inventory_patterns": 3290,
+  "test": {
+   "n": 2305,
+   "free_recovered": 2028,
+   "witness_recovered": 2028,
+   "multi_template": 754,
+   "multi_root": 760,
+   "witness_unique": 1691,
+   "template_seen": 1931,
+   "fixed_recovered": 1931,
+   "fixed_unique": 1620,
+   "no_alignment": 9
+  },
+  "roots_per_form": {
+   "median": 1,
+   "p90": 4,
+   "max": 21
+  },
+  "templates_per_form": {
+   "median": 1,
+   "p90": 3,
+   "max": 11
+  },
+  "roots_after_witness": {
+   "median": 1,
+   "p90": 2,
+   "max": 10
+  }
+ },
+ "lane_to_qac": {
+  "inventory_patterns": 4402,
+  "test": {
+   "n": 11196,
+   "free_recovered": 1921,
+   "no_alignment": 50,
+   "template_seen": 1913,
+   "fixed_recovered": 1913,
+   "fixed_unique": 1622,
+   "witness_recovered": 1921,
+   "multi_template": 1084,
+   "multi_root": 1029,
+   "witness_unique": 1471
+  },
+  "roots_per_form": {
+   "median": 1,
+   "p90": 5,
+   "max": 16
+  },
+  "templates_per_form": {
+   "median": 1,
+   "p90": 4,
+   "max": 8
+  },
+  "roots_after_witness": {
+   "median": 1,
+   "p90": 2,
+   "max": 6
+  }
+ },
+ "lane_to_qac_pause": {
+  "inventory_patterns": 4402,
+  "test": {
+   "n": 7979,
+   "free_recovered": 5386,
+   "no_alignment": 68,
+   "template_seen": 5363,
+   "fixed_recovered": 5363,
+   "fixed_unique": 4723,
+   "witness_recovered": 5386,
+   "multi_template": 2902,
+   "multi_root": 2723,
+   "witness_unique": 4183
+  },
+  "roots_per_form": {
+   "median": 1.0,
+   "p90": 5,
+   "max": 21
+  },
+  "templates_per_form": {
+   "median": 1.0,
+   "p90": 3,
+   "max": 11
+  },
+  "roots_after_witness": {
+   "median": 1.0,
+   "p90": 2,
+   "max": 10
+  }
+ }
+}

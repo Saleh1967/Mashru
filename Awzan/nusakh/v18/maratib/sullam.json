@@ -1,0 +1,406 @@
+{
+ "tayy": {
+  "alfaz": 7237,
+  "silalat": 79528,
+  "naqawa_bil_fia": {
+   "Q": [
+    1.0,
+    78267
+   ],
+   "K": [
+    0.3968,
+    78259
+   ],
+   "B": [
+    0.4976,
+    78308
+   ],
+   "P2": [
+    0.9652,
+    64273
+   ],
+   "P1": [
+    0.9711,
+    72664
+   ]
+  },
+  "silsila": [
+   "F",
+   "Q",
+   "P1"
+  ],
+  "khutuwat": [
+   {
+    "taht": "F",
+    "murashshahun": [
+     {
+      "s": "Q",
+      "naqawa": 1.0,
+      "silalat": 78267,
+      "yaqsim": true,
+      "asnaf": 46,
+      "shahid": {
+       "azwaj": 181151,
+       "P": 23.57,
+       "B": 21.66,
+       "lift95": [
+        1.079,
+        1.097
+       ],
+       "mashhud": true
+      },
+      "muahhal": true
+     },
+     {
+      "s": "K",
+      "naqawa": 0.3968,
+      "silalat": 78259,
+      "yaqsim": true,
+      "asnaf": 19,
+      "shahid": null,
+      "muahhal": false
+     },
+     {
+      "s": "B",
+      "naqawa": 0.4976,
+      "silalat": 78308,
+      "yaqsim": true,
+      "asnaf": 1856,
+      "shahid": null,
+      "muahhal": false
+     },
+     {
+      "s": "P2",
+      "naqawa": 0.9652,
+      "silalat": 64273,
+      "yaqsim": true,
+      "asnaf": 1129,
+      "shahid": {
+       "azwaj": 163698,
+       "P": 5.03,
+       "B": 4.03,
+       "lift95": [
+        1.22,
+        1.272
+       ],
+       "mashhud": true
+      },
+      "muahhal": true
+     },
+     {
+      "s": "P1",
+      "naqawa": 0.9711,
+      "silalat": 72664,
+      "yaqsim": true,
+      "asnaf": 2323,
+      "shahid": {
+       "azwaj": 175494,
+       "P": 2.33,
+       "B": 1.57,
+       "lift95": [
+        1.442,
+        1.532
+       ],
+       "mashhud": true
+      },
+      "muahhal": true
+     }
+    ]
+   },
+   {
+    "taht": "Q",
+    "murashshahun": [
+     {
+      "s": "B",
+      "naqawa": 0.2251,
+      "silalat": 78267,
+      "yaqsim": true,
+      "asnaf": 1856,
+      "shahid": null,
+      "muahhal": false
+     },
+     {
+      "s": "P2",
+      "naqawa": 0.8951,
+      "silalat": 64232,
+      "yaqsim": true,
+      "asnaf": 1129,
+      "shahid": {
+       "azwaj": 163698,
+       "P": 5.03,
+       "B": 4.03,
+       "lift95": [
+        1.22,
+        1.272
+       ],
+       "mashhud": true
+      },
+      "muahhal": false
+     },
+     {
+      "s": "P1",
+      "naqawa": 0.9382,
+      "silalat": 72623,
+      "yaqsim": true,
+      "asnaf": 2323,
+      "shahid": {
+       "azwaj": 175494,
+       "P": 2.33,
+       "B": 1.57,
+       "lift95": [
+        1.442,
+        1.532
+       ],
+       "mashhud": true
+      },
+      "muahhal": true
+     }
+    ]
+   }
+  ],
+  "bina": {
+   "umq": {
+    "0": 2255,
+    "1": 1458,
+    "2": 1119,
+    "4": 2405
+   },
+   "asnaf": {
+    "F": 3,
+    "Q": 46,
+    "P1": 2318,
+    "naw": 19218
+   },
+   "masuhub_bil_tawfiq": {
+    "P1": 4747
+   },
+   "silalat": 79528,
+   "alfaz": 7237
+  }
+ },
+ "lane": {
+  "alfaz": 4838,
+  "silalat": 52030,
+  "naqawa_bil_fia": {
+   "Q": [
+    1.0,
+    51209
+   ],
+   "K": [
+    0.3915,
+    51200
+   ],
+   "B": [
+    0.5226,
+    51243
+   ],
+   "P2": [
+    0.9803,
+    42332
+   ],
+   "P1": [
+    0.9837,
+    47298
+   ]
+  },
+  "silsila": [
+   "F",
+   "Q",
+   "P2",
+   "P1"
+  ],
+  "khutuwat": [
+   {
+    "taht": "F",
+    "murashshahun": [
+     {
+      "s": "Q",
+      "naqawa": 1.0,
+      "silalat": 51209,
+      "yaqsim": true,
+      "asnaf": 46,
+      "shahid": {
+       "azwaj": 79937,
+       "P": 24.83,
+       "B": 22.5,
+       "lift95": [
+        1.09,
+        1.117
+       ],
+       "mashhud": true
+      },
+      "muahhal": true
+     },
+     {
+      "s": "K",
+      "naqawa": 0.3915,
+      "silalat": 51200,
+      "yaqsim": true,
+      "asnaf": 19,
+      "shahid": null,
+      "muahhal": false
+     },
+     {
+      "s": "B",
+      "naqawa": 0.5226,
+      "silalat": 51243,
+      "yaqsim": true,
+      "asnaf": 1729,
+      "shahid": null,
+      "muahhal": false
+     },
+     {
+      "s": "P2",
+      "naqawa": 0.9803,
+      "silalat": 42332,
+      "yaqsim": true,
+      "asnaf": 967,
+      "shahid": {
+       "azwaj": 72688,
+       "P": 5.19,
+       "B": 3.97,
+       "lift95": [
+        1.268,
+        1.349
+       ],
+       "mashhud": true
+      },
+      "muahhal": true
+     },
+     {
+      "s": "P1",
+      "naqawa": 0.9837,
+      "silalat": 47298,
+      "yaqsim": true,
+      "asnaf": 1886,
+      "shahid": {
+       "azwaj": 77412,
+       "P": 2.21,
+       "B": 1.33,
+       "lift95": [
+        1.583,
+        1.733
+       ],
+       "mashhud": true
+      },
+      "muahhal": true
+     }
+    ]
+   },
+   {
+    "taht": "Q",
+    "murashshahun": [
+     {
+      "s": "B",
+      "naqawa": 0.2484,
+      "silalat": 51209,
+      "yaqsim": true,
+      "asnaf": 1729,
+      "shahid": null,
+      "muahhal": false
+     },
+     {
+      "s": "P2",
+      "naqawa": 0.9166,
+      "silalat": 42298,
+      "yaqsim": true,
+      "asnaf": 967,
+      "shahid": {
+       "azwaj": 72688,
+       "P": 5.19,
+       "B": 3.97,
+       "lift95": [
+        1.268,
+        1.349
+       ],
+       "mashhud": true
+      },
+      "muahhal": true
+     },
+     {
+      "s": "P1",
+      "naqawa": 0.9523,
+      "silalat": 47264,
+      "yaqsim": true,
+      "asnaf": 1886,
+      "shahid": {
+       "azwaj": 77412,
+       "P": 2.21,
+       "B": 1.33,
+       "lift95": [
+        1.583,
+        1.733
+       ],
+       "mashhud": true
+      },
+      "muahhal": true
+     }
+    ]
+   },
+   {
+    "taht": "P2",
+    "murashshahun": [
+     {
+      "s": "B",
+      "naqawa": 0.1171,
+      "silalat": 42332,
+      "yaqsim": true,
+      "asnaf": 1729,
+      "shahid": null,
+      "muahhal": false
+     },
+     {
+      "s": "P1",
+      "naqawa": 0.9776,
+      "silalat": 42332,
+      "yaqsim": true,
+      "asnaf": 1886,
+      "shahid": {
+       "azwaj": 77412,
+       "P": 2.21,
+       "B": 1.33,
+       "lift95": [
+        1.583,
+        1.733
+       ],
+       "mashhud": true
+      },
+      "muahhal": true
+     }
+    ]
+   }
+  ],
+  "bina": {
+   "umq": {
+    "0": 1561,
+    "1": 908,
+    "2": 744,
+    "4": 1625
+   },
+   "asnaf": {
+    "F": 3,
+    "Q": 46,
+    "P1": 1883,
+    "naw": 12843
+   },
+   "masuhub_bil_tawfiq": {
+    "P1": 2288
+   },
+   "silalat": 52030,
+   "alfaz": 4838
+  }
+ },
+ "muttafaq": [
+  "F",
+  "Q",
+  "P1"
+ ],
+ "mutanaza": [
+  "P2"
+ ],
+ "muttafaq_mawadi_qiraa_ula": [
+  "F",
+  "Q",
+  "لا حكم"
+ ]
+}

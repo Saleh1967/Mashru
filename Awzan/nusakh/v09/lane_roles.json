@@ -1,0 +1,28 @@
+{
+ "quran_stems": 48681,
+ "patterns": 1871,
+ "heldout": {
+  "held_n": 9671,
+  "held_contains": 9312,
+  "held_unique_right": 2066,
+  "held_unseen": 294
+ },
+ "heldout_pct": {
+  "held_contains": 96.29,
+  "held_unique_right": 21.36,
+  "held_unseen": 3.04
+ },
+ "lane": {
+  "n": 37553,
+  "with_roles": 26673,
+  "unique": 3623,
+  "event_only": 3492,
+  "unseen": 10880
+ },
+ "lane_pct": {
+  "with_roles": 71.03,
+  "unique": 9.65,
+  "unseen": 28.97
+ },
+ "lane_roles_median": 6
+}
