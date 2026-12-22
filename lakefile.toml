@@ -1,6 +1,6 @@
 name = "mashru"
 version = "0.1.0"
-defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal", "tafkir", "Awzan", "awzan"]
+defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal", "tafkir", "dhakira", "Awzan", "awzan"]
 
 [[lean_lib]]
 name = "A116"
@@ -85,6 +85,11 @@ root = "Qari.Tafkir"
 [[lean_exe]]
 name = "a116-jadwal"
 root = "Qari.A116Jadwal"
+
+# الذاكرةُ الدنيا وكفايتُها (Nizam/Kifaya.lean؛ رسالةُ المالك 2026-12-21، 17:31: «قارن مع هذه واستنتج وطور Mashru»).
+[[lean_exe]]
+name = "dhakira"
+root = "Qari.Dhakira"
 
 # الأوزان v2–v22 (أمرُ المالك 2026-12-21، 14:06: «يجب يُكتب في Mashru كل شيء»)؛ الجذرُ التنفيذيّ يستورد الوحدات كلَّها.
 [[lean_lib]]

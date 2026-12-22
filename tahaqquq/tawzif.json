@@ -1,9 +1,9 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 496,
-  "muwazzafa": 304,
-  "ghayr_muwazzafa": 192,
+  "wahdat": 497,
+  "muwazzafa": 306,
+  "ghayr_muwazzafa": 191,
   "mudaat": 45,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 20,
@@ -11,6 +11,7 @@
    "a116-jadwal": 156,
    "athar": 74,
    "awzan": 85,
+   "dhakira": 3,
    "faahis": 13,
    "mudir": 92,
    "nabtBridge": 20,
@@ -210,7 +211,6 @@
   "Nizam.AtharQiyas",
   "Nizam.Baqi",
   "Nizam.Damj",
-  "Nizam.Jada",
   "Nizam.Phi",
   "Nizam.QawaidB",
   "Nizam.Qiyas",
@@ -1489,7 +1489,12 @@
   "Nizam.AtharQiyas": [],
   "Nizam.Baqi": [],
   "Nizam.Damj": [],
-  "Nizam.Jada": [],
+  "Nizam.Jada": [
+   "dhakira"
+  ],
+  "Nizam.Kifaya": [
+   "dhakira"
+  ],
   "Nizam.Mudir": [
    "mudir"
   ],
