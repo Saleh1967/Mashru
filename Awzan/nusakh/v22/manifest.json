@@ -1,0 +1,47 @@
+{
+ "PREREG_v22.md": {
+  "sha256": "bf8655193dacea43b4f3d39607ded8a9753a64a718f97cefce9f1a8f0a354d6c"
+ },
+ "README_v22_AR.md": {
+  "sha256": "e1da3200a4c083625523f29ae05adf78cbd8d65acf44714b899ea2e6dd1065b2"
+ },
+ "namudhaj_v22.py": {
+  "sha256": "306176b5ab176da399b21fb9cf9a54371d66b5790a74e5d212bfb4c212ba757c"
+ },
+ "namudhaj_v22.json": {
+  "sha256": "5a2f198a3eecff630872b5088fab16ce9c7df2f11597ac59afe6f13b5fd7fa9f"
+ },
+ "test_v22.py": {
+  "sha256": "b14fbada32f1cf646160521797d2260f8a0a91d7be3659bf3085752cf28c2d53"
+ },
+ "tafrat_lean_v22.py": {
+  "sha256": "554ae79264ec86cd802845ab3b3a2beffa726629af4100a3ce1995563f673867"
+ },
+ "tafrat_lean_v22.json": {
+  "sha256": "ec881ba0483fd3455789c8fcedec59013b38d98f178d2c902e28dd80ee420790"
+ },
+ "qanun_mirror.py": {
+  "sha256": "0e3e0b7414170841ded74f818dc7a40fe284ee7ef90b84f206bdc99ced2f093f"
+ },
+ "tadrib_v21.py": {
+  "sha256": "1b270d27d8840a7be95701f9dab3479da26d33a1aef7d902cbc5ef262f2cdaff"
+ },
+ "lean/AwzanBitat.lean": {
+  "sha256": "1dc4e3d9d138221e191e67810664e29655f4359b7882c7136063c6528f9809aa"
+ },
+ "lean/AwzanAsl.lean": {
+  "sha256": "c66c09d4ecc14a429b482343298b7e9368a711e975987e25ef27809aa48e2335",
+  "min": "v21 بلا تغيير"
+ },
+ "lean/AwzanIsnad.lean": {
+  "sha256": "e98602b7c7a0085ca0720e3d58ae98051e3baccbeb36d22f9f9893e4b4e48aaf",
+  "min": "v21 بلا تغيير"
+ },
+ "_": {
+  "lean": "4.34.1",
+  "masaq_sha256": "d43d2a813afbe0490254bb26623d6041ed352a273d333e731ddbcda3bd0b6f3a",
+  "corpus_sha256": "37633090743d403886b334d12dd911d1994e49767faa9f2be0f01fd48b466c5a",
+  "pushed": false,
+  "doc": "https://claude.ai/artifact/VfKQ11hASuuTHDUX5ftSPY"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "bootstrap": {
+  "pairs": [
+   "law_d* − memory",
+   "law_d* − nolaw_d2",
+   "law_d* − unigram_fiber",
+   "memory_then_law − memory"
+  ],
+  "resamples": 2000,
+  "seed": 20261219,
+  "unit": "test block"
+ },
+ "deposit": {
+  "path": "/home/claude/saleh1967/alghanem/corpora/quran-simple-enhanced.txt",
+  "sha256": "37633090743d403886b334d12dd911d1994e49767faa9f2be0f01fd48b466c5a"
+ },
+ "files": {
+  "/home/claude/awzan/gen_qanun_cert.py": "febeec390ad3d7df1bdf68f879cf94804ebefe03625e37883b551c5350014784",
+  "/home/claude/awzan/lean/Awzan.lean": "722f52d75204f01012e61d34e7d49709936966a9afdabba71caf0c05d96f70cc",
+  "/home/claude/awzan/lean/AwzanQaida.lean": "87f2dbd0c9d9be1a4b49f7e8121b623f4c7b9ee56cd27f539971d4ab68c5e2fa",
+  "/home/claude/awzan/lean/AwzanQanun.lean": "be05b6f58d7e453f33250bb2c705bc417e1504df001bc92ef90702c5d292aae6",
+  "/home/claude/awzan/lean/AwzanQanunData.lean": "eff9b63b57383b0b0c4f7a84d9ca089ec2128c3273c300fda6fadb679e72adcb",
+  "/home/claude/awzan/lean/AwzanWazn.lean": "d7f4356872659365758f8e80e0e0caacdcde7ba35aa426aa8fb3f18babdc7d02",
+  "/home/claude/awzan/qanun_classes.json": "eb859c554028e2466d5c10551b4c0b4b574d8fcf4424df5f975c763b8c265f57",
+  "awzan.py": "af766f241333524f556fde59bb1993ca47460ebb5f1e5e66e9cd54f1e4f70bd0",
+  "qaida116.py": "9bc3f8e6425be95d4df558b73940a53edc3a70735473631781e639d32fbbeb86",
+  "run_measure.py": "02b831e3388b94027d0d2141b854714485d4d8c02980ad57432abd1d239bedcc"
+ },
+ "law": {
+  "context": "صنفٌ من أصناف أصغر آلة (54)",
+  "mode": "wasl (final_wasl)",
+  "path": "/home/claude/sonaiso/nabt/src/nabt/data/law.json",
+  "sha256": "14e32ae208ac5ed2f754e83506e72133d0962756ef0c944d12370746febddcdd"
+ },
+ "metrics": [
+  "sense coverage (tokens READY)",
+  "law coverage (READY tokens whose gold is licensed)",
+  "word accuracy over READY tokens",
+  "letter (fiber) accuracy, internal vs final",
+  "fiber bit budget per word: U=2n, Lambda=log2|S_L|, ell=-log2 P(gold|base,S_L)",
+  "bits per symbol on licensed gold: uniform117, law_uniform, law_d*",
+  "seen vs unseen base (in train)"
+ ],
+ "models": {
+  "law_d0/d1/d2": "ويتن–بِل ليفيّ مقيَّدٌ بالقانون، سياقٌ يرى 0/1/2 خانةً سابقة",
+  "law_uniform": "القانونُ وحدَه: توزيعٌ منتظمٌ على المقاطع المرخَّصة",
+  "memory": "أكثرُ قراءةٍ لقاعدة الحوامل نفسها في التدريب؛ وغيرُ المرئيّ خطأ",
+  "memory_then_law": "الذاكرةُ إن رُئيت القاعدة، وإلّا law_d*",
+  "nolaw_d2": "الشيءُ نفسُه بلا قانونٍ ولا صنف (كلُّ المقاطع جائزة)",
+  "unigram_fiber": "أكثرُ حالةٍ لكلّ حاملٍ في التدريب، بلا قانونٍ ولا سياق"
+ },
+ "selection_rule": "d* = argmin over d∈{0,1,2} of mean ell per word on dev (licensed gold); ties → smaller d",
+ "sense": "Alghanem gate.api.enter (البوّابةُ الرسميّة، DAL_LOCK)، كلمةً كلمة، سياقُ الابتداء والاستمرار؛ رموزُ الطبعة <sel> ليست كلمات",
+ "split": "test: block % 10 == 9؛ dev: block % 10 == 4؛ train: الباقي",
+ "supersedes": "c05099eaf426d580020968f3eb32badebf4849cdb9a96ff47c41f2a75bec6979 (الحسّ فيه gate.bridge)",
+ "test_runs": "مرّةٌ واحدة بعد اختيار d*؛ وتُنشر كلُّ النماذج",
+ "title": "الأوزان الليفيّة المرخَّصة v2 — القاعدةُ الموسَّعة بالبوّابة الرسميّة",
+ "train_events": "الكلماتُ الجاهزةُ المرخَّصةُ من التدريب وحدَها",
+ "unit": "كتلةٌ بين بسملتين مرصودتين من نصّ الملف؛ وتُحذف البسملةُ من صدر الكتلة"
+}

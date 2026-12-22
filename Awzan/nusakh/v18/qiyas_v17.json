@@ -1,0 +1,37 @@
+{
+ "tayy": {
+  "T2": {
+   "alfaz_muayyana": 3524,
+   "P": 29.31,
+   "B": 24.82,
+   "raf": 1.181,
+   "p": 0.001,
+   "RT": true
+  },
+  "mihwar_ibn_sida": {
+   "la_kitab_wahid": 2330,
+   "kitab_bila_uqda_wahida": 300,
+   "uqda_wahida": 4607
+  }
+ },
+ "lane": {
+  "T2": {
+   "alfaz_muayyana": 2369,
+   "P": 32.95,
+   "B": 27.75,
+   "raf": 1.187,
+   "p": 0.004,
+   "RT": true
+  },
+  "mihwar_ibn_sida": {
+   "la_kitab_wahid": 1680,
+   "kitab_bila_uqda_wahida": 226,
+   "uqda_wahida": 2932
+  }
+ },
+ "ayb_alif_kasra": {
+  "shuhud_ar": 470,
+  "la_taqum_illa_bihi": 17,
+  "qalb_alayha": []
+ }
+}

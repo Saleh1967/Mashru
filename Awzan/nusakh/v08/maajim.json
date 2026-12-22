@@ -1,0 +1,425 @@
+{
+ "العين": {
+  "sha256": "e809c626239dee34bddd688b4382a8e314a559a0c700831b8b747fb01ed7d8a1",
+  "kind": "وضع: معجم",
+  "tokens": 352011,
+  "forms": 89028,
+  "vocalized_token_pct": 0.0,
+  "by_tokens": {
+   "SKELETON_T1": 336286,
+   "SYMBOL": 15724,
+   "LEFT:SKELETON_ZERO": 1
+  },
+  "by_forms": {
+   "SKELETON_T1": 88994,
+   "SYMBOL": 33,
+   "LEFT:SKELETON_ZERO": 1
+  },
+  "unique_pct": 0.0,
+  "fiber_pct": 95.533,
+  "symbol_pct": 4.467,
+  "left_pct": 0.0003,
+  "fiber_stats": {
+   "SKELETON_T1": {
+    "forms": 88994,
+    "median": 192.0,
+    "max": 86769225
+   }
+  },
+  "left_top": [
+   [
+    "LEFT:SKELETON_ZERO",
+    "ساعدهاالنفيخ",
+    1
+   ]
+  ],
+  "seconds": 2
+ },
+ "المخصص": {
+  "sha256": "936c68e0c2c62ddbfb881c573487c7b37650ef69117bca364c219b6d1bf8e76c",
+  "kind": "وضع: معجم",
+  "tokens": 897825,
+  "forms": 149402,
+  "vocalized_token_pct": 0.0,
+  "by_tokens": {
+   "SKELETON_T1": 897483,
+   "SYMBOL": 322,
+   "LEFT:SKELETON_ZERO": 16,
+   "SKELETON_T2": 4
+  },
+  "by_forms": {
+   "SKELETON_T1": 149353,
+   "SYMBOL": 32,
+   "LEFT:SKELETON_ZERO": 15,
+   "SKELETON_T2": 2
+  },
+  "unique_pct": 0.0,
+  "fiber_pct": 99.962,
+  "symbol_pct": 0.036,
+  "left_pct": 0.0018,
+  "fiber_stats": {
+   "SKELETON_T1": {
+    "forms": 149353,
+    "median": 492,
+    "max": 419519088
+   },
+   "SKELETON_T2": {
+    "forms": 2,
+    "median": 42.0,
+    "max": 78
+   }
+  },
+  "left_top": [
+   [
+    "LEFT:SKELETON_ZERO",
+    "مااطمأن",
+    2
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "تسميهاالفرس",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "سعداانة",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "فإاذ",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "ياابن",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "بهاالجمر",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "أيضاالبر",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "ماالتزق",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "يرهبهاالناس",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "منهاالقابض",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "بلااتد",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "الشااقة",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "الكلااب",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "بالخلااء",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "البنااآن",
+    1
+   ]
+  ],
+  "seconds": 4
+ },
+ "لين": {
+  "sha256": "248def99adaf4ba565f250685b102591b3cbce4c1d09524fbb58f92bf270a1d5",
+  "kind": "وضع: معجم",
+  "tokens": 518849,
+  "forms": 184909,
+  "vocalized_token_pct": 90.42,
+  "by_tokens": {
+   "SYMBOL": 8176,
+   "LICENSED": 428745,
+   "SKELETON_T1": 41521,
+   "PATTERN_FIBER": 823,
+   "A7": 7291,
+   "MARKED_SKELETON_T1": 6075,
+   "LICENSED_WAQF": 5703,
+   "COMPLETION_FIBER": 19020,
+   "A8": 182,
+   "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR": 158,
+   "L7": 620,
+   "LEFT:dead_other": 200,
+   "LEFT:LIN_BEFORE_GEMINATE": 57,
+   "A6": 94,
+   "LEFT:refused:DEFER:TANWIN_ATTACHMENT_IS_AMBIGUOUS": 50,
+   "MARKED_SKELETON_T2": 27,
+   "LEFT:refused:DEFER:WASL_IS_DECLARED_OUTSIDE_A_WORD_START": 23,
+   "LEFT:MADD_BEFORE_SUKUN(آ+ساكن)": 12,
+   "LEFT:refused:REJECT:BARE_ALIF_OWN_MARK_NOT_LICENSED": 29,
+   "LEFT:refused:DEFER:HARAKA_IS_ABSENT_AND_IS_NEVER_GUESSED": 14,
+   "LEFT:refused:REJECT:TANWIN_WITH_ANOTHER_HARAKA": 2,
+   "LEFT:refused:DEFER:START_VOWEL_OF_WASL_IS_UNKNOWN": 3,
+   "LEFT:refused:REJECT:SHADDA_WITH_SUKUN": 3,
+   "LEFT:refused:DEFER:THE_ROLE_OF_THIS_ALIF_IS_UNDECIDED": 3,
+   "LEFT:refused:REJECT:CONFLICTING_MARKS": 7,
+   "SKELETON_T2": 5,
+   "LEFT:SKELETON_ZERO": 1,
+   "LEFT:refused:DEFER:TA_MARBUTA_IS_NOT_FINAL": 3,
+   "LEFT:refused:REJECT:VOWEL_WITH_SUKUN": 2
+  },
+  "by_forms": {
+   "SYMBOL": 36,
+   "LICENSED": 149532,
+   "SKELETON_T1": 15474,
+   "PATTERN_FIBER": 561,
+   "A7": 3143,
+   "MARKED_SKELETON_T1": 1811,
+   "LICENSED_WAQF": 1632,
+   "COMPLETION_FIBER": 11681,
+   "A8": 128,
+   "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR": 96,
+   "L7": 370,
+   "LEFT:dead_other": 181,
+   "LEFT:LIN_BEFORE_GEMINATE": 15,
+   "A6": 77,
+   "LEFT:refused:DEFER:TANWIN_ATTACHMENT_IS_AMBIGUOUS": 49,
+   "MARKED_SKELETON_T2": 26,
+   "LEFT:refused:DEFER:WASL_IS_DECLARED_OUTSIDE_A_WORD_START": 18,
+   "LEFT:MADD_BEFORE_SUKUN(آ+ساكن)": 12,
+   "LEFT:refused:REJECT:BARE_ALIF_OWN_MARK_NOT_LICENSED": 28,
+   "LEFT:refused:DEFER:HARAKA_IS_ABSENT_AND_IS_NEVER_GUESSED": 14,
+   "LEFT:refused:REJECT:TANWIN_WITH_ANOTHER_HARAKA": 2,
+   "LEFT:refused:DEFER:START_VOWEL_OF_WASL_IS_UNKNOWN": 3,
+   "LEFT:refused:REJECT:SHADDA_WITH_SUKUN": 3,
+   "LEFT:refused:DEFER:THE_ROLE_OF_THIS_ALIF_IS_UNDECIDED": 3,
+   "LEFT:refused:REJECT:CONFLICTING_MARKS": 5,
+   "SKELETON_T2": 3,
+   "LEFT:SKELETON_ZERO": 1,
+   "LEFT:refused:DEFER:TA_MARBUTA_IS_NOT_FINAL": 3,
+   "LEFT:refused:REJECT:VOWEL_WITH_SUKUN": 2
+  },
+  "unique_pct": 85.311,
+  "fiber_pct": 13.004,
+  "symbol_pct": 1.576,
+  "left_pct": 0.1093,
+  "fiber_stats": {
+   "SKELETON_T1": {
+    "forms": 15474,
+    "median": 51.0,
+    "max": 449172
+   },
+   "PATTERN_FIBER": {
+    "forms": 561,
+    "median": 2,
+    "max": 2
+   },
+   "MARKED_SKELETON_T1": {
+    "forms": 1811,
+    "median": 4,
+    "max": 101088
+   },
+   "COMPLETION_FIBER": {
+    "forms": 11681,
+    "median": 45,
+    "max": 2025
+   },
+   "MARKED_SKELETON_T2": {
+    "forms": 26,
+    "median": 2.0,
+    "max": 13
+   },
+   "SKELETON_T2": {
+    "forms": 3,
+    "median": 6,
+    "max": 78
+   }
+  },
+  "left_top": [
+   [
+    "LEFT:LIN_BEFORE_GEMINATE",
+    "دُوَيْبَّةٌ",
+    20
+   ],
+   [
+    "LEFT:LIN_BEFORE_GEMINATE",
+    "دُوَيْبَّة",
+    18
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "هْ",
+    10
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "ىْ",
+    8
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "عْشَرَ",
+    8
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "ضْلَر",
+    7
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "رْ",
+    6
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "نْ",
+    6
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "لْ",
+    6
+   ],
+   [
+    "LEFT:dead_other",
+    "عُتْدَةٌ",
+    4
+   ],
+   [
+    "LEFT:dead_other",
+    "وَتْدٌ",
+    4
+   ],
+   [
+    "LEFT:dead_other",
+    "وَطْدٌ",
+    4
+   ],
+   [
+    "LEFT:LIN_BEFORE_GEMINATE",
+    "شُوَيْبَّةٌ",
+    3
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "تْ",
+    3
+   ],
+   [
+    "LEFT:LIN_BEFORE_GEMINATE",
+    "أُيَيْمَّةٌ",
+    3
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "رْم",
+    3
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "اْ",
+    3
+   ],
+   [
+    "LEFT:refused:DEFER:WASL_IS_DECLARED_OUTSIDE_A_WORD_START",
+    "مَاٱنْفَكَّ",
+    3
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "رْدَهْ",
+    3
+   ],
+   [
+    "LEFT:dead_other",
+    "شَاهْبَلُّوط",
+    2
+   ],
+   [
+    "LEFT:refused:REJECT:INITIAL_SUKUN_WITHOUT_REPAIR",
+    "هٰذَايْنِ",
+    2
+   ],
+   [
+    "LEFT:dead_other",
+    "ذَرَاعْتُهُ",
+    2
+   ],
+   [
+    "LEFT:refused:DEFER:WASL_IS_DECLARED_OUTSIDE_A_WORD_START",
+    "ماٱسْتَذَفَّ",
+    2
+   ],
+   [
+    "LEFT:dead_other",
+    "أَذْثَرُ",
+    2
+   ],
+   [
+    "LEFT:refused:DEFER:WASL_IS_DECLARED_OUTSIDE_A_WORD_START",
+    "مَاٱرْتَفَعَ",
+    2
+   ]
+  ],
+  "seconds": 403
+ },
+ "لسان العرب": {
+  "sha256": "34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d",
+  "kind": "وضع: معجم",
+  "tokens": 3009680,
+  "forms": 305564,
+  "vocalized_token_pct": 0.0,
+  "by_tokens": {
+   "SKELETON_T1": 3008940,
+   "SYMBOL": 738,
+   "LEFT:SKELETON_ZERO": 2
+  },
+  "by_forms": {
+   "SKELETON_T1": 305530,
+   "SYMBOL": 32,
+   "LEFT:SKELETON_ZERO": 2
+  },
+  "unique_pct": 0.0,
+  "fiber_pct": 99.975,
+  "symbol_pct": 0.025,
+  "left_pct": 0.0001,
+  "fiber_stats": {
+   "SKELETON_T1": {
+    "forms": 305530,
+    "median": 576.0,
+    "max": 2030508
+   }
+  },
+  "left_top": [
+   [
+    "LEFT:SKELETON_ZERO",
+    "آانت",
+    1
+   ],
+   [
+    "LEFT:SKELETON_ZERO",
+    "آاله",
+    1
+   ]
+  ],
+  "seconds": 8
+ }
+}

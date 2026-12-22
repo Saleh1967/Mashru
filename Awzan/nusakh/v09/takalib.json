@@ -1,0 +1,82 @@
+{
+ "listings": {
+  "2": 163,
+  "3": 749,
+  "0": 258
+ },
+ "triliteral_sets": 697,
+ "permutations_used": 2052,
+ "permutations_explicit_unused": 98,
+ "adjacent_mask": {
+  "allowed": {
+   "n": 4126,
+   "used": 2042,
+   "used_pct": 49.49
+  },
+  "forbidden": {
+   "n": 56,
+   "used": 10,
+   "used_pct": 17.86
+  }
+ },
+ "set_mask": {
+  "clean": {
+   "n": 4098,
+   "used": 2025,
+   "used_pct": 49.41
+  },
+  "conflict": {
+   "n": 84,
+   "used": 27,
+   "used_pct": 32.14
+  }
+ },
+ "later_dictionaries": {
+  "attested": {
+   "n": 1994,
+   "used": 1816,
+   "used_pct": 91.07
+  },
+  "absent": {
+   "n": 2188,
+   "used": 236,
+   "used_pct": 10.79
+  }
+ },
+ "used_but_mask_forbidden": [
+  "جشر",
+  "جشم",
+  "جشن",
+  "شبم",
+  "شجر",
+  "شجن",
+  "كتد",
+  "مشج",
+  "نجش",
+  "نشج"
+ ],
+ "four_cells": {
+  "مستعمل مرخَّص": 2042,
+  "مهمل مرخَّص": 2084,
+  "مستعمل يمنعه القناع": 10,
+  "ممتنع (قناعًا واستعمالًا)": 46
+ },
+ "raw": {
+  "adj_allowed|مستعمل": 2042,
+  "set_clean|مستعمل": 2025,
+  "later_attested|مستعمل": 1816,
+  "adj_allowed|مسكوت": 1986,
+  "set_clean|مسكوت": 1975,
+  "later_absent|مسكوت": 1868,
+  "adj_allowed|مهمل صريح": 98,
+  "set_clean|مهمل صريح": 98,
+  "later_absent|مهمل صريح": 84,
+  "later_absent|مستعمل": 236,
+  "later_attested|مسكوت": 164,
+  "later_attested|مهمل صريح": 14,
+  "adj_forbidden|مسكوت": 46,
+  "set_conflict|مسكوت": 57,
+  "set_conflict|مستعمل": 27,
+  "adj_forbidden|مستعمل": 10
+ }
+}

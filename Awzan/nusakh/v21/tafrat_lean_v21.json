@@ -1,0 +1,191 @@
+{
+ "A1": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "asl",
+  "munkasira": [
+   "asl",
+   "qiyam_khassa",
+   "wiratha"
+  ],
+  "isaba": true
+ },
+ "A2": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "qiyam_khassa",
+  "munkasira": [
+   "asl",
+   "qiyam_khassa"
+  ],
+  "isaba": true
+ },
+ "A3": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "asl",
+  "munkasira": [
+   "asl",
+   "qiyam_khassa"
+  ],
+  "isaba": true
+ },
+ "K1": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "darura_rabt",
+  "munkasira": [
+   "darura_iljaa",
+   "darura_rabt"
+  ],
+  "isaba": true
+ },
+ "K2": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "darura_ibtida",
+  "munkasira": [
+   "darura_ibtida"
+  ],
+  "isaba": true
+ },
+ "K3": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "darura_malumat",
+  "munkasira": [
+   "darura_malumat"
+  ],
+  "isaba": true
+ },
+ "K4": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "darura_makan",
+  "munkasira": [
+   "darura_makan",
+   "majaz_bi_sijill"
+  ],
+  "isaba": true
+ },
+ "K5": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "darura_zaman",
+  "munkasira": [
+   "darura_zaman",
+   "qabl_tartib"
+  ],
+  "isaba": true
+ },
+ "K6": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "radd_yunzil",
+  "munkasira": [
+   "adna_shahid",
+   "radd_yunzil",
+   "sahb_la_yarfa"
+  ],
+  "isaba": true
+ },
+ "K7": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "majaz_la_yartaqi",
+  "munkasira": [
+   "lafz_mayyit",
+   "majaz_la_yartaqi"
+  ],
+  "isaba": true
+ },
+ "K8": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "majaz_bi_sijill",
+  "munkasira": [
+   "hukm_haqiqa_iff",
+   "majaz_bi_sijill"
+  ],
+  "isaba": true
+ },
+ "K9": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "lafz_mayyit",
+  "munkasira": [
+   "hukm_haqiqa_iff",
+   "hukm_lafz_awwalan",
+   "lafz_mayyit"
+  ],
+  "isaba": true
+ },
+ "K10": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "darura_qism",
+  "munkasira": [
+   "darura_qism"
+  ],
+  "isaba": true
+ },
+ "K11": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "mem_rank",
+  "munkasira": [
+   "mem_rank"
+  ],
+  "isaba": true
+ },
+ "K12": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "darura_shahid",
+  "munkasira": [
+   "adna_shahid",
+   "darura_shahid",
+   "radd_yunzil",
+   "sahb_la_yarfa"
+  ],
+  "isaba": true
+ },
+ "K13": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "kubraBi_haqiqa",
+  "munkasira": [
+   "kubraBi_haqiqa"
+  ],
+  "isaba": true
+ },
+ "K14": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "ahdath_range",
+  "munkasira": [
+   "ahdath_range"
+  ],
+  "isaba": true
+ },
+ "S1": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "adwar_kubraBi",
+  "munkasira": [
+   "adwar_kubraBi",
+   "adwar_zayd"
+  ],
+  "isaba": true
+ },
+ "S2": {
+  "rc": 1,
+  "marfud": true,
+  "mutawaqqa": "adwar_zayd",
+  "munkasira": [
+   "adwar_kubraBi",
+   "adwar_zayd"
+  ],
+  "isaba": true
+ }
+}
