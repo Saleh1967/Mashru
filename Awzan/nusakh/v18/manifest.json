@@ -1,0 +1,37 @@
+{
+ "ism": "fasl-mashhud-wa-sullam-almaratib",
+ "nuskha": "v17",
+ "prereg": "PREREG_v17.md",
+ "naw_al_muda": "معلوماتٌ سابقة مشتقّة (حكمُ الخوارزمية، والقوائمُ اقتراحُ الوكيل بقرار المالك)",
+ "lean": [
+  "AwzanFasl.lean",
+  "AwzanFaslJadwal.lean"
+ ],
+ "malaffat": {
+  "fasl/P2_ayyina.txt": "66eb4acbe0c4617a74affad73be7de0d0ccf8946eb7a8f8130e3f76d561cb087",
+  "fasl/mafahim.tsv": "9b1c505f55ce357e7976702bc0065bb7525dfd884af4fd541101a8e08150a377",
+  "fasl/qiyas_fasl.json": "a2d4b312010a9a18440bb873e34ecc3452e233eb4620db6e4b48141ea0b7c66f",
+  "maratib/lane/silalat.tsv.gz": "4b968cf8b227c6be90d7e77b8883a4465492cc76507a753a3eac4a848d92721c",
+  "maratib/lane/umq.tsv.gz": "68c8a5bb2f95d4363cdc9d831ab66d6964d748182771fe3282d48c679cfb47a4",
+  "maratib/sullam.json": "370ee39697e5fbcec3a08a6197cceb4f2338ef0e861e0c84a73a88ffd87c8e18",
+  "maratib/tayy/silalat.tsv.gz": "b48b8109d92130be57f1130cef86b0dcbcba84c290019b685a77c7b4a7db3558",
+  "maratib/tayy/umq.tsv.gz": "2d4650579dd82d4b3698f55add827075f15a382c231b0134c8cecd182ddf7901"
+ },
+ "shifra": {
+  "fasl_mashhud.py": "1f50f81fd83a7d392c71dbedaf4b9d9ba7e5c49c39ea413e58c3a08f44d616d3",
+  "jadwal_fasl.py": "310cb8ed4406311ffc99fb103fafb1672c3d242f9e81fc13535cb46f9ef1753a",
+  "qiyas_v17.py": "f29e3ad31b47633c6fe4ca5fc75e61f4709adc77e1edf4fe1fdde30d1bb53611",
+  "sullam_maratib.py": "be16c6316e438ad25a336e8bad43d53d86314d4f893a31e966699e0c60218e9f",
+  "tafrat_lean_v17.py": "ed602bc5c15b9496e7246df28470825eb07c88099df8b2077b8956271c6472f7",
+  "tafrat_v17.py": "cbcae2f06e161a99ef543a94b8fe06996b67cf2fcdda3c8ab23df423d14de19c",
+  "test_v17.py": "4b5ef005642aaa401a06fa606c39163efa88be2df3b0f165bd8c35829553eee3"
+ },
+ "masadir": {
+  "rawabit_v15": "/home/claude/awzan16/rawabit/awn_kalima/rawabit.tsv.gz",
+  "rawabit_lane": "/home/claude/awzan17/rawabit/awn_kalima_lane/rawabit.tsv.gz",
+  "awn": "/home/claude/dl_awn/wn-data-arb.tab",
+  "wordnet": "/home/claude/dl_wn_x/wordnet",
+  "mukhassas": "awzan12/madakhil.py (Shamela)",
+  "tasnif_v16": "awzan17/tasnif.py"
+ }
+}

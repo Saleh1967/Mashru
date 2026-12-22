@@ -1,0 +1,33 @@
+{
+ "nuskha": "v20",
+ "tarikh": "2026-12-21",
+ "mawdaat": {
+  "MASAQ.csv": "d43d2a813afbe0490254bb26623d6041ed352a273d333e731ddbcda3bd0b6f3a",
+  "quran-simple-enhanced.txt": "37633090743d403886b334d12dd911d1994e49767faa9f2be0f01fd48b466c5a",
+  "ibn-aqil/sharh-alfiyya.txt.gz": "aa261ccc91d894ee7938a5ba80a6241d6711fbf2c18d9d8759031ecb6d5de3dc",
+  "alghanem_main": "9d8fa03"
+ },
+ "milaffat": {
+  "PREREG_v20.md": "d616e1f84a3f5cd050bd68fa704705d9298ffcfaa1ab3d340f0dce192c2e906a",
+  "README_v20_AR.md": "f63a6a0d0d719b980c478f6b97020f26243dd3f8ca2d8fcf2e86fcc632dceee9",
+  "lean/AwzanTarkib.lean": "3710ab134b3f2b9152eb7eccff43c924b9e2429f40812e264bdee0ccae8edd57",
+  "lean/AuditV20.lean": "f513b407abaaaebf3b7b94cc3bb49e67ca1be260c50f6c710ddaa966754c25b2",
+  "auditv20.log": "1a31e12b24dbc33cf51d80b7dddda0cbb80bf6dfe8954b77d1d86033436a44ee",
+  "lean/TarkibJadwal.lean": "c0e699bc056d93fd3c0f2f936e6e9f1179b8fae8c2f6efd3d95e4260d21d5c5e",
+  "lean/TarkibJadwal.log": "bafcc3b2e7e96a535b44e4f6bdb18126c99bbc2bcbe48f5ba430910df7839d7d",
+  "tarkib.py": "646b81a1422278ab3630e575eb9218053cea09601055c839827463f8dbdf8092",
+  "qiyas_v20.py": "38d9129031da90c0b64377b6c2e1d1eaa6efe754333457671af9f985a0eee594",
+  "qiyas_v20.json": "1c00d8d515e256aa7cc4055fdc74ff3fee07a767b9e628934ca9bb31bc12f3b5",
+  "test_v20.py": "a21e5f312d07c66d2c6dc6625ab64f4b6f63ba04f12a92fa415e466151439ef7",
+  "test_v20.log": "19d5a49205e182721d39c892009e17b2a5dc9c0b9b66bc4c40786efe42111106",
+  "tafrat_v20.py": "f0504ddd4ec777aba5bbe31e8076256cc96e170133d6388f2419d37d585269ad",
+  "tafrat_v20.log": "024d4e1cbaf9696f5b0e69de5e9398724ac6a1da5dd6276e9519982171ce72e7",
+  "tafrat_lean_v20.py": "b4a076fbb0b619868f29fbee253fe1d854ace758631bbd0e07efa5dbf0890da9",
+  "tafrat_lean_v20.log": "c8f63b1f4da54cd4d3fe06e29868a36f7452cccbc75e4c56cff87082b3301fb9",
+  "jard_v20.py": "8e285a870939627bbe8682dd9a8f668a91c81077fff681fb1f940e857ca6ecee",
+  "jard_v20.json": "5bede66e8d68bb9b51482b32c39ed92387064946e16e291e10f0fc47c3ecbaf9",
+  "jard_v20.txt": "25809014548e0bd25e2d4a84719e57227bb3e026f9bd0300cd635081b6254215",
+  "qanun_mirror.py": "0e3e0b7414170841ded74f818dc7a40fe284ee7ef90b84f206bdc99ced2f093f",
+  "lb.sh": "621b760ecd7f907561526c54db0e59623a0482712e73945225344ab224ceb2f8"
+ }
+}

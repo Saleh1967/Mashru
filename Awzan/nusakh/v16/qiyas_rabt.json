@@ -1,0 +1,105 @@
+{
+ "M1": {
+  "0": {
+   "alfaz_marbuta": 8993,
+   "mafahim_wasit": 3,
+   "mafahim_mutawassit": 5.47
+  },
+  "1": {
+   "alfaz_marbuta": 8992,
+   "mafahim_wasit": 3.0,
+   "mafahim_mutawassit": 5.47
+  },
+  "2": {
+   "alfaz_marbuta": 8987,
+   "mafahim_wasit": 3,
+   "mafahim_mutawassit": 5.47
+  },
+  "3": {
+   "alfaz_marbuta": 7080,
+   "mafahim_wasit": 2.0,
+   "mafahim_mutawassit": 3.24
+  }
+ },
+ "M2": {
+  "0": {
+   "azwaj": 263759,
+   "alfaz": 8910,
+   "jins_wordnet": {
+    "P": 28.01,
+    "B": 25.9,
+    "lift": 1.081,
+    "lift95": [
+     1.075,
+     1.088
+    ]
+   },
+   "qaraba": {
+    "P": 13.43,
+    "B": 11.79,
+    "lift": 1.139,
+    "lift95": [
+     1.128,
+     1.15
+    ]
+   }
+  },
+  "2": {
+   "azwaj": 263538,
+   "alfaz": 8904,
+   "jins_wordnet": {
+    "P": 28.02,
+    "B": 26.0,
+    "lift": 1.078,
+    "lift95": [
+     1.071,
+     1.085
+    ]
+   },
+   "qaraba": {
+    "P": 13.43,
+    "B": 11.78,
+    "lift": 1.14,
+    "lift95": [
+     1.129,
+     1.151
+    ]
+   }
+  },
+  "3": {
+   "azwaj": 181445,
+   "alfaz": 7001,
+   "jins_wordnet": {
+    "P": 20.39,
+    "B": 18.5,
+    "lift": 1.102,
+    "lift95": [
+     1.092,
+     1.112
+    ]
+   },
+   "qaraba": {
+    "P": 7.21,
+    "B": 5.86,
+    "lift": 1.23,
+    "lift95": [
+     1.209,
+     1.25
+    ]
+   }
+  }
+ },
+ "R1": {
+  "jins_wordnet": true,
+  "qaraba": true
+ },
+ "R2": {
+  "jins_wordnet": true,
+  "qaraba": true
+ },
+ "M3": {
+  "صحيح": 8,
+  "خطأ": 28,
+  "ملتبس": 4
+ }
+}

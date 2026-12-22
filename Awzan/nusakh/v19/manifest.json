@@ -1,0 +1,65 @@
+{
+ "ism": "kull-lafz-maktub",
+ "nuskha": "v18",
+ "prereg": "PREREG_v18.md",
+ "naw_al_muda": "قياسٌ وصفيٌّ للقارئ على مودَعات: المصحفُ (واقعٌ مختوم)، وQAC (المصحفُ بطبعةٍ أخرى)، ولين وAWN والمخصّص (وضع)؛ ولا حكمَ فيه على معنى",
+ "lean": {
+  "malaffat": [
+   "AwzanKull.lean"
+  ],
+  "tadqiq": "AuditKull.lean",
+  "mubarhanat": 402,
+  "jadida": 41
+ },
+ "malaffat": {
+  "mutabaqa.json": "9294f3e65d845b2b3db436177f5a4ebbc072116c06232457e2029cbecd6bc5fe",
+  "qiyas_kull.json": "72124690eb3510c6dc222858a661ff0d81e76ad1f58d5afce990dff81b041a18",
+  "tashkhis_v18.json": "be716bab402729ddf6f7385e815b576b8083232e6ea23ed4ca2c7c336b248265",
+  "PREREG_v18.md": "17e0b423f76eaccda1d54383e29d1b2099a3dbd99a1ea71a1db9cde43fdb28ff",
+  "README_v18_AR.md": "e41e6431053d47f0aac552047e14ba96cc0cc561b436e52d2e87a1bcace86969",
+  "lean/AwzanKull.lean": "fccfe2d0c2d8506f90ef5b8f097eb7ea21f5a28fc77477f587d8d070eae24504",
+  "lean/AuditKull.lean": "80786cd9e2c262489b8a5273b7f51a095bd2243f3aa5307ace12e54b821566df",
+  "lean/auditkull.log": "77cdd4bb657b2f2ee096d049e1a999d6394d4c247b81b92d02cb232d22b872b1"
+ },
+ "shifra": {
+  "kull.py": "16d7b462fcf731a493fc82a4a0e8f55c6c939e84db5033299e47252efc5f7225",
+  "tashkhis_v18.py": "1bbf76d51031008d0d4b80aa36f15b19cfc5985fa817ee9b27338f7703cb7990",
+  "test_v18.py": "0ad5aaabdd389c5751558bd6d4b1727776d361fb3db1d0b36f2975721e9c155a",
+  "tafrat_v18.py": "c86860e2d02a71f8cea10eec705461437387370b19b1be2d6a0612ee4e4090b8",
+  "tafrat_lean_v18.py": "88e2033f474459d51b57b3ab4dd965099c318e09d9214d9c17e5b9466e3a5d5c"
+ },
+ "masadir": {
+  "mushaf": {
+   "masar": "/home/claude/saleh1967/alghanem/corpora/quran-simple-enhanced.txt",
+   "sha256": "37633090743d403886b334d12dd911d1994e49767faa9f2be0f01fd48b466c5a"
+  },
+  "QAC_gz": {
+   "masar": "/home/claude/saleh1967/alghanem/corpora/qac/quranic-corpus-morphology-0.4.txt.gz",
+   "sha256": "bcfed711c720fdcb27e6deb49484ed6488c71040a292ab2e5322393322108514"
+  },
+  "lane": {
+   "masar": "/home/claude/saleh1967/alghanem/corpora/lane/lane-root-keys.tsv",
+   "sha256": "e99b133bfd6b7979f199db2d46ff38bd1a9500b35b9b40ed6c110d3191842882"
+  },
+  "AWN": {
+   "masar": "/home/claude/dl_awn/wn-data-arb.tab",
+   "sha256": "812af3ec3acec1b5825f44b79910fe3782945a0f4792141bb4aea3b68f9fe49a"
+  },
+  "mukhassas": {
+   "masar": "/home/claude/awzan16/rawabit/awn_kalima/madakhil.tsv.gz",
+   "sha256": "adfd733f524a79c48443c776253760dd2aa23b79a1b4664635b2640e55417c7b"
+  },
+  "qari_rabt116": {
+   "masar": "/home/claude/awzan16/rabt116.py",
+   "sha256": "f83dcaa60cfa6a2a3891392320e534b8faeffa65cdf7c9d597403c7b89442007"
+  },
+  "qari_ighlaq": {
+   "masar": "/home/claude/awzan7/ighlaq.py",
+   "sha256": "befe130ce2585ad2ead982914411b2727784de6e8185fc71b1c0ed3897e81856"
+  }
+ },
+ "khatm": {
+  "mushaf": "gate.api.CORPUS_SHA256",
+  "QAC_ba3d_alfakk": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+ }
+}
