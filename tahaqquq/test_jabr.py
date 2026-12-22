@@ -15,7 +15,8 @@
 ١. `jabr --khalaya` على تسعة مُدخَلات: الأسطرُ كلُّها بنصّها.
 ٢. `jabr --lasq` على خمسة مُدخَلات.
 ٣. الاستعمالُ الخاطئ يخرج 2 بلا مخرج.
-٤. الأداةُ في lakefile.toml.
+٤. الأداةُ في lakefile.toml، وفي `defaultTargets` فيبنيها `lake build` (وإلّا فحص الاختبارُ ثنائيًّا قديمًا أو غائبًا؛ وlakefile.toml خارج
+   امتدادات الطفرات، فهذا الفحصُ بلا طفرة).
 
 الطفرات (`tahaqquq/tafrat.json`): P1770–P1776 على الأداة يقتلها هذا الاختبار، وP1760–P1769 وP1777 على الجبر يقتلها البناء.
 التشغيل: python3 -I tahaqquq/test_jabr.py
@@ -98,6 +99,8 @@ def main():
         tahaqqaq(code == 2 and out == "", f"٣ jabr {' '.join(args)}: خرج {code} ومخرجُه {out!r}")
     lake = (JADHR / "lakefile.toml").read_text(encoding="utf-8")
     tahaqqaq('name = "jabr"' in lake and 'root = "Qari.Jabr"' in lake, "٤ الأداةُ jabr ليست في lakefile.toml")
+    hadaf = [l for l in lake.splitlines() if l.startswith("defaultTargets")]
+    tahaqqaq(len(hadaf) == 1 and '"jabr"' in hadaf[0], "٤ الأداةُ jabr ليست في defaultTargets، فلا يبنيها lake build ويُفحص ثنائيٌّ قديم")
     if fashal:
         print("\n".join("FAIL " + x for x in fashal))
         sys.exit(1)
