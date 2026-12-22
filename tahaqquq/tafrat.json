@@ -9666,118 +9666,6 @@
   "ila": "(4, \"ما وراء الكون\", \"\", \"نعم\","
  },
  {
-  "ism": "P1738_dhakira_sahb_kamil",
-  "milaf": "Qari/Dhakira.lean",
-  "min": "(satr \"sahb_faqat\" (tasfiya k F (tahriratSahb k)))",
-  "ila": "(satr \"sahb_faqat\" (tasfiya k F (tahriratKamil k)))"
- },
- {
-  "ism": "P1739_dhakira_bitat_maqlub",
-  "milaf": "Qari/Dhakira.lean",
-  "min": "if s.testBit j then '1' else '0'",
-  "ila": "if s.testBit (k - 1 - j) then '1' else '0'"
- },
- {
-  "ism": "P1740_dhakira_band_bila_hadd",
-  "milaf": "Qari/Dhakira.lean",
-  "min": "if ns.isEmpty || ns.any (· ≥ k) then none else some ns",
-  "ila": "if ns.isEmpty then none else some ns"
- },
- {
-  "ism": "P1741_kifaya_kafi_bila_run",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "∀ s w q, fakk (ramz s) w q = N.sual q (run N w s)",
-  "ila": "∀ s w q, fakk (ramz s) w q = N.sual q s"
- },
- {
-  "ism": "P1742_kifaya_fiqaA_jamid",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "  tahdith a s := N.tahdith (g a) s",
-  "ila": "  tahdith _ s := s"
- },
- {
-  "ism": "P1743_kifaya_rukhsa_wa",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "  | (l, a, b) => l && (a || b)",
-  "ila": "  | (l, a, b) => l && (a && b)"
- },
- {
-  "ism": "P1744_kifaya_wad_marjaA",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "  | .marjaA, v, (l, _, b) => (l, v, b)",
-  "ila": "  | .marjaA, v, (l, a, _) => (l, a, v)"
- },
- {
-  "ism": "P1745_kifaya_miftahSahb",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "  | (l, a, b) => (l && a, l && b)",
-  "ila": "  | (_, a, b) => (a, b)"
- },
- {
-  "ism": "P1746_kifaya_shuhud_ibqa",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "  tahdith p l := l.filter (· != p)",
-  "ila": "  tahdith p l := l.filter (· == p)"
- },
- {
-  "ism": "P1747_kifaya_tahrir_radd",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "(if e.2 then s else s - 2 ^ e.1)",
-  "ila": "(if e.2 then s - 2 ^ e.1 else s)"
- },
- {
-  "ism": "P1748_kifaya_awwalWurud_taqdim",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "if acc.contains r then acc else acc ++ [r]",
-  "ila": "if acc.contains r then acc else r :: acc"
- },
- {
-  "ism": "P1749_kifaya_mustawa_bila_nafsih",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "fiat ((List.range n).map fun s => prev.getD s 0 :: ts.map",
-  "ila": "fiat ((List.range n).map fun s => ts.map"
- },
- {
-  "ism": "P1750_kifaya_tasfiya_tikrar",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "if next = prev then levels else",
-  "ila": "if next = prev then levels ++ [next] else"
- },
- {
-  "ism": "P1751_kifaya_sahb_radd",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "(List.range k).map fun j => (j, false)",
-  "ila": "(List.range k).map fun j => (j, true)"
- },
- {
-  "ism": "P1752_kifaya_rukhsaB_bandan",
-  "milaf": "Nizam/Kifaya.lean",
-  "min": "def rukhsaB (F : Sigha) (s : Nat) : Bool := F.all fun c =>",
-  "ila": "def rukhsaB (F : Sigha) (s : Nat) : Bool := (F.take 2).all fun c =>"
- },
- {
-  "ism": "P1753_dhakira_bila_saqf",
-  "milaf": "Qari/Dhakira.lean",
-  "min": "if k == 0 || k > 8 then",
-  "ila": "if k == 0 then"
- },
- {
-  "ism": "P1754_dhakira_bila_band",
-  "milaf": "Qari/Dhakira.lean",
-  "min": "if bunud.isEmpty then",
-  "ila": "if false then"
- },
- {
-  "ism": "P1755_dhakira_k_ghayr_adad",
-  "milaf": "Qari/Dhakira.lean",
-  "min": "match kS.toNat? with",
-  "ila": "match some (kS.toNat?.getD 3) with"
- },
- {
-  "ism": "P1756_dhakira_k_sifr",
-  "milaf": "Qari/Dhakira.lean",
-  "min": "if k == 0 || k > 8 then",
-  "ila": "if k > 8 then"
   "ism": "P1714_awzan_A1_asl",
   "milaf": "Awzan/AwzanAsl.lean",
   "min": "  | .damm n a b r q => L n a b r q && R a && R b",
@@ -9920,5 +9808,119 @@
   "milaf": "Awzan/AwzanBitat.lean",
   "min": "  | .damm n a b _ _ => s n a b + naqat s a + naqat s b",
   "ila": "  | .damm n a b _ _ => s n a b + naqat s a"
+ },
+ {
+  "ism": "P1738_dhakira_sahb_kamil",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "(satr \"sahb_faqat\" (tasfiya k F (tahriratSahb k)))",
+  "ila": "(satr \"sahb_faqat\" (tasfiya k F (tahriratKamil k)))"
+ },
+ {
+  "ism": "P1739_dhakira_bitat_maqlub",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "if s.testBit j then '1' else '0'",
+  "ila": "if s.testBit (k - 1 - j) then '1' else '0'"
+ },
+ {
+  "ism": "P1740_dhakira_band_bila_hadd",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "if ns.isEmpty || ns.any (· ≥ k) then none else some ns",
+  "ila": "if ns.isEmpty then none else some ns"
+ },
+ {
+  "ism": "P1741_kifaya_kafi_bila_run",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "∀ s w q, fakk (ramz s) w q = N.sual q (run N w s)",
+  "ila": "∀ s w q, fakk (ramz s) w q = N.sual q s"
+ },
+ {
+  "ism": "P1742_kifaya_fiqaA_jamid",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "  tahdith a s := N.tahdith (g a) s",
+  "ila": "  tahdith _ s := s"
+ },
+ {
+  "ism": "P1743_kifaya_rukhsa_wa",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "  | (l, a, b) => l && (a || b)",
+  "ila": "  | (l, a, b) => l && (a && b)"
+ },
+ {
+  "ism": "P1744_kifaya_wad_marjaA",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "  | .marjaA, v, (l, _, b) => (l, v, b)",
+  "ila": "  | .marjaA, v, (l, a, _) => (l, a, v)"
+ },
+ {
+  "ism": "P1745_kifaya_miftahSahb",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "  | (l, a, b) => (l && a, l && b)",
+  "ila": "  | (_, a, b) => (a, b)"
+ },
+ {
+  "ism": "P1746_kifaya_shuhud_ibqa",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "  tahdith p l := l.filter (· != p)",
+  "ila": "  tahdith p l := l.filter (· == p)"
+ },
+ {
+  "ism": "P1747_kifaya_tahrir_radd",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "(if e.2 then s else s - 2 ^ e.1)",
+  "ila": "(if e.2 then s - 2 ^ e.1 else s)"
+ },
+ {
+  "ism": "P1748_kifaya_awwalWurud_taqdim",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "if acc.contains r then acc else acc ++ [r]",
+  "ila": "if acc.contains r then acc else r :: acc"
+ },
+ {
+  "ism": "P1749_kifaya_mustawa_bila_nafsih",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "fiat ((List.range n).map fun s => prev.getD s 0 :: ts.map",
+  "ila": "fiat ((List.range n).map fun s => ts.map"
+ },
+ {
+  "ism": "P1750_kifaya_tasfiya_tikrar",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "if next = prev then levels else",
+  "ila": "if next = prev then levels ++ [next] else"
+ },
+ {
+  "ism": "P1751_kifaya_sahb_radd",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "(List.range k).map fun j => (j, false)",
+  "ila": "(List.range k).map fun j => (j, true)"
+ },
+ {
+  "ism": "P1752_kifaya_rukhsaB_bandan",
+  "milaf": "Nizam/Kifaya.lean",
+  "min": "def rukhsaB (F : Sigha) (s : Nat) : Bool := F.all fun c =>",
+  "ila": "def rukhsaB (F : Sigha) (s : Nat) : Bool := (F.take 2).all fun c =>"
+ },
+ {
+  "ism": "P1753_dhakira_bila_saqf",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "if k == 0 || k > 8 then",
+  "ila": "if k == 0 then"
+ },
+ {
+  "ism": "P1754_dhakira_bila_band",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "if bunud.isEmpty then",
+  "ila": "if false then"
+ },
+ {
+  "ism": "P1755_dhakira_k_ghayr_adad",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "match kS.toNat? with",
+  "ila": "match some (kS.toNat?.getD 3) with"
+ },
+ {
+  "ism": "P1756_dhakira_k_sifr",
+  "milaf": "Qari/Dhakira.lean",
+  "min": "if k == 0 || k > 8 then",
+  "ila": "if k > 8 then"
  }
 ]
