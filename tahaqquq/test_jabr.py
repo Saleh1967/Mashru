@@ -24,8 +24,8 @@
 ٤. الأداةُ في lakefile.toml، وفي `defaultTargets` فيبنيها `lake build` (وإلّا فحص الاختبارُ ثنائيًّا قديمًا أو غائبًا؛ وlakefile.toml خارج
    امتدادات الطفرات، فهذا الفحصُ بلا طفرة).
 
-الطفرات (`tahaqquq/tafrat.json`): P1760–P1769 وP1777 على الجبر، وP1770–P1776 وP1778–P1780 على الأداة؛ وقاتلُ كلٍّ
-يُكتب هنا من سجلّ تشغيلها بـ`tafrat_juz.py` على الإيداع الذي يحملها، بعد التشغيل.
+الطفرات (`tahaqquq/tafrat.json`) وقاتلُها من سجلّ `tafrat_juz.py` على cead8e5 (2026-12-22، 04:14–04:44 UTC؛ قُتلت 21 من 21):
+P1760–P1769 وP1777 على الجبر قتلها `lake build` (Nizam/JabrTadriji.lean)، وP1770–P1776 وP1778–P1780 على الأداة قتلها هذا الاختبار.
 التشغيل: python3 -I tahaqquq/test_jabr.py
 """
 import pathlib
