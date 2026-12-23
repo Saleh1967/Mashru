@@ -206,6 +206,7 @@ import Awzan.AwzanTayy
 import Awzan.AwzanWazn
 import Awzan.JadwalIsnad
 import Awzan.TarkibJadwal
+import Nizam.JabrTadriji
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -6441,3 +6442,71 @@ import Awzan.TarkibJadwal
 #print axioms AwzanWazn.wbStep_total
 #print axioms AwzanWazn.wbStep_pos
 #print axioms AwzanWazn.wbChain_ok
+-- الجبرُ التدريجيُّ المرخَّص على طبقات SLGE (Nizam/JabrTadriji.lean؛ رسالةُ المالك 2026-12-22 «… وابتكر جبر تدريجيا مرخصا في كل طبقات  slge»)
+#print axioms Nizam.JabrTadriji.kull_P
+#print axioms Nizam.JabrTadriji.kull_N
+#print axioms Nizam.JabrTadriji.wa_ne_U
+#print axioms Nizam.JabrTadriji.kull_ne_U
+#print axioms Nizam.JabrTadriji.wujud
+#print axioms Nizam.JabrTadriji.ghayr_khali
+#print axioms Nizam.JabrTadriji.rukhsa_P_iff
+#print axioms Nizam.JabrTadriji.rukhsa_N_iff
+#print axioms Nizam.JabrTadriji.bila_ajza
+#print axioms Nizam.JabrTadriji.rukhsa_mahalli
+#print axioms Nizam.JabrTadriji.nazil_murakhkhas
+#print axioms Nizam.JabrTadriji.nazil_mani
+#print axioms Nizam.JabrTadriji.mem_qubul
+#print axioms Nizam.JabrTadriji.qubul_salim
+#print axioms Nizam.JabrTadriji.qubul_tartib
+#print axioms Nizam.JabrTadriji.qubul_juz
+#print axioms Nizam.JabrTadriji.yasar_le
+#print axioms Nizam.JabrTadriji.yasar_hadd
+#print axioms Nizam.JabrTadriji.yasar_akbar
+#print axioms Nizam.JabrTadriji.yaminAux_ge
+#print axioms Nizam.JabrTadriji.yaminAux_le
+#print axioms Nizam.JabrTadriji.yaminAux_hadd
+#print axioms Nizam.JabrTadriji.yaminAux_asghar
+#print axioms Nizam.JabrTadriji.yamin_ge
+#print axioms Nizam.JabrTadriji.yamin_le
+#print axioms Nizam.JabrTadriji.yamin_hadd
+#print axioms Nizam.JabrTadriji.yamin_asghar
+#print axioms Nizam.JabrTadriji.lasq_galois
+#print axioms Nizam.JabrTadriji.lasq_lasq
+#print axioms Nizam.JabrTadriji.lasq_akhshan
+#print axioms Nizam.JabrTadriji.shahid_lasq
+#print axioms Nizam.JabrTadriji.sylOK_iff
+#print axioms Nizam.JabrTadriji.kalimaOK_nil
+#print axioms Nizam.JabrTadriji.jumlaOK_nil
+#print axioms Nizam.JabrTadriji.qanun_makhraj
+#print axioms Nizam.JabrTadriji.qanun_khaliya
+#print axioms Nizam.JabrTadriji.qanun_maqta
+#print axioms Nizam.JabrTadriji.qanun_kalima
+#print axioms Nizam.JabrTadriji.qanun_jumla
+#print axioms Nizam.JabrTadriji.ite_P
+#print axioms Nizam.JabrTadriji.rukhsa_khaliya
+#print axioms Nizam.JabrTadriji.rukhsa_maqta
+#print axioms Nizam.JabrTadriji.rukhsa_maqta_P
+#print axioms Nizam.JabrTadriji.rukhsa_kalima
+#print axioms Nizam.JabrTadriji.rukhsa_jumla
+#print axioms Nizam.JabrTadriji.delta_sifr
+#print axioms Nizam.JabrTadriji.hadd_waqf
+#print axioms Nizam.JabrTadriji.cellsOf_ras
+#print axioms Nizam.JabrTadriji.run_kalima
+#print axioms Nizam.JabrTadriji.kalimat_min_jumla
+#print axioms Nizam.JabrTadriji.rukhsa_jumla_ValidS
+#print axioms Nizam.JabrTadriji.sentChain_lt
+#print axioms Nizam.JabrTadriji.kalima_salima
+#print axioms Nizam.JabrTadriji.jumla_salima
+#print axioms Nizam.JabrTadriji.jumla_tamma
+#print axioms Nizam.JabrTadriji.kalima_tamma
+#print axioms Nizam.JabrTadriji.muqtarah_kalima
+#print axioms Nizam.JabrTadriji.muqtarah_jumla
+#print axioms Nizam.JabrTadriji.qatta_rukhsa
+#print axioms Nizam.JabrTadriji.muqtarah_huwa_qatta
+#print axioms Nizam.JabrTadriji.thunaiya_maqta
+#print axioms Nizam.JabrTadriji.thunaiya_kalima
+#print axioms Nizam.JabrTadriji.thunaiya_jumla
+#print axioms Nizam.JabrTadriji.thunaiya
+#print axioms Nizam.JabrTadriji.shahid_slge
+#print axioms Nizam.JabrTadriji.shahid_kalima
+#print axioms Nizam.JabrTadriji.shahid_jumla
