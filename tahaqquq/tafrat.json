@@ -10202,56 +10202,56 @@
  {
   "ism": "P1806_rabt_nisba_maful",
   "milaf": "Jisr/RabtMufradat.lean",
-  "min": "  | .filMaful => .taqyidiyya",
-  "ila": "  | .filMaful => .isnadiyya"
+  "min": "  | .filMaful | .hal | .tamyiz | .nida => some .taqyidiyya",
+  "ila": "  | .filMaful | .hal | .tamyiz | .nida => some .isnadiyya"
  },
  {
   "ism": "P1807_rabt_ibtida_hala",
   "milaf": "Jisr/RabtMufradat.lean",
-  "min": "  | .ismIsm, none => some (some 1, 1)",
-  "ila": "  | .ismIsm, none => some (some 1, 0)"
+  "min": "  | .ismIsm, none => some (.zawj (.min [1]) (.min [1]))",
+  "ila": "  | .ismIsm, none => some (.zawj (.min [1]) (.min [0]))"
  },
  {
   "ism": "P1808_rabt_fail_hala",
   "milaf": "Jisr/RabtMufradat.lean",
-  "min": "  | .filIsm, none => some (none, 1)",
-  "ila": "  | .filIsm, none => some (none, 0)"
+  "min": "  | .filIsm, none => some (.zawj .ayy (.min [1]))",
+  "ila": "  | .filIsm, none => some (.zawj .ayy (.min [0]))"
  },
  {
   "ism": "P1809_rabt_maful_hala",
   "milaf": "Jisr/RabtMufradat.lean",
-  "min": "  | .filMaful, none => some (none, 0)",
-  "ila": "  | .filMaful, none => some (none, 1)"
+  "min": "  | .filMaful, none => some (.zawj .ayy (.min [0]))",
+  "ila": "  | .filMaful, none => some (.zawj .ayy (.min [1]))"
  },
  {
   "ism": "P1810_rabt_nawasikh",
   "milaf": "Jisr/RabtMufradat.lean",
-  "min": "    if c = 1 ∨ c = 2 ∨ c = 3 then",
-  "ila": "    if c = 1 ∨ c = 2 then"
+  "min": "  | .ismIsm, some c => if c = 1 ∨ c = 2 ∨ c = 3 then",
+  "ila": "  | .ismIsm, some c => if c = 1 ∨ c = 2 then"
  },
  {
   "ism": "P1811_rabt_jarr_dawr",
   "milaf": "Jisr/RabtMufradat.lean",
-  "min": "(halaDawr c 6).map fun h => (none, h)",
-  "ila": "(halaDawr c 0).map fun h => (none, h)"
+  "min": "some (.zawj .ayy (halat c 6))",
+  "ila": "some (.zawj .ayy (halat c 0))"
  },
  {
   "ism": "P1812_rabt_mukhtalifan",
   "milaf": "Jisr/RabtMufradat.lean",
-  "min": "    if l.i ≠ l.j ∧ a.qism",
-  "ila": "    if a.qism"
+  "min": "    if l.i ≠ l.j ∧ qismOK l.naw a.qism b.qism = true ∧ khass",
+  "ila": "    if l.i ≠ l.i + 1 ∧ qismOK l.naw a.qism b.qism = true ∧ khass"
  },
  {
-  "ism": "P1813_rabt_hala_thani",
+  "ism": "P1813_rabt_tasawi",
   "milaf": "Jisr/RabtMufradat.lean",
-  "min": "∧ b.hala = hb then .P else .N)",
-  "ila": "then .P else .N)"
+  "min": "  | .tasawi, some x, some y => if x = y then .P else .N",
+  "ila": "  | .tasawi, some x, some y => if x = y then .P else .P"
  },
  {
   "ism": "P1814_rabt_mukhalafa_N",
   "milaf": "Jisr/RabtMufradat.lean",
-  "min": "b.hala = hb then .P else .N)",
-  "ila": "b.hala = hb then .P else .U)"
+  "min": "  | .min l, some h => if l.contains h then .P else .N",
+  "ila": "  | .min l, some h => if l.contains h then .P else .U"
  },
  {
   "ism": "P1815_rabt_isnad_wahid",
@@ -10268,13 +10268,103 @@
  {
   "ism": "P1817_rabt_adat_khuruj",
   "milaf": "Qari/Rawabit.lean",
-  "min": "    | _, _ => return 2\n  | _ => return 2",
-  "ila": "    | _, _ => return 0\n  | _ => return 2"
+  "min": "    | _, _ => return 2\n  | [\"khalaya\", s] =>",
+  "ila": "    | _, _ => return 0\n  | [\"khalaya\", s] =>"
  },
  {
   "ism": "P1818_rabt_adat_fil",
   "milaf": "Qari/Rawabit.lean",
-  "min": "  | \"fi\" => some .filIsm",
-  "ila": "  | \"fi\" => some .filMaful"
+  "min": "(\"fi\", .filIsm)",
+  "ila": "(\"fi\", .filMaful)"
+ },
+ {
+  "ism": "P1819_rabt_tartib_jarr",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | .adatIsm, i, j | .mudaf, i, j | .adatFil, i, j | .nida, i, j => i + 1 == j",
+  "ila": "  | .adatIsm, i, j | .mudaf, i, j | .adatFil, i, j | .nida, i, j => i != j"
+ },
+ {
+  "ism": "P1820_rabt_tartib_fail",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | .filIsm, i, j | .tabi, i, j | .filFil, i, j | .adatMutlaq, i, j => i < j",
+  "ila": "  | .filIsm, i, j | .tabi, i, j | .filFil, i, j | .adatMutlaq, i, j => true"
+ },
+ {
+  "ism": "P1821_rabt_majhul_U",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | .min _, none => .U",
+  "ila": "  | .min _, none => .N"
+ },
+ {
+  "ism": "P1822_rabt_khass_shibh",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | .ismShibh, b => b.sinf == some 7 || b.sinf == some 9",
+  "ila": "  | .ismShibh, _ => true"
+ },
+ {
+  "ism": "P1823_rabt_amil_taraf",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "    | some k => if k = l.i ∨ k = l.j then none else (ws[k]?.bind (·.sinf)).map some",
+  "ila": "    | some k => (ws[k]?.bind (·.sinf)).map some"
+ },
+ {
+  "ism": "P1824_rabt_jazm_sinf",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | .adatFil, some c => if c = 4 ∨ c = 5 ∨ c = 9 then",
+  "ila": "  | .adatFil, some c => if c = 4 ∨ c = 9 then"
+ },
+ {
+  "ism": "P1825_rabt_shart_jawab",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "some (.zawj (halat 10 11) (halat 10 12))",
+  "ila": "some (.zawj (halat 10 11) .ayy)"
+ },
+ {
+  "ism": "P1826_rabt_mudaf_jarr",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | .mudaf, none => some (.zawj .ayy (.min [2]))",
+  "ila": "  | .mudaf, none => some (.zawj .ayy (.min [1]))"
+ },
+ {
+  "ism": "P1827_rabt_khawarizmiyya",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "    fun l => hukmR ws l == .P",
+  "ila": "    fun l => hukmR ws l != .N"
+ },
+ {
+  "ism": "P1828_khalaya_tanwin",
+  "milaf": "Nizam/TarkibKhalaya.lean",
+  "min": "def jidh (w : Kalima) : List Nat := if Jisr.NassItar.munawwan w then w.khalaya.dropLast else w.khalaya",
+  "ila": "def jidh (w : Kalima) : List Nat := w.khalaya"
+ },
+ {
+  "ism": "P1829_khalaya_jazm",
+  "milaf": "Nizam/TarkibKhalaya.lean",
+  "min": "if [2, 11, 28].contains (z / 4) then none else some 3",
+  "ila": "if [2, 11, 28].contains (z / 4) then none else some 1"
+ },
+ {
+  "ism": "P1830_khalaya_al",
+  "milaf": "Nizam/TarkibKhalaya.lean",
+  "min": "  if w.al then [⟨.ism, halaIsm w, none, true⟩]\n  else",
+  "ila": "  if false then [⟨.ism, halaIsm w, none, true⟩]\n  else"
+ },
+ {
+  "ism": "P1831_khalaya_jarr_tamm",
+  "milaf": "Nizam/TarkibKhalaya.lean",
+  "min": "t.2.any isnadi && jarrTamm t.1 t.2",
+  "ila": "t.2.any isnadi"
+ },
+ {
+  "ism": "P1832_khalaya_mughatta",
+  "milaf": "Nizam/TarkibKhalaya.lean",
+  "min": "(tahlil ws).filter fun t => mughatta ws.length t.2 && t.2.any isnadi",
+  "ila": "(tahlil ws).filter fun t => t.2.any isnadi"
+ },
+ {
+  "ism": "P1833_khalaya_sinf_fil",
+  "milaf": "Nizam/TarkibKhalaya.lean",
+  "min": "if c == 1 || c == 3 || c == 6 then .fil else .adat",
+  "ila": "if c == 3 || c == 6 then .fil else .adat"
  }
 ]
