@@ -1,8 +1,8 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 503,
-  "muwazzafa": 314,
+  "wahdat": 504,
+  "muwazzafa": 315,
   "ghayr_muwazzafa": 189,
   "mudaat": 45,
   "mudaat_ghayr_mustamala": 2,
@@ -20,7 +20,7 @@
    "qanunJadwal": 4,
    "qari": 62,
    "rabt": 85,
-   "rawabit": 83,
+   "rawabit": 105,
    "silsila": 48,
    "tafkir": 2,
    "tahsil": 7,
@@ -847,7 +847,8 @@
   ],
   "Aql.SababShartMani": [],
   "Aql.SalamaMaqbul": [
-   "rabt"
+   "rabt",
+   "rawabit"
   ],
   "Aql.SimAql": [
    "mudir"
@@ -885,10 +886,12 @@
    "awzan"
   ],
   "Awzan.AwzanDalala": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanDayn": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanFasl": [
    "awzan"
@@ -900,13 +903,15 @@
    "awzan"
   ],
   "Awzan.AwzanIrab": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanIsnad": [
    "awzan"
   ],
   "Awzan.AwzanIstiqra": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanJins": [
    "awzan"
@@ -918,7 +923,8 @@
    "awzan"
   ],
   "Awzan.AwzanJumla": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanKull": [
    "awzan"
@@ -942,25 +948,31 @@
    "awzan"
   ],
   "Awzan.AwzanMaqati2c": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanMughlaq": [
    "awzan"
   ],
   "Awzan.AwzanQT": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanQaida": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanQanun": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanQanunData": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanQawanin": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanRabt116": [
    "awzan"
@@ -969,7 +981,8 @@
    "awzan"
   ],
   "Awzan.AwzanTabaqat": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanTarkib": [
    "awzan"
@@ -981,10 +994,12 @@
    "awzan"
   ],
   "Awzan.AwzanTawfiq": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanTayy": [
-   "awzan"
+   "awzan",
+   "rawabit"
   ],
   "Awzan.AwzanWazn": [
    "awzan"
@@ -1246,7 +1261,8 @@
   ],
   "Jisr.QabiliyyaJins": [
    "mudir",
-   "rabt"
+   "rabt",
+   "rawabit"
   ],
   "Jisr.QawaidJadwal": [
    "athar",
@@ -1283,6 +1299,7 @@
   "Jisr.TabaqatQawaid": [],
   "Jisr.Tahlil": [
    "rabt",
+   "rawabit",
    "tarkib"
   ],
   "Jisr.TahlilDabit": [],
@@ -1320,11 +1337,13 @@
   "Madlul.Fard116": [
    "mudir",
    "rabt",
+   "rawabit",
    "tarkib"
   ],
   "Madlul.Fard116Data": [
    "mudir",
    "rabt",
+   "rawabit",
    "tarkib"
   ],
   "Madlul.Fard116Shawahid": [],
@@ -1336,7 +1355,8 @@
   "Madlul.Ishtirak": [],
   "Madlul.IshtirakData": [],
   "Madlul.JadwalLuzum": [
-   "rabt"
+   "rabt",
+   "rawabit"
   ],
   "Madlul.JadwalLuzumData": [
    "jabr",
@@ -1588,7 +1608,8 @@
   "Nizam.QawaidB": [],
   "Nizam.Qiyas": [],
   "Nizam.Rabt": [
-   "rabt"
+   "rabt",
+   "rawabit"
   ],
   "Nizam.Shahada": [
    "athar",
@@ -1616,6 +1637,9 @@
    "rawabit"
   ],
   "Nizam.WahdatJadwal": [],
+  "Nizam.WaslRawabit": [
+   "rawabit"
+  ],
   "Nizam.Wiratha": [],
   "SLGE.Awamil": [
    "athar",
@@ -2380,6 +2404,7 @@
     "Awzan/nusakh/v21/tadrib_v21.py",
     "Awzan/nusakh/v22/tadrib_v21.py",
     "tahaqquq/qiyas_d.py",
+    "tahaqquq/qiyas_rawabit.py",
     "tahaqquq/test_qiyas_d.py"
    ]
   },

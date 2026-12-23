@@ -1,4 +1,4 @@
-import Nizam.TarkibKhalaya
+import Nizam.WaslRawabit
 
 /-!
 # أداةُ ربط المفرد بالمفرد (`rawabit`)
@@ -10,10 +10,15 @@ import Nizam.TarkibKhalaya
   `kull⇥<حكم>` و`jumla⇥<حكم>` (`Jisr.RabtMufradat.hukmR` و`hukmKull` و`hukmJumla`).
 * `rawabit khalaya <كلمات القارئ>`: الكلماتُ بصيغة `qari --khalaya` (`خلايا بفاصلة;وصل;أل` وبينها `|`). يطبع `adad⇥<عدد التوزيعات>⇥<عدد الجمل>`،
   ثمّ لكلّ جملةٍ (`Nizam.TarkibKhalaya.jumal`) سطرَ `J⇥<قيمُ الكلمات>⇥<روابطُها المرخَّصة>` بالصيغتين أعلاه.
+* `rawabit tahlil <كلمات القارئ>`: القراءاتُ المرخَّصة بالعوامل (`Nizam.Rabt.murakhkhasa`) منقولةً (`Nizam.WaslRawabit.tahlilAwamil`): `adad⇥<عددها>`،
+  ثمّ لكلٍّ `T⇥<قيمُ الوحدات>⇥<روابطُها>⇥<حكمُ التركيب>⇥<حكمُ الجملة>`.
+* `rawabit dufa <ملفّ>`: لكلّ سطر `مفتاح⇥<كلمات القارئ>` سطرٌ:
+  `مفتاح⇥M⇥<مرشَّحاتُ كلّ كلمة بـ; وبين الكلمات |>⇥R⇥<اتّحادُ الروابط المرخَّصة في التوزيعات>⇥J⇥<عدد الجمل>⇥A⇥<قراءاتُ العوامل>:<تركيبُها P>:<N>:<جملتُها P>`،
+  أو `مفتاح⇥KHATA` لسطرٍ لا يُقرأ. يقرؤه `scripts/qiyas_rawabit.py`.
 * الاستعمالُ الخاطئ يخرج 2 بلا سطرٍ في المخرج.
 -/
 
-open Jisr.RabtMufradat Nizam.Phi Nizam.TarkibKhalaya
+open Jisr.RabtMufradat Nizam.Phi Nizam.TarkibKhalaya Nizam.WaslRawabit
 
 def qismOf : Char → Option QismL
   | 'i' => some .ism | 'f' => some .fil | 'a' => some .adat | _ => none
@@ -91,4 +96,27 @@ def main (args : List String) : IO UInt32 := do
         IO.println s!"J\t{",".intercalate (q.map qimaIsm)}\t{",".intercalate (ls.map rabtIsm)}"
       return 0
     | none => return 2
+  | ["tahlil", s] =>
+    match (s.splitOn "|").mapM kalimaQari with
+    | some ws =>
+      let ts := tahlilAwamil ws
+      IO.println s!"adad\t{ts.length}"
+      for (q, ls, k, j) in ts do
+        IO.println s!"T\t{",".intercalate (q.map qimaIsm)}\t{",".intercalate (ls.map rabtIsm)}\t{k3 k}\t{k3 j}"
+      return 0
+    | none => return 2
+  | ["dufa", path] =>
+    for line in ← IO.FS.lines path do
+      match line.splitOn "\t" with
+      | [key, s] =>
+        match (s.splitOn "|").mapM kalimaQari with
+        | some ws =>
+          let m := "|".intercalate (ws.map fun w => ";".intercalate ((qiyam w).map qimaIsm))
+          let r := ((tahlil ws).flatMap fun t => t.2.map rabtIsm).eraseDups
+          let ts := tahlilAwamil ws
+          let c (f : K3 × K3 → Bool) := (ts.filter fun t => f (t.2.2.1, t.2.2.2)).length
+          IO.println s!"{key}\tM\t{m}\tR\t{",".intercalate r}\tJ\t{(jumal ws).length}\tA\t{ts.length}:{c (·.1 == .P)}:{c (·.1 == .N)}:{c (·.2 == .P)}"
+        | none => IO.println s!"{key}\tKHATA"
+      | _ => IO.println s!"{line}\tKHATA"
+    return 0
   | _ => return 2

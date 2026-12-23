@@ -115,7 +115,23 @@ KHALAYA_LA = [
     ("فِي الدَّارُ", "102,47;0;0|71,68,11,61;1;1", "adad\t2\t0"),
     ("لَمْ يَذْهَبُ زَيْدٌ", "52,111;0;0|44,95,4,105;0;0|76,47,69,59;0;0", "adad\t4\t0"),
 ]
-KHATA = [["qiyam", "i1,i1"], ["qiyam", "x", "-"], ["qiyam", "i1,i1", "zz:-:0:1"], ["qiyam", "i1,i1", "ii:-:0"],
+# الوصلُ بقراءة الجملة بالعوامل (`rawabit tahlil`): (النصّ، خلاياه، أسطرُ T المتوقَّعة: قيم، روابط، حكمُ التركيب، حكمُ الجملة).
+# التوقّعُ من النحو (فاعلٌ بفعله، مفعولٌ بفعله، مجرورٌ بجارّه، مضافٌ إليه بمضافه، خبرٌ بمبتدئه، مضارعٌ بجازمه؛ والفاعلُ
+# المستترُ يُزاد مقدَّرًا)، وكُتب بعد أن رأى البنّاءُ المخرج؛ و«زَيْدٌ قَائِمٌ» بلا قراءةٍ بالعوامل حدٌّ رُصد لا توقّعٌ من النحو.
+TAHLIL = [
+    ("لَمْ يَذْهَبْ زَيْدٌ", "52,111;0;0|44,95,4,107;0;0|76,47,69,59;0;0", [("a-s5,f3,i1", "af:-:0:1,fi:-:1:2", "P", "P")]),
+    ("ذَهَبَ الْوَلَدُ إِلَى الدَّارِ", "92,4,104;0;0|55,112,52,69;1;1|2,52,11;0;0|71,68,11,62;1;1",
+     [("f-,i1,a-s7,i2", "fi:-:0:1,ai:-:2:3", "P", "P")]),
+    ("ضَرَبَ زَيْدٌ عَمْرًا", "48,60,104;0;0|76,47,69,59;0;0|12,111,60,59;0;0", [("f-,i1,i0", "fi:-:0:1,fm:-:0:2", "P", "P")]),
+    ("كِتَابُ الْوَلَدِ جَدِيدٌ", "34,72,11,105;0;0|55,112,52,70;1;1|36,70,47,69,59;0;0", [("i1,i2,i1", "md:-:0:1,ii:-:0:2", "P", "P")]),
+    ("ذَهَبَ", "92,4,104;0;0", [("f-,i1*", "fi:-:0:1", "P", "P")]),
+    ("زَيْدٌ قَائِمٌ", "76,47,69,59;0;0|28,11,2,109,59;0;0", []),
+]
+# وضعُ الدفعة: (سطرُ المدخل، سطرُ المخرج)
+DUFA = [("a\t92,4,104;0;0|55,112,52,69;1;1", "a\tM\tf-;i0|i1\tR\tif:-:1:0,fi:-:0:1,tm:-:1:0\tJ\t1\tA\t1:1:0:1"),
+        ("b\tx", "b\tKHATA"), ("c", "c\tKHATA")]
+
+KHATA = [["qiyam", "i1,i1"], ["tahlil"], ["tahlil", "x"], ["dufa"], ["qiyam", "x", "-"], ["qiyam", "i1,i1", "zz:-:0:1"], ["qiyam", "i1,i1", "ii:-:0"],
          ["qiyam", "i,i1", "-"], ["khalaya", "1,2;0"], ["khalaya", "1,x;0;0"], ["i1,i1", "-"], []]
 
 
@@ -137,7 +153,7 @@ def main():
         if r.returncode != 0 or r.stdout != want:
             bad(f"{ws} {ls}: {r.stdout!r} والمتوقَّع {want!r}")
     # الخلايا المكتوبة هنا هي خلايا القارئ على النصّ
-    nusus = [(t, k) for t, k, *_ in KHALAYA_JUMLA + KHALAYA_LA]
+    nusus = [(t, k) for t, k, *_ in KHALAYA_JUMLA + KHALAYA_LA + TAHLIL]
     if os.path.exists(QARI):
         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
             for i, (t, _) in enumerate(nusus):
@@ -165,6 +181,21 @@ def main():
         n += 1
         if r.returncode != 0 or r.stdout != adad + "\n":
             bad(f"{t}: {r.stdout!r} والمتوقَّع {adad!r}")
+    for t, k, want in TAHLIL:
+        r = subprocess.run([EXE, "tahlil", k], capture_output=True, text=True)
+        lines = [tuple(x.split("\t")) for x in r.stdout.splitlines()]
+        n += 1
+        if r.returncode != 0 or not lines or lines[0][0] != "adad" or set(lines[1:]) != {("T",) + w for w in want} \
+                or (int(lines[0][1]) == 0) != (not want):
+            bad(f"tahlil {t}: {r.stdout!r} والمتوقَّع {want!r}")
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
+        f.write("".join(x + "\n" for x, _ in DUFA))
+        path = f.name
+    r = subprocess.run([EXE, "dufa", path], capture_output=True, text=True)
+    os.unlink(path)
+    n += 1
+    if r.returncode != 0 or r.stdout.splitlines() != [y for _, y in DUFA]:
+        bad(f"dufa: {r.stdout!r}")
     for a in KHATA:
         r = subprocess.run([EXE] + a, capture_output=True, text=True)
         n += 1

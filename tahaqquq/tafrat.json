@@ -10366,5 +10366,83 @@
   "milaf": "Nizam/TarkibKhalaya.lean",
   "min": "if c == 1 || c == 3 || c == 6 then .fil else .adat",
   "ila": "if c == 3 || c == 6 then .fil else .adat"
+ },
+ {
+  "ism": "P1834_wasl_maful_fail",
+  "milaf": "Nizam/WaslRawabit.lean",
+  "min": "| .maful => some .filMaful",
+  "ila": "| .maful => some .filIsm"
+ },
+ {
+  "ism": "P1835_wasl_qayd_taqyid",
+  "milaf": "Nizam/WaslRawabit.lean",
+  "min": "| .isnadiyya => .ismIsm | .taqyidiyya => .filMaful | .idafiyya => .mudaf",
+  "ila": "| .isnadiyya => .ismIsm | .taqyidiyya => .mudaf | .idafiyya => .mudaf"
+ },
+ {
+  "ism": "P1836_wasl_shibh_bila_jarr",
+  "milaf": "Nizam/WaslRawabit.lean",
+  "min": "| .ismiyyaS .. => [.ismShibh, .adatIsm]",
+  "ila": "| .ismiyyaS .. => [.ismShibh]"
+ },
+ {
+  "ism": "P1837_wasl_khabar_jumla_mawdi",
+  "milaf": "Nizam/WaslRawabit.lean",
+  "min": "m.mawdi, (AwzanJumla.ras j).2⟩",
+  "ila": "m.mawdi, m.mawdi⟩"
+ },
+ {
+  "ism": "P1838_wasl_muqaddar_nasb",
+  "milaf": "Nizam/WaslRawabit.lean",
+  "min": "(qs ++ [⟨.ism, some 1, none, false⟩]",
+  "ila": "(qs ++ [⟨.ism, some 0, none, false⟩]"
+ },
+ {
+  "ism": "P1839_wasl_majrur_aks",
+  "milaf": "Nizam/WaslRawabit.lean",
+  "min": "[⟨.adatIsm, none, p - 1, p⟩]",
+  "ila": "[⟨.adatIsm, none, p, p - 1⟩]"
+ },
+ {
+  "ism": "P1840_qiyas_part",
+  "milaf": "tahaqquq/qiyas_rawabit.py",
+  "min": "tag.endswith(\"_PART\")",
+  "ila": "tag.endswith(\"_PARTX\")"
+ },
+ {
+  "ism": "P1841_qiyas_basita_det",
+  "milaf": "tahaqquq/qiyas_rawabit.py",
+  "min": "s[\"tag\"] == \"DET\"",
+  "ila": "s[\"tag\"] != \"DET\""
+ },
+ {
+  "ism": "P1842_qiyas_wahid_sahih",
+  "milaf": "tahaqquq/qiyas_rawabit.py",
+  "min": "c1[\"wahid_sahih\"] += aqsam == {g}",
+  "ila": "c1[\"wahid_sahih\"] += g in aqsam"
+ },
+ {
+  "ism": "P1843_qiyas_md_zaid",
+  "milaf": "tahaqquq/qiyas_rawabit.py",
+  "min": "if sb[\"dawr\"] != \"مضاف إليه\":",
+  "ila": "if sb[\"dawr\"] == \"مضاف إليه\":"
+ },
+ {
+  "ism": "P1844_qiyas_jumla_P",
+  "milaf": "tahaqquq/qiyas_rawabit.py",
+  "min": "c5[\"jumla_P\"] += d[\"a\"][3] == d[\"a\"][0]",
+  "ila": "c5[\"jumla_P\"] += d[\"a\"][3] > 0"
+ },
+ {
+  "ism": "P1845_qiyas_hirasa_jidhr",
+  "milaf": "tahaqquq/qiyas_rawabit.py",
+  "min": "if out == os.path.realpath(root) or out.startswith",
+  "ila": "if False or out.startswith"
+ },
+ {
+  "ism": "P1846_qiyas_rabit_huqul",
+  "milaf": "tahaqquq/qiyas_rawabit.py",
+  "min": "for i in (0, 2, 3))",
+  "ila": "for i in (0, 1, 2))"
  }
 ]

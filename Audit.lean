@@ -32,6 +32,7 @@ import Jisr.KhulasaIkhbar
 import Jisr.NisabAsnaf
 import Jisr.RabtMufradat
 import Nizam.TarkibKhalaya
+import Nizam.WaslRawabit
 import Jisr.TartibMamul
 import Jisr.AqsamDalMadlul
 import Jisr.Tawafuq
@@ -1200,6 +1201,13 @@ import Nizam.Tamayuz
 #print axioms Nizam.TarkibKhalaya.tahlil_murakhkhas
 #print axioms Nizam.TarkibKhalaya.tahlil_tamm
 #print axioms Nizam.TarkibKhalaya.jumal_isnad
+#print axioms Nizam.WaslRawabit.nisab_muwafiqa
+#print axioms Nizam.WaslRawabit.rabitKhabar_isnadi
+#print axioms Nizam.WaslRawabit.rabitQayd_nisba
+#print axioms Nizam.WaslRawabit.awzan_nisab
+#print axioms Nizam.WaslRawabit.awzan_isnad
+#print axioms Nizam.WaslRawabit.awzan_basit_wahid
+#print axioms Nizam.WaslRawabit.awzan_shawahid
 #print axioms Jisr.QiraaSimat.hawamil_malik
 #print axioms Jisr.QiraaSimat.qiraa_salima
 #print axioms Jisr.QiraaSimat.qiraaH_salima
