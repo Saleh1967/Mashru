@@ -10156,5 +10156,47 @@
   "milaf": "scripts/bina_hankel.py",
   "min": "        return 37 if (1 <= q <= 4 or q >= 67) else q + 32 if 6 <= q < 35 else 96",
   "ila": "        return 37 if (1 <= q <= 4 or q >= 67) else q + 31 if 6 <= q < 35 else 96"
+ },
+ {
+  "ism": "P1799_tamayuz_kafi_maqlub",
+  "milaf": "Nizam/Tamayuz.lean",
+  "min": "def Kafi (π : α → β) (J : α → γ) : Prop := ∀ x y, LaTamayuz π x y → J x = J y",
+  "ila": "def Kafi (π : α → β) (J : α → γ) : Prop := ∀ x y, J x = J y → LaTamayuz π x y"
+ },
+ {
+  "ism": "P1800_tamayuz_tawsi_bila_hukm",
+  "milaf": "Nizam/Tamayuz.lean",
+  "min": "def tawsi (π : α → β) (J : α → γ) : α → β × γ := fun x => (π x, J x)",
+  "ila": "def tawsi (π : α → β) (J : α → γ) : α → β × γ := fun x => (π x, J (Classical.choice ⟨x⟩))"
+ },
+ {
+  "ism": "P1801_tamayuz_siyaq_yamin_faqat",
+  "milaf": "Nizam/Tamayuz.lean",
+  "min": "def LaTamayuzS (f : List α → Bool) (u u' : List α) : Prop := ∀ l r, f (l ++ u ++ r) = f (l ++ u' ++ r)",
+  "ila": "def LaTamayuzS (f : List α → Bool) (u u' : List α) : Prop := ∀ (_l : List α) r, f (u ++ r) = f (u' ++ r)"
+ },
+ {
+  "ism": "P1802_tamayuz_sigha_kasra",
+  "milaf": "Nizam/Tamayuz.lean",
+  "min": "  | a :: _ => a % 4 == 1",
+  "ila": "  | a :: _ => a % 4 == 2"
+ },
+ {
+  "ism": "P1803_tamayuz_kutiba_khaliya",
+  "milaf": "Nizam/Tamayuz.lean",
+  "min": "def kutiba : List Nat := [33, 74, 104]",
+  "ila": "def kutiba : List Nat := [33, 74, 105]"
+ },
+ {
+  "ism": "P1804_tamayuz_adat_hawamil",
+  "milaf": "Qari/Hankel.lean",
+  "min": "{b (hawamil u == hawamil v)}",
+  "ila": "{b (hawamil u == hawamil u)}"
+ },
+ {
+  "ism": "P1805_tamayuz_adat_fardi",
+  "milaf": "Qari/Hankel.lean",
+  "min": "  | [_] => none",
+  "ila": "  | [_] => some []"
  }
 ]

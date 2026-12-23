@@ -18,11 +18,15 @@
 ٤. `qarin` على صناديق: (أ) مرآةُ القانون «مطابق» بلا خلاف في اللغات الثلاث — وهو أيضًا مقابلةُ مرآة بايثون لـδ بثنائيّ Lean على خانات
    المصفوفة؛ (ب) القانونُ بلا تجاور «مخالف» بدمجٍ ناقص، وأوّلُ خلافه «0 ساكنًا ثمّ 1»؛ (ج) القانونُ وزوجيّةُ عدد خانة الكاف المفتوحة
    (32): فصلٌ زائد؛ (د) صندوقٌ يمتنع عمّا طال: «لا حكم». وكلُّ شاهدٍ في (ب) و(ج) يُعاد سؤالُه: حكمُ الصندوق عليه غيرُ حكم ثنائيّ Lean.
+٤هـ. `hankel tamayuz` (Nizam/Tamayuz.lean): «كَتَبَ» و«كُتِبَ» لا يتمايزان بصفّ القانون ولا بالحوامل (آخرُهما مفتوح، وحواملُهما ك ت ب)
+   ويفرّق بينهما ضمُّ الأوّل؛ و«أَخْرَجَ» و«يَخْرُجُ» يتمايزان بالصفّ (آخرُ الأولى مفتوحٌ والثانية مضموم) وبالحوامل وكلاهما مقبول؛ و«0» و«4»
+   لا يتمايزان بالصفّ ويتمايزان بعد «0 ساكنًا» (التجاور)؛ و«كَتَبَ» و«قُلْتُ» يتمايزان في الثلاثة. والخلايا باليد من جدول المخارج.
 ٥. `scripts/bina_hankel.py --check`: الجدولُ المودَع مخرجُ المولِّد.
 ٦. الأداةُ في lakefile.toml وفي `defaultTargets` (بلا طفرة: lakefile.toml خارج امتدادات الطفرات).
 
 الطفرات (`tahaqquq/tafrat.json`) وقاتلُها من سجلَّي `tafrat_juz.py` على ad090891 (2026-12-23؛ تشغيلان، قُتلت 18 من 18: الأوّلُ أُوقف بمهلته
 بعد ثماني، والثاني العشرُ الباقية): P1781–P1788 قتلها `lake build` (Nizam/Hankel.lean)، وP1789–P1798 قتلها هذا الاختبار.
+وP1799–P1805 (Nizam/Tamayuz.lean وأمرُ tamayuz) على 87113278: قُتلت 7 من 7 — P1799–P1803 بـ`lake build` (Nizam/Tamayuz.lean)، وP1804–P1805 بهذا الاختبار.
 التشغيل: python3 -I tahaqquq/test_hankel.py
 """
 import pathlib
@@ -120,6 +124,17 @@ rd = H.qarin(fd, "W", str(BIN))
 fahs("٤د لا حكم", rd["hukm"] == "لا حكم" and rd["imtina"] > 0 and rd["khilaf"] == 0, str(rd["hukm"]))
 rj = H.qarin(lambda us: [fq(u) for u in us], "W", str(BIN), jumlatan=True)
 fahs("٤ بالجملة", rj["hukm"] == "مطابق" and rj["sufuf_namudhaj"] == 55, str(rj["hukm"]))
+
+# ٤هـ: عدمُ التمايز (hankel tamayuz): بصفّ القانون، وبالحوامل، وحكمُ الصيغة البديل.
+AKHRAJA, YAKHRUJU, KUTIBA = [0, 27, 60, 36], [44, 27, 61, 37], [33, 74, 104]
+TAM = [(KATABA, KUTIBA, "1\t1\t0"), (AKHRAJA, YAKHRUJU, "0\t0\t1"), ([0], [4], "1\t0\t1"),
+       ([0, 3, 0], [0, 3, 4], "0\t0\t1"), (KATABA, KATABA, "1\t1\t1"), (KATABA, QULTU, "0\t0\t0")]
+code, out = shaghghil(["tamayuz", "W"], "".join(H.nass(u) + "\n" + H.nass(v) + "\n" for u, v, _ in TAM))
+fahs("٤هـ tamayuz", code == 0 and out.split("\n")[:-1] == [t for _, _, t in TAM], f"{code} {out!r}")
+code, out = shaghghil(["tamayuz", "W"], "0\n")
+fahs("٤هـ عددٌ فرديّ", code == 2 and out == "", f"{code} {out!r}")
+r2 = H.hukm_qanun("W", [AKHRAJA, YAKHRUJU, KUTIBA], str(BIN))
+fahs("٤هـ قبول", all(q for _, q in r2), str(r2))
 
 # ٥
 r = subprocess.run([sys.executable, "-I", str(JADHR / "scripts" / "bina_hankel.py"), "--check"], capture_output=True, text=True)

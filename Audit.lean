@@ -208,6 +208,7 @@ import Awzan.JadwalIsnad
 import Awzan.TarkibJadwal
 import Nizam.JabrTadriji
 import Nizam.Hankel
+import Nizam.Tamayuz
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -6542,3 +6543,29 @@ import Nizam.Hankel
 #print axioms Nizam.Hankel.adad_jumla
 #print axioms Nizam.Hankel.fasl_zaid_khilaf
 #print axioms Nizam.Hankel.damj_naqis_khilaf
+
+-- عدمُ التمايز والكفاية ومبرهنةُ التعارض (Nizam/Tamayuz.lean؛ رسالةُ المالك 2026-12-23، 10:40، وآخرُها «جوابي نفذ»)
+#print axioms Nizam.Tamayuz.la_tamayuz_inikas
+#print axioms Nizam.Tamayuz.la_tamayuz_tanazur
+#print axioms Nizam.Tamayuz.la_tamayuz_taaddi
+#print axioms Nizam.Tamayuz.taarud
+#print axioms Nizam.Tamayuz.tawsi_kafi
+#print axioms Nizam.Tamayuz.tawsi_adaqq
+#print axioms Nizam.Tamayuz.tawsi_adna
+#print axioms Nizam.Tamayuz.mutawafiq_yanzil
+#print axioms Nizam.Tamayuz.saff_kafi
+#print axioms Nizam.Tamayuz.saff_yamin
+#print axioms Nizam.Tamayuz.siyaq_inikas
+#print axioms Nizam.Tamayuz.siyaq_tanazur
+#print axioms Nizam.Tamayuz.siyaq_taaddi
+#print axioms Nizam.Tamayuz.siyaq_tarkib
+#print axioms Nizam.Tamayuz.siyaq_saff
+#print axioms Nizam.Tamayuz.siyaq_kafi
+#print axioms Nizam.Tamayuz.laTamayuzB_iff
+#print axioms Nizam.Tamayuz.kataba_kutiba_saff
+#print axioms Nizam.Tamayuz.kataba_kutiba_hawamil
+#print axioms Nizam.Tamayuz.kataba_kutiba_sigha
+#print axioms Nizam.Tamayuz.saff_la_yakfi_sigha
+#print axioms Nizam.Tamayuz.hawamil_la_takfi_sigha
+#print axioms Nizam.Tamayuz.akhraja_yakhruju
+#print axioms Nizam.Tamayuz.yasar_la_yutawafiq
