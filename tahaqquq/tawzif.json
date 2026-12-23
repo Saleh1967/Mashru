@@ -1,8 +1,8 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 498,
-  "muwazzafa": 308,
+  "wahdat": 500,
+  "muwazzafa": 310,
   "ghayr_muwazzafa": 190,
   "mudaat": 45,
   "mudaat_ghayr_mustamala": 2,
@@ -13,6 +13,7 @@
    "awzan": 85,
    "dhakira": 3,
    "faahis": 13,
+   "hankel": 8,
    "jabr": 45,
    "mudir": 92,
    "nabtBridge": 20,
@@ -1506,6 +1507,12 @@
   "Nizam.AtharQiyas": [],
   "Nizam.Baqi": [],
   "Nizam.Damj": [],
+  "Nizam.Hankel": [
+   "hankel"
+  ],
+  "Nizam.HankelJadwal": [
+   "hankel"
+  ],
   "Nizam.JabrTadriji": [
    "jabr"
   ],
@@ -1586,6 +1593,7 @@
   "SLGE.Core": [
    "athar",
    "awzan",
+   "hankel",
    "jabr",
    "mudir",
    "qari",
@@ -1596,6 +1604,7 @@
   "SLGE.Count": [
    "athar",
    "awzan",
+   "hankel",
    "jabr",
    "mudir",
    "qari",
@@ -1615,6 +1624,7 @@
   "SLGE.HisabSinfi": [
    "athar",
    "awzan",
+   "hankel",
    "jabr",
    "mudir",
    "qari",
@@ -1634,6 +1644,7 @@
   "SLGE.Ladder": [
    "athar",
    "awzan",
+   "hankel",
    "jabr",
    "mudir",
    "qari",
@@ -1654,6 +1665,7 @@
   "SLGE.Law": [
    "athar",
    "awzan",
+   "hankel",
    "jabr",
    "mudir",
    "qari",

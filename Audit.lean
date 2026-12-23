@@ -207,6 +207,7 @@ import Awzan.AwzanWazn
 import Awzan.JadwalIsnad
 import Awzan.TarkibJadwal
 import Nizam.JabrTadriji
+import Nizam.Hankel
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -6510,3 +6511,34 @@ import Nizam.JabrTadriji
 #print axioms Nizam.JabrTadriji.shahid_slge
 #print axioms Nizam.JabrTadriji.shahid_kalima
 #print axioms Nizam.JabrTadriji.shahid_jumla
+
+-- مصفوفةُ هانكل المرخَّصة (Nizam/Hankel.lean؛ قولُ المالك 2026-12-23 «… ابتكار رياضي من المنهجية يستطيع كشف نمط رياضي في اوزان علام …»، ثمّ «موافق»)
+#print axioms Nizam.Hankel.saff_append
+#print axioms Nizam.Hankel.runA_append
+#print axioms Nizam.Hankel.saff_min_hala
+#print axioms Nizam.Hankel.hala_mukhtalifa
+#print axioms Nizam.Hankel.yufarriq_saff
+#print axioms Nizam.Hankel.ittifaq
+#print axioms Nizam.Hankel.khilaf_shahid
+#print axioms Nizam.Hankel.damj_shahid
+#print axioms Nizam.Hankel.farq_shahid
+#print axioms Nizam.Hankel.Jadwal.khatwa_lt
+#print axioms Nizam.Hankel.Jadwal.run_lt
+#print axioms Nizam.Hankel.Jadwal.takafu_khatwa
+#print axioms Nizam.Hankel.Jadwal.takafu
+#print axioms Nizam.Hankel.Jadwal.tawqi_mum
+#print axioms Nizam.Hankel.Jadwal.fasl
+#print axioms Nizam.Hankel.Jadwal.saff_iff
+#print axioms Nizam.Hankel.Jadwal.mablugh_lt
+#print axioms Nizam.Hankel.Jadwal.saff_kalimat
+#print axioms Nizam.Hankel.Jadwal.kalimat_mutamayiza
+#print axioms Nizam.Hankel.khatwa_117
+#print axioms Nizam.Hankel.runK_run
+#print axioms Nizam.Hankel.sahih_waqf
+#print axioms Nizam.Hankel.sahih_wasl
+#print axioms Nizam.Hankel.sahih_jumla
+#print axioms Nizam.Hankel.adad_waqf
+#print axioms Nizam.Hankel.adad_wasl
+#print axioms Nizam.Hankel.adad_jumla
+#print axioms Nizam.Hankel.fasl_zaid_khilaf
+#print axioms Nizam.Hankel.damj_naqis_khilaf
