@@ -30,6 +30,7 @@ import Jisr.JisrDalUtur
 import Jisr.QiraaSimat
 import Jisr.KhulasaIkhbar
 import Jisr.NisabAsnaf
+import Jisr.RabtMufradat
 import Jisr.TartibMamul
 import Jisr.AqsamDalMadlul
 import Jisr.Tawafuq
@@ -1172,6 +1173,21 @@ import Nizam.Tamayuz
 #print axioms Jisr.NisabAsnaf.taqyidiyya_nida
 #print axioms Jisr.NisabAsnaf.isnadiyya_asnaf
 #print axioms Jisr.NisabAsnaf.ihsa_awamil
+#print axioms Jisr.RabtMufradat.wa_P_iff
+#print axioms Jisr.RabtMufradat.kull_P_iff
+#print axioms Jisr.RabtMufradat.jumla_P_iff
+#print axioms Jisr.RabtMufradat.rabit_qisman
+#print axioms Jisr.RabtMufradat.la_jumla_bila_isnad
+#print axioms Jisr.RabtMufradat.jumla_kalimatan
+#print axioms Jisr.RabtMufradat.fadla_tuhdhaf
+#print axioms Jisr.RabtMufradat.fadla_tuzad
+#print axioms Jisr.RabtMufradat.umda_la_tuhdhaf
+#print axioms Jisr.RabtMufradat.adna_ismiyya
+#print axioms Jisr.RabtMufradat.adna_filiyya
+#print axioms Jisr.RabtMufradat.shawahid_awamil
+#print axioms Jisr.RabtMufradat.shibh_jumla
+#print axioms Jisr.RabtMufradat.matlub_min_jadwal
+#print axioms Jisr.RabtMufradat.jadwal_rawabit
 #print axioms Jisr.QiraaSimat.hawamil_malik
 #print axioms Jisr.QiraaSimat.qiraa_salima
 #print axioms Jisr.QiraaSimat.qiraaH_salima

@@ -10198,5 +10198,83 @@
   "milaf": "Qari/Hankel.lean",
   "min": "  | [_] => none",
   "ila": "  | [_] => some []"
+ },
+ {
+  "ism": "P1806_rabt_nisba_maful",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | .filMaful => .taqyidiyya",
+  "ila": "  | .filMaful => .isnadiyya"
+ },
+ {
+  "ism": "P1807_rabt_ibtida_hala",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | .ismIsm, none => some (some 1, 1)",
+  "ila": "  | .ismIsm, none => some (some 1, 0)"
+ },
+ {
+  "ism": "P1808_rabt_fail_hala",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | .filIsm, none => some (none, 1)",
+  "ila": "  | .filIsm, none => some (none, 0)"
+ },
+ {
+  "ism": "P1809_rabt_maful_hala",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | .filMaful, none => some (none, 0)",
+  "ila": "  | .filMaful, none => some (none, 1)"
+ },
+ {
+  "ism": "P1810_rabt_nawasikh",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "    if c = 1 ∨ c = 2 ∨ c = 3 then",
+  "ila": "    if c = 1 ∨ c = 2 then"
+ },
+ {
+  "ism": "P1811_rabt_jarr_dawr",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "(halaDawr c 6).map fun h => (none, h)",
+  "ila": "(halaDawr c 0).map fun h => (none, h)"
+ },
+ {
+  "ism": "P1812_rabt_mukhtalifan",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "    if l.i ≠ l.j ∧ a.qism",
+  "ila": "    if a.qism"
+ },
+ {
+  "ism": "P1813_rabt_hala_thani",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "∧ b.hala = hb then .P else .N)",
+  "ila": "then .P else .N)"
+ },
+ {
+  "ism": "P1814_rabt_mukhalafa_N",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "b.hala = hb then .P else .N)",
+  "ila": "b.hala = hb then .P else .U)"
+ },
+ {
+  "ism": "P1815_rabt_isnad_wahid",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  if (ls.filter isnadi).length = 1 then",
+  "ila": "  if 1 ≤ (ls.filter isnadi).length then"
+ },
+ {
+  "ism": "P1816_rabt_kull_farigh",
+  "milaf": "Jisr/RabtMufradat.lean",
+  "min": "  | [] => .P\n  | l :: ls => K3.wa",
+  "ila": "  | [] => .U\n  | l :: ls => K3.wa"
+ },
+ {
+  "ism": "P1817_rabt_adat_khuruj",
+  "milaf": "Qari/Rawabit.lean",
+  "min": "    | _, _ => return 2\n  | _ => return 2",
+  "ila": "    | _, _ => return 0\n  | _ => return 2"
+ },
+ {
+  "ism": "P1818_rabt_adat_fil",
+  "milaf": "Qari/Rawabit.lean",
+  "min": "  | \"fi\" => some .filIsm",
+  "ila": "  | \"fi\" => some .filMaful"
  }
 ]

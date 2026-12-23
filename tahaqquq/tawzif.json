@@ -1,9 +1,9 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 501,
-  "muwazzafa": 311,
-  "ghayr_muwazzafa": 190,
+  "wahdat": 502,
+  "muwazzafa": 313,
+  "ghayr_muwazzafa": 189,
   "mudaat": 45,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 20,
@@ -20,6 +20,7 @@
    "qanunJadwal": 4,
    "qari": 62,
    "rabt": 85,
+   "rawabit": 46,
    "silsila": 48,
    "tafkir": 2,
    "tahsil": 7,
@@ -106,7 +107,6 @@
   "Jisr.NassItarDabit",
   "Jisr.NassItarDawabit",
   "Jisr.NassItarQiyas",
-  "Jisr.NisabAsnaf",
   "Jisr.QiraaSimat",
   "Jisr.SakkJumlaDawabit",
   "Jisr.SakkJumlaQiyas",
@@ -1001,6 +1001,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1012,6 +1013,7 @@
    "nabtBridge",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tahsil",
    "tarkib"
@@ -1023,6 +1025,7 @@
    "nabtBridge",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tahsil",
    "tarkib"
@@ -1033,6 +1036,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1084,6 +1088,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1093,6 +1098,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1102,6 +1108,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1134,6 +1141,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1141,7 +1149,8 @@
   "Jisr.IntrubiyaShahada": [],
   "Jisr.Iqtiran": [
    "jabr",
-   "qari"
+   "qari",
+   "rawabit"
   ],
   "Jisr.Ishara": [],
   "Jisr.IsharaDabit": [],
@@ -1153,6 +1162,7 @@
    "jabr",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1183,6 +1193,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1211,10 +1222,13 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
-  "Jisr.NisabAsnaf": [],
+  "Jisr.NisabAsnaf": [
+   "rawabit"
+  ],
   "Jisr.QabiliyyaJins": [
    "mudir",
    "rabt"
@@ -1238,6 +1252,9 @@
    "rabt"
   ],
   "Jisr.QiraaSimat": [],
+  "Jisr.RabtMufradat": [
+   "rawabit"
+  ],
   "Jisr.SakkJumla": [
    "athar",
    "rabt"
@@ -1268,6 +1285,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1302,13 +1320,15 @@
   "Madlul.JadwalLuzumData": [
    "jabr",
    "qari",
-   "rabt"
+   "rabt",
+   "rawabit"
   ],
   "Madlul.JadwalLuzumNaql": [],
   "Madlul.JadwalLuzumNaw": [
    "jabr",
    "qari",
-   "rabt"
+   "rabt",
+   "rawabit"
   ],
   "Madlul.Jamad": [
    "athar",
@@ -1491,12 +1511,14 @@
   "Nabt.Words": [],
   "Nizam.Aqd": [
    "jabr",
-   "qari"
+   "qari",
+   "rawabit"
   ],
   "Nizam.Asas": [
    "jabr",
    "mudir",
-   "qari"
+   "qari",
+   "rawabit"
   ],
   "Nizam.Athar": [
    "athar",
@@ -1526,7 +1548,8 @@
    "mudir"
   ],
   "Nizam.Phi": [
-   "jabr"
+   "jabr",
+   "rawabit"
   ],
   "Nizam.QawaidB": [],
   "Nizam.Qiyas": [],
@@ -1561,6 +1584,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1570,6 +1594,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1580,6 +1605,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1590,6 +1616,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1601,6 +1628,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1612,6 +1640,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1621,6 +1650,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1632,6 +1662,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1641,6 +1672,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1652,6 +1684,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1662,6 +1695,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1673,6 +1707,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1683,6 +1718,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1693,6 +1729,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1702,6 +1739,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1711,6 +1749,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1721,6 +1760,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1731,6 +1771,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1740,6 +1781,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1749,6 +1791,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1758,6 +1801,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1768,6 +1812,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1777,6 +1822,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1787,6 +1833,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ],
@@ -1797,6 +1844,7 @@
    "mudir",
    "qari",
    "rabt",
+   "rawabit",
    "silsila",
    "tarkib"
   ]
