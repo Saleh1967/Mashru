@@ -27,6 +27,7 @@ import Awzan.AwzanQaida
 import Awzan.AwzanQanun
 import Awzan.AwzanQanunData
 import Awzan.AwzanQawanin
+import Awzan.AwzanQina
 import Awzan.AwzanRabt116
 import Awzan.AwzanSLGE
 import Awzan.AwzanTabaqat
