@@ -10098,49 +10098,49 @@
   "ila": "def akhtar (lt : β → β → Bool) (w : Hala → β) (x y : Hala) : Hala := if lt (w x) (w y) then x else y"
  },
  {
-  "ism": "P1781_hankel_saff_maqlub",
+  "ism": "P1847_hankel_saff_maqlub",
   "milaf": "Nizam/Hankel.lean",
   "min": "def saff (f : List α → Bool) (u : List α) : List α → Bool := fun v => f (u ++ v)",
   "ila": "def saff (f : List α → Bool) (u : List α) : List α → Bool := fun v => f (v ++ u)"
  },
  {
-  "ism": "P1782_hankel_yufarriq_musawat",
+  "ism": "P1848_hankel_yufarriq_musawat",
   "milaf": "Nizam/Hankel.lean",
   "min": "  S.any fun v => f (u ++ v) != f (u' ++ v)",
   "ila": "  S.any fun v => f (u ++ v) == f (u' ++ v)"
  },
  {
-  "ism": "P1783_hankel_khatwa_hadd",
+  "ism": "P1849_hankel_khatwa_hadd",
   "milaf": "Nizam/Hankel.lean",
   "min": "def khatwa (A : Nat) (q a : Nat) : Nat := if a < A then Law.δ q a else 96",
   "ila": "def khatwa (A : Nat) (q a : Nat) : Nat := if a ≤ A then Law.δ q a else 96"
  },
  {
-  "ism": "P1784_hankel_wasl_bi_waqf",
+  "ism": "P1850_hankel_wasl_bi_waqf",
   "milaf": "Nizam/Hankel.lean",
   "min": "def jadwalL : Jadwal := ⟨khatwa 116, Law.Fwasl,",
   "ila": "def jadwalL : Jadwal := ⟨khatwa 116, Law.Fwaqf,"
  },
  {
-  "ism": "P1785_hankel_fasl_bila_tawqi",
+  "ism": "P1851_hankel_fasl_bila_tawqi",
   "milaf": "Nizam/Hankel.lean",
   "min": "  (List.range J.K).all fun c' => c == c' || J.tawqi (J.mumOf c) != J.tawqi (J.mumOf c')",
   "ila": "  (List.range J.K).all fun c' => c == c' || J.tawqi (J.mumOf c) == J.tawqi (J.mumOf c')"
  },
  {
-  "ism": "P1786_hankel_hala_bila_qabul",
+  "ism": "P1852_hankel_hala_bila_qabul",
   "milaf": "Nizam/Hankel.lean",
   "min": "  J.F q == J.F (J.mumOf (J.sinfOf q)) &&",
   "ila": "  true &&"
  },
  {
-  "ism": "P1787_hankel_lugha_ibtida",
+  "ism": "P1853_hankel_lugha_ibtida",
   "milaf": "Nizam/Hankel.lean",
   "min": "def lughaJ (J : Jadwal) : List Nat → Bool := lugha J.δ J.F 0",
   "ila": "def lughaJ (J : Jadwal) : List Nat → Bool := lugha J.δ J.F 1"
  },
  {
-  "ism": "P1788_hankel_jadwal_mablugh",
+  "ism": "P1854_hankel_jadwal_mablugh",
   "milaf": "Nizam/HankelJadwal.lean",
   "min": "def mablughW : Nat := 55",
   "ila": "def mablughW : Nat := 54"
