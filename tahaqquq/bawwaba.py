@@ -135,12 +135,6 @@
   ٥ت١٧. محاكاةُ قواعد العمليّة العقليّة (tahaqquq/test_muhakat.py؛ Aql/Muhakat.lean والمرآة scripts/muhakat_dayn.py): جدولُ السقوف من Lean (#eval) =
       توقّعٌ يدويّ من نصوص التفكير وج3 = المرآة، دائمًا؛ وآيةُ الدَّين (البقرة 282) على المودَعات المختومة إن حضرت: الجملُ والكلماتُ، والوجودُ قطعيٌّ
       حقيقة، والحكمُ بالمدح والذمّ خارجَ النطاق، ولا معنى قطعيّ، والدوافعُ الأربعة مخرجٌ واحد (INV-01)، وأسطرُ الشواهد عناوينُ موادّها، والملخّصُ = natija_1.json.
-  ٥ت١٩. البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال (tahaqquq/test_bitat.py؛ Nizam/Bitat.lean وNizam/Nand.lean وNizam/AqdTamthil.lean وNizam/Iisal.lean
-      والأداة bitat؛ مواصفةُ المالك slge.a116-formal/1.0، 2026-12-10): الخليّةُ بتّاتٍ والعددُ والفكّ = صيغةُ المواصفة بحسابٍ في بايثون؛
-      وتعبيرا NAND بالمترجمين (Shannon حتى عرض 8، وDNF حتى عرض 3) وحارسُ الخليّة يقيّمها الاختبارُ في بايثون فتطابق الجدول، وما فوق ذلك
-      (DNF بعرض 4، وShannon بعرض 12) يطابقه بتقييم Lean وحده؛ وعددُ عُقَد Shannon ‎4·2^k − 4‎ (نصُّ المواصفة)،
-      وعددُ DNF باليد من تعريفه على عرض 0 و1 وحدهما؛ ومثالا البرنامج بالأسباب والإيصال المبنيّان في الأداة محسوبان باليد، دائمًا.
-      (٥ت١٨ محجوزٌ لطلب #148 المفتوح.)
   ٥ت١٨. الذاكرةُ الدنيا (tahaqquq/test_dhakira.py؛ Nizam/Kifaya.lean §٦ والأداة dhakira): مستوياتُ التنقية وأعدادُها لصيغة «فَتَحَ» = ما سجّله
       نبت ٨ (results/minimal.json، مطابَقٌ على الشاهد)، وثلاثُ صيغٍ باليد، وعلى 135 صيغةً بمفتاحٍ إلى ثلاثة = جدولُ الأزواج بالبحث عرضًا
       (أوّلُ افتراقٍ لكلّ زوج، وعددُ المستويات، والأعداد)، والمعيبُ بخروج 2 وباسم سبب ردّه، دائمًا.
@@ -157,6 +151,12 @@
       والوصلُ بقراءة الجملة بالعوامل (`rawabit tahlil`، Nizam/WaslRawabit.lean) بتوقّعٍ من النحو كُتب بعد رؤية المخرج، ووضعُ الدفعة `rawabit dufa`.
   ٥ت٢٢. منفّذُ قياس الروابط على MASAQ (tahaqquq/test_qiyas_rawabit.py؛ tahaqquq/qiyas_rawabit.py، والتسجيلُ hawkama/tasjil_qiyas_rawabit.md):
       على بياناتٍ مصنوعة بلا مودَع ولا قارئ: تصنيفُ الذهب والكلمةُ البسيطة وقراءةُ المخرج، وأعدادُ ق0–ق5 باليد، وحارسُ الإخراج.
+  ٥ت٢٣. البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال (tahaqquq/test_bitat.py؛ Nizam/Bitat.lean وNizam/Nand.lean وNizam/AqdTamthil.lean وNizam/Iisal.lean
+      والأداة bitat؛ مواصفةُ المالك slge.a116-formal/1.0، 2026-12-10): الخليّةُ بتّاتٍ والعددُ والفكّ = صيغةُ المواصفة بحسابٍ في بايثون؛
+      وتعبيرا NAND بالمترجمين (Shannon حتى عرض 8، وDNF حتى عرض 3) وحارسُ الخليّة يقيّمها الاختبارُ في بايثون فتطابق الجدول، وما فوق ذلك
+      (DNF بعرض 4، وShannon بعرض 12) يطابقه بتقييم Lean وحده؛ وعددُ عُقَد Shannon ‎4·2^k − 4‎ (نصُّ المواصفة)،
+      وعددُ DNF باليد من تعريفه على عرض 0 و1 وحدهما؛ ومثالا البرنامج بالأسباب والإيصال المبنيّان في الأداة محسوبان باليد، دائمًا.
+      (كان ٥ت١٩ في الفرع، وصار ٥ت٢٣ عند دمج main فيه لأنّ ٥ت١٨ و٥ت١٩ أخذهما #152 و#153؛ واختبارُ الميزان الصرفيّ في #148 يأخذ ٥ت٢٤.)
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
       مثلُ ٥ص، وبصمةُ الشفرة كلُّ ملفٍّ فيه ثابتٌ يبلغه حسابُ natijaHala (SHIFRA، ويحسبها Lean من البيئة المبنيّة فتُقارَن بها)، بحقلٍ مسؤولٍ في
       كلّ حالة (القوّة أو القيد)، دائمًا؛
@@ -246,10 +246,6 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_bawwaba.py",
     # مبكّرًا: ثانيةٌ واحدة، ولا يبلغه إلّا Aql/Tafkir*.lean، فلا يغيّر قاتلَ طفرةٍ قبله.
     "tahaqquq/test_tafkir.py",
-    # مبكّرًا كذلك: ثانيةٌ واحدة. يبلغ ما يستورده Qari/Bitat: Nizam/Bitat وNand وAqdTamthil وIisal، وDal/Khaliya وDal/Adad وDal/Tamthil،
-    # وAql/Mawsua وAql/Qaida، وA116/AmaliyyaHafiza وما تحتها؛ وطفراتُ تلك الملفّات القائمةُ قبله شُغّلت معه بـtafrat_juz.py، وقاتلُها في CLAUDE.md
-    # (بندُ «البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال»).
-    "tahaqquq/test_bitat.py",
     # مبكّرًا كذلك: أقلُّ من ثانية، ولا يبلغه إلّا Nizam/Jada.lean وNizam/Kifaya.lean وQari/Dhakira.lean (لا يستوردها غيرُ Audit.lean وبعضُها بعضًا)، فلا يغيّر قاتلَ طفرةٍ قبله.
     "tahaqquq/test_dhakira.py",
     "mawsua/test_mawsua.py",
@@ -319,6 +315,10 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_hankel.py",
     "tahaqquq/test_rabt_mufradat.py",
     "tahaqquq/test_qiyas_rawabit.py",
+    # مبكّرًا كذلك: ثانيةٌ واحدة. يبلغ ما يستورده Qari/Bitat: Nizam/Bitat وNand وAqdTamthil وIisal، وDal/Khaliya وDal/Adad وDal/Tamthil،
+    # وAql/Mawsua وAql/Qaida، وA116/AmaliyyaHafiza وما تحتها؛ وطفراتُ تلك الملفّات القائمةُ قبله شُغّلت معه بـtafrat_juz.py، وقاتلُها في CLAUDE.md
+    # (بندُ «البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال»).
+    "tahaqquq/test_bitat.py",
     # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات السبعةَ عشرَ، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_wiratha.py",
     # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
@@ -1354,10 +1354,6 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت١٧ {out.strip().splitlines()[-1] if out.strip() else 'محاكاة العقل: ?'}")
     if code != 0:
         fails.append("اختبار محاكاة العقل فشل:\n" + out[-800:])
-    code, out = run([sys.executable, "-I", "tahaqquq/test_bitat.py"])
-    report.append(f"٥ت١٩ {out.strip().splitlines()[-1] if out.strip() else 'البتّات وNAND: ?'}")
-    if code != 0:
-        fails.append("اختبار البتّات وNAND فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_dhakira.py"])
     report.append(f"٥ت١٨ {out.strip().splitlines()[-1] if out.strip() else 'الذاكرة الدنيا: ?'}")
     if code != 0:
@@ -1378,6 +1374,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٢ {out.strip().splitlines()[-1] if out.strip() else 'قياس الروابط: ?'}")
     if code != 0:
         fails.append("اختبار منفّذ قياس الروابط فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_bitat.py"])
+    report.append(f"٥ت٢٣ {out.strip().splitlines()[-1] if out.strip() else 'البتّات وNAND: ?'}")
+    if code != 0:
+        fails.append("اختبار البتّات وNAND فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
     report.append(f"٥ص١٤ {out.strip().splitlines()[-1] if out.strip() else 'ضابط أثر العقد: ?'}")
     if code != 0:
