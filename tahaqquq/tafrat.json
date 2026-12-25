@@ -9134,7 +9134,7 @@
  {
   "ism": "P1619_rabt_satr_murashshah",
   "milaf": "Qari/Rabt.lean",
-  "min": "\\n  صفُّ نواةٍ مرشَّح (Jisr.Tawlid.satrMurashshah؛ لا يدخل النواةَ بلا إمضاء): {Jisr.Tawlid.satrMurashshah (\"-\".intercalate (k'.toList.map (String.singleton ·))) q}",
+  "min": "\\n  نواةُ التوليد (Jisr.Tawlid.nassNawat؛ المرشَّحُ لا يدخل النواةَ بلا إمضاء): {Jisr.Tawlid.nassNawat (\"-\".intercalate (k'.toList.map (String.singleton ·))) q}",
   "ila": ""
  },
  {
@@ -10492,5 +10492,23 @@
   "milaf": "tahaqquq/qiyas_rawabit.py",
   "min": "for i in (0, 2, 3))",
   "ila": "for i in (0, 1, 2))"
+ },
+ {
+  "ism": "P1675_tawlid_khuluww_tarkhis",
+  "milaf": "Jisr/Tawlid.lean",
+  "min": "  else if u.mawruth ≠ [] ∧ u.mawruth.all (shartMutahaqqiq · q) then .murakhkhas\n",
+  "ila": "  else if u.mawruth.all (shartMutahaqqiq · q) then .murakhkhas\n"
+ },
+ {
+  "ism": "P1676_nawat_dhahaba_bila_haraka",
+  "milaf": "Madlul/Nawat.lean",
+  "min": "shurutFail := [.haraka], shurutMafool := [], qayd := none, mawani := [], satr := 36 }",
+  "ila": "shurutFail := [], shurutMafool := [], qayd := none, mawani := [], satr := 36 }"
+ },
+ {
+  "ism": "P1677_tawlid_nassNawat_yurashshih",
+  "milaf": "Jisr/Tawlid.lean",
+  "min": "  | some s => s!\"في النواة (س{s.satr}): الجذرُ ({jadhr}) صفٌّ ممضًى، لا يُرشَّح ثانيةً\"\n",
+  "ila": "  | some _ => satrMurashshah jadhr q\n"
  }
 ]
