@@ -198,6 +198,7 @@ import Awzan.AwzanQaida
 import Awzan.AwzanQanun
 import Awzan.AwzanQanunData
 import Awzan.AwzanQawanin
+import Awzan.AwzanQina
 import Awzan.AwzanRabt116
 import Awzan.AwzanSLGE
 import Awzan.AwzanTabaqat
@@ -6275,6 +6276,25 @@ import Nizam.Tamayuz
 #print axioms AwzanQawanin.runC_append
 #print axioms AwzanQawanin.runC_dead
 #print axioms AwzanQawanin.run_simC
+#print axioms AwzanQina.murashshah_ne_nil
+#print axioms AwzanQina.filter_kull_ne_nil
+#print axioms AwzanQina.alamat_kull
+#print axioms AwzanQina.bina_fi_kull
+#print axioms AwzanQina.akhtar_mem
+#print axioms AwzanQina.aala_mem
+#print axioms AwzanQina.aala_some
+#print axioms AwzanQina.aala_qina
+#print axioms AwzanQina.fakk_fi_murashshah
+#print axioms AwzanQina.fakk_yahkum
+#print axioms AwzanQina.qina_eq_fakk
+#print axioms AwzanQina.qina_la_yakhruj
+#print axioms AwzanQina.tadrib_la_yakhriq
+#print axioms AwzanQina.marfud_la_yublagh
+#print axioms AwzanQina.la_yahdhif_shahid
+#print axioms AwzanQina.la_yahdhif
+#print axioms AwzanQina.qina_qa
+#print axioms AwzanQina.qina_mustaqill
+#print axioms AwzanQina.fakk_mustaqill
 #print axioms AwzanQawanin.four_laws
 #print axioms AwzanQawanin.finalWaqf_conforms
 #print axioms AwzanQawanin.waqf_finals
