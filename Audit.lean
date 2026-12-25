@@ -30,6 +30,9 @@ import Jisr.JisrDalUtur
 import Jisr.QiraaSimat
 import Jisr.KhulasaIkhbar
 import Jisr.NisabAsnaf
+import Jisr.RabtMufradat
+import Nizam.TarkibKhalaya
+import Nizam.WaslRawabit
 import Jisr.TartibMamul
 import Jisr.AqsamDalMadlul
 import Jisr.Tawafuq
@@ -208,6 +211,8 @@ import Awzan.AwzanWazn
 import Awzan.JadwalIsnad
 import Awzan.TarkibJadwal
 import Nizam.JabrTadriji
+import Nizam.Hankel
+import Nizam.Tamayuz
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -1171,6 +1176,39 @@ import Nizam.JabrTadriji
 #print axioms Jisr.NisabAsnaf.taqyidiyya_nida
 #print axioms Jisr.NisabAsnaf.isnadiyya_asnaf
 #print axioms Jisr.NisabAsnaf.ihsa_awamil
+#print axioms Jisr.RabtMufradat.wa_P_iff
+#print axioms Jisr.RabtMufradat.kull_P_iff
+#print axioms Jisr.RabtMufradat.jumla_P_iff
+#print axioms Jisr.RabtMufradat.rabit_sharait
+#print axioms Jisr.RabtMufradat.murakhkhasa_iff
+#print axioms Jisr.RabtMufradat.la_jumla_bila_isnad
+#print axioms Jisr.RabtMufradat.jumla_kalimatan
+#print axioms Jisr.RabtMufradat.fadla_tuhdhaf
+#print axioms Jisr.RabtMufradat.fadla_tuzad
+#print axioms Jisr.RabtMufradat.umda_la_tuhdhaf
+#print axioms Jisr.RabtMufradat.majhul_la_yamna
+#print axioms Jisr.RabtMufradat.mem_anwa
+#print axioms Jisr.RabtMufradat.adna_ismiyya
+#print axioms Jisr.RabtMufradat.adna_filiyya
+#print axioms Jisr.RabtMufradat.shawahid_awamil
+#print axioms Jisr.RabtMufradat.shawahid_fadalat
+#print axioms Jisr.RabtMufradat.shawahid_tartib
+#print axioms Jisr.RabtMufradat.shibh_jumla
+#print axioms Jisr.RabtMufradat.hadhf_muqaddar
+#print axioms Jisr.RabtMufradat.matlub_min_jadwal
+#print axioms Jisr.RabtMufradat.taghtiya_mia
+#print axioms Nizam.TarkibKhalaya.halaIsm_lt
+#print axioms Nizam.TarkibKhalaya.qiyam_al
+#print axioms Nizam.TarkibKhalaya.tahlil_murakhkhas
+#print axioms Nizam.TarkibKhalaya.tahlil_tamm
+#print axioms Nizam.TarkibKhalaya.jumal_isnad
+#print axioms Nizam.WaslRawabit.nisab_muwafiqa
+#print axioms Nizam.WaslRawabit.rabitKhabar_isnadi
+#print axioms Nizam.WaslRawabit.rabitQayd_nisba
+#print axioms Nizam.WaslRawabit.awzan_nisab
+#print axioms Nizam.WaslRawabit.awzan_isnad
+#print axioms Nizam.WaslRawabit.awzan_basit_wahid
+#print axioms Nizam.WaslRawabit.awzan_shawahid
 #print axioms Jisr.QiraaSimat.hawamil_malik
 #print axioms Jisr.QiraaSimat.qiraa_salima
 #print axioms Jisr.QiraaSimat.qiraaH_salima
@@ -6530,3 +6568,60 @@ import Nizam.JabrTadriji
 #print axioms Nizam.JabrTadriji.shahid_slge
 #print axioms Nizam.JabrTadriji.shahid_kalima
 #print axioms Nizam.JabrTadriji.shahid_jumla
+
+-- مصفوفةُ هانكل المرخَّصة (Nizam/Hankel.lean؛ قولُ المالك 2026-12-23 «… ابتكار رياضي من المنهجية يستطيع كشف نمط رياضي في اوزان علام …»، ثمّ «موافق»)
+#print axioms Nizam.Hankel.saff_append
+#print axioms Nizam.Hankel.runA_append
+#print axioms Nizam.Hankel.saff_min_hala
+#print axioms Nizam.Hankel.hala_mukhtalifa
+#print axioms Nizam.Hankel.yufarriq_saff
+#print axioms Nizam.Hankel.ittifaq
+#print axioms Nizam.Hankel.khilaf_shahid
+#print axioms Nizam.Hankel.damj_shahid
+#print axioms Nizam.Hankel.farq_shahid
+#print axioms Nizam.Hankel.Jadwal.khatwa_lt
+#print axioms Nizam.Hankel.Jadwal.run_lt
+#print axioms Nizam.Hankel.Jadwal.takafu_khatwa
+#print axioms Nizam.Hankel.Jadwal.takafu
+#print axioms Nizam.Hankel.Jadwal.tawqi_mum
+#print axioms Nizam.Hankel.Jadwal.fasl
+#print axioms Nizam.Hankel.Jadwal.saff_iff
+#print axioms Nizam.Hankel.Jadwal.mablugh_lt
+#print axioms Nizam.Hankel.Jadwal.saff_kalimat
+#print axioms Nizam.Hankel.Jadwal.kalimat_mutamayiza
+#print axioms Nizam.Hankel.khatwa_117
+#print axioms Nizam.Hankel.runK_run
+#print axioms Nizam.Hankel.sahih_waqf
+#print axioms Nizam.Hankel.sahih_wasl
+#print axioms Nizam.Hankel.sahih_jumla
+#print axioms Nizam.Hankel.adad_waqf
+#print axioms Nizam.Hankel.adad_wasl
+#print axioms Nizam.Hankel.adad_jumla
+#print axioms Nizam.Hankel.fasl_zaid_khilaf
+#print axioms Nizam.Hankel.damj_naqis_khilaf
+
+-- عدمُ التمايز والكفاية ومبرهنةُ التعارض (Nizam/Tamayuz.lean؛ رسالةُ المالك 2026-12-23، 10:40، وآخرُها «جوابي نفذ»)
+#print axioms Nizam.Tamayuz.la_tamayuz_inikas
+#print axioms Nizam.Tamayuz.la_tamayuz_tanazur
+#print axioms Nizam.Tamayuz.la_tamayuz_taaddi
+#print axioms Nizam.Tamayuz.taarud
+#print axioms Nizam.Tamayuz.tawsi_kafi
+#print axioms Nizam.Tamayuz.tawsi_adaqq
+#print axioms Nizam.Tamayuz.tawsi_adna
+#print axioms Nizam.Tamayuz.mutawafiq_yanzil
+#print axioms Nizam.Tamayuz.saff_kafi
+#print axioms Nizam.Tamayuz.saff_yamin
+#print axioms Nizam.Tamayuz.siyaq_inikas
+#print axioms Nizam.Tamayuz.siyaq_tanazur
+#print axioms Nizam.Tamayuz.siyaq_taaddi
+#print axioms Nizam.Tamayuz.siyaq_tarkib
+#print axioms Nizam.Tamayuz.siyaq_saff
+#print axioms Nizam.Tamayuz.siyaq_kafi
+#print axioms Nizam.Tamayuz.laTamayuzB_iff
+#print axioms Nizam.Tamayuz.kataba_kutiba_saff
+#print axioms Nizam.Tamayuz.kataba_kutiba_hawamil
+#print axioms Nizam.Tamayuz.kataba_kutiba_sigha
+#print axioms Nizam.Tamayuz.saff_la_yakfi_sigha
+#print axioms Nizam.Tamayuz.hawamil_la_takfi_sigha
+#print axioms Nizam.Tamayuz.akhraja_yakhruju
+#print axioms Nizam.Tamayuz.yasar_la_yutawafiq
