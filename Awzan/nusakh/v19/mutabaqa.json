@@ -1,0 +1,44 @@
+{
+ "istifa": {
+  "kalimat": 5172,
+  "lean": 5172,
+  "ikhtilaf": 0,
+  "radd_iff_khilaf": 0,
+  "amthila_alikhtilaf": []
+ },
+ "mushaf": {
+  "kalimat": 18200,
+  "lean": 18200,
+  "ikhtilaf": 0,
+  "radd_iff_khilaf": 0,
+  "amthila_alikhtilaf": []
+ },
+ "QAC": {
+  "kalimat": 18993,
+  "lean": 18993,
+  "ikhtilaf": 0,
+  "radd_iff_khilaf": 0,
+  "amthila_alikhtilaf": []
+ },
+ "lane": {
+  "kalimat": 37153,
+  "lean": 37153,
+  "ikhtilaf": 0,
+  "radd_iff_khilaf": 0,
+  "amthila_alikhtilaf": []
+ },
+ "AWN": {
+  "kalimat": 19098,
+  "lean": 19098,
+  "ikhtilaf": 0,
+  "radd_iff_khilaf": 0,
+  "amthila_alikhtilaf": []
+ },
+ "mukhassas": {
+  "kalimat": 40538,
+  "lean": 40538,
+  "ikhtilaf": 0,
+  "radd_iff_khilaf": 0,
+  "amthila_alikhtilaf": []
+ }
+}

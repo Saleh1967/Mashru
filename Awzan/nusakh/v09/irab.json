@@ -1,0 +1,212 @@
+{
+ "stat": {
+  "n": 37291,
+  "agree": 35670,
+  "held_n": 7451,
+  "held_agree": 7110,
+  "lafz_ne_mahall": 1484,
+  "no_reference": 23,
+  "no_qac": 1
+ },
+ "agree_pct": 95.65,
+ "held_pct": 95.42,
+ "by_bab": {
+  "asl": {
+   "n": 29029,
+   "agree": 28289,
+   "pct": 97.45
+  },
+  "jamMudhakkar": {
+   "n": 2155,
+   "agree": 2128,
+   "pct": 98.75
+  },
+  "amthila": {
+   "n": 1639,
+   "agree": 1616,
+   "pct": 98.6
+  },
+  "maqsur": {
+   "n": 1032,
+   "agree": 639,
+   "pct": 61.92
+  },
+  "jamMuannath": {
+   "n": 1027,
+   "agree": 1006,
+   "pct": 97.96
+  },
+  "mamnu": {
+   "n": 712,
+   "agree": 681,
+   "pct": 95.65
+  },
+  "muctallAlif": {
+   "n": 709,
+   "agree": 566,
+   "pct": 79.83
+  },
+  "muctallWY": {
+   "n": 439,
+   "agree": 433,
+   "pct": 98.63
+  },
+  "muthanna": {
+   "n": 238,
+   "agree": 174,
+   "pct": 73.11
+  },
+  "manqus": {
+   "n": 190,
+   "agree": 44,
+   "pct": 23.16
+  },
+  "sitta": {
+   "n": 121,
+   "agree": 94,
+   "pct": 77.69
+  }
+ },
+ "top_disagreements": [
+  [
+   "maqsur",
+   "rafc",
+   "dammaMuq",
+   "fathaMuq",
+   159
+  ],
+  [
+   "asl",
+   "jarr",
+   "kasra",
+   "kasraMuq",
+   143
+  ],
+  [
+   "manqus",
+   "jarr",
+   "kasraMuq",
+   "kasra",
+   123
+  ],
+  [
+   "asl",
+   "rafc",
+   "damma",
+   "dammaMuq",
+   113
+  ],
+  [
+   "asl",
+   "nasb",
+   "fatha",
+   "fathaMuq",
+   75
+  ],
+  [
+   "muctallAlif",
+   "nasb",
+   "fathaMuq",
+   "dammaMuq",
+   75
+  ],
+  [
+   "maqsur",
+   "jarr",
+   "kasraMuq",
+   "kasra",
+   73
+  ],
+  [
+   "asl",
+   "jarr",
+   "kasra",
+   "ya",
+   63
+  ],
+  [
+   "muthanna",
+   "rafc",
+   "alif",
+   "ya",
+   61
+  ],
+  [
+   "asl",
+   "jarr",
+   "kasra",
+   "fatha",
+   58
+  ],
+  [
+   "muctallAlif",
+   "nasb",
+   "fathaMuq",
+   "fatha",
+   56
+  ],
+  [
+   "asl",
+   "rafc",
+   "damma",
+   "waw",
+   44
+  ],
+  [
+   "asl",
+   "rafc",
+   "damma",
+   "fathaMuq",
+   40
+  ],
+  [
+   "maqsur",
+   "jarr",
+   "kasraMuq",
+   "dammaMuq",
+   40
+  ],
+  [
+   "asl",
+   "rafc",
+   "damma",
+   "kasraMuq",
+   32
+  ],
+  [
+   "maqsur",
+   "rafc",
+   "dammaMuq",
+   "kasraMuq",
+   29
+  ],
+  [
+   "asl",
+   "nasb",
+   "fatha",
+   "ya",
+   27
+  ],
+  [
+   "maqsur",
+   "jarr",
+   "kasraMuq",
+   "fathaMuq",
+   26
+  ],
+  [
+   "asl",
+   "jarr",
+   "kasra",
+   "dammaMuq",
+   22
+  ],
+  [
+   "asl",
+   "rafc",
+   "damma",
+   "fatha",
+   18
+  ]
+ ]
+}

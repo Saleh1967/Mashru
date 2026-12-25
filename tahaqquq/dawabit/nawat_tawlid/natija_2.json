@@ -1,0 +1,48 @@
+{
+ "tashghil": 2,
+ "naw": "تشغيلٌ على مادّةٍ مكشوفة بعد إمضاء المالك (س35) وإدخال ذ-ه-ب (س36) وشرطِ «لا ترخيصَ بالخلوّ» (س37) في الشفرة (9ddc0d000cdfde4bf6fc55431d381714d63b98d5[:7])",
+ "cases_sha256": "81a98e5f423945672bfb34db7b6d9d3d5e47fbc8e7f0b163cc37b739b228ea61",
+ "qablaha": {
+  "natija_1.json": "05b55203443bb2baf7a1dc2326b8b1d6c946125c3009c2fae7da188b6ee62921"
+ },
+ "shifra": {
+  "Madlul/Nawat.lean": {
+   "sha256": "fd98b96810d62938b417c3bcec58207a22f88b6784ae861f959b02d59a49776b",
+   "iydaa": "9ddc0d000cdfde4bf6fc55431d381714d63b98d5"
+  },
+  "Jisr/Tawlid.lean": {
+   "sha256": "1e32ddba0977629f64a9ae771b40137b4ebce4d54c318ddf364a6bd6cac7a625",
+   "iydaa": "9ddc0d000cdfde4bf6fc55431d381714d63b98d5"
+  },
+  "Jisr/TawlidDabit.lean": {
+   "sha256": "06881b5b2b6bcdb9dc6a3bda775e78da1aeb1c9561fdde36f749349b45c38117",
+   "iydaa": "9ddc0d000cdfde4bf6fc55431d381714d63b98d5"
+  }
+ },
+ "lean": [
+  "Jisr.Tawlid.Qiyas.majal",
+  "Jisr.Tawlid.Qiyas.natija",
+  "Jisr.Tawlid.Qiyas.natija_fia",
+  "Jisr.Tawlid.Qiyas.akhta_1"
+ ],
+ "halat": 32,
+ "ihsa": {
+  "sawab": 32,
+  "naqsTaghtiya": 0,
+  "tajawuz": 0,
+  "qabulKhati": 0,
+  "raddKhati": 0,
+  "ikhtiyar": 0,
+  "khata": 0
+ },
+ "bil_fia": {
+  "موجب": 4,
+  "حد": 11,
+  "خارج": 6,
+  "صورة": 11,
+  "غموض": 0
+ },
+ "akhta": [],
+ "tarikh": "2026-12-19",
+ "malahiz": "على مادّةٍ مكشوفة؛ ولا يُعدّ قياسًا أعمى، والأوّلُ (natija_1.json، 32 من 32) هو القياسُ الأعمى. تغيّر في الشفرة: صفٌّ ثالث (ذ-ه-ب) في النواة، وشرطُ «شرطٌ واحدٌ على الأقلّ» في الترخيص (khuluww_la_tarkhis)، وnassNawat. الحالاتُ الـ32 لم تُمسّ ولا تبلغ الصفَّ الثالث ولا عقدةً خاليةَ الشروط، فبقيت 32 من 32."
+}

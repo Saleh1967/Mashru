@@ -1,0 +1,40 @@
+[1] 13423922-n absorption soaking_up | noun.process | AWN اِمْتِصاص تَشَرُّب | WN=معنى AR=معنى(افتعال) MK=None | process=True
+[2] 13474290-n emission | noun.process | AWN إطلاق | WN=معنى AR=معنى(إفعال) MK=None | process=True
+[3] 13548105-n refining refinement purification | noun.process | AWN تصْفِية تكْرِير تنْقِية | WN=معنى AR=معنى(تفعيل) MK=None | process=True
+[4] 13557766-n softening | noun.process | AWN تطْرِية تلْيِين | WN=معنى AR=معنى(تفعيل) MK=None | process=True
+[5] 13453428-n corrosion corroding erosion | noun.process | AWN صدأ تعْرِية تآكُل | WN=معنى AR=معنى(تفاعل) MK=None | process=True
+[6] 13534954-n permeation pervasion suffusion | noun.process | AWN نفّاذ تخلُّل تَخَلُّل | WN=معنى AR=معنى(تفعّل) MK=معنى | process=True
+[7] 13466312-n dilapidation ruin | noun.process | AWN تهدُّم خَرَاب | WN=معنى AR=معنى(تفعّل) MK=None | process=True
+[8] 06596978-n issue number | noun.communication | AWN إِِصْدار عدد | WN=معنى AR=معنى(إفعال) MK=None | process=False
+[9] 11515051-n tension | noun.phenomenon | AWN شدّ توتُّر | WN=معنى AR=معنى(تفعّل) MK=None | process=True
+[10] 13453861-n cracking | noun.process | AWN تكْسِير | WN=معنى AR=معنى(تفعيل) MK=None | process=True
+[11] 00858188-n sleeping | noun.act | AWN هُجُوْع نوْم رُقُود | WN=معنى AR=None(None) MK=معنى | process=True
+[12] 13553560-n search lookup | noun.process | AWN بحْث | WN=معنى AR=None(None) MK=معنى | process=True
+[13] 13450206-n combustion burning | noun.process | AWN اِشْتِعال اِحْتِراق | WN=معنى AR=معنى(افتعال) MK=None | process=True
+[14] 00839778-n swallow drink deglutition | noun.act | AWN اِبْتِلاع بلْع تشرُّب | WN=معنى AR=معنى(افتعال) MK=None | process=True
+[15] 00845523-n sexual_intercourse intercourse sex_act | noun.act | AWN جِماع مُعاشرة مُباشرة | WN=معنى AR=None(None) MK=معنى | process=True
+[16] 13536016-n phase_change phase_transition state_change | noun.process | AWN تحوُّل تغيُّر الحالة تغيُّر فِيْزْيائِي | WN=معنى AR=معنى(تفعّل) MK=None | process=True
+[17] 13458571-n decrease decrement | noun.process | AWN نقْص خَفْض | WN=معنى AR=None(None) MK=معنى | process=True
+[18] 13480667-n filtration | noun.process | AWN اِسْتِقْطار تَرْشِيح | WN=معنى AR=معنى(استفعال) MK=None | process=True
+[19] 06590210-n impression printing | noun.communication | AWN طَبْع طِبَاعَة | WN=معنى AR=None(None) MK=معنى | process=False
+[20] 13497135-n increase increment growth | noun.process | AWN إِزْدِياد اِرْتِفاع نُمُو | WN=معنى AR=معنى(افتعال) MK=None | process=True
+[21] 11412727-n change | noun.phenomenon | AWN تغيُّر | WN=معنى AR=معنى(تفعّل) MK=None | process=True
+[22] 14480772-n solid solidness solid_state | noun.state | AWN صلابة جِسْم صلْب جُمُود | WN=معنى AR=None(None) MK=معنى | process=True
+[23] 13525549-n operation functioning performance | noun.process | AWN أداء عمل | WN=معنى AR=None(None) MK=معنى | process=True
+[24] 06410904-n book | noun.communication | AWN كِتاب | WN=معنى AR=None(None) MK=معنى | process=False
+[25] 13563522-n supply | noun.process | AWN عرْض | WN=معنى AR=None(None) MK=معنى | process=True
+[26] 11482140-n thaw thawing warming | noun.phenomenon | AWN دِفء | WN=معنى AR=None(None) MK=معنى | process=True
+[27] 11494638-n precipitation downfall | noun.phenomenon | AWN هُبُوْط نُزُول تساقُط | WN=معنى AR=معنى(تفاعل) MK=معنى | process=True
+[28] 13457378-n decline diminution | noun.process | AWN اِنْخِفاض هُبُوط نقْص | WN=معنى AR=معنى(انفعال) MK=معنى | process=True
+[29] 11410625-n consequence effect outcome | noun.phenomenon | AWN عاقِبة حصيلة نتِيجة | WN=معنى AR=معنى(تفعيل) MK=None | process=True
+[30] 13464204-n deterioration decline_in_quality declension | noun.process | AWN اِنْحِطاط فساد تدهْوُر | WN=معنى AR=معنى(انفعال) MK=معنى | process=True
+[31] 00838367-n eating feeding | noun.act | AWN أكْل تغْذِية تناوُل الطّعام | WN=معنى AR=None(None) MK=معنى | process=True
+[32] 00849523-n reproduction procreation breeding | noun.act | AWN إِنْجاب تكاثُر تناسُل | WN=معنى AR=معنى(إفعال) MK=None | process=True
+[33] 11501381-n rain rainfall | noun.phenomenon | AWN غيْث مطر | WN=معنى AR=None(None) MK=معنى | process=True
+[34] 11508092-n smoke fume | noun.phenomenon | AWN دُخّان | WN=معنى AR=None(None) MK=معنى | process=True
+[35] 11523538-n voltage electromotive_force emf | noun.phenomenon | AWN القُوّة الدّافِعة الكهْربائِيّة emf فُلْطِيّة | WN=معنى AR=None(None) MK=معنى | process=True
+[36] 13456715-n decay | noun.process | AWN فساد تلف | WN=معنى AR=None(None) MK=معنى | process=True
+[37] 13509196-n loss | noun.process | AWN فُقْدان نُقْصان | WN=معنى AR=None(None) MK=معنى | process=True
+[38] 11508382-n snow snowfall | noun.phenomenon | AWN تساقُط الثلْج ثلْج | WN=معنى AR=None(None) MK=معنى | process=True
+[39] 13461162-n demand | noun.process | AWN طلب | WN=معنى AR=None(None) MK=معنى | process=True
+[40] 11484975-n moonlight moonshine Moon | noun.phenomenon | AWN ضُوء القمر قمر | WN=معنى AR=None(None) MK=معنى | process=True

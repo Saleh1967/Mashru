@@ -24,6 +24,7 @@ import SLGE.Syllable
 - ترتيبُ البناء سلسلةٌ يقبلها فاحصُ القاعدة نفسُه (`Qaida.fahs`) فيُثبت كلَّ ملفّ (`bina_maqbul`)، فكلُّ ملفٍّ مرخَّص على أصولها
   (`kull_wahda_murakhkhasa`) — على هذا الجدول، ويصدق على كلّ جدولِ استيرادٍ بلا دَور.
 - وما لا يرث شيئًا قائمةٌ مسمّاة (`bilaWirth`، 82: 53 ومعها جذورُ A116 الخمسةُ والعشرون، 2026-11-20، و`Madlul.QismaJadwal` 2026-11-24، و`Nizam.Jada` 2026-12-03، و`Aql.TafkirMuharrik` 2026-12-09، و`Nizam.Iisal` 2026-12-10)، تطابقها رتبةُ الصفر على هذا الجدول (`bilaWirth_iff`). وملفٌّ جديدٌ يُعاد له توليدُ الجدول (يفحصه ١ و٢
+- وما لا يرث شيئًا قائمةٌ مسمّاة (`bilaWirth`، 89: 53 ومعها جذورُ A116 الخمسةُ والعشرون، 2026-11-20، و`Madlul.QismaJadwal` 2026-11-24، و`Nizam.Jada` 2026-12-03، و`Aql.TafkirMuharrik` 2026-12-09، وستُّ وحداتٍ من `Awzan` 2026-12-21، و`Nizam.HankelJadwal` 2026-12-23، و`Awzan.AwzanQina` 2026-12-24)، تطابقها رتبةُ الصفر على هذا الجدول (`bilaWirth_iff`). وملفٌّ جديدٌ يُعاد له توليدُ الجدول (يفحصه ١ و٢
   في الاختبار)، ثمّ لا يُبنى `bilaWirth_iff` إن لم يستورد من المشروع شيئًا حتى يُضاف اسمُه.
 - **الأصلُ قرارُ المالك، ولم يُبنَ:** الأصلُ في `bina_maqbul` و`kull_wahda_murakhkhasa` ما رتبتُه صفرٌ كلُّه (`aslB`، بالتعريف)، ومنه ما تعدّه الوثيقةُ
   غيرَ أصل (`Jisr.BabFa` …). والمبنيُّ لقراره `rutba_sifr` (على هذا الجدول، لأنّ فرضَها `mutadarrija`): أيًّا كانت الأصولُ ‎`a`‎، ما رتبتُه صفرٌ لا يُرخَّص إلّا منها؛ فما يعدّه يتيمًا لا يُرخَّص حتى
@@ -176,6 +177,7 @@ def bilaWirth : List String := [
   "A116.Silsila", "A116.Stages", "A116.Tadwir", "A116.Tanith", "A116.TashkilData", "A116.TawafiqMasfufaData",
   "A116.WadData",
   "Aql.Qaida", "Aql.TafkirMuharrik", "Aql.WaqiRibtJadwal",
+  "Awzan.Awzan", "Awzan.AwzanFasl", "Awzan.AwzanQT", "Awzan.AwzanQanunData", "Awzan.AwzanQina", "Awzan.AwzanTasnif", "Awzan.AwzanWazn",
   "Dal.Adad", "Dal.AqsamAlism", "Dal.AqsamAllafz", "Dal.Khaliya", "Dal.WaqfSibawayhi",
   "Faahis.SijillMakhtum",
   "Jisr.AqsamDalMadlul", "Jisr.AwamilJadwal", "Jisr.AwamilUslub", "Jisr.BabFa", "Jisr.BaqiJaza", "Jisr.MajariKalim",
@@ -187,6 +189,7 @@ def bilaWirth : List String := [
   "Nabt.ProductiveForms", "Nabt.Program", "Nabt.PropertyEvidence", "Nabt.RationalInquiry", "Nabt.RecursiveLicensedAlgebra",
   "Nabt.RuleLearning", "Nabt.SemanticInference", "Nabt.Shakhsiyya3Rules", "Nabt.Transition",
   "Nizam.Asas", "Nizam.Damj", "Nizam.Iisal", "Nizam.Jada", "Nizam.Qiyas", "Nizam.WahdatJadwal",
+  "Nizam.Asas", "Nizam.Damj", "Nizam.HankelJadwal", "Nizam.Jada", "Nizam.Qiyas", "Nizam.WahdatJadwal",
   "SLGE.AwamilTable", "SLGE.Core", "SLGE.MadlulAwwalan", "SLGE.TarkibLit"]
 
 /-! ### فحصُ `bilaWirth` قطعًا

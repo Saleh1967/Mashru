@@ -1,6 +1,6 @@
 """يولّد `Nizam/WahdatJadwal.lean`: كلُّ وحدةٍ من حزمة lake في المشروع، وما تستورده منه، ودرجةُ اشتقاقه، وترتيبُ بنائه.
 
-الملفّات: كلُّ `.lean` تحت `Nabt` و`SLGE` و`Dal` و`Madlul` و`Jisr` و`Aql` و`Nizam` و`Faahis` و`Qari`، و`Nabt.lean` (وهي وحداتُ حزمة lake في
+الملفّات: كلُّ `.lean` تحت `Nabt` و`SLGE` و`Dal` و`Madlul` و`Jisr` و`Aql` و`Nizam` و`Faahis` و`Qari` و`Awzan`، و`Nabt.lean` (وهي وحداتُ حزمة lake في
 `lakefile.toml`؛ يفحصه `tahaqquq/test_wiratha.py` ٢). والاستيرادُ أسطرُ `import X` في رأس الملفّ: يتخطّى الفارغَ وما أوّلُه `--` أو `/-` (ويُسقط معه ما بعده في سطره، ومنه `/- … -/ import X`)،
 ويأخذ `import X` بكلمةٍ واحدةٍ بعدها (فـ`import A--c` اسمُه `A--c`، ليس في المشروع)، ويقف عند أوّل سطرٍ سواه (ومنه `import A -- c`
 و`public import A`)؛
@@ -15,7 +15,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIRS = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "Faahis", "Qari"]
+DIRS = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "Faahis", "Qari", "Awzan"]
 HADAF = os.path.join(ROOT, "Nizam", "WahdatJadwal.lean")
 
 

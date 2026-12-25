@@ -1,0 +1,143 @@
+{
+ "stat": {
+  "mamul_attached_pronoun": 2291,
+  "majrur_mabni": 387,
+  "n": 5759,
+  "agree": 5695,
+  "mamul_mabni": 155,
+  "mamul_not_noun": 258,
+  "ism_pronoun_or_fronted": 130,
+  "mamul_not_verb": 81,
+  "verb_not_mudari": 62
+ },
+ "agree_pct": 98.89,
+ "per_amil": {
+  "من": {
+   "n": 2446,
+   "agree": 2445,
+   "pct": 99.96
+  },
+  "في": {
+   "n": 1163,
+   "agree": 1163,
+   "pct": 100.0
+  },
+  "إنّ": {
+   "n": 523,
+   "agree": 483,
+   "pct": 92.35
+  },
+  "أنْ": {
+   "n": 437,
+   "agree": 424,
+   "pct": 97.03
+  },
+  "لم": {
+   "n": 353,
+   "agree": 350,
+   "pct": 99.15
+  },
+  "لا الناهية": {
+   "n": 330,
+   "agree": 330,
+   "pct": 100.0
+  },
+  "عن": {
+   "n": 214,
+   "agree": 214,
+   "pct": 100.0
+  },
+  "أنّ": {
+   "n": 124,
+   "agree": 118,
+   "pct": 95.16
+  },
+  "لن": {
+   "n": 106,
+   "agree": 106,
+   "pct": 100.0
+  },
+  "لكنّ": {
+   "n": 52,
+   "agree": 52,
+   "pct": 100.0
+  },
+  "حتى (جر)": {
+   "n": 7,
+   "agree": 7,
+   "pct": 100.0
+  },
+  "لعلّ": {
+   "n": 3,
+   "agree": 3,
+   "pct": 100.0
+  },
+  "ليت": {
+   "n": 1,
+   "agree": 0,
+   "pct": 0.0
+  }
+ },
+ "top_disagreements": [
+  [
+   "إنّ",
+   "POS:N|LEM:rab~|ROOT:rbb|M|NOM",
+   14
+  ],
+  [
+   "إنّ",
+   "POS:PN|LEM:{ll~ah|ROOT:Alh|GEN",
+   5
+  ],
+  [
+   "إنّ",
+   "POS:PN|LEM:jahan~am|GEN",
+   4
+  ],
+  [
+   "إنّ",
+   "POS:N|ACT|PCPL|(VIII)|LEM:mut~aqiyn|ROOT:wqy|MP|GEN",
+   3
+  ],
+  [
+   "أنْ",
+   "POS:V|IMPF|LEM:>ataY|ROOT:Aty|3FP",
+   2
+  ],
+  [
+   "إنّ",
+   "POS:N|LEM:Eabod|ROOT:Ebd|MP|NOM",
+   2
+  ],
+  [
+   "أنْ",
+   "POS:V|IMPF|LEM:waDaEa|ROOT:wDE|3FP",
+   2
+  ],
+  [
+   "إنّ",
+   "POS:N|LEM:qawom|ROOT:qwm|M|NOM",
+   2
+  ],
+  [
+   "أنْ",
+   "POS:V|IMPF|LEM:katama|ROOT:ktm|3FP",
+   1
+  ],
+  [
+   "أنْ",
+   "POS:V|IMPF|LEM:nakaHa|ROOT:nkH|3FP",
+   1
+  ],
+  [
+   "أنْ",
+   "POS:V|IMPF|LEM:EafaA|ROOT:Efw|3MP",
+   1
+  ],
+  [
+   "لم",
+   "POS:V|IMPF|PASS|(IV)|LEM:A^taY|ROOT:Aty|2MP|MOOD:SUBJ",
+   1
+  ]
+ ]
+}
