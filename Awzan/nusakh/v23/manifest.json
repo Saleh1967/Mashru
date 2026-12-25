@@ -1,0 +1,42 @@
+{
+ "PREREG_v23.md": {
+  "sha256": "0ff77d7b102e2976895813f7f6a972b1f42dd547bb40346381579c6b4ec9bb41"
+ },
+ "README_v23_AR.md": {
+  "sha256": "7e365d09cb2832ccce3c441439a3f403d65efdb3efc7c2e089da0cb486f74a3c"
+ },
+ "qina_mirror.py": {
+  "sha256": "9d52f524a94ae28d1c9d2b1cb06f39bcbf6bf2e72a79de296b68f2854091f081"
+ },
+ "test_v23.py": {
+  "sha256": "de64f7fd32fbe35a1008749dff4f12bd494661dfb7c563ce8a7ac7f1437464be"
+ },
+ "tafrat_lean_v23.py": {
+  "sha256": "780e3588300c90223328c012170f9dc291b8245c3c790bf87b2b27f5e7796399"
+ },
+ "tafrat_lean_v23.json": {
+  "sha256": "cb1ed960d38a39d8a5b66cfd7ea001bbbb7cd4a8a91177e90abd47dd6decad3e"
+ },
+ "marfudat_v23.py": {
+  "sha256": "ff2f18b93ea38575af745a3c5f8f521c1bf5e8bf782640145a326f0709c472d3"
+ },
+ "marfudat_v23.json": {
+  "sha256": "43b515b05f18824d0d02053e1364badf336692cc614267971927156c0c9412b7"
+ },
+ "hadhf_v23.py": {
+  "sha256": "366773035d7e6c374df1eecb6e30b90d7ac5e44faaef2f6a2206f7eacd825998"
+ },
+ "hadhf_v23.json": {
+  "sha256": "6f09503c82070dbd4aea74a070645030b312f90fd3b4162210d8f2f99ec35e0a"
+ },
+ "audit_v23.out": {
+  "sha256": "0d4b76e165979c83c71173b1da0414f5f62eea3b9b2588944367e9936e16efbd"
+ },
+ "../../AwzanQina.lean": {
+  "sha256": "fdec570be22858c3c0a36f4bb1faa47c9c0e0823976ead70f5c99ae2aa0574bf",
+  "min": "نسخةُ المكتبة Awzan/AwzanQina.lean هي المرجع؛ لا نسخةَ هنا"
+ },
+ "_": {
+  "min": "بصماتُ ملفّات v23 عند الإيداع؛ المودَعان MASAQ والمصحف ببصمتيهما في tadrib_v21.py وليسا في المستودع"
+ }
+}

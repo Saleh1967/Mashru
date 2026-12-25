@@ -1,6 +1,6 @@
 name = "mashru"
 version = "0.1.0"
-defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal", "tafkir"]
+defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal", "tafkir", "dhakira", "Awzan", "awzan", "jabr", "hankel", "rawabit"]
 
 [[lean_lib]]
 name = "A116"
@@ -85,3 +85,29 @@ root = "Qari.Tafkir"
 [[lean_exe]]
 name = "a116-jadwal"
 root = "Qari.A116Jadwal"
+
+# الذاكرةُ الدنيا وكفايتُها (Nizam/Kifaya.lean؛ رسالةُ المالك 2026-12-21، 17:31: «قارن مع هذه واستنتج وطور Mashru»).
+[[lean_exe]]
+name = "dhakira"
+root = "Qari.Dhakira"
+
+# الأوزان v2–v22 (أمرُ المالك 2026-12-21، 14:06: «يجب يُكتب في Mashru كل شيء»)؛ الجذرُ التنفيذيّ يستورد الوحدات كلَّها.
+[[lean_lib]]
+name = "Awzan"
+globs = ["Awzan.Awzan", "Awzan.AwzanAsl", "Awzan.AwzanBitat", "Awzan.AwzanDalala", "Awzan.AwzanDayn", "Awzan.AwzanFasl", "Awzan.AwzanFaslJadwal", "Awzan.AwzanHall", "Awzan.AwzanIrab", "Awzan.AwzanIsnad", "Awzan.AwzanIstiqra", "Awzan.AwzanJins", "Awzan.AwzanJinsShajara", "Awzan.AwzanJinsTawsi", "Awzan.AwzanJumla", "Awzan.AwzanKull", "Awzan.AwzanKullFahs_AWN", "Awzan.AwzanKullFahs_QAC", "Awzan.AwzanKullFahs_istifa", "Awzan.AwzanKullFahs_lane", "Awzan.AwzanKullFahs_mukhassas", "Awzan.AwzanKullFahs_mushaf", "Awzan.AwzanMaqati2c", "Awzan.AwzanMughlaq", "Awzan.AwzanQT", "Awzan.AwzanQaida", "Awzan.AwzanQanun", "Awzan.AwzanQanunData", "Awzan.AwzanQawanin", "Awzan.AwzanQina", "Awzan.AwzanRabt116", "Awzan.AwzanSLGE", "Awzan.AwzanTabaqat", "Awzan.AwzanTarkib", "Awzan.AwzanTasnif", "Awzan.AwzanTasnifJadwal", "Awzan.AwzanTawfiq", "Awzan.AwzanTayy", "Awzan.AwzanWazn", "Awzan.JadwalIsnad", "Awzan.TarkibJadwal"]
+
+[[lean_exe]]
+name = "awzan"
+root = "Awzan.Main"
+
+[[lean_exe]]
+name = "jabr"
+root = "Qari.Jabr"
+
+[[lean_exe]]
+name = "hankel"
+root = "Qari.Hankel"
+
+[[lean_exe]]
+name = "rawabit"
+root = "Qari.Rawabit"

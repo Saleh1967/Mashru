@@ -1,0 +1,67 @@
+{
+ "badhra": 20261223,
+ "khatawat": 3000,
+ "torch": "2.16.0+cpu",
+ "sha_sikribt": "078d6a7e2ead8172ef449d609c21031a45f1e73bf9634ebbd3262ae92cef6a09",
+ "sha_hankel": "0cc477442560cb03f38c15dd690f7506f9569cb262e09bd2afd454969ca4a514",
+ "a_qanun": {
+  "bawadi": 6381,
+  "lawahiq": 34,
+  "khanat": 216954,
+  "sufuf_qanun": 55,
+  "sufuf_namudhaj": 465,
+  "khilaf": 27753,
+  "fasl_zaid": 470,
+  "damj_naqis": 47,
+  "hukm": "مخالف",
+  "awwal_khilaf": [
+   2,
+   47,
+   3,
+   0
+  ],
+  "shawahid": 517,
+  "shawahid_sadiqa": 517,
+  "bila_shahid": 0,
+  "khilaf_yuwafiq_bila_tajawur": 2753
+ },
+ "b_bila_tadrib": {
+  "bawadi": 6381,
+  "lawahiq": 34,
+  "khanat": 216954,
+  "sufuf_qanun": 55,
+  "sufuf_namudhaj": 45,
+  "khilaf": 141081,
+  "fasl_zaid": 171,
+  "damj_naqis": 123,
+  "hukm": "مخالف",
+  "awwal_khilaf": [
+   4
+  ],
+  "shawahid": 294,
+  "shawahid_sadiqa": 294,
+  "bila_shahid": 0,
+  "khilaf_yuwafiq_bila_tajawur": 2570
+ },
+ "c_bila_tajawur": {
+  "bawadi": 6381,
+  "lawahiq": 34,
+  "khanat": 216954,
+  "sufuf_qanun": 55,
+  "sufuf_namudhaj": 422,
+  "khilaf": 22328,
+  "fasl_zaid": 421,
+  "damj_naqis": 41,
+  "hukm": "مخالف",
+  "awwal_khilaf": [
+   2,
+   47,
+   3,
+   0
+  ],
+  "shawahid": 462,
+  "shawahid_sadiqa": 462,
+  "bila_shahid": 0,
+  "khilaf_yuwafiq_bila_tajawur": 2800
+ }
+}
