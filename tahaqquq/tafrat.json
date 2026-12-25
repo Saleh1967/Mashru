@@ -10048,5 +10048,53 @@
   "milaf": "Qari/Jabr.lean",
   "min": "    match ws.mapM qiraAdad with",
   "ila": "    match (ws.take 1).mapM qiraAdad with"
+ },
+ {
+  "ism": "P1781_qina_Q1_murashshah_ne_nil",
+  "milaf": "Awzan/AwzanQina.lean",
+  "min": "  | .sukun => [.jazm, .bina]",
+  "ila": "  | .sukun => []"
+ },
+ {
+  "ism": "P1782_qina_Q2_aala_qina",
+  "milaf": "Awzan/AwzanQina.lean",
+  "min": "  | none, some _ => true",
+  "ila": "  | none, some _ => false"
+ },
+ {
+  "ism": "P1783_qina_Q3_qina_eq_fakk",
+  "milaf": "Awzan/AwzanQina.lean",
+  "min": "  fun h => if h ∈ murashshah a then some (w h) else none",
+  "ila": "  fun h => some (w h)"
+ },
+ {
+  "ism": "P1784_qina_Q4_fakk_fi_murashshah",
+  "milaf": "Awzan/AwzanQina.lean",
+  "min": "  aala lt w (kull.filter (· ∈ murashshah a))",
+  "ila": "  aala lt w kull"
+ },
+ {
+  "ism": "P1785_qina_Q5_la_yahdhif_shahid",
+  "milaf": "Awzan/AwzanQina.lean",
+  "min": "def dalil (h : Hala) : Hala → Nat := fun x => if x = h then 1 else 0",
+  "ila": "def dalil (h : Hala) : Hala → Nat := fun x => if x = h then 0 else 1"
+ },
+ {
+  "ism": "P1786_qina_Q6_bina_fi_kull",
+  "milaf": "Awzan/AwzanQina.lean",
+  "min": "def kull : List Hala := [.raf, .nasb, .jarr, .jazm, .bina]",
+  "ila": "def kull : List Hala := [.raf, .nasb, .jarr, .jazm]"
+ },
+ {
+  "ism": "P1787_qina_Q7_aala_qina",
+  "milaf": "Awzan/AwzanQina.lean",
+  "min": "  | some x, some y => lt x y",
+  "ila": "  | some x, some y => lt y x"
+ },
+ {
+  "ism": "P1788_qina_Q8_aala_qina",
+  "milaf": "Awzan/AwzanQina.lean",
+  "min": "def akhtar (lt : β → β → Bool) (w : Hala → β) (x y : Hala) : Hala := if lt (w x) (w y) then y else x",
+  "ila": "def akhtar (lt : β → β → Bool) (w : Hala → β) (x y : Hala) : Hala := if lt (w x) (w y) then x else y"
  }
 ]

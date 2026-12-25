@@ -1,8 +1,8 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 498,
-  "muwazzafa": 308,
+  "wahdat": 499,
+  "muwazzafa": 309,
   "ghayr_muwazzafa": 190,
   "mudaat": 45,
   "mudaat_ghayr_mustamala": 2,
@@ -10,7 +10,7 @@
   "tanfidhiyyat": {
    "a116-jadwal": 156,
    "athar": 74,
-   "awzan": 85,
+   "awzan": 86,
    "dhakira": 3,
    "faahis": 13,
    "jabr": 45,
@@ -951,6 +951,9 @@
    "awzan"
   ],
   "Awzan.AwzanQawanin": [
+   "awzan"
+  ],
+  "Awzan.AwzanQina": [
    "awzan"
   ],
   "Awzan.AwzanRabt116": [

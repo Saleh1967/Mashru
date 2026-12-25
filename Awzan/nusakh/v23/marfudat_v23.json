@@ -1,0 +1,788 @@
+{
+ "basmat": {
+  "MASAQ": "d43d2a813afbe0490254bb26623d6041ed352a273d333e731ddbcda3bd0b6f3a",
+  "mushaf": "37633090743d403886b334d12dd911d1994e49767faa9f2be0f01fd48b466c5a"
+ },
+ "muhadhat": {
+  "آية محاذاة": 6210,
+  "فجوة": 9,
+  "آيةٌ لم تُحاذَ": 17
+ },
+ "kalimat_mawsuma": 76863,
+ "kharij_alqanun": {
+  "kull": 1582,
+  "mahjub": 261
+ },
+ "anmat": [
+  {
+   "alama": "fatha",
+   "dhahab": "raf",
+   "kull": 666,
+   "mahjub": 86,
+   "nun_baad_madd": 647,
+   "amthila": [
+    {
+     "sura": 2,
+     "aya": 3,
+     "j": 3,
+     "kalima": "وَيُقِيمُونَ"
+    },
+    {
+     "sura": 2,
+     "aya": 5,
+     "j": 7,
+     "kalima": "الْمُفْلِحُونَ"
+    },
+    {
+     "sura": 2,
+     "aya": 11,
+     "j": 10,
+     "kalima": "مُصْلِحُونَ"
+    },
+    {
+     "sura": 2,
+     "aya": 12,
+     "j": 3,
+     "kalima": "الْمُفْسِدُونَ"
+    },
+    {
+     "sura": 2,
+     "aya": 14,
+     "j": 15,
+     "kalima": "مُسْتَهْزِئُونَ"
+    },
+    {
+     "sura": 2,
+     "aya": 25,
+     "j": 33,
+     "kalima": "خَالِدُونَ"
+    },
+    {
+     "sura": 2,
+     "aya": 27,
+     "j": 19,
+     "kalima": "الْخَاسِرُونَ"
+    },
+    {
+     "sura": 2,
+     "aya": 39,
+     "j": 9,
+     "kalima": "خَالِدُونَ"
+    }
+   ]
+  },
+  {
+   "alama": "tanwin_kasr",
+   "dhahab": "nasb",
+   "kull": 265,
+   "mahjub": 52,
+   "nun_baad_madd": 6,
+   "amthila": [
+    {
+     "sura": 2,
+     "aya": 25,
+     "j": 7,
+     "kalima": "جَنَّاتٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 37,
+     "j": 4,
+     "kalima": "كَلِمَاتٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 74,
+     "j": 34,
+     "kalima": "بِغَافِلٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 85,
+     "j": 46,
+     "kalima": "بِغَافِلٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 99,
+     "j": 3,
+     "kalima": "آيَاتٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 99,
+     "j": 4,
+     "kalima": "بَيِّنَاتٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 102,
+     "j": 26,
+     "kalima": "أَحَدٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 102,
+     "j": 47,
+     "kalima": "أَحَدٍ"
+    }
+   ]
+  },
+  {
+   "alama": "tanwin_kasr",
+   "dhahab": "raf",
+   "kull": 178,
+   "mahjub": 31,
+   "nun_baad_madd": 7,
+   "amthila": [
+    {
+     "sura": 2,
+     "aya": 102,
+     "j": 65,
+     "kalima": "خَلَاقٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 105,
+     "j": 13,
+     "kalima": "خَيْرٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 107,
+     "j": 14,
+     "kalima": "وَلِيٍّ"
+    },
+    {
+     "sura": 2,
+     "aya": 107,
+     "j": 16,
+     "kalima": "نَصِيرٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 120,
+     "j": 28,
+     "kalima": "وَلِيٍّ"
+    },
+    {
+     "sura": 2,
+     "aya": 120,
+     "j": 30,
+     "kalima": "نَصِيرٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 200,
+     "j": 23,
+     "kalima": "خَلَاقٍ"
+    },
+    {
+     "sura": 2,
+     "aya": 270,
+     "j": 14,
+     "kalima": "أَنصَارٍ"
+    }
+   ]
+  },
+  {
+   "alama": "kasra",
+   "dhahab": "jazm",
+   "kull": 142,
+   "mahjub": 16,
+   "nun_baad_madd": 0,
+   "amthila": [
+    {
+     "sura": 2,
+     "aya": 40,
+     "j": 10,
+     "kalima": "أُوفِ"
+    },
+    {
+     "sura": 2,
+     "aya": 106,
+     "j": 6,
+     "kalima": "نَأْتِ"
+    },
+    {
+     "sura": 2,
+     "aya": 108,
+     "j": 11,
+     "kalima": "يَتَبَدَّلِ"
+    },
+    {
+     "sura": 2,
+     "aya": 282,
+     "j": 24,
+     "kalima": "وَلْيُمْلِلِ"
+    },
+    {
+     "sura": 2,
+     "aya": 282,
+     "j": 28,
+     "kalima": "وَلْيَتَّقِ"
+    },
+    {
+     "sura": 2,
+     "aya": 283,
+     "j": 13,
+     "kalima": "فَلْيُؤَدِّ"
+    },
+    {
+     "sura": 2,
+     "aya": 283,
+     "j": 17,
+     "kalima": "وَلْيَتَّقِ"
+    },
+    {
+     "sura": 3,
+     "aya": 28,
+     "j": 1,
+     "kalima": "يَتَّخِذِ"
+    }
+   ]
+  },
+  {
+   "alama": "kasra",
+   "dhahab": "raf",
+   "kull": 85,
+   "mahjub": 26,
+   "nun_baad_madd": 36,
+   "amthila": [
+    {
+     "sura": 2,
+     "aya": 229,
+     "j": 1,
+     "kalima": "مَرَّتَانِ"
+    },
+    {
+     "sura": 2,
+     "aya": 282,
+     "j": 61,
+     "kalima": "وَامْرَأَتَانِ"
+    },
+    {
+     "sura": 3,
+     "aya": 122,
+     "j": 2,
+     "kalima": "طَّائِفَتَانِ"
+    },
+    {
+     "sura": 3,
+     "aya": 155,
+     "j": 6,
+     "kalima": "الْجَمْعَانِ"
+    },
+    {
+     "sura": 3,
+     "aya": 166,
+     "j": 4,
+     "kalima": "الْجَمْعَانِ"
+    },
+    {
+     "sura": 4,
+     "aya": 6,
+     "j": 35,
+     "kalima": "بِاللَّهِ"
+    },
+    {
+     "sura": 4,
+     "aya": 7,
+     "j": 4,
+     "kalima": "الْوَالِدَانِ"
+    },
+    {
+     "sura": 4,
+     "aya": 7,
+     "j": 10,
+     "kalima": "الْوَالِدَانِ"
+    }
+   ]
+  },
+  {
+   "alama": "fatha",
+   "dhahab": "jazm",
+   "kull": 65,
+   "mahjub": 14,
+   "nun_baad_madd": 1,
+   "amthila": [
+    {
+     "sura": 2,
+     "aya": 229,
+     "j": 40,
+     "kalima": "يَتَعَدَّ"
+    },
+    {
+     "sura": 2,
+     "aya": 233,
+     "j": 22,
+     "kalima": "تُضَارَّ"
+    },
+    {
+     "sura": 2,
+     "aya": 243,
+     "j": 1,
+     "kalima": "تَرَ"
+    },
+    {
+     "sura": 2,
+     "aya": 246,
+     "j": 1,
+     "kalima": "تَرَ"
+    },
+    {
+     "sura": 2,
+     "aya": 247,
+     "j": 21,
+     "kalima": "يُؤْتَ"
+    },
+    {
+     "sura": 2,
+     "aya": 258,
+     "j": 1,
+     "kalima": "تَرَ"
+    },
+    {
+     "sura": 2,
+     "aya": 269,
+     "j": 5,
+     "kalima": "يُؤْتَ"
+    },
+    {
+     "sura": 2,
+     "aya": 272,
+     "j": 23,
+     "kalima": "يُوَفَّ"
+    }
+   ]
+  },
+  {
+   "alama": "damma",
+   "dhahab": "nasb",
+   "kull": 45,
+   "mahjub": 7,
+   "nun_baad_madd": 0,
+   "amthila": [
+    {
+     "sura": 2,
+     "aya": 13,
+     "j": 8,
+     "kalima": "أَنُؤْمِنُ"
+    },
+    {
+     "sura": 4,
+     "aya": 1,
+     "j": 2,
+     "kalima": "النَّاسُ"
+    },
+    {
+     "sura": 4,
+     "aya": 4,
+     "j": 11,
+     "kalima": "فَكُلُوهُ"
+    },
+    {
+     "sura": 4,
+     "aya": 133,
+     "j": 4,
+     "kalima": "النَّاسُ"
+    },
+    {
+     "sura": 4,
+     "aya": 170,
+     "j": 2,
+     "kalima": "النَّاسُ"
+    },
+    {
+     "sura": 4,
+     "aya": 174,
+     "j": 2,
+     "kalima": "النَّاسُ"
+    },
+    {
+     "sura": 5,
+     "aya": 41,
+     "j": 2,
+     "kalima": "الرَّسُولُ"
+    },
+    {
+     "sura": 5,
+     "aya": 67,
+     "j": 2,
+     "kalima": "الرَّسُولُ"
+    }
+   ]
+  },
+  {
+   "alama": "tanwin_fath",
+   "dhahab": "raf",
+   "kull": 34,
+   "mahjub": 8,
+   "nun_baad_madd": 0,
+   "amthila": [
+    {
+     "sura": 2,
+     "aya": 2,
+     "j": 5,
+     "kalima": "هُدًى"
+    },
+    {
+     "sura": 2,
+     "aya": 38,
+     "j": 7,
+     "kalima": "هُدًى"
+    },
+    {
+     "sura": 2,
+     "aya": 196,
+     "j": 23,
+     "kalima": "أَذًى"
+    },
+    {
+     "sura": 2,
+     "aya": 222,
+     "j": 5,
+     "kalima": "أَذًى"
+    },
+    {
+     "sura": 2,
+     "aya": 263,
+     "j": 7,
+     "kalima": "أَذًى"
+    },
+    {
+     "sura": 3,
+     "aya": 138,
+     "j": 3,
+     "kalima": "وَهُدًى"
+    },
+    {
+     "sura": 4,
+     "aya": 102,
+     "j": 45,
+     "kalima": "أَذًى"
+    },
+    {
+     "sura": 5,
+     "aya": 36,
+     "j": 9,
+     "kalima": "جَمِيعاً"
+    }
+   ]
+  },
+  {
+   "alama": "damma",
+   "dhahab": "jazm",
+   "kull": 34,
+   "mahjub": 8,
+   "nun_baad_madd": 0,
+   "amthila": [
+    {
+     "sura": 3,
+     "aya": 61,
+     "j": 11,
+     "kalima": "نَدْعُ"
+    },
+    {
+     "sura": 4,
+     "aya": 40,
+     "j": 7,
+     "kalima": "تَكُ"
+    },
+    {
+     "sura": 6,
+     "aya": 151,
+     "j": 2,
+     "kalima": "أَتْلُ"
+    },
+    {
+     "sura": 8,
+     "aya": 53,
+     "j": 4,
+     "kalima": "يَكُ"
+    },
+    {
+     "sura": 9,
+     "aya": 66,
+     "j": 7,
+     "kalima": "نَّعْفُ"
+    },
+    {
+     "sura": 9,
+     "aya": 74,
+     "j": 26,
+     "kalima": "يَكُ"
+    },
+    {
+     "sura": 10,
+     "aya": 106,
+     "j": 1,
+     "kalima": "تَدْعُ"
+    },
+    {
+     "sura": 11,
+     "aya": 17,
+     "j": 26,
+     "kalima": "تَكُ"
+    }
+   ]
+  },
+  {
+   "alama": "tanwin_fath",
+   "dhahab": "jarr",
+   "kull": 28,
+   "mahjub": 4,
+   "nun_baad_madd": 0,
+   "amthila": [
+    {
+     "sura": 2,
+     "aya": 5,
+     "j": 2,
+     "kalima": "هُدًى"
+    },
+    {
+     "sura": 2,
+     "aya": 282,
+     "j": 9,
+     "kalima": "مُّسَمًّى"
+    },
+    {
+     "sura": 11,
+     "aya": 3,
+     "j": 11,
+     "kalima": "مُّسَمًّى"
+    },
+    {
+     "sura": 13,
+     "aya": 2,
+     "j": 17,
+     "kalima": "مُّسَمًّى"
+    },
+    {
+     "sura": 14,
+     "aya": 10,
+     "j": 16,
+     "kalima": "مُّسَمًّى"
+    },
+    {
+     "sura": 16,
+     "aya": 61,
+     "j": 14,
+     "kalima": "مُّسَمًّى"
+    },
+    {
+     "sura": 22,
+     "aya": 5,
+     "j": 34,
+     "kalima": "مُّسَمًّى"
+    },
+    {
+     "sura": 22,
+     "aya": 8,
+     "j": 9,
+     "kalima": "هُدًى"
+    }
+   ]
+  },
+  {
+   "alama": "sukun",
+   "dhahab": "raf",
+   "kull": 18,
+   "mahjub": 4,
+   "nun_baad_madd": 0,
+   "amthila": [
+    {
+     "sura": 2,
+     "aya": 229,
+     "j": 32,
+     "kalima": "افْتَدَتْ"
+    },
+    {
+     "sura": 4,
+     "aya": 74,
+     "j": 16,
+     "kalima": "يَغْلِبْ"
+    },
+    {
+     "sura": 7,
+     "aya": 27,
+     "j": 17,
+     "kalima": "يَرَاكُمْ"
+    },
+    {
+     "sura": 7,
+     "aya": 51,
+     "j": 9,
+     "kalima": "نَنسَاهُمْ"
+    },
+    {
+     "sura": 7,
+     "aya": 157,
+     "j": 14,
+     "kalima": "وَيَنْهَاهُمْ"
+    },
+    {
+     "sura": 7,
+     "aya": 198,
+     "j": 6,
+     "kalima": "وَتَرَاهُمْ"
+    },
+    {
+     "sura": 9,
+     "aya": 127,
+     "j": 17,
+     "kalima": "بِأَنَّهُمْ"
+    },
+    {
+     "sura": 10,
+     "aya": 104,
+     "j": 21,
+     "kalima": "يَتَوَفَّاكُمْ"
+    }
+   ]
+  },
+  {
+   "alama": "sukun",
+   "dhahab": "jarr",
+   "kull": 12,
+   "mahjub": 3,
+   "nun_baad_madd": 0,
+   "amthila": [
+    {
+     "sura": 5,
+     "aya": 27,
+     "j": 3,
+     "kalima": "ابْنَيْ"
+    },
+    {
+     "sura": 7,
+     "aya": 57,
+     "j": 6,
+     "kalima": "يَدَيْ"
+    },
+    {
+     "sura": 9,
+     "aya": 122,
+     "j": 10,
+     "kalima": "مِّنْهُمْ"
+    },
+    {
+     "sura": 24,
+     "aya": 15,
+     "j": 2,
+     "kalima": "بِأَلْسِنَتِكُمْ"
+    },
+    {
+     "sura": 24,
+     "aya": 61,
+     "j": 36,
+     "kalima": "عَمَّاتِكُمْ"
+    },
+    {
+     "sura": 25,
+     "aya": 48,
+     "j": 6,
+     "kalima": "يَدَيْ"
+    },
+    {
+     "sura": 27,
+     "aya": 63,
+     "j": 11,
+     "kalima": "يَدَيْ"
+    },
+    {
+     "sura": 34,
+     "aya": 16,
+     "j": 8,
+     "kalima": "ذَوَاتَيْ"
+    }
+   ]
+  },
+  {
+   "alama": "sukun",
+   "dhahab": "nasb",
+   "kull": 7,
+   "mahjub": 2,
+   "nun_baad_madd": 0,
+   "amthila": [
+    {
+     "sura": 5,
+     "aya": 12,
+     "j": 8,
+     "kalima": "اثْنَيْ"
+    },
+    {
+     "sura": 7,
+     "aya": 160,
+     "j": 1,
+     "kalima": "اثْنَتَيْ"
+    },
+    {
+     "sura": 9,
+     "aya": 5,
+     "j": 9,
+     "kalima": "وَاحْصُرُوهُمْ"
+    },
+    {
+     "sura": 47,
+     "aya": 22,
+     "j": 9,
+     "kalima": "أَرْحَامَكُمْ"
+    },
+    {
+     "sura": 47,
+     "aya": 35,
+     "j": 10,
+     "kalima": "يَتِرَكُمْ"
+    },
+    {
+     "sura": 48,
+     "aya": 25,
+     "j": 20,
+     "kalima": "تَطَئُوهُمْ"
+    },
+    {
+     "sura": 65,
+     "aya": 2,
+     "j": 9,
+     "kalima": "ذَوَيْ"
+    }
+   ]
+  },
+  {
+   "alama": "damma",
+   "dhahab": "jarr",
+   "kull": 3,
+   "mahjub": 0,
+   "nun_baad_madd": 0,
+   "amthila": [
+    {
+     "sura": 6,
+     "aya": 90,
+     "j": 4,
+     "kalima": "فَبِهُدَاهُمُ"
+    },
+    {
+     "sura": 21,
+     "aya": 22,
+     "j": 5,
+     "kalima": "اللَّهُ"
+    },
+    {
+     "sura": 51,
+     "aya": 41,
+     "j": 4,
+     "kalima": "عَلَيْهِمُ"
+    }
+   ]
+  }
+ ],
+ "jazm": {
+  "kull": 241,
+  "mahjub": 38
+ },
+ "raf_fatha_kasra": {
+  "kull": 751,
+  "nun_baad_madd": 683
+ }
+}
