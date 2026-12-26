@@ -10660,5 +10660,113 @@
   "milaf": "Madlul/MizanSarfi.lean",
   "min": "(.tafaala, .musharakaLazima, 16581,",
   "ila": "(.tafaala, .binaa, 16581,"
+ },
+ {
+  "ism": "P1886_mabni_rutba_murab_sifr",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "  | .murabAsl => 1\n",
+  "ila": "  | .murabAsl => 0\n"
+ },
+ {
+  "ism": "P1887_mabni_rutba_arid_wahid",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "  | .bina n _ => if n.asil then 1 else 2",
+  "ila": "  | .bina n _ => if n.asil then 1 else 1"
+ },
+ {
+  "ism": "P1888_mabni_mds_fatha",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "q \"mds\" [.qalib .madi, .lahiqa .damirRafMutaharrik] (.bina .sigha (some .sukun))",
+  "ila": "q \"mds\" [.qalib .madi, .lahiqa .damirRafMutaharrik] (.bina .sigha (some .fatha))"
+ },
+ {
+  "ism": "P1889_mabni_ns_bila_murab",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "q \"ns\" [.murabAsl, .qalib .mudari, .lahiqa .niswa]",
+  "ila": "q \"ns\" [.qalib .mudari, .lahiqa .niswa]"
+ },
+ {
+  "ism": "P1890_mabni_usul_rutba_wahid",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "(r.muqaddimat.filter (rutba · == 0)).map KhatwaM.asl",
+  "ila": "(r.muqaddimat.filter (rutba · == 1)).map KhatwaM.asl"
+ },
+ {
+  "ism": "P1891_mabni_nawan_la_taarud",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "if rest.all (·.1 == n) then some n else none",
+  "ila": "if rest.all (·.1 == n) then some n else some n"
+ },
+ {
+  "ism": "P1892_mabni_murab_maa_asil",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "    if murab then laHukm\n",
+  "ila": "    if murab then ⟨.murab, none, []⟩\n"
+ },
+ {
+  "ism": "P1893_mabni_alama_kharij_U",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "if h.alamat.contains a then .P else if h.alamat = [] then .U else .N",
+  "ila": "if h.alamat.contains a then .P else if h.alamat = [] then .U else .U"
+ },
+ {
+  "ism": "P1894_mabni_iqtirah_laHukm_P",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "  if iq.sinf = .laHukm then .U\n",
+  "ila": "  if iq.sinf = .laHukm then .P\n"
+ },
+ {
+  "ism": "P1895_mabni_wad_kull",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "  | .wadMujami a => decide (a ∈ wadOf t.lafz)\n",
+  "ila": "  | .wadMujami _ => true\n"
+ },
+ {
+  "ism": "P1896_mabni_murab_asl_yudkhal",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "  | .murabAsl => false\n",
+  "ila": "  | .murabAsl => true\n"
+ },
+ {
+  "ism": "P1897_mabni_arid_la_yaghlib",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "  if arid ≠ [] then\n",
+  "ila": "  if arid = [] then\n"
+ },
+ {
+  "ism": "P1898_mabni_sath_ghayr_zahir",
+  "milaf": "Jisr/MabniJabr.lean",
+  "min": "if t.tahqiq = .zahir then t.maktub else none",
+  "ila": "if t.tahqiq = .zahir then t.maktub else t.maktub"
+ },
+ {
+  "ism": "P1899_jabr_mabni_iqtirah_farigh",
+  "milaf": "Qari/Jabr.lean",
+  "min": "if rest.contains \"--iqtirah\" ∧ iq.isEmpty then",
+  "ila": "if false then"
+ },
+ {
+  "ism": "P1900_jabr_mabni_madi_amr",
+  "milaf": "Qari/Jabr.lean",
+  "min": "  | \"qalib:madi\" => some (.qalib .madi)\n",
+  "ila": "  | \"qalib:madi\" => some (.qalib .amr)\n"
+ },
+ {
+  "ism": "P1901_jabr_mabni_farigh_bila_shartha",
+  "milaf": "Qari/Jabr.lean",
+  "min": "if l.isEmpty then \"-\" else \" \".intercalate (l.map alamaNass)",
+  "ila": "if l.isEmpty then \"\" else \" \".intercalate (l.map alamaNass)"
+ },
+ {
+  "ism": "P1902_jabr_mabni_alamat_la_tutba",
+  "milaf": "Qari/Jabr.lean",
+  "min": "{naw}\\t{alamatNass h.alamat}",
+  "ila": "{naw}\\t-"
+ },
+ {
+  "ism": "P1903_jabr_mabni_iqtirah_sinf_sukun",
+  "milaf": "Qari/Jabr.lean",
+  "min": "| [s] => (qiraaSinf s).map fun x => some ⟨x, none⟩",
+  "ila": "| [s] => (qiraaSinf s).map fun x => some ⟨x, some .sukun⟩"
  }
 ]
