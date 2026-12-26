@@ -1,0 +1,74 @@
+{
+ "Q1": {
+  "marfud": true,
+  "mutawaqqa": "murashshah_ne_nil",
+  "munkasira": [
+   "bina_fi_kull",
+   "filter_kull_ne_nil",
+   "murashshah_ne_nil"
+  ],
+  "isaba": true
+ },
+ "Q2": {
+  "marfud": true,
+  "mutawaqqa": "aala_qina",
+  "munkasira": [
+   "aala_qina"
+  ],
+  "isaba": true
+ },
+ "Q3": {
+  "marfud": true,
+  "mutawaqqa": "qina_eq_fakk",
+  "munkasira": [
+   "qina_eq_fakk",
+   "qina_mustaqill",
+   "qina_qa"
+  ],
+  "isaba": true
+ },
+ "Q4": {
+  "marfud": true,
+  "mutawaqqa": "fakk_fi_murashshah",
+  "munkasira": [
+   "fakk_fi_murashshah",
+   "fakk_yahkum",
+   "qina_eq_fakk"
+  ],
+  "isaba": true
+ },
+ "Q5": {
+  "marfud": true,
+  "mutawaqqa": "la_yahdhif_shahid",
+  "munkasira": [
+   "la_yahdhif_shahid"
+  ],
+  "isaba": true
+ },
+ "Q6": {
+  "marfud": true,
+  "mutawaqqa": "bina_fi_kull",
+  "munkasira": [
+   "bina_fi_kull",
+   "la_yahdhif_shahid"
+  ],
+  "isaba": true
+ },
+ "Q7": {
+  "marfud": true,
+  "mutawaqqa": "aala_qina",
+  "munkasira": [
+   "aala_qina"
+  ],
+  "isaba": true
+ },
+ "Q8": {
+  "marfud": true,
+  "mutawaqqa": "aala_qina",
+  "munkasira": [
+   "aala_qina",
+   "la_yahdhif_shahid"
+  ],
+  "isaba": true
+ }
+}

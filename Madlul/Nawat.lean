@@ -5,7 +5,8 @@
 «نفذ على أقوالي المرقَّمة مصدرًا للنواة». فالنواةُ ليست ملفَّ تدريب (المالك: «كلُّ حكمٍ مبرهنٌ أو مفحوص، لا مُتعلَّم») بل **صفوفٌ من
 `tahaqquq/dawabit/nawat_tawlid/masdar.md`** بأرقام أسطرها: الأجناسُ الأربعة بخواصّها (س3–س6، وهي `Madlul.Tayin.fusul`)، والجذران
 اللذان مثّل بهما المالك بشروط فاعلهما ومفعولهما وقيدهما الفيزيائيّ وموانعهما (س22، س23). ولا صفَّ من المعنى: صفٌّ جديدٌ يُزاد
-بسطرٍ مرقَّمٍ من المالك (أو مرشَّحٍ ينتظر إمضاءَه، `Jisr.Tawlid.satrMurashshah`).
+بسطرٍ مرقَّمٍ من المالك (أو مرشَّحٍ ينتظر إمضاءَه، `Jisr.Tawlid.satrMurashshah`)؛ وقد دخل ذ-ه-ب كذلك (س35–س37، 2026-12-19) بعد أن
+اقترحه `rabt` على «ذَهَبَ الْوَلَدُ».
 
 **المفاتيح** (تعييناتُ البنّاء س30، س31، تنتظر الإمضاء): لفظُ الشرط يُربط بخاصّةٍ من خواصّ الجنس (`Madlul.Tayin.Khawass`) أو لا يُربط فلا
 يُحكم به؛ ولفظُ المانع يُربط بجنسٍ أو بخاصّةٍ «لا» أو لا يُربط فلا يمنع (م13، س9).
@@ -65,8 +66,13 @@ def alima : SaffJadhr :=
   { c1 := 'ع', c2 := 'ل', c3 := 'م', shurutFail := [.hayat, .aql, .idrak], shurutMafool := [.qabiliyyaTasawwur],
     qayd := none, mawani := [.jumudMutlaq, .inadamAql], satr := 23 }
 
-/-- **النواة:** الجذران بسطريهما؛ والأجناسُ `Tayin.fusul` بأسطرها (`satrQism`). -/
-def nawat : List SaffJadhr := [kasara, alima]
+/-- س36 (بإمضاء المالك س35) وس37: (ذ - ه - ب)، شرطُ فاعله «حركة» من جدول المثال المختوم (ذهب مثالُ السير)، ولا شروطَ مفعولٍ ولا قيدَ ولا موانع. -/
+def dhahaba : SaffJadhr :=
+  { c1 := 'ذ', c2 := 'ه', c3 := 'ب', shurutFail := [.haraka], shurutMafool := [], qayd := none, mawani := [], satr := 36 }
+
+/-- **النواة:** الجذورُ الثلاثة بأسطرها (الثالثُ دخل بإمضاء المالك 2026-12-19 بعد أن اقترحه `rabt` صفًّا مرشَّحًا)؛ والأجناسُ `Tayin.fusul`
+بأسطرها (`satrQism`). -/
+def nawat : List SaffJadhr := [kasara, alima, dhahaba]
 
 /-- سطرُ كلّ جنسٍ في المصدر (س3–س6). -/
 def satrQism : Qism → Nat | .jamad => 3 | .nabat => 4 | .hayawan => 5 | .insan => 6
@@ -133,9 +139,9 @@ theorem aql_insan : ∀ q : Qism, shartMutahaqqiq .aql q = (q == .insan) ∧ sha
 /-- الحركةُ شرطٌ متحقّقٌ فيما ينتقل: الحيوان والإنسان (س5–س7). -/
 theorem haraka_intiqal : ∀ q : Qism, shartMutahaqqiq .haraka q = ((fusul q).intiqal == .naam) := by intro q; cases q <;> decide
 
-/-- النواةُ على المصدر: الجذران بسطريهما، ومفتاحاهما، ومن حروفٍ صحيحة (لا واو ولا ياء ولا همزة، وعينُه غيرُ لامه؛ س29). -/
+/-- النواةُ على المصدر: الجذورُ الثلاثة بأسطرها، ومفاتيحُها، ومن حروفٍ صحيحة (لا واو ولا ياء ولا همزة، وعينُه غيرُ لامه؛ س29). -/
 theorem nawat_shahid :
-    nawat.map (·.satr) = [22, 23] ∧ nawat.map (·.miftah) = ["ك-س-ر", "ع-ل-م"] ∧
+    nawat.map (·.satr) = [22, 23, 36] ∧ nawat.map (·.miftah) = ["ك-س-ر", "ع-ل-م", "ذ-ه-ب"] ∧
     nawat.all (fun s => s.c2 != s.c3 && [s.c1, s.c2, s.c3].all (fun c => !['و', 'ي', 'ء', 'أ', 'إ', 'آ'].contains c)) = true := by
   decide +kernel
 

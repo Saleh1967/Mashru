@@ -61,6 +61,11 @@ for milaf, haql in (("wasf.md", "wasf_sha256"), ("cases.json", "cases_sha256"),
                     ("fahs_cases.py", "fahs_cases_sha256"), ("taalif.md", "taalif_sha256")):
     tahaqqaq(sha(D / milaf) == tajmid[haql], f"بصمةُ {milaf} غيرُ المسجَّلة في tajmid.json")
 tahaqqaq(tajmid["masdar"]["sha256"] == sha(D / "masdar.md"), "بصمةُ المصدر في tajmid.json غيرُ بصمة masdar.md")
+t1 = tajmid["masdar"].get("tajmid_1")
+if t1:
+    muqaddima = (D / "masdar.md").read_bytes()[:t1["tul"]]
+    tahaqqaq(hashlib.sha256(muqaddima).hexdigest() == t1["sha256"],
+             "مقدّمةُ masdar.md (الأسطرُ المجمَّدة 1–34) تغيّرت بعد التجميد: الإلحاقُ وحدَه مسموح")
 
 # ٢. المولَّد
 r = subprocess.run([sys.executable, "-I", str(BINA), "--check"], capture_output=True, text=True)
@@ -131,7 +136,7 @@ for line in (D / "masdar.md").read_text(encoding="utf-8").split("\n"):
     mm = re.match(r"^(\d+)\. (.*)$", line)
     if mm:
         sutur[int(mm.group(1))] = mm.group(2)
-tahaqqaq(sorted(sutur) == list(range(1, 35)), f"أسطرُ masdar.md المرقَّمة ليست 1–34: {sorted(sutur)}")
+tahaqqaq(sorted(sutur) == list(range(1, 38)), f"أسطرُ masdar.md المرقَّمة ليست 1–37: {sorted(sutur)}")
 for h in halat:
     for s in h["sanad"]:
         tahaqqaq(s["satr"] in sutur and s["nass"] in sutur[s["satr"]], f"سندُ {h['id']} ليس في س{s['satr']} من masdar.md")
@@ -141,10 +146,10 @@ tahaqqaq(r.returncode == 0, "فاحصُ المؤلّف رفض الحالات: " 
 
 # ٦. الحلقة: النواةُ صفّا المصدر (س22، س23)، وصفُّ النواة المرشَّح في Jisr/Tawlid.lean بصيغة المصدر يكتبه rabt (لا يدخل النواةَ بلا إمضاء)
 tawlid = (JADHR / "Jisr/Tawlid.lean").read_text(encoding="utf-8")
-tahaqqaq("def satrMurashshah" in tawlid and "ينتظر إمضاء المالك" in tawlid, "لا صفَّ نواةٍ مرشَّحًا في Jisr/Tawlid.lean")
-tahaqqaq("def nawat : List SaffJadhr := [kasara, alima]" in (JADHR / "Madlul/Nawat.lean").read_text(encoding="utf-8"),
-         "النواةُ ليست صفَّي المصدر (س22، س23)")
-tahaqqaq("satrMurashshah" in (JADHR / "Qari/Rabt.lean").read_text(encoding="utf-8"), "rabt لا يكتب صفَّ النواة المرشَّح")
+tahaqqaq("def satrMurashshah" in tawlid and "ينتظر إمضاء المالك" in tawlid and "def nassNawat" in tawlid, "لا صفَّ نواةٍ مرشَّحًا في Jisr/Tawlid.lean")
+tahaqqaq("def nawat : List SaffJadhr := [kasara, alima, dhahaba]" in (JADHR / "Madlul/Nawat.lean").read_text(encoding="utf-8"),
+         "النواةُ ليست صفوفَ المصدر الثلاثة (س22، س23، س36)")
+tahaqqaq("nassNawat" in (JADHR / "Qari/Rabt.lean").read_text(encoding="utf-8"), "rabt لا يكتب سطرَ النواة")
 exe = JADHR / ".lake/build/bin/rabt"
 if exe.exists():
     import tempfile
@@ -154,9 +159,10 @@ if exe.exists():
         jumal = pathlib.Path(d_) / "j.tsv"
         jumal.write_text("a\tذَهَبَ الْوَلَدُ\nb\tذَهَبَ الدَّارُ\n", encoding="utf-8")
         r = subprocess.run([str(exe), str(luzum), str(jumal)], capture_output=True, text=True)
-    tahaqqaq(r.returncode == 0 and "صفُّ نواةٍ مرشَّح" in r.stdout and "نواةُ الجذر (ذ-ه-ب) شُهد مسندًا إلى إنسان (س6)" in r.stdout,
-             "rabt على «ذَهَبَ الْوَلَدُ» لا يكتب صفَّ النواة المرشَّح للجذر ذ-ه-ب والإنسان")
-    tahaqqaq(r.stdout.count("صفُّ نواةٍ مرشَّح") == 1, "rabt يكتب صفًّا مرشَّحًا لغير الحمل المرخَّص (الدار لا تذهب: لا حكم)")
+    tahaqqaq(r.returncode == 0 and "في النواة (س36): الجذرُ (ذ-ه-ب) صفٌّ ممضًى" in r.stdout,
+             "rabt على «ذَهَبَ الْوَلَدُ» لا يذكر صفَّ النواة الممضى للجذر ذ-ه-ب (س36)")
+    tahaqqaq(r.stdout.count("نواةُ التوليد") == 1 and "مرشَّح، ينتظر إمضاء المالك" not in r.stdout,
+             "rabt يكتب سطرَ النواة لغير الحمل المرخَّص أو يرشّح ما دخل النواة")
 else:
     tahaqqaq(False, "ثنائيّ rabt غيرُ مبنيّ؛ ابنِ المشروع قبل الاختبار")
 

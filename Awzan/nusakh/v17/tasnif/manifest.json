@@ -1,0 +1,101 @@
+{
+ "ism": "tasnif-ajnas",
+ "nuskha": "v16",
+ "prereg": "PREREG_v16.md ب",
+ "naw_al_muda": "معلوماتٌ سابقة مشتقّة (اقتراحُ الوكيل، والمراتبُ ومصادرُها بقرار المالك)",
+ "lean": "AwzanTasnif.lean",
+ "rutab": [
+  "فئة",
+  "قسم",
+  "فصيلة",
+  "جنس",
+  "نوع"
+ ],
+ "marasi": {
+  "dhat": "00001930-n",
+  "mana": "00002137-n",
+  "insan": "00007846-n",
+  "hayawan": "00015388-n",
+  "nabat": "00017222-n",
+  "hayy": "00004258-n",
+  "juz": "05220461-n"
+ },
+ "khawass": [
+  "التغذّي",
+  "النموّ",
+  "الموت",
+  "الانتقال",
+  "العقل"
+ ],
+ "shajarat_almalik": {
+  "جماد": [
+   "لا",
+   "لا",
+   "لا حكم",
+   "لا",
+   "لا حكم"
+  ],
+  "نبات": [
+   "نعم",
+   "نعم",
+   "نعم",
+   "لا",
+   "لا حكم"
+  ],
+  "حيوان": [
+   "نعم",
+   "نعم",
+   "نعم",
+   "نعم",
+   "لا"
+  ],
+  "إنسان": [
+   "نعم",
+   "نعم",
+   "نعم",
+   "نعم",
+   "نعم"
+  ],
+  "حيّ": [
+   "نعم",
+   "نعم",
+   "نعم",
+   "لا حكم",
+   "لا حكم"
+  ]
+ },
+ "masadir": {
+  "rawabit_v15": "/home/claude/awzan16/rawabit/awn_kalima/rawabit.tsv.gz",
+  "rawabit_lane": "/home/claude/awzan17/rawabit/awn_kalima_lane/rawabit.tsv.gz",
+  "madakhil": "/home/claude/awzan16/rawabit/awn_kalima/madakhil.tsv.gz",
+  "uqad": "/home/claude/awzan16/ajnas/uqad.tsv",
+  "wordnet": "/home/claude/dl_wn_x/wordnet",
+  "tasnif.py": "b54c05756e4f4dfc261f206e2a92a64481580870854c741c7a88e7d301261705"
+ },
+ "nataij": {
+  "tayy": {
+   "alfaz": 7237,
+   "silalat": 75523,
+   "asnaf": 64507,
+   "umq": {
+    "0": 2287,
+    "1": 1423,
+    "2": 982,
+    "3": 155,
+    "5": 2390
+   }
+  },
+  "lane": {
+   "alfaz": 4838,
+   "silalat": 49409,
+   "asnaf": 45668,
+   "umq": {
+    "0": 1580,
+    "1": 886,
+    "2": 734,
+    "3": 117,
+    "5": 1521
+   }
+  }
+ }
+}

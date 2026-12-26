@@ -17,8 +17,8 @@
 
 **المبرهن:** الصيغةُ تحفظ حروفَ الجذر بترتيبها (`sigha_tahfaz_jadhr`)؛ والموروثُ من النواة لا من المعنى (`mawruth_min_nawat`)، والموانعُ موانعُ
 الجذر (`mawani_min_jadhr`)؛ ولا حكمَ بلا نواة (`la_hukm_bila_nawat`)، ولا جنسَ بلا جنس (`la_jins_bila_jins`)؛ والآلةُ جمادٌ (`ala_ghayr_jamad_mumtani`)؛
-ولا ترخيصَ إلّا بشاهد (`murakhkhas_bi_shahid`)، ولا امتناعَ إلّا بشاهد (`mumtani_bi_shahid`)؛ والترخيصُ لا يغيّر خواصَّ الجنس بالتوريث
-(`murakhkhas_la_yughayyir`)؛ والشاهدُ على جذرَي النواة (`shahid_kasara`، `shahid_alima`).
+ولا ترخيصَ إلّا بشاهد (`murakhkhas_bi_shahid`) ولا بالخلوّ (`khuluww_la_tarkhis`)، ولا امتناعَ إلّا بشاهد (`mumtani_bi_shahid`)؛ والترخيصُ لا يغيّر خواصَّ الجنس بالتوريث
+(`murakhkhas_la_yughayyir`)؛ والشاهدُ على جذرَي النواة (`shahid_kasara`، `shahid_alima`، `shahid_dhahaba`).
 
 **الحلقة** (التعلّمُ الذاتيّ بمعنى المالك س26: توسّعُ النواة بالبرهان لا بالتدريب): `satrMurashshah` يكتب صفَّ نواةٍ مرشَّحًا بصيغة المصدر
 لجذرٍ شهده القارئ، ينتظر إمضاءَ المالك سطرًا مرقَّمًا؛ ولا يدخل النواةَ بلا إمضاء.
@@ -89,11 +89,11 @@ inductive Hukm
   | murakhkhas | mumtani | laHukm | laNawat | laJins
   deriving DecidableEq, Repr
 
-/-- س33–س34 بعد الجنس: الموانعُ ذاتُ المفتاح، ثمّ الآلة، ثمّ الشروطُ ذاتُ المفتاح. -/
+/-- س33–س34 بعد الجنس: الموانعُ ذاتُ المفتاح، ثمّ الآلة، ثمّ الشروطُ ذاتُ المفتاح؛ وعقدةٌ بلا شرطٍ لا تُرخَّص بالخلوّ (س37، م13). -/
 def hukmJins (u : Uqda) (q : Qism) : Hukm :=
   if u.mawani.any (maniMutahaqqiq · q) then .mumtani
   else if u.dawr = .ala then (if q = .jamad then .murakhkhas else .mumtani)
-  else if u.mawruth.all (shartMutahaqqiq · q) then .murakhkhas
+  else if u.mawruth ≠ [] ∧ u.mawruth.all (shartMutahaqqiq · q) then .murakhkhas
   else .laHukm
 
 /-- **الحكمُ الكامل** بترتيب س34: النواة، ثمّ الصيغةُ والموروث، ثمّ الجنس، ثمّ الحكمُ في العقدة. -/
@@ -147,7 +147,7 @@ theorem ala_ghayr_jamad_mumtani (s : SaffJadhr) (q : Qism) (h : q ≠ .jamad) : 
 /-- **لا ترخيصَ إلّا بشاهد** (م13): المرخَّصُ إمّا آلةٌ في الجماد، وإمّا عقدةٌ كلُّ شروطها ذاتُ مفتاحٍ متحقّقةٌ في الجنس؛ ولا مانعَ فيها. -/
 theorem murakhkhas_bi_shahid (u : Uqda) (q : Qism) (h : hukmJins u q = .murakhkhas) :
     u.mawani.any (maniMutahaqqiq · q) = false ∧
-    ((u.dawr = .ala ∧ q = .jamad) ∨ (u.dawr ≠ .ala ∧ u.mawruth.all (shartMutahaqqiq · q) = true)) := by
+    ((u.dawr = .ala ∧ q = .jamad) ∨ (u.dawr ≠ .ala ∧ u.mawruth ≠ [] ∧ u.mawruth.all (shartMutahaqqiq · q) = true)) := by
   unfold hukmJins at h
   split at h
   · exact absurd h (by decide)
@@ -158,7 +158,7 @@ theorem murakhkhas_bi_shahid (u : Uqda) (q : Qism) (h : hukmJins u q = .murakhkh
       · exact Or.inl ⟨ha, ‹_›⟩
       · exact absurd h (by decide)
     · rename_i ha; split at h
-      · exact Or.inr ⟨ha, ‹_›⟩
+      · rename_i hc; exact Or.inr ⟨ha, hc.1, hc.2⟩
       · exact absurd h (by decide)
 
 /-- **لا امتناعَ إلّا بشاهد** (م13، س9): الممتنعُ إمّا بمانعٍ ذي مفتاحٍ متحقّق، وإمّا آلةٌ في غير الجماد. -/
@@ -177,7 +177,7 @@ theorem mumtani_bi_shahid (u : Uqda) (q : Qism) (h : hukmJins u q = .mumtani) :
 theorem bila_miftah_la_tarkhis (u : Uqda) (q : Qism) (hd : u.dawr ≠ .ala) (s : Shart) (hs : s ∈ u.mawruth)
     (hm : miftahShart s = none) : hukmJins u q ≠ .murakhkhas := by
   intro h
-  rcases murakhkhas_bi_shahid u q h with ⟨_, hc | ⟨_, hall⟩⟩
+  rcases murakhkhas_bi_shahid u q h with ⟨_, hc | ⟨_, _, hall⟩⟩
   · exact hd hc.1
   · have := List.all_eq_true.1 hall s hs
     rw [bila_miftah_la_yatahaqqaq s q hm] at this
@@ -188,9 +188,16 @@ theorem bila_miftah_la_tarkhis (u : Uqda) (q : Qism) (hd : u.dawr ≠ .ala) (s :
 theorem murakhkhas_la_yughayyir (u : Uqda) (q : Qism) (h : hukmJins u q = .murakhkhas) (hd : u.dawr ≠ .ala) :
     ∀ s ∈ u.mawruth, Madlul.Wiratha.warrith (fusul q) (faslShart s) = fusul q := by
   intro s hs
-  rcases murakhkhas_bi_shahid u q h with ⟨_, hc | ⟨_, hall⟩⟩
+  rcases murakhkhas_bi_shahid u q h with ⟨_, hc | ⟨_, _, hall⟩⟩
   · exact absurd hc.1 hd
   · exact shart_mutahaqqiq_wiratha s q (List.all_eq_true.1 hall s hs)
+
+/-- **لا ترخيصَ بالخلوّ** (س37، م13): عقدةٌ بلا شرطٍ موروث، في غير الآلة، لا تُرخَّص لجنس. -/
+theorem khuluww_la_tarkhis (u : Uqda) (q : Qism) (hd : u.dawr ≠ .ala) (he : u.mawruth = []) : hukmJins u q ≠ .murakhkhas := by
+  intro h
+  rcases murakhkhas_bi_shahid u q h with ⟨_, hc | ⟨_, hne, _⟩⟩
+  · exact hd hc.1
+  · exact hne he
 
 /-! ## الشاهد على جذرَي النواة -/
 
@@ -215,8 +222,18 @@ theorem shahid_alima :
     [Qism.jamad, .nabat, .hayawan, .insan].map (hukmJins (wallid .mafuliyya alima)) = [.mumtani, .laHukm, .mumtani, .laHukm] := by
   decide +kernel
 
+/-- **ذ-ه-ب** (س36–س37): الصيغُ السبع هيكلًا؛ والفاعليةُ مرخَّصةٌ لما ينتقل (الحيوان والإنسان، «حركة» س7) ولا حكمَ في الجماد والنبات؛
+والمفعوليةُ بلا شرطٍ لا تُرخَّص بالخلوّ (لا حكم في الأجناس كلّها)؛ والآلةُ للجماد وحدَه. -/
+theorem shahid_dhahaba :
+    amilat.map (fun a => (wallid a dhahaba).sigha) =
+      [some "ذاهب", some "مذهوب", some "أذهب", some "انذهب", some "مذهب", some "مذهاب", some "ذهّاب"] ∧
+    [Qism.jamad, .nabat, .hayawan, .insan].map (hukmJins (wallid .failiyya dhahaba)) = [.laHukm, .laHukm, .murakhkhas, .murakhkhas] ∧
+    [Qism.jamad, .nabat, .hayawan, .insan].map (hukmJins (wallid .mafuliyya dhahaba)) = [.laHukm, .laHukm, .laHukm, .laHukm] ∧
+    [Qism.jamad, .nabat, .hayawan, .insan].map (hukmJins (wallid .ala dhahaba)) = [.murakhkhas, .mumtani, .mumtani, .mumtani] := by
+  decide +kernel
+
 /-- جذرٌ خارج النواة: لا نواة (س28). -/
-theorem shahid_kharij : hukmMiftah "ذ-ه-ب" .failiyya (some .insan) = (none, .laNawat) := by decide +kernel
+theorem shahid_kharij : hukmMiftah "ق-ت-ل" .failiyya (some .insan) = (none, .laNawat) := by decide +kernel
 
 /-! ## الحلقة: صفٌّ مرشَّحٌ للنواة -/
 
@@ -226,8 +243,16 @@ def satrMurashshah (jadhr : String) (q : Qism) : String :=
   s!"N. [مرشَّح، ينتظر إمضاء المالك] نواةُ الجذر ({jadhr}) شُهد مسندًا إلى {ismQism q} (س{satrQism q})؛ agent_requirements=\{}، patient_requirements=\{}، required_physical_state=None، preventers=\{}."
 where ismQism : Qism → String | .jamad => "جماد" | .nabat => "نبات" | .hayawan => "حيوان" | .insan => "إنسان"
 
-/-- الصفُّ المرشَّح لا يدخل النواة: النواةُ ثابتةٌ على صفّيها (س22، س23) حتى يُزاد سطرٌ مرقَّم. -/
-theorem murashshah_la_yadkhul : nawat.length = 2 := rfl
+/-- سطرُ النواة للجذر إن كان فيها (بعد الإمضاء)، وإلّا الصفُّ المرشَّح: الحلقةُ لا تُرشّح ما دخل. -/
+def nassNawat (jadhr : String) (q : Qism) : String :=
+  match saff jadhr with
+  | some s => s!"في النواة (س{s.satr}): الجذرُ ({jadhr}) صفٌّ ممضًى، لا يُرشَّح ثانيةً"
+  | none => satrMurashshah jadhr q
+
+/-- الصفُّ المرشَّح لا يدخل النواة بنفسه: النواةُ على صفوفها الثلاثة (س22، س23، س36) حتى يُزاد سطرٌ مرقَّمٌ بإمضاء. -/
+theorem murashshah_la_yadkhul : nawat.length = 3 ∧ nassNawat "ذ-ه-ب" .insan = "في النواة (س36): الجذرُ (ذ-ه-ب) صفٌّ ممضًى، لا يُرشَّح ثانيةً" ∧
+    (nassNawat "ق-ت-ل" .insan).startsWith "N. [مرشَّح، ينتظر إمضاء المالك]" = true := by
+  decide +kernel
 
 end Tawlid
 end Jisr

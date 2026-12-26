@@ -1,0 +1,687 @@
+[
+ {
+  "band": "اكتمالُ اللفظ المفرد من 116",
+  "wahdat": [
+   {
+    "wahda": "AwzanMughlaq",
+    "dhikr": 7,
+    "mubarhanat": 39,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "AwzanKull",
+    "dhikr": 6,
+    "mubarhanat": 41,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "AwzanDayn",
+    "dhikr": 3,
+    "mubarhanat": 6,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "AwzanTarkib",
+    "dhikr": 3,
+    "mubarhanat": 71,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "A116.Naql",
+    "dhikr": 2,
+    "mubarhanat": 23,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.SilsilaFuru",
+    "dhikr": 1,
+    "mubarhanat": 18,
+    "fi_sijill": true
+   }
+  ],
+  "adad_wahdat": 10,
+  "kull_lafz": {
+   "كل لفظ": 10,
+   "kull_lafz": 2,
+   "kull_jumla": 1
+  }
+ },
+ {
+  "band": "الأجناسُ وسلالاتُها وسلاسلُها وأنواعُها وفصائلُها",
+  "wahdat": [
+   {
+    "wahda": "AwzanJins",
+    "dhikr": 36,
+    "mubarhanat": 15,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "AwzanTasnif",
+    "dhikr": 23,
+    "mubarhanat": 29,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "A116.QiraaMadlul",
+    "dhikr": 16,
+    "mubarhanat": 11,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Khawass",
+    "dhikr": 12,
+    "mubarhanat": 18,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "AwzanTasnifJadwal",
+    "dhikr": 11,
+    "mubarhanat": 26,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "A116.AjnasMukhassas",
+    "dhikr": 9,
+    "mubarhanat": 4,
+    "fi_sijill": false
+   }
+  ],
+  "adad_wahdat": 25,
+  "kull_lafz": {
+   "سلالة": 4,
+   "سلالات": 2,
+   "فصيلة": 1,
+   "فصائل": 0,
+   "الجنس": 23
+  }
+ },
+ {
+  "band": "القابليّاتُ والخواصّ والصفات",
+  "wahdat": [
+   {
+    "wahda": "A116.HukmMuwahhad",
+    "dhikr": 23,
+    "mubarhanat": 13,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Qabil",
+    "dhikr": 19,
+    "mubarhanat": 10,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Khawass",
+    "dhikr": 12,
+    "mubarhanat": 18,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "AwzanJins",
+    "dhikr": 8,
+    "mubarhanat": 15,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "A116.Malumat",
+    "dhikr": 6,
+    "mubarhanat": 11,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.MalumatData",
+    "dhikr": 6,
+    "mubarhanat": 0,
+    "fi_sijill": false
+   }
+  ],
+  "adad_wahdat": 19,
+  "kull_lafz": {
+   "قابلية": 11,
+   "القابليات": 3,
+   "خاصة": 10,
+   "الخواص": 5
+  }
+ },
+ {
+  "band": "المصدرُ والمشتقّات (فاعل، مفعول، زمان، مكان، آلة)",
+  "wahdat": [
+   {
+    "wahda": "A116.Khawass",
+    "dhikr": 17,
+    "mubarhanat": 18,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Majaz",
+    "dhikr": 12,
+    "mubarhanat": 15,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.QiraaMadlul",
+    "dhikr": 8,
+    "mubarhanat": 11,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Qabil",
+    "dhikr": 6,
+    "mubarhanat": 10,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Field112",
+    "dhikr": 2,
+    "mubarhanat": 7,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.HukmMuwahhad",
+    "dhikr": 2,
+    "mubarhanat": 13,
+    "fi_sijill": false
+   }
+  ],
+  "adad_wahdat": 17,
+  "kull_lafz": {
+   "اسم الفاعل": 3,
+   "اسم المفعول": 3,
+   "اسم الآلة": 0,
+   "المصدر": 17
+  }
+ },
+ {
+  "band": "الضمائرُ والإشارةُ والموصولُ والاستفهامُ والمبنيّات",
+  "wahdat": [
+   {
+    "wahda": "A116.Ihala",
+    "dhikr": 47,
+    "mubarhanat": 13,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.IhalaHasr",
+    "dhikr": 30,
+    "mubarhanat": 17,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Mufrad",
+    "dhikr": 22,
+    "mubarhanat": 13,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Hudud",
+    "dhikr": 16,
+    "mubarhanat": 33,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "AwzanIrab",
+    "dhikr": 12,
+    "mubarhanat": 9,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "A116.Hadd",
+    "dhikr": 11,
+    "mubarhanat": 56,
+    "fi_sijill": true
+   }
+  ],
+  "adad_wahdat": 34,
+  "kull_lafz": {
+   "ضمير": 7,
+   "الإشارة": 5,
+   "موصول": 21,
+   "استفهام": 11
+  }
+ },
+ {
+  "band": "ظرفا الزمان والمكان",
+  "wahdat": [
+   {
+    "wahda": "A116.Istiqama",
+    "dhikr": 5,
+    "mubarhanat": 11,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Tarkib",
+    "dhikr": 1,
+    "mubarhanat": 20,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "AwzanTarkib",
+    "dhikr": 1,
+    "mubarhanat": 71,
+    "fi_sijill": null
+   }
+  ],
+  "adad_wahdat": 3,
+  "kull_lafz": {
+   "ظرف": 3
+  }
+ },
+ {
+  "band": "الماضي وأوزانُه والمضارعُ والأمرُ والمجهولُ والمجرّدُ والمزيد",
+  "wahdat": [
+   {
+    "wahda": "A116.Mudari",
+    "dhikr": 59,
+    "mubarhanat": 12,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Tasrif",
+    "dhikr": 52,
+    "mubarhanat": 60,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Tawafiq",
+    "dhikr": 29,
+    "mubarhanat": 32,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Rubai",
+    "dhikr": 23,
+    "mubarhanat": 12,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Istiqama",
+    "dhikr": 20,
+    "mubarhanat": 11,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "AwzanTarkib",
+    "dhikr": 20,
+    "mubarhanat": 71,
+    "fi_sijill": null
+   }
+  ],
+  "adad_wahdat": 66,
+  "kull_lafz": {
+   "فعل": 62,
+   "المضارع": 14,
+   "الأمر": 18,
+   "المجهول": 4,
+   "المزيد": 2
+  }
+ },
+ {
+  "band": "الجامدُ والمشتقّ والأعجميُّ والممنوعُ من الصرف والأعلام",
+  "wahdat": [
+   {
+    "wahda": "A116.Mamnu",
+    "dhikr": 11,
+    "mubarhanat": 10,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Ihala",
+    "dhikr": 9,
+    "mubarhanat": 13,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.RootGrade",
+    "dhikr": 7,
+    "mubarhanat": 22,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Dalalat",
+    "dhikr": 5,
+    "mubarhanat": 15,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Ledger",
+    "dhikr": 4,
+    "mubarhanat": 11,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Majaz",
+    "dhikr": 4,
+    "mubarhanat": 15,
+    "fi_sijill": true
+   }
+  ],
+  "adad_wahdat": 14,
+  "kull_lafz": {
+   "جامد": 5,
+   "أعجمي": 0,
+   "العجمة": 1,
+   "الممنوع": 4,
+   "ممنوع": 6,
+   "العلم": 7
+  }
+ },
+ {
+  "band": "التذكيرُ والتأنيث",
+  "wahdat": [
+   {
+    "wahda": "A116.IhalaHasr",
+    "dhikr": 10,
+    "mubarhanat": 17,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Tanith",
+    "dhikr": 5,
+    "mubarhanat": 7,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Ihala",
+    "dhikr": 4,
+    "mubarhanat": 13,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Umum",
+    "dhikr": 4,
+    "mubarhanat": 19,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Mamnu",
+    "dhikr": 3,
+    "mubarhanat": 10,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Amil",
+    "dhikr": 2,
+    "mubarhanat": 22,
+    "fi_sijill": true
+   }
+  ],
+  "adad_wahdat": 9,
+  "kull_lafz": {
+   "التأنيث": 3,
+   "مؤنث": 4,
+   "مذكر": 5
+  }
+ },
+ {
+  "band": "العددُ والعدُّ والمعدود",
+  "wahdat": [
+   {
+    "wahda": "A116.Marja",
+    "dhikr": 2,
+    "mubarhanat": 30,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Model",
+    "dhikr": 2,
+    "mubarhanat": 11,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "AwzanTayy",
+    "dhikr": 2,
+    "mubarhanat": 11,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "A116.Tarkib",
+    "dhikr": 1,
+    "mubarhanat": 20,
+    "fi_sijill": false
+   }
+  ],
+  "adad_wahdat": 4,
+  "kull_lafz": {
+   "المعدود": 3,
+   "معدود": 4
+  }
+ },
+ {
+  "band": "المعرفةُ والنكرة",
+  "wahdat": [
+   {
+    "wahda": "A116.Umum",
+    "dhikr": 22,
+    "mubarhanat": 19,
+    "fi_sijill": false
+   }
+  ],
+  "adad_wahdat": 1,
+  "kull_lafz": {
+   "نكرة": 1,
+   "النكرة": 1
+  }
+ },
+ {
+  "band": "دلالاتُ المطابقة والتضمّن والالتزام من المعاجم",
+  "wahdat": [
+   {
+    "wahda": "A116.Dalalat",
+    "dhikr": 10,
+    "mubarhanat": 15,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "AwzanDalala",
+    "dhikr": 6,
+    "mubarhanat": 10,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "A116.MantuqMafhum",
+    "dhikr": 5,
+    "mubarhanat": 20,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "AwzanJins",
+    "dhikr": 4,
+    "mubarhanat": 15,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "A116.Cells",
+    "dhikr": 2,
+    "mubarhanat": 8,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Boundary",
+    "dhikr": 1,
+    "mubarhanat": 14,
+    "fi_sijill": false
+   }
+  ],
+  "adad_wahdat": 21,
+  "kull_lafz": {
+   "المطابقة": 17,
+   "التضمن": 3,
+   "الالتزام": 8
+  }
+ },
+ {
+  "band": "الكلّيُّ والجزئيّ والمتواطئ والمتباين والمشكّك والمترادف",
+  "wahdat": [
+   {
+    "wahda": "A116.Mufrad",
+    "dhikr": 14,
+    "mubarhanat": 13,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Hudud",
+    "dhikr": 4,
+    "mubarhanat": 33,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Khawass",
+    "dhikr": 4,
+    "mubarhanat": 18,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Malumat",
+    "dhikr": 4,
+    "mubarhanat": 11,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.Dalalat",
+    "dhikr": 3,
+    "mubarhanat": 15,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.MalumatData",
+    "dhikr": 3,
+    "mubarhanat": 0,
+    "fi_sijill": false
+   }
+  ],
+  "adad_wahdat": 32,
+  "kull_lafz": {
+   "كلي": 10,
+   "جزئي": 7,
+   "متواطئ": 1,
+   "متباين": 18,
+   "مشكك": 1,
+   "مترادف": 0,
+   "ترادف": 0
+  }
+ },
+ {
+  "band": "المنقولُ والحقائقُ الثلاث",
+  "wahdat": [
+   {
+    "wahda": "A116.Haqaiq",
+    "dhikr": 36,
+    "mubarhanat": 15,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.SilsilaQurra",
+    "dhikr": 10,
+    "mubarhanat": 9,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.SilsilaFuru",
+    "dhikr": 8,
+    "mubarhanat": 18,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Tawafiq",
+    "dhikr": 8,
+    "mubarhanat": 32,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Makharij",
+    "dhikr": 6,
+    "mubarhanat": 17,
+    "fi_sijill": true
+   },
+   {
+    "wahda": "A116.Kraft",
+    "dhikr": 5,
+    "mubarhanat": 5,
+    "fi_sijill": false
+   }
+  ],
+  "adad_wahdat": 33,
+  "kull_lafz": {
+   "منقول": 31,
+   "لغوية": 6,
+   "شرعية": 3,
+   "عرفية": 2,
+   "الاصطلاح": 1
+  }
+ },
+ {
+  "band": "العواملُ المئة",
+  "wahdat": [
+   {
+    "wahda": "A116.QismAwamil",
+    "dhikr": 15,
+    "mubarhanat": 13,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "AwzanTarkib",
+    "dhikr": 7,
+    "mubarhanat": 71,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "A116.Awamil",
+    "dhikr": 5,
+    "mubarhanat": 11,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.AwamilCount",
+    "dhikr": 4,
+    "mubarhanat": 5,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.NaqdFractal",
+    "dhikr": 4,
+    "mubarhanat": 10,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "A116.QismDaraja",
+    "dhikr": 4,
+    "mubarhanat": 15,
+    "fi_sijill": false
+   }
+  ],
+  "adad_wahdat": 8,
+  "kull_lafz": {
+   "العوامل المائة": 3,
+   "العوامل المئة": 2,
+   "Awamil": 7
+  }
+ },
+ {
+  "band": "أنماطُ الجملة الاسميّة والفعليّة وشبه الجملة",
+  "wahdat": [
+   {
+    "wahda": "AwzanTarkib",
+    "dhikr": 10,
+    "mubarhanat": 71,
+    "fi_sijill": null
+   },
+   {
+    "wahda": "A116.Tarkib",
+    "dhikr": 4,
+    "mubarhanat": 20,
+    "fi_sijill": false
+   },
+   {
+    "wahda": "AwzanJumla",
+    "dhikr": 2,
+    "mubarhanat": 15,
+    "fi_sijill": null
+   }
+  ],
+  "adad_wahdat": 3,
+  "kull_lafz": {
+   "الجملة الاسمية": 2,
+   "شبه الجملة": 3
+  }
+ }
+]

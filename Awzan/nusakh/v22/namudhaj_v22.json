@@ -1,0 +1,87 @@
+{
+ "muhadhat": {
+  "آية محاذاة": 6210,
+  "فجوة": 9,
+  "آيةٌ لم تُحاذَ": 17
+ },
+ "L": {
+  "tadrib": {
+   "maqbula": 64652,
+   "REFUSAL:DEFER": 23,
+   "RAFD_ALQANUN": 40,
+   "REFUSAL:REJECT": 8
+  },
+  "qiyas": {
+   "maqbula": 13066,
+   "RAFD_ALQANUN": 9,
+   "REFUSAL:DEFER": 7
+  },
+  "rumuz_qiyas": 70792,
+  "bit_li_ramz": {
+   "U117": 6.8704,
+   "UL": 6.7417,
+   "add1": 3.8194,
+   "add1_qanun": 3.8173,
+   "add2": 3.3597,
+   "add2_qanun": 3.3465,
+   "add3": 3.5719,
+   "add3_qanun": 3.5515,
+   "wb3": 2.6313,
+   "wb3_qanun": 2.6312
+  }
+ },
+ "C": {
+  "kalimat": 12863,
+  "diqqa": 0.9348,
+  "khuruj": 0,
+  "mustawa": {
+   "1": {
+    "n": 10564,
+    "diqqa": 0.9796
+   },
+   "2": {
+    "n": 889,
+    "diqqa": 0.8549
+   },
+   "3": {
+    "n": 1410,
+    "diqqa": 0.6489
+   }
+  },
+  "mithal": {
+   "mawdi": [
+    5,
+    1,
+    1
+   ],
+   "sura": "أَيُّهَا",
+   "hukm": "bina",
+   "wazn": 117,
+   "shuhud_awwal": [
+    [
+     2,
+     21,
+     1
+    ],
+    [
+     2,
+     104,
+     1
+    ],
+    [
+     2,
+     153,
+     1
+    ]
+   ]
+  }
+ },
+ "S": {
+  "sura": 2,
+  "L_mutasawi": true,
+  "C_mutasawi": true,
+  "L_ahdath": 66760,
+  "C_ahdath": 32522
+ },
+ "bitat_rajia": true
+}
