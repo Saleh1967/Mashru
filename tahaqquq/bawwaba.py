@@ -157,6 +157,11 @@
       (DNF بعرض 4، وShannon بعرض 12) يطابقه بتقييم Lean وحده؛ وعددُ عُقَد Shannon ‎4·2^k − 4‎ (نصُّ المواصفة)،
       وعددُ DNF باليد من تعريفه على عرض 0 و1 وحدهما؛ ومثالا البرنامج بالأسباب والإيصال المبنيّان في الأداة محسوبان باليد، دائمًا.
       (كان ٥ت١٩ في الفرع، وصار ٥ت٢٣ عند دمج main فيه لأنّ ٥ت١٨ و٥ت١٩ أخذهما #152 و#153؛ واختبارُ الميزان الصرفيّ في #148 يأخذ ٥ت٢٤.)
+  ٥ت٢٤. الميزانُ الصرفيّ (tahaqquq/test_mizan.py؛ Madlul/MizanSarfi.lean والأداة mizan): جداولُ Lean الثلاثة = جداولُ منسوخةٌ باليد، ومخرجُ mizan =
+      حسابٌ منها (مرآة)، والمرفقُ مختومٌ ببصمته، واقتباساتُ الرأس ونقولُه من Madlul/Shabaka.lean في الملفّين، والرقمُ بين قوسين الذي يلي مباشرةً
+      في Lean اقتباسًا من NUQUL = مداه هناك، دائمًا؛ والأسطرُ واقتباساتُ الرأس وادّعاءاتُ الغياب على المودَعات إن حضرت، ومدى كلّ نقلٍ عابرٍ لسطرين
+      أدنى ما يحويه، وحدّا صفوف asanid وlazimKitab عند أوّل السطر (قبله «|» أو قوسان آخرَ السطر الذي قبله فيهما «باب») وآخره.
+      (كان ٥ت١٨ في الفرع، وصار ٥ت٢٤ عند دمج main فيه لأنّ ٥ت١٨ أخذها #152 و٥ت٢٣ أخذها #149.)
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
       مثلُ ٥ص، وبصمةُ الشفرة كلُّ ملفٍّ فيه ثابتٌ يبلغه حسابُ natijaHala (SHIFRA، ويحسبها Lean من البيئة المبنيّة فتُقارَن بها)، بحقلٍ مسؤولٍ في
       كلّ حالة (القوّة أو القيد)، دائمًا؛
@@ -319,6 +324,9 @@ IKHTIBARAT_TAFRAT = (
     # وAql/Mawsua وAql/Qaida، وA116/AmaliyyaHafiza وما تحتها؛ وطفراتُ تلك الملفّات القائمةُ قبله شُغّلت معه بـtafrat_juz.py، وقاتلُها في CLAUDE.md
     # (بندُ «البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال»).
     "tahaqquq/test_bitat.py",
+    # مبكّرًا: ثانيةٌ واحدة. يقرأ Madlul/MizanSarfi.lean وMadlul/Shabaka.lean (نصًّا) وAudit.lean وقيدَ المرفق في mudaat/sijill.json، ويشغّل
+    # mizan (MizanSarfi وShabaka وQari/Mizan.lean)؛ وطفراتُ Shabaka القائمة (P93–P95) لا تغيّر مخرجَ mizan ولا نصًّا يقرؤه، فلا يتغيّر قاتلُها.
+    "tahaqquq/test_mizan.py",
     # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات السبعةَ عشرَ، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_wiratha.py",
     # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
@@ -1378,6 +1386,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٣ {out.strip().splitlines()[-1] if out.strip() else 'البتّات وNAND: ?'}")
     if code != 0:
         fails.append("اختبار البتّات وNAND فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_mizan.py"])
+    report.append(f"٥ت٢٤ {out.strip().splitlines()[-1] if out.strip() else 'الميزان الصرفي: ?'}")
+    if code != 0:
+        fails.append("اختبار الميزان الصرفي فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
     report.append(f"٥ص١٤ {out.strip().splitlines()[-1] if out.strip() else 'ضابط أثر العقد: ?'}")
     if code != 0:

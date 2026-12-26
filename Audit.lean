@@ -7,6 +7,7 @@ import Madlul.Dalala
 import Madlul.AqsamAlmadlul
 import Madlul.Tayin
 import Madlul.Qisma
+import Madlul.MizanSarfi
 import Madlul.Tashfir
 import Madlul.TashfirSullam
 import Madlul.TashfirMadda
@@ -5913,6 +5914,15 @@ import Nizam.Tamayuz
 #print axioms Madlul.Qisma.ahya
 #print axioms Madlul.Qisma.ashya
 #print axioms Madlul.Qisma.la_hukm
+-- الميزانُ الصرفيّ: الأوزانُ التسعة بأسطر مصادرها ومقابلتُها بمرفق المالك (Madlul/MizanSarfi.lean)
+#print axioms Madlul.MizanSarfi.afala_naql
+#print axioms Madlul.MizanSarfi.infaala_naql
+#print axioms Madlul.MizanSarfi.sharik_mafool
+#print axioms Madlul.MizanSarfi.uslubWazn_qiyam
+#print axioms Madlul.MizanSarfi.milaf_bila_sanad
+#print axioms Madlul.MizanSarfi.asanid_la_milaf
+#print axioms Madlul.MizanSarfi.lazim_kitab
+#print axioms Madlul.MizanSarfi.asanid_mutamayyiza
 
 -- البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال (مواصفةُ المالك «slge.a116-formal/1.0»، 2026-12-10؛ Nizam/Bitat.lean، Nizam/Nand.lean، Nizam/AqdTamthil.lean، Nizam/Iisal.lean)
 #print axioms Nizam.Bitat.toNat_le_one
