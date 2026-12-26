@@ -1,6 +1,6 @@
 name = "mashru"
 version = "0.1.0"
-defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal", "tafkir", "dhakira", "Awzan", "awzan", "jabr", "hankel", "rawabit"]
+defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal", "tafkir", "dhakira", "Awzan", "awzan", "jabr", "hankel", "rawabit", "bitat"]
 
 [[lean_lib]]
 name = "A116"
@@ -86,6 +86,9 @@ root = "Qari.Tafkir"
 name = "a116-jadwal"
 root = "Qari.A116Jadwal"
 
+[[lean_exe]]
+name = "bitat"
+root = "Qari.Bitat"
 # الذاكرةُ الدنيا وكفايتُها (Nizam/Kifaya.lean؛ رسالةُ المالك 2026-12-21، 17:31: «قارن مع هذه واستنتج وطور Mashru»).
 [[lean_exe]]
 name = "dhakira"
