@@ -1,14 +1,10 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 456,
-  "muwazzafa": 264,
-  "ghayr_muwazzafa": 192,
-  "mudaat": 46,
-  "wahdat": 509,
-  "muwazzafa": 321,
+  "wahdat": 510,
+  "muwazzafa": 322,
   "ghayr_muwazzafa": 188,
-  "mudaat": 45,
+  "mudaat": 46,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 21,
   "tanfidhiyyat": {
@@ -18,9 +14,9 @@
    "bitat": 54,
    "dhakira": 3,
    "faahis": 13,
-   "mizan": 8,
    "hankel": 9,
    "jabr": 45,
+   "mizan": 8,
    "mudir": 92,
    "nabtBridge": 20,
    "qanunJadwal": 4,
@@ -1434,7 +1430,6 @@
   "Madlul.Jamad": [
    "athar",
    "mizan",
-   "rabt"
    "rabt",
    "rawabit"
   ],
@@ -1466,7 +1461,6 @@
   "Madlul.Shabaka": [
    "athar",
    "mizan",
-   "rabt"
    "rabt",
    "rawabit"
   ],
@@ -1868,9 +1862,9 @@
   ],
   "SLGE.MadlulAwwalan": [
    "athar",
-   "mizan",
    "awzan",
    "jabr",
+   "mizan",
    "mudir",
    "qari",
    "rabt",

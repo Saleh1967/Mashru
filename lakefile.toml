@@ -1,7 +1,6 @@
 name = "mashru"
 version = "0.1.0"
-defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal", "tafkir", "mizan"]
-defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal", "tafkir", "dhakira", "Awzan", "awzan", "jabr", "hankel", "rawabit", "bitat"]
+defaultTargets = ["A116", "Nabt", "SLGE", "Dal", "Madlul", "Jisr", "Aql", "Nizam", "faahis", "qari", "tahsil", "silsila", "athar", "tarkib", "rabt", "nabtBridge", "qanunJadwal", "mudir", "a116-jadwal", "tafkir", "dhakira", "Awzan", "awzan", "jabr", "hankel", "rawabit", "bitat", "mizan"]
 
 [[lean_lib]]
 name = "A116"
