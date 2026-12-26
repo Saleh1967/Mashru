@@ -1,9 +1,9 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 510,
-  "muwazzafa": 322,
-  "ghayr_muwazzafa": 188,
+  "wahdat": 511,
+  "muwazzafa": 324,
+  "ghayr_muwazzafa": 187,
   "mudaat": 46,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 21,
@@ -15,7 +15,7 @@
    "dhakira": 3,
    "faahis": 13,
    "hankel": 9,
-   "jabr": 45,
+   "jabr": 56,
    "mizan": 8,
    "mudir": 92,
    "nabtBridge": 20,
@@ -190,7 +190,6 @@
   "Nabt.ProductiveClauseV1",
   "Nabt.ProductiveForms",
   "Nabt.Program",
-  "Nabt.PropertyEvidence",
   "Nabt.ProsodicUnits",
   "Nabt.QatrReading",
   "Nabt.QatrRules",
@@ -829,6 +828,7 @@
   "Aql.Aqliyya": [
    "athar",
    "faahis",
+   "jabr",
    "mudir",
    "nabtBridge",
    "qari",
@@ -877,6 +877,7 @@
    "athar",
    "bitat",
    "faahis",
+   "jabr",
    "mizan",
    "mudir",
    "nabtBridge",
@@ -1316,6 +1317,7 @@
    "rawabit"
   ],
   "Jisr.QabiliyyaJins": [
+   "jabr",
    "mudir",
    "rabt",
    "rawabit"
@@ -1391,12 +1393,14 @@
    "rawabit"
   ],
   "Madlul.Fard116": [
+   "jabr",
    "mudir",
    "rabt",
    "rawabit",
    "tarkib"
   ],
   "Madlul.Fard116Data": [
+   "jabr",
    "mudir",
    "rabt",
    "rawabit",
@@ -1437,6 +1441,7 @@
    "mizan"
   ],
   "Madlul.NTP.Muallij": [
+   "jabr",
    "mudir"
   ],
   "Madlul.NTP.Mukhassas": [
@@ -1449,10 +1454,14 @@
    "mudir"
   ],
   "Madlul.NTP.Wasl": [
+   "jabr",
    "mudir"
   ],
   "Madlul.Naht": [],
   "Madlul.NahtData": [],
+  "Madlul.NaqsWiratha": [
+   "jabr"
+  ],
   "Madlul.Nawat": [
    "rabt"
   ],
@@ -1475,6 +1484,7 @@
   "Madlul.TasisDalala": [],
   "Madlul.Tayin": [
    "athar",
+   "jabr",
    "mizan",
    "mudir",
    "rabt",
@@ -1482,6 +1492,7 @@
   ],
   "Madlul.Wiratha": [
    "athar",
+   "jabr",
    "mizan",
    "mudir",
    "rabt",
@@ -1578,7 +1589,9 @@
   "Nabt.ProductiveClauseV1": [],
   "Nabt.ProductiveForms": [],
   "Nabt.Program": [],
-  "Nabt.PropertyEvidence": [],
+  "Nabt.PropertyEvidence": [
+   "jabr"
+  ],
   "Nabt.ProsodicUnits": [],
   "Nabt.QatrReading": [],
   "Nabt.QatrRules": [],

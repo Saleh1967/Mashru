@@ -164,6 +164,7 @@ import Dal.WiladaKalima
 import Dal.WiladaJumla
 import Madlul.NTP.Muallij
 import Madlul.NTP.Wasl
+import Madlul.NaqsWiratha
 import Madlul.NTP.Silsila
 import Madlul.NTP.SilsilaMaajim
 import Madlul.NTP.Mukhassas
@@ -913,6 +914,67 @@ import Nizam.Tamayuz
 #print axioms Madlul.Wiratha.fusul_min_wiratha
 #print axioms Madlul.Wiratha.aba_bila_hukm
 #print axioms Madlul.Wiratha.ikhwan_bi_fasl
+
+-- النقصُ Δ على سلسلة الوراثة: صاحبُ المقدّمة ومسارُ التعلّق والقطعُ والأفعالُ الأربعة وجسرُ دفتر nabt (Madlul/NaqsWiratha.lean)
+#print axioms Madlul.NaqsWiratha.Khassa.mem_all
+#print axioms Madlul.NaqsWiratha.qimaOf_warrith
+#print axioms Madlul.NaqsWiratha.warrith_jidhr
+#print axioms Madlul.NaqsWiratha.battQ_assoc
+#print axioms Madlul.NaqsWiratha.matlub_la_laHukm
+#print axioms Madlul.NaqsWiratha.shurut_iff
+#print axioms Madlul.NaqsWiratha.mem_naqs
+#print axioms Madlul.NaqsWiratha.khassaOf_idx
+#print axioms Madlul.NaqsWiratha.idx_khassaOf
+#print axioms Madlul.NaqsWiratha.positive_iff
+#print axioms Madlul.NaqsWiratha.negative_iff
+#print axioms Madlul.NaqsWiratha.la_taarud
+#print axioms Madlul.NaqsWiratha.la_conflict
+#print axioms Madlul.NaqsWiratha.murakhkhas_iff
+#print axioms Madlul.NaqsWiratha.mardud_iff
+#print axioms Madlul.NaqsWiratha.naqs_missing
+#print axioms Madlul.NaqsWiratha.muallaq_iff
+#print axioms Madlul.NaqsWiratha.sannif_none_iff
+#print axioms Madlul.NaqsWiratha.tafsir_laHukm
+#print axioms Madlul.NaqsWiratha.ofHukm_ne_laJins
+#print axioms Madlul.NaqsWiratha.laJins_iff
+#print axioms Madlul.NaqsWiratha.khawass_irth
+#print axioms Madlul.NaqsWiratha.qimaOf_irth
+#print axioms Madlul.NaqsWiratha.awla_some
+#print axioms Madlul.NaqsWiratha.awla_none
+#print axioms Madlul.NaqsWiratha.qimaMalik_some
+#print axioms Madlul.NaqsWiratha.qimaMalik_none
+#print axioms Madlul.NaqsWiratha.malik_mem
+#print axioms Madlul.NaqsWiratha.malik_batt
+#print axioms Madlul.NaqsWiratha.malik_none_iff
+#print axioms Madlul.NaqsWiratha.qimaMasar_malik
+#print axioms Madlul.NaqsWiratha.malik_none_iff_qima
+#print axioms Madlul.NaqsWiratha.la_tasarrub
+#print axioms Madlul.NaqsWiratha.la_ikhtira
+#print axioms Madlul.NaqsWiratha.qimaMasar_append
+#print axioms Madlul.NaqsWiratha.malik_append
+#print axioms Madlul.NaqsWiratha.mem_naqsMasar
+#print axioms Madlul.NaqsWiratha.mem_naqs_irth
+#print axioms Madlul.NaqsWiratha.naqs_qat
+#print axioms Madlul.NaqsWiratha.masar_prefix
+#print axioms Madlul.NaqsWiratha.naqs_nafidha
+#print axioms Madlul.NaqsWiratha.masar_qat_prefix
+#print axioms Madlul.NaqsWiratha.naqs_qat_shajara
+#print axioms Madlul.NaqsWiratha.qimaMasar_congr
+#print axioms Madlul.NaqsWiratha.hifz_kharij
+#print axioms Madlul.NaqsWiratha.hifz_duna_malik
+#print axioms Madlul.NaqsWiratha.qimaMasar_fi
+#print axioms Madlul.NaqsWiratha.taghyir_malik
+#print axioms Madlul.NaqsWiratha.sahb
+#print axioms Madlul.NaqsWiratha.sahb_naqs
+#print axioms Madlul.NaqsWiratha.badal_badal
+#print axioms Madlul.NaqsWiratha.radd_yuid
+#print axioms Madlul.NaqsWiratha.ntp_khutwa
+#print axioms Madlul.NaqsWiratha.malik_shahid
+#print axioms Madlul.NaqsWiratha.hukm_shahid
+#print axioms Madlul.NaqsWiratha.naqs_shahid
+#print axioms Madlul.NaqsWiratha.qat_shahid
+#print axioms Madlul.NaqsWiratha.nafidha_shahid
+#print axioms Madlul.NaqsWiratha.sahb_shahid
 
 -- تصنيف الجماد: الكمّ والحالات والتحوّل وشروط الفيزياء والرياضيات والوحدة والكثرة (Madlul/Jamad.lean)
 #print axioms Madlul.Jamad.dhawb_jumud
