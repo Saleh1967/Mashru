@@ -10660,5 +10660,41 @@
   "milaf": "Madlul/MizanSarfi.lean",
   "min": "(.tafaala, .musharakaLazima, 16581,",
   "ila": "(.tafaala, .binaa, 16581,"
+ },
+ {
+  "ism": "P1880_nabt65_basma_bila_muqarana",
+  "milaf": "scripts/istikhraj_nabt65.py",
+  "min": "ok = len(content) == n and sha(content) == h",
+  "ila": "ok = len(content) == n"
+ },
+ {
+  "ism": "P1881_nabt65_satr_zaid_yabqa",
+  "milaf": "scripts/istikhraj_nabt65.py",
+  "min": "content = content[:-1]",
+  "ila": "pass"
+ },
+ {
+  "ism": "P1882_nabt65_raw_bila_muqarana",
+  "milaf": "scripts/istikhraj_nabt65.py",
+  "min": "\"witness_file_eq_raw\": bool(rebuilt) and rebuilt == pb,",
+  "ila": "\"witness_file_eq_raw\": bool(rebuilt),"
+ },
+ {
+  "ism": "P1883_nabt65_lahiqa_la_tuhdhaf",
+  "milaf": "scripts/istikhraj_nabt65.py",
+  "min": "t = text[:-len(SUFFIX)] if text.endswith(SUFFIX) else text",
+  "ila": "t = text"
+ },
+ {
+  "ism": "P1884_nabt65_tarqiya_tashmal_eligible",
+  "milaf": "scripts/istikhraj_nabt65.py",
+  "min": "t in (\"missing\", \"blocked\", \"conflict\") and p == \"eligible\"",
+  "ila": "p == \"eligible\""
+ },
+ {
+  "ism": "P1885_nabt65_score_bila_eos",
+  "milaf": "scripts/istikhraj_nabt65.py",
+  "min": "if p[\"eos\"]:",
+  "ila": "if True:"
  }
 ]
