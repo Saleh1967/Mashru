@@ -10660,5 +10660,137 @@
   "milaf": "Madlul/MizanSarfi.lean",
   "min": "(.tafaala, .musharakaLazima, 16581,",
   "ila": "(.tafaala, .binaa, 16581,"
+ },
+ {
+  "ism": "P1904_naqs_matlub_jamad_mawt",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "  | .jamad, .mawt => none",
+  "ila": "  | .jamad, .mawt => some .la"
+ },
+ {
+  "ism": "P1905_naqs_matlub_hayawan_aql",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "  | .hayawan, .aql => some .la",
+  "ila": "  | .hayawan, .aql => some .naam"
+ },
+ {
+  "ism": "P1906_naqs_filter_bne",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "(matlub q x).isSome && qimaOf k x == .laHukm",
+  "ila": "(matlub q x).isSome && qimaOf k x != .laHukm"
+ },
+ {
+  "ism": "P1907_mardud_bila_laHukm",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "    | some v => qimaOf k x != v && qimaOf k x != .laHukm",
+  "ila": "    | some v => qimaOf k x != v"
+ },
+ {
+  "ism": "P1908_masar_bila_aba",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "    | some p => n :: masar sh k p",
+  "ila": "    | some p => [n]"
+ },
+ {
+  "ism": "P1909_irth_maqlub",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "  | n :: rest => warrith (irth fasl rest) (fasl n)",
+  "ila": "  | n :: rest => warrith (fasl n) (irth fasl rest)"
+ },
+ {
+  "ism": "P1910_qimaMasar_maqlub",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "  | n :: rest => battQ (qimaMasar fasl x rest) (qimaOf (fasl n) x)",
+  "ila": "  | n :: rest => battQ (qimaOf (fasl n) x) (qimaMasar fasl x rest)"
+ },
+ {
+  "ism": "P1911_malik_aqrab_la_aala",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "  | n :: rest => awla (malik fasl x rest) (if qimaOf (fasl n) x = .laHukm then none else some n)",
+  "ila": "  | n :: rest => awla (if qimaOf (fasl n) x = .laHukm then none else some n) (malik fasl x rest)"
+ },
+ {
+  "ism": "P1912_naqsMasar_isSome",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "(matlub q x).isSome && (malik fasl x l).isNone",
+  "ila": "(matlub q x).isSome && (malik fasl x l).isSome"
+ },
+ {
+  "ism": "P1913_qat_la_yaqta",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "  { ab := fun m => if m = c then none else sh.ab m, fasl := sh.fasl }",
+  "ila": "  { ab := fun m => sh.ab m, fasl := sh.fasl }"
+ },
+ {
+  "ism": "P1914_badal_la_yubaddil",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "  fun y => if y = o then f else fasl y",
+  "ila": "  fun y => fasl y"
+ },
+ {
+  "ism": "P1915_daftar_salib_bila_laHukm",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "      | some v => qimaOf k (khassaOf i) != v && qimaOf k (khassaOf i) != .laHukm",
+  "ila": "      | some v => qimaOf k (khassaOf i) != v"
+ },
+ {
+  "ism": "P1916_reqQ_kull",
+  "milaf": "Madlul/NaqsWiratha.lean",
+  "min": "def reqQ (q : Qism) : Nabt.PropertyEvidence.Required 5 := fun i => (matlub q (khassaOf i)).isSome",
+  "ila": "def reqQ (_q : Qism) : Nabt.PropertyEvidence.Required 5 := fun _ => true"
+ },
+ {
+  "ism": "P1917_naqs_malik_asl_min_badal",
+  "milaf": "Qari/Jabr.lean",
+  "min": "    let mAsl := masar shajara waqudTamm n",
+  "ila": "    let mAsl := masar sh waqudTamm n"
+ },
+ {
+  "ism": "P1918_naqs_waqudTamm_wahid",
+  "milaf": "Qari/Jabr.lean",
+  "min": "def waqudTamm : Nat := 8",
+  "ila": "def waqudTamm : Nat := 1"
+ },
+ {
+  "ism": "P1919_naqs_gate_pending",
+  "milaf": "Qari/Jabr.lean",
+  "min": "      | .pending => \"\\\"Verified(K)\\\"\"",
+  "ila": "      | .pending => \"\\\"HardVerify\\\"\""
+ },
+ {
+  "ism": "P1920_naqs_qat_muhmal",
+  "milaf": "Qari/Jabr.lean",
+  "min": "    | some c => qiraaKhiyarat rest { kh with tadakhkhul := .qat c }",
+  "ila": "    | some _ => qiraaKhiyarat rest { kh with tadakhkhul := .la }"
+ },
+ {
+  "ism": "P1921_naqs_sahb_bi_la",
+  "milaf": "Qari/Jabr.lean",
+  "min": "(dhaa (shajara.fasl o) x .laHukm)",
+  "ila": "(dhaa (shajara.fasl o) x .la)"
+ },
+ {
+  "ism": "P1922_naqs_mardud_adat_bila_laHukm",
+  "milaf": "Qari/Jabr.lean",
+  "min": "      | some v => qimaOf k x != v && qimaOf k x != .laHukm",
+  "ila": "      | some v => qimaOf k x != v"
+ },
+ {
+  "ism": "P1923_naqs_wasit_majhul_yumarr",
+  "milaf": "Qari/Jabr.lean",
+  "min": "  | a :: _, _ => .error s!\"وسيطٌ مجهول: {a}\"",
+  "ila": "  | _ :: rest, kh => qiraaKhiyarat rest kh"
+ },
+ {
+  "ism": "P1924_naqs_waqud_iftiradi",
+  "milaf": "Qari/Jabr.lean",
+  "min": "  waqud : Nat := 3",
+  "ila": "  waqud : Nat := 2"
+ },
+ {
+  "ism": "P1925_naqs_qism_majhul_sifr",
+  "milaf": "Qari/Jabr.lean",
+  "min": "  | none, _, _ => IO.eprintln s!\"قسمٌ مجهول: {qismS}\"; return 2",
+  "ila": "  | none, _, _ => IO.eprintln s!\"قسمٌ مجهول: {qismS}\"; return 0"
  }
 ]
