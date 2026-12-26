@@ -10660,5 +10660,137 @@
   "milaf": "Madlul/MizanSarfi.lean",
   "min": "(.tafaala, .musharakaLazima, 16581,",
   "ila": "(.tafaala, .binaa, 16581,"
+ },
+ {
+  "ism": "P1880_jami_shakl_bool_c",
+  "milaf": "Nizam/Jami.lean",
+  "min": "(h : shakl a b c t q m = .murakhkhas) : a = true ∧ b = true ∧ c = true := by",
+  "ila": "(h : shakl a b c t q m = .murakhkhas) : a = true ∧ b = true ∧ c = false := by"
+ },
+ {
+  "ism": "P1881_jami_nisab_taqyidiyya_majrur",
+  "milaf": "Nizam/Jami.lean",
+  "min": "(Nizam.Rabt.nisba d = some .taqyidiyya ↔ d = .maful) ∧",
+  "ila": "(Nizam.Rabt.nisba d = some .taqyidiyya ↔ d = .majrur) ∧"
+ },
+ {
+  "ism": "P1882_jami_mawdi_append_v",
+  "milaf": "Nizam/Jami.lean",
+  "min": "theorem mawdi_append (u v : List Nat) : mawdiOf (u ++ v) = v.foldl delta83 (mawdiOf u) := by",
+  "ila": "theorem mawdi_append (u v : List Nat) : mawdiOf (u ++ v) = v.foldl delta83 (mawdiOf v) := by"
+ },
+ {
+  "ism": "P1883_jami_shahid_filiyya_maful",
+  "milaf": "Nizam/Jami.lean",
+  "min": "(Jisr.NassItar.itarat [Dal.JumlaMawdi.dhahaba, Dal.JumlaMawdi.alwaladu]).map (·.1) = [[.fil, .fail]] ∧",
+  "ila": "(Jisr.NassItar.itarat [Dal.JumlaMawdi.dhahaba, Dal.JumlaMawdi.alwaladu]).map (·.1) = [[.fil, .maful]] ∧"
+ },
+ {
+  "ism": "P1884_jami_shahid_shibh_maful",
+  "milaf": "Nizam/Jami.lean",
+  "min": "(Jisr.NassItar.itarat [fi, addari]).map (·.1) = [[.harfJarr, .majrur]] ∧",
+  "ila": "(Jisr.NassItar.itarat [fi, addari]).map (·.1) = [[.harfJarr, .maful]] ∧"
+ },
+ {
+  "ism": "P1885_jumlamawdi_sahih_hadd_115",
+  "milaf": "Dal/JumlaMawdi.lean",
+  "min": "  | (a, .hadd) => a = 116",
+  "ila": "  | (a, .hadd) => a = 115"
+ },
+ {
+  "ism": "P1886_jumlamawdi_tahrikAsl_khaliya",
+  "milaf": "Dal/JumlaMawdi.lean",
+  "min": "  | .khaliya i j => .tahrik i j",
+  "ila": "  | .khaliya i j => .khaliya i j"
+ },
+ {
+  "ism": "P1887_jumlamawdi_washm_j",
+  "milaf": "Dal/JumlaMawdi.lean",
+  "min": "  | a :: l, j => (a, .khaliya i j) :: washm i l (j + 1)",
+  "ila": "  | a :: l, j => (a, .khaliya i j) :: washm i l j"
+ },
+ {
+  "ism": "P1888_thulathiyya_F83_wasl",
+  "milaf": "Dal/Thulathiyya.lean",
+  "min": "def F83 (c : Nat) : Bool := Law.Fwaqf (jadwalJ.mumOf c)",
+  "ila": "def F83 (c : Nat) : Bool := Law.Fwasl (jadwalJ.mumOf c)"
+ },
+ {
+  "ism": "P1889_tahsiliktimal_asmaP_naqis",
+  "milaf": "Dal/TahsilIktimal.lean",
+  "min": "   \"قاعدة الحرف الأخير بلا حركة\"]",
+  "ila": "   \"قاعدة الحرف الأخير بحركة\"]"
+ },
+ {
+  "ism": "P1890_waqfjisr_maqbulS_bila_lugha",
+  "milaf": "Dal/WaqfJisr.lean",
+  "min": "def maqbulS (d : Daraja) : Bool := d == .maqbul || d == .lugha",
+  "ila": "def maqbulS (d : Daraja) : Bool := d == .maqbul"
+ },
+ {
+  "ism": "P1891_jabr_jami_hadd_hamza",
+  "milaf": "Qari/Jabr.lean",
+  "min": "  | .hadd => \"hadd\"",
+  "ila": "  | .hadd => \"hamza\""
+ },
+ {
+  "ism": "P1892_jabr_jami_khaliya_maqlub",
+  "milaf": "Qari/Jabr.lean",
+  "min": "  | .khaliya i j => s!\"k{i}.{j}\"",
+  "ila": "  | .khaliya i j => s!\"k{j}.{i}\""
+ },
+ {
+  "ism": "P1893_jabr_jami_tahrik_ka_khaliya",
+  "milaf": "Qari/Jabr.lean",
+  "min": "  | .tahrik i j => s!\"t{i}.{j}\"",
+  "ila": "  | .tahrik i j => s!\"k{i}.{j}\""
+ },
+ {
+  "ism": "P1894_jabr_jami_mawdi_maqlub",
+  "milaf": "Qari/Jabr.lean",
+  "min": "\\tMAWDI\\t{Dal.Thulathiyya.mawdiOf s}\\t",
+  "ila": "\\tMAWDI\\t{Dal.Thulathiyya.mawdiOf s.reverse}\\t"
+ },
+ {
+  "ism": "P1895_jabr_jami_F83_maqlub",
+  "milaf": "Qari/Jabr.lean",
+  "min": "then \"وقف_مقبول\" else \"وقف_مردود\"",
+  "ila": "then \"وقف_مردود\" else \"وقف_مقبول\""
+ },
+ {
+  "ism": "P1896_jabr_jami_hukmNass_maqlub",
+  "milaf": "Qari/Jabr.lean",
+  "min": "hukmIsm (Jisr.NassItar.hukmNass ws)",
+  "ila": "hukmIsm (Jisr.NassItar.hukmNass ws.reverse)"
+ },
+ {
+  "ism": "P1897_jabr_jami_wahid_zaid",
+  "milaf": "Qari/Jabr.lean",
+  "min": "  | .wahid n => s!\"واحد:{n}\"",
+  "ila": "  | .wahid n => s!\"واحد:{n+1}\""
+ },
+ {
+  "ism": "P1898_jabr_jami_rafd_bila_sabab",
+  "milaf": "Qari/Jabr.lean",
+  "min": "\\tRAFD\\t{e}",
+  "ila": "\\tRAFD\\t"
+ },
+ {
+  "ism": "P1899_jabr_jami_ghaib_sifr",
+  "milaf": "Qari/Jabr.lean",
+  "min": "      IO.eprintln s!\"الملفُّ غائب: {path}\"\n      return 2",
+  "ila": "      IO.eprintln s!\"الملفُّ غائب: {path}\"\n      return 0"
+ },
+ {
+  "ism": "P1900_bina_thulathiyya_wasl",
+  "milaf": "scripts/bina_thulathiyya.py",
+  "min": "Fw = _d[\"final_waqf\"]",
+  "ila": "Fw = _d[\"final_wasl\"]"
+ },
+ {
+  "ism": "P1901_jami_maqati_ghayr_mughlaqa",
+  "milaf": "Nizam/Jami.lean",
+  "min": "    ∀ k ∈ kalimatM t, ∀ m ∈ Dal.Tahsil.tahsil k.w, Dal.TahsilIktimal.Mughlaq m.hukm := by",
+  "ila": "    ∀ k ∈ kalimatM t, ∀ m ∈ Dal.Tahsil.tahsil k.w, ¬ Dal.TahsilIktimal.Mughlaq m.hukm := by"
  }
 ]
