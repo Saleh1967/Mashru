@@ -1,4 +1,5 @@
 import Nizam.JabrTadriji
+import Jisr.MabniJabr
 
 /-!
 # أداةُ الجبر التدريجيّ (`jabr`)
@@ -11,7 +12,15 @@ import Nizam.JabrTadriji
   `jumla⇥لا حكم⇥kalimaBilaTaqti`.
 - `jabr --lasq <L> <a> <b> <حد>...`: لصقُ الشاهد ‎[a، b)‎ بحدود الطبقة (والصفرُ وL حدّان أبدًا): `lasq⇥يسارُه⇥يمينُه`؛
   ولا يُقبل إلّا a ≤ b ≤ L، وهو فرضُ مبرهنات اللصق.
-- الاستعمالُ الخاطئ (وسيطٌ ليس عددًا، أو شاهدٌ خارج الطبقة) يخرج 2 بلا سطرٍ في المخرج: تُقرأ الوسائطُ كلُّها قبل أيّ طباعة.
+- `jabr --mabni <لفظ> <واقعة>... [--iqtirah <صنف> [<علامة>]]`: الجبرُ المرخَّص المتدرّج لتوليد المبنيّ (`Jisr/MabniJabr.lean`) على
+  تحليلٍ يُعطى: الوقائعُ `fia:<harf|ismMutamakkin|ghayrMutamakkin|zarfQablBad>`، `qalib:<madi|amr|mudari>`،
+  `lahiqa:<bila|wawJamaa|damirRafMutaharrik|niswa|tawkidMubashir|alifIthnayn|yaMukhataba>`، `bunya:<sahih|mutall>`،
+  `mawqi:<nidaMufradMarifa|ismLaNafiya|qatIdafa>`. المخرج: `wad⇥<لفظ>⇥<علاماتُ وضعه المعجميّ أو ->`، ثمّ لكلّ ادّعاءٍ قبله
+  الفاحص `maqbul⇥<القضيّة>⇥<سلسلتُه>`، ثمّ `hukm⇥<murab|mabni|laHukm>⇥<نوعُ البناء أو ->⇥<العلاماتُ المرخَّصة أو ->`، وبالاقتراح
+  `iqtirah⇥<صنف>⇥<علامة أو ->⇥<مرخَّص|ممتنع|لا حكم>`. والموضعُ ووضعُ السطح وتحقيقُ العلامة ثابتةٌ هنا (بلا عامل، وصل، ظاهرة)،
+  ولا يقرؤها الحكم (`hukm_mawdi`، `hukm_wad`، `hukm_tahqiq`).
+- الاستعمالُ الخاطئ (وسيطٌ ليس عددًا، أو شاهدٌ خارج الطبقة، أو واقعةٌ أو صنفٌ أو علامةٌ لا تُعرف) يخرج 2 بلا سطرٍ في المخرج:
+  تُقرأ الوسائطُ كلُّها قبل أيّ طباعة.
 -/
 
 open Nizam.Phi
@@ -40,8 +49,119 @@ def kalimaSatr (i : Nat) (l : List Nat) : IO (Option (List SLGE.Syl)) := do
     IO.println s!"kalima\t{i}\t{kh}\t{ms}\t{r1}\t{r2}\t{ismK3 (rukhsa slge 3 w)}"
     return some w
 
+/-! ## المبنيّ -/
+
+open Jisr.MabniJabr in
+def qiraaQawl (s : String) : Option Qawl :=
+  match s with
+  | "fia:harf" => some (.fia .harf)
+  | "fia:ismMutamakkin" => some (.fia .ismMutamakkin)
+  | "fia:ghayrMutamakkin" => some (.fia .ghayrMutamakkin)
+  | "fia:zarfQablBad" => some (.fia .zarfQablBad)
+  | "qalib:madi" => some (.qalib .madi)
+  | "qalib:amr" => some (.qalib .amr)
+  | "qalib:mudari" => some (.qalib .mudari)
+  | "lahiqa:bila" => some (.lahiqa .bila)
+  | "lahiqa:wawJamaa" => some (.lahiqa .wawJamaa)
+  | "lahiqa:damirRafMutaharrik" => some (.lahiqa .damirRafMutaharrik)
+  | "lahiqa:niswa" => some (.lahiqa .niswa)
+  | "lahiqa:tawkidMubashir" => some (.lahiqa .tawkidMubashir)
+  | "lahiqa:alifIthnayn" => some (.lahiqa .alifIthnayn)
+  | "lahiqa:yaMukhataba" => some (.lahiqa .yaMukhataba)
+  | "bunya:sahih" => some (.bunya .sahih)
+  | "bunya:mutall" => some (.bunya .mutall)
+  | "mawqi:nidaMufradMarifa" => some (.mawqi .nidaMufradMarifa)
+  | "mawqi:ismLaNafiya" => some (.mawqi .ismLaNafiya)
+  | "mawqi:qatIdafa" => some (.mawqi .qatIdafa)
+  | _ => none
+
+def alamaNass : Jisr.MajariKalim.Alama → String
+  | .damma => "damma" | .fatha => "fatha" | .kasra => "kasra" | .sukun => "sukun" | .alif => "alif"
+  | .waw => "waw" | .ya => "ya" | .thubutNun => "thubutNun" | .hadhfNun => "hadhfNun" | .hadhfAkhir => "hadhfAkhir"
+
+def qiraaAlama (s : String) : Option Jisr.MajariKalim.Alama :=
+  [Jisr.MajariKalim.Alama.damma, .fatha, .kasra, .sukun, .alif, .waw, .ya, .thubutNun, .hadhfNun, .hadhfAkhir].find?
+    fun a => alamaNass a == s
+
+open Jisr.MabniJabr in
+def sinfNass : Sinf → String
+  | .murab => "murab" | .mabni => "mabni" | .laHukm => "laHukm"
+
+open Jisr.MabniJabr in
+def qiraaSinf (s : String) : Option Sinf :=
+  [Sinf.murab, .mabni, .laHukm].find? fun x => sinfNass x == s
+
+open Jisr.MabniJabr in
+def nawNass : NawBina → String
+  | .mujami => "mujami" | .sigha => "sigha" | .ittisal => "ittisal" | .tarkibi => "tarkibi"
+
+open Jisr.MabniJabr in
+def qawlNass : Qawl → String
+  | .fia .harf => "fia:harf" | .fia .ismMutamakkin => "fia:ismMutamakkin"
+  | .fia .ghayrMutamakkin => "fia:ghayrMutamakkin" | .fia .zarfQablBad => "fia:zarfQablBad"
+  | .qalib .madi => "qalib:madi" | .qalib .amr => "qalib:amr" | .qalib .mudari => "qalib:mudari"
+  | .lahiqa .bila => "lahiqa:bila" | .lahiqa .wawJamaa => "lahiqa:wawJamaa"
+  | .lahiqa .damirRafMutaharrik => "lahiqa:damirRafMutaharrik" | .lahiqa .niswa => "lahiqa:niswa"
+  | .lahiqa .tawkidMubashir => "lahiqa:tawkidMubashir" | .lahiqa .alifIthnayn => "lahiqa:alifIthnayn"
+  | .lahiqa .yaMukhataba => "lahiqa:yaMukhataba"
+  | .bunya .sahih => "bunya:sahih" | .bunya .mutall => "bunya:mutall"
+  | .mawqi .nidaMufradMarifa => "mawqi:nidaMufradMarifa" | .mawqi .ismLaNafiya => "mawqi:ismLaNafiya"
+  | .mawqi .qatIdafa => "mawqi:qatIdafa"
+  | .wadMujami a => s!"wad:{alamaNass a}"
+  | .murabAsl => "murabAsl"
+  | .bina n none => s!"bina:{nawNass n}:-"
+  | .bina n (some a) => s!"bina:{nawNass n}:{alamaNass a}"
+
+open Jisr.MabniJabr in
+def khatwaNass : Qaida.KhatwaM Qawl → String
+  | .asl p => s!"asl({qawlNass p})"
+  | .qanun r => s!"qanun({r.ism})"
+
+def alamatNass (l : List Jisr.MajariKalim.Alama) : String :=
+  if l.isEmpty then "-" else " ".intercalate (l.map alamaNass)
+
+open Jisr.MabniJabr in
+def mabniMain (lafz : String) (haqaiq : List String) (iq : List String) : IO UInt32 := do
+  -- تُقرأ الوسائطُ كلُّها قبل أيّ طباعة.
+  match haqaiq.mapM qiraaQawl with
+  | none =>
+    IO.eprintln s!"واقعةٌ لا تُعرف: {" ".intercalate (haqaiq.filter fun s => (qiraaQawl s).isNone)}"
+    return 2
+  | some hs =>
+    let iqt : Option (Option Iqtirah) :=
+      match iq with
+      | [] => some none
+      | [s] => (qiraaSinf s).map fun x => some ⟨x, none⟩
+      | [s, a] => match qiraaSinf s, qiraaAlama a with
+        | some x, some y => some (some ⟨x, some y⟩)
+        | _, _ => none
+      | _ => none
+    match iqt with
+    | none =>
+      IO.eprintln s!"اقتراحٌ لا يُعرف: {" ".intercalate iq}"
+      return 2
+    | some iqt =>
+      let t := tahlil lafz hs
+      IO.println s!"wad\t{lafz}\t{alamatNass (wadOf lafz)}"
+      for c in maqbula t do
+        IO.println s!"maqbul\t{qawlNass c.qawl}\t{" ".intercalate (c.silsila.map khatwaNass)}"
+      let h := hukm t
+      let naw := match h.naw with | some n => nawNass n | none => "-"
+      IO.println s!"hukm\t{sinfNass h.sinf}\t{naw}\t{alamatNass h.alamat}"
+      if let some q := iqt then
+        let a := match q.alama with | some a => alamaNass a | none => "-"
+        IO.println s!"iqtirah\t{sinfNass q.sinf}\t{a}\t{ismK3 (hukmIqtirah t q)}"
+      return 0
+
 def main (args : List String) : IO UInt32 := do
   match args with
+  | "--mabni" :: lafz :: rest =>
+    let haqaiq := rest.takeWhile (· != "--iqtirah")
+    let iq := (rest.dropWhile (· != "--iqtirah")).drop 1
+    if rest.contains "--iqtirah" ∧ iq.isEmpty then
+      IO.eprintln "الاستعمال: jabr --mabni <لفظ> <واقعة>... [--iqtirah <صنف> [<علامة>]]"
+      return 2
+    mabniMain lafz haqaiq iq
   | "--khalaya" :: ws =>
     if ws.isEmpty then
       IO.eprintln "الاستعمال: jabr --khalaya <خلايا الكلمة مفصولةً بفاصلة>..."
@@ -77,5 +197,5 @@ def main (args : List String) : IO UInt32 := do
       IO.eprintln "الاستعمال: jabr --lasq <L> <a> <b> <حد>..."
       return 2
   | _ =>
-    IO.eprintln "الاستعمال: jabr --khalaya <كلمة>... | jabr --lasq <L> <a> <b> <حد>..."
+    IO.eprintln "الاستعمال: jabr --khalaya <كلمة>... | jabr --lasq <L> <a> <b> <حد>... | jabr --mabni <لفظ> <واقعة>... [--iqtirah <صنف> [<علامة>]]"
     return 2

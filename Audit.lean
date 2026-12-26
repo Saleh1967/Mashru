@@ -218,6 +218,7 @@ import Awzan.TarkibJadwal
 import Nizam.JabrTadriji
 import Nizam.Hankel
 import Nizam.Tamayuz
+import Jisr.MabniJabr
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -6732,3 +6733,42 @@ import Nizam.Tamayuz
 #print axioms Nizam.Tamayuz.hawamil_la_takfi_sigha
 #print axioms Nizam.Tamayuz.akhraja_yakhruju
 #print axioms Nizam.Tamayuz.yasar_la_yutawafiq
+
+-- الجبرُ المرخَّص المتدرّج لتوليد المبنيّ (Jisr/MabniJabr.lean؛ أمرُ المالك 2026-12-26، 18:52 «اعمل معالجة للجبر المرخص تدريجيا لتوليد المبني اساسا»)
+#print axioms Jisr.MabniJabr.mutadarrija
+#print axioms Jisr.MabniJabr.arid_ala_murab
+#print axioms Jisr.MabniJabr.asil_min_sifr
+#print axioms Jisr.MabniJabr.adad_qawanin
+#print axioms Jisr.MabniJabr.usul_sifr
+#print axioms Jisr.MabniJabr.sifr_asl
+#print axioms Jisr.MabniJabr.wad_min_mujam
+#print axioms Jisr.MabniJabr.maqbula_sub
+#print axioms Jisr.MabniJabr.maqbula_murakhkhas
+#print axioms Jisr.MabniJabr.murashshahat_awwal
+#print axioms Jisr.MabniJabr.maqbulM_awwal
+#print axioms Jisr.MabniJabr.maqbula_farigh
+#print axioms Jisr.MabniJabr.hukm_min_haqaiq
+#print axioms Jisr.MabniJabr.hukm_mawdi
+#print axioms Jisr.MabniJabr.hukm_wad
+#print axioms Jisr.MabniJabr.hukm_tahqiq
+#print axioms Jisr.MabniJabr.hukm_maktub
+#print axioms Jisr.MabniJabr.mabni_thabit_akhir
+#print axioms Jisr.MabniJabr.hukmMin_farigh
+#print axioms Jisr.MabniJabr.ghiyab_la_hukm
+#print axioms Jisr.MabniJabr.alamat_hukmMin
+#print axioms Jisr.MabniJabr.alama_min_maqbul
+#print axioms Jisr.MabniJabr.laHukm_U
+#print axioms Jisr.MabniJabr.sath_ghayr_zahir
+#print axioms Jisr.MabniJabr.iqtirah_laHukm_U
+#print axioms Jisr.MabniJabr.iqtirah_P
+#print axioms Jisr.MabniJabr.ghiyab_yuallaq
+#print axioms Jisr.MabniJabr.sukun_min_qanun
+#print axioms Jisr.MabniJabr.shahid_mujami
+#print axioms Jisr.MabniJabr.shahid_sigha
+#print axioms Jisr.MabniJabr.shahid_amr
+#print axioms Jisr.MabniJabr.shahid_mudari
+#print axioms Jisr.MabniJabr.shahid_ittisal
+#print axioms Jisr.MabniJabr.shahid_tarkibi
+#print axioms Jisr.MabniJabr.shahid_taarud
+#print axioms Jisr.MabniJabr.shahid_iqtirah
+#print axioms Jisr.MabniJabr.murab_yataghayyar
