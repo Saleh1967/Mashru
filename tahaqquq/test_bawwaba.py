@@ -20,6 +20,21 @@ import bawwaba
 
 QISM_FARIGH = "## ما ضُبطتُ عليه\n"   # CLAUDE.md الأساس في الدوالّ البديلة لـ git: القسمُ بلا بنود (٤ج)
 
+# الجلبُ (البند ٠، `bawwaba.ijlab`) مصنوعٌ تامًّا للوحدة كلِّها: المستودعاتُ المصنوعة هنا بلا mudaat/jalb.py، وحارسُ المودَعات (رأسُ البند ٦)
+# يرفض البند ٦ ويُفشل البوّابةَ إن لم يطبع الجلبُ خلاصتَه؛ وQismTests تستبدل سطورَه لكلّ حالة.
+JALB_TAMM = ["حاضر: lisan.txt 34fa56710a5b", "غائبٌ بلا جلب: ajnas.tsv — مصدرُه المسجَّل: المالك",
+             "الجلب: 25 من 25 حاضرٌ في /x/.mudaa؛ وبلا جلب 21، ومرشَّحة 0"]
+
+
+def setUpModule():
+    global _ijlab
+    _ijlab = patch.object(bawwaba, "ijlab", side_effect=lambda d: list(JALB_TAMM))
+    _ijlab.start()
+
+
+def tearDownModule():
+    _ijlab.stop()
+
 
 class InstallerTests(unittest.TestCase):
     def setUp(self):
@@ -1198,9 +1213,9 @@ class QismTests(unittest.TestCase):
                 self.assertEqual(sorted(sum(aqsam, []), key=lambda x: int(x[1:])), qaima)
                 self.assertLessEqual(max(map(len, aqsam)) - min(map(len, aqsam)), 1)
 
-    def gate(self, argv, bila_tarikh=False, hawadith_ramz=0):
+    def gate(self, argv, bila_tarikh=False, hawadith_ramz=0, jalb=None):
         """البوّابة على خمس طفراتٍ سليمة؛ يُسجَّل ما يُشغَّل في المستودع وفي النسخ. bila_tarikh: test_hawadith.py يتخطّى نفسَه؛
-        hawadith_ramz: رمزُ خروجه على الشجرة بلا طفرة."""
+        hawadith_ramz: رمزُ خروجه على الشجرة بلا طفرة؛ jalb: سطورُ mudaat/jalb.py المصنوعة (الجلبُ تامٌّ إن لم تُعطَ)، أو استثناءٌ يُرفع."""
         with open(os.path.join(self.tmp.name, "m.lean"), "w", encoding="utf-8") as f:
             f.write("".join(f"def m{k} := 1\n" for k in range(5)))
         tafrat = [{"ism": f"P{k}_m", "milaf": "m.lean", "min": f"def m{k} := 1", "ila": f"def m{k} := 2"} for k in range(5)]
@@ -1226,9 +1241,15 @@ class QismTests(unittest.TestCase):
                 return (0, QISM_FARIGH)
             return (0, "abc1234\n") if args[0] == "merge-base" else (0, json.dumps(tafrat))
 
+        def ijlab(d):
+            if isinstance(jalb, BaseException):
+                raise jalb
+            return list(JALB_TAMM if jalb is None else jalb)
+
         out, err = io.StringIO(), io.StringIO()
         with patch.object(bawwaba, "ROOT", self.tmp.name), patch.object(bawwaba, "run", side_effect=run), \
-                patch.object(bawwaba, "git", side_effect=git), patch.object(sys, "argv", ["bawwaba.py"] + argv), \
+                patch.object(bawwaba, "git", side_effect=git), patch.object(bawwaba, "ijlab", side_effect=ijlab), \
+                patch.object(sys, "argv", ["bawwaba.py"] + argv), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             with self.assertRaises(SystemExit) as khuruj:
                 bawwaba.main()
@@ -1276,6 +1297,49 @@ class QismTests(unittest.TestCase):
         # الحارسُ يقرأ نصَّ تخطّي test_hawadith.py نفسَه؛ فإن تغيّر هناك ولم يتغيّر هنا مرّ البند ٦ بلا تاريخ
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_hawadith.py"), encoding="utf-8") as f:
             self.assertIn(f'print("{bawwaba.TAKHATTI_HAWADITH} ', f.read())
+
+    # حارسُ المودَعات (رأسُ البند ٦ في bawwaba.py؛ 2026-12-27): سطورُ الجلب المصنوعة بصيغة mudaat/jalb.py نفسِها («غائب: …»، «مرفوض: …»،
+    # «غائبٌ بلا جلب: …»، وخلاصةُ «الجلب: …»)، والتوقّعاتُ باليد.
+    def test_missing_fetchable_deposit_refuses_item_6(self):
+        jalb = ["حاضر: lisan.txt 34fa56710a5b",
+                "غائب: mukhassas.txt (تعذّر الجلب بعد 3 محاولة: curl: (22) The requested URL returned error: 503)",
+                "غائب: ntp_mukhassas.tsv (أصولُه غائبة: mukhassas.txt)",
+                "الجلب: 23 من 25 حاضرٌ في /x/.mudaa؛ وبلا جلب 21، ومرشَّحة 0"]
+        code, out, err, fi_mustawda, fi_nuskha = self.gate(["--tafrat-faqat", "--qism", "1/2"], jalb=jalb)
+        self.assertEqual(code, 2)
+        self.assertEqual(fi_nuskha, [])          # لا طفرةَ تُشغَّل
+        self.assertIn("٠ المودَعات: الجلب: 23 من 25", out)
+        self.assertIn("٦ الطفرات: لم تُشغَّل (مودَعاتٌ لها مصدرٌ لم تُجلب: غائب: mukhassas.txt", out)
+        self.assertNotIn("قُتلت", out)
+        self.assertIn("البند ٠: مودَعاتٌ لها مصدرٌ لم تُجلب", err)
+        self.assertIn("البند ٦ يحتاج كلَّ مودَعٍ له مصدر", err)
+
+    def test_rejected_deposit_refuses_item_6(self):
+        jalb = ["مرفوض: a2.txt أداةُ توليده غائبة (pandoc)", "الجلب: 24 من 25 حاضرٌ في /x/.mudaa؛ وبلا جلب 21، ومرشَّحة 0"]
+        code, out, _, _, fi_nuskha = self.gate(["--tafrat-faqat", "--qism", "1/2"], jalb=jalb)
+        self.assertEqual(code, 2)
+        self.assertEqual(fi_nuskha, [])
+        self.assertIn("٦ الطفرات: لم تُشغَّل (مودَعاتٌ لها مصدرٌ لم تُجلب: مرفوض: a2.txt", out)
+
+    def test_owner_only_deposits_do_not_refuse(self):
+        # «غائبٌ بلا جلب» بايتاتُه عند المالك وحده: ليس نقصَ جلب، والبند ٦ يجري
+        code, out, err, _, fi_nuskha = self.gate(["--tafrat-faqat", "--qism", "1/2"])
+        self.assertEqual(code, 0)
+        self.assertEqual(fi_nuskha, ["build", "build", "build"])   # P0 وP2 وP4
+        self.assertIn("٠أ مختومٌ لا مصدرَ لجلبه (بايتاتُه عند المالك وحده): ajnas.tsv", out)
+        self.assertIn("٦ الطفرات (القسم 1 من 2): قُتلت 3 من 3", out)
+        self.assertNotIn("لم تُجلب", err)
+
+    def test_fetch_not_run_refuses(self):
+        for jalb in (OSError("no jalb"), []):
+            with self.subTest(jalb=jalb):
+                code, out, err, _, fi_nuskha = self.gate(["--tafrat-faqat", "--qism", "1/2"], jalb=jalb)
+                self.assertEqual(code, 2)
+                self.assertEqual(fi_nuskha, [])
+                self.assertIn("٦ الطفرات: لم تُشغَّل (مودَعاتٌ لها مصدرٌ لم تُجلب: ", out)
+                self.assertIn("البند ٠:", err)
+        code, out, _, _, _ = self.gate(["--tafrat-faqat", "--qism", "1/2"], jalb=OSError("no jalb"))
+        self.assertIn("٠ المودَعات: لم يُشغَّل الجلب (no jalb)", out)
 
     def test_bad_shard_stops_before_anything(self):
         code, _, err, fi_mustawda, fi_nuskha = self.gate(["--qism", "4/3"])
