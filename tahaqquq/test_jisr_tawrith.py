@@ -18,7 +18,11 @@
    `bridge_no_inheritance` ولا من `Nizam.JabrTadriji` في ليف `bridge_no_patch`.
 ٥. الملفُّ فيه ثلاثَ عشرةَ مبرهنةً عامّة بأسمائها، ولكلٍّ سطرُ `#print axioms` في Audit.lean (فحصُ نصٍّ، بلا طفرة).
 
-الطفرات (`tahaqquq/tafrat.json`) P1960–P1967، وقاتلُها يُكتب في هذا الرأس من سجلّ `python3 -I tahaqquq/tafrat_juz.py . P1960… P1967` بعد تشغيلها.
+الطفرات (`tahaqquq/tafrat.json`) P1960–P1967، وقاتلُها من سجلّ `python3 -I tahaqquq/tafrat_juz.py . P1960… P1967` على `f22b694` (الاختباراتُ فيه 76؛
+قُتلت 8 من 8): P1960–P1963 (أربعٌ على `Nizam/JisrTawrith.lean`: قانونُ الانقطاع «≠ P»، والمحلّيّةُ بـ«<»، وحدُّ الخانة 115، وثنائيّةُ الجملة بـ«U»)
+قتلها `lake build (Nizam/JisrTawrith.lean)`؛ وP1964–P1965 (اثنتان على `Qari/Jabr.lean`: قلبُ الحامل والحالة في ترخيص الخانة، وقلبُ البتّات) وP1966–P1967
+(اثنتان على `tahaqquq/lif_mubarhanat.py`: عدُّ كلّ متغيّرٍ فرضًا، وعدُّ التعريفات مبرهنات) قتلها هذا الاختبار. ولا يُعزل فحصُ كلٍّ من الأربع وحده
+(سجلُّ `tafrat_juz.py` يسمّي الاختبارَ لا القسم)، معلَن؛ وطفرتا الأداة يقتلهما ١ و٢ معًا، وطفرتا الليف يقتلهما ٤.
 التشغيل: python3 -I tahaqquq/test_jisr_tawrith.py
 """
 import os
