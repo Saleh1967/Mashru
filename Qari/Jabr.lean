@@ -92,7 +92,7 @@ def iqfalMode (ws : List String) : IO UInt32 := do
       i := i + 1
     match kalimat.mapM id with
     | some s => IO.println s!"jumla\t{ismK3 (rukhsa slge 4 s)}"
-    | none => IO.println s!"jumla\t{ismK3 .U}\tkalimaBilaTaqti"
+    | none => IO.println ("jumla\t" ++ ismK3 .U ++ "\tkalimaBilaTaqti")
     return 0
 
 end Iqfal

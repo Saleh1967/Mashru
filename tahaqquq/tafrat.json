@@ -10840,5 +10840,11 @@
   "milaf": "tahaqquq/lif_mubarhanat.py",
   "min": "  | some (.thmInfo _) => true\n  | _ => false",
   "ila": "  | some (.thmInfo _) | some (.defnInfo _) => true\n  | _ => false"
+ },
+ {
+  "ism": "P1968_iqfal_jumla_bila_taqti",
+  "milaf": "Qari/Jabr.lean",
+  "min": "    | none => IO.println (\"jumla\\t\" ++ ismK3 .U ++ \"\\tkalimaBilaTaqti\")",
+  "ila": "    | none => IO.println (\"jumla\\t\" ++ ismK3 .N ++ \"\\tkalimaBilaTaqti\")"
  }
 ]
