@@ -38,7 +38,8 @@
       إيداعٍ عاديّ (الحذفُ المقصود إيداعٌ عاديّ)؛ وسطرٌ أعاد الحلُّ صياغتَه في كتلةٍ يُعدّ ساقطًا (فشلٌ نحو الإذن لا نحو المرور)؛ ودمجُ
       الطلب الاصطناعيّ على CI يساوي محاكاتَه فلا يسقط فيه شيء.
   ٠. المودَعات (`hayyi_mudaat`): بلا MUDAA_DIR مجلّدُه `.mudaa/`، ويُجلب إليه بـ`mudaat/jalb.py` كلُّ ما له مصدرٌ ببصمته المختومة،
-     ويُطبع ما لا جلبَ له باسمه (٠أ)؛ وMUDAA_MUKHASSAS منه إن لم يُعيَّن.
+     ويُطبع ما لا جلبَ له باسمه (٠أ)؛ وMUDAA_MUKHASSAS منه إن لم يُعيَّن. وما له مصدرٌ ولم يُجلب («غائب:»، «مرفوض»، أو تعذّرُ الجلب) فشلٌ
+     باسمه، وبه يُرفض البند ٦ (حارسُ المودَعات، رأسُ البند ٦؛ 2026-12-27).
   ٥. اختبارات بايثون (shabaka/test_shabaka.py) تمرّ، إن وُجد المودَع (MUDAA_MUKHASSAS).
   ٥أ. اختبارات خطّ الأساس والتثبيت (tahaqquq/test_bawwaba.py): رفض JSON التالف وحفظ الحدّ، وفحص بديل تثبيت Lean.
   ٥ب. اختبارات المخزن (mawsua/test_mawsua.py): الفاحص التنفيذيّ المبنيّ من Lean يقبل المخزن ويرفض الفاسد.
@@ -951,6 +952,13 @@ def uyub_tafrat(tafrat, root):
 # رُفض البند ٦ باسمه (test_missing_history_is_refused، test_failing_hawadith_is_refused). والشرطُ شرطُه هو لا «المستودعُ ضحل»:
 # المستودعُ المحلّيّ ضحلٌ وفيه تاريخُ الحوادث. وسائرُ اختبارات البند ٦ على الشجرة بلا طفرة يُجريها البند ٥ (وعلى CI وظيفةُ bawwaba،
 # وخطوةُ jam تشترط نجاحَها).
+# **وحارسُ المودَعات** (2026-12-27؛ مقترحُ البنّاء بتفويض المالك 07:46 «اعطيك كل الصلاحيات والاذن من انا المالك»، ردًّا على فكّ عقدة
+# CI؛ يسري بعد دمج طلبه): اختباراتٌ من البند ٦ تتخطّى نفسَها بخروج 0 إن غاب مودَعُها (٥و، ٥ح … ٥ت١٦)، فطفرةٌ قاتلُها فيها وحده
+# تعيش إن لم يُجلب المودَع، ويُطبع القسمُ «قُتلت N من N» كاذبًا؛ ضُبط على CI في الطلبين #157 (P1703) و#161 (P1658) حين ردّ
+# raw.githubusercontent.com 503 لأحدَ عشرَ مودَعًا في وظائف tafrat. فإن سمّى الجلبُ (`hayyi_mudaat`) مودَعًا له مصدرٌ لم يُجلب أو
+# رُفض («غائب: …»، «مرفوض: …» — لا «غائبٌ بلا جلب»: بايتاتُه عند المالك وحده)، أو لم يجرِ الجلبُ أصلًا، رُفض البند ٦ باسمه
+# قبل أيّ طفرة (test_missing_fetchable_deposit_refuses_item_6، test_owner_only_deposits_do_not_refuse، test_fetch_not_run_refuses)،
+# وفشلت البوّابةُ في وضعيها (البند ٠ باسم ما غاب). والقتلُ بلا مودَع يُعزل محلّيًّا بـtafrat_juz.py على MUDAA_DIR فارغ كما كان.
 TAKHATTI_HAWADITH = "حوادث الدمج: لم يُشغَّل"
 WASAIT = ("--bila-tafrat", "--tafrat-faqat", "--qism")
 
@@ -1464,29 +1472,42 @@ def bunud_2_5(report, fails):
             fails.append("مودَع تغيّرت بصمته:\n" + out)
 
 
-def hayyi_mudaat(report):
+def ijlab(d):
+    """مخرجُ `mudaat/jalb.py` على المجلّد d سطورًا (عمليّةٌ منفصلة بمهلة ساعة). يُستبدل في الاختبار."""
+    r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "mudaat", "jalb.py"), d], cwd=ROOT,
+                       capture_output=True, text=True, timeout=3600)
+    return r.stdout.strip().splitlines()
+
+
+def hayyi_mudaat(report, fails):
     """٠. المودَعات قبل كلّ شيء (أمرُ المالك 2026-11-20، 05:57: «لا زال كل شي لم يسجل ومعظم النتائج صفر … نفذ كل ما يلزم»):
     إن لم يُعيَّن MUDAA_DIR فمجلّدُه `.mudaa/` في المستودع (لا يُرفع: .gitignore)، ويجلب `mudaat/jalb.py` إليه كلَّ ما له مصدرٌ ببصمته
-    المختومة؛ وMUDAA_MUKHASSAS من MUDAA_DIR إن حضر المخصّص فيه. وما لا جلبَ له يُطبع باسمه (لا يُفترض ولا يُصنع)."""
+    المختومة؛ وMUDAA_MUKHASSAS من MUDAA_DIR إن حضر المخصّص فيه. وما لا جلبَ له يُطبع باسمه (لا يُفترض ولا يُصنع).
+    ويعيد ما له مصدرٌ ولم يُجلب (أسطرَ «غائب:» و«مرفوض»، أو تعذّرَ الجلب نفسِه) — فشلٌ في البند ٠ باسمه، وبه يُرفض البند ٦ (حارسُ
+    المودَعات، رأسُ البند ٦)؛ و«غائبٌ بلا جلب» (بايتاتُه عند المالك وحده) ليس منه."""
     if not os.environ.get("MUDAA_DIR"):
         os.environ["MUDAA_DIR"] = os.path.join(ROOT, ".mudaa")
     d = os.environ["MUDAA_DIR"]
     os.makedirs(d, exist_ok=True)
     try:
-        r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "mudaat", "jalb.py"), d], cwd=ROOT,
-                           capture_output=True, text=True, timeout=3600)
-        sutur = r.stdout.strip().splitlines()
+        sutur = ijlab(d)
         khulasa = sutur[-1] if sutur else "?"
         marfud = [l for l in sutur if l.startswith("مرفوض") or l.startswith("غائب:")]
         report.append(f"٠ المودَعات: {khulasa}" + (f"؛ لم يُجلب: {' · '.join(marfud)}" if marfud else ""))
         ghaib = [l.split(":", 1)[1].split("—")[0].strip() for l in sutur if l.startswith("غائبٌ بلا جلب")]
         if ghaib:
             report.append(f"٠أ مختومٌ لا مصدرَ لجلبه (بايتاتُه عند المالك وحده): {'، '.join(ghaib)}")
+        if not any(l.startswith("الجلب:") for l in sutur):
+            marfud = marfud + ["الجلبُ لم يطبع خلاصتَه (الجلب: …)"]
     except (OSError, subprocess.TimeoutExpired) as e:
         report.append(f"٠ المودَعات: لم يُشغَّل الجلب ({e})")
+        marfud = [f"لم يُشغَّل الجلب ({e})"]
+    if marfud:
+        fails.append("البند ٠: مودَعاتٌ لها مصدرٌ لم تُجلب (فاختباراتُها تتخطّى نفسَها ولا تقتل طفراتِها): " + " · ".join(marfud))
     m = os.path.join(d, "mukhassas.txt")
     if not os.environ.get("MUDAA_MUKHASSAS") and os.path.exists(m):
         os.environ["MUDAA_MUKHASSAS"] = m
+    return marfud
 
 
 def main():
@@ -1496,7 +1517,7 @@ def main():
         print(f"البوّابة: {e}", file=sys.stderr, flush=True)
         sys.exit(2)
     fails, report = [], []
-    hayyi_mudaat(report)
+    naqs_mudaat = hayyi_mudaat(report, fails)
     # تنقيةُ المبنيّ القديم قبل البناء (بروتوكول الدمج ٣): أثرٌ في .lake لوحدةٍ بلا مصدر يُرضي lake env lean ويخدع ٣ و٥خ؛
     # ضُبط على main في 37593b9، وفي نسخة test_khattaf (وحدةٌ مؤقّتة تُحذف بعد بنائها). فتُحذف هنا، وما بقي منها يرفضه ٥خ باسمه.
     run([sys.executable, "-I", "scripts/tanqiyat_bina.py"])
@@ -1516,11 +1537,17 @@ def main():
         if qism:
             tafrat = qism_tafrat(tafrat, *qism)
         code_h, out_h = run([sys.executable, "-I", "tahaqquq/test_hawadith.py"])
-        bila_tarikh = code_h != 0 or TAKHATTI_HAWADITH in out_h
-        if bila_tarikh:
+        rufida6 = code_h != 0 or TAKHATTI_HAWADITH in out_h   # البند ٦ مرفوضٌ باسمه: بلا تاريخ الحوادث، أو بلا مودَعٍ له مصدر
+        if rufida6:
             report.append("٦ الطفرات: لم تُشغَّل (test_hawadith.py لم يجرِ ويمرّ على الشجرة بلا طفرة)")
             fails.append("البند ٦ يحتاج test_hawadith.py يجري ويمرّ على الشجرة بلا طفرة (تاريخُ الحوادث، fetch-depth: 0)، وP237 لا "
                          f"يقتلها غيرُه؛ خرج {code_h}:\n" + out_h[-400:])
+            tafrat = []
+        elif naqs_mudaat:   # حارسُ المودَعات (رأسُ البند ٦): طفرةٌ قاتلُها اختبارٌ يتخطّى نفسَه بغياب مودَعٍ ليست مقتولة
+            rufida6 = True
+            report.append(f"٦ الطفرات: لم تُشغَّل (مودَعاتٌ لها مصدرٌ لم تُجلب: {' · '.join(naqs_mudaat)})")
+            fails.append("البند ٦ يحتاج كلَّ مودَعٍ له مصدر (اختباراتُه تتخطّى نفسَها بغيابه فتعيش طفراتُها بصمت)؛ أعد الجلب "
+                         "(mudaat/jalb.py) أو عيّن MUDAA_DIR وفيه المودَعات")
             tafrat = []
         alive, ghayr = [], []
         for t in tafrat:
@@ -1551,7 +1578,7 @@ def main():
                 alive.append(t["ism"])
             shutil.rmtree(tmp)
         wasf = f" (القسم {qism[0]} من {qism[1]})" if qism else ""
-        if not bila_tarikh:
+        if not rufida6:
             report.append(f"٦ الطفرات{wasf}: قُتلت {len(tafrat) - len(alive) - len(ghayr)} من {len(tafrat)}"
                           + (f"، وغيرُ محسومة {len(ghayr)}" if ghayr else ""))
         if alive:

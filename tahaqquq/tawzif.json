@@ -2008,6 +2008,7 @@
     "tahaqquq/test_ajnas.py",
     "tahaqquq/test_awwaliyyat.py",
     "tahaqquq/test_azmina.py",
+    "tahaqquq/test_bawwaba.py",
     "tahaqquq/test_jamad.py",
     "tahaqquq/test_ntp_mukhassas.py",
     "tahaqquq/test_shabaka.py",
@@ -2036,6 +2037,7 @@
     "shabaka/tasis_dalala.py",
     "tahaqquq/test_awwaliyyat.py",
     "tahaqquq/test_azmina.py",
+    "tahaqquq/test_bawwaba.py",
     "tahaqquq/test_fard116.py",
     "tahaqquq/test_hawass.py",
     "tahaqquq/test_isnad.py",
@@ -2273,6 +2275,7 @@
     "Madlul/Wiratha.lean",
     "tahaqquq/bawwaba.py",
     "tahaqquq/test_ajnas.py",
+    "tahaqquq/test_bawwaba.py",
     "tahaqquq/test_jamad.py",
     "tahaqquq/test_shabaka.py"
    ]
@@ -2697,6 +2700,7 @@
     "tahaqquq/dawabit/athar/fahs_cases.py",
     "tahaqquq/dawabit/sakk/fahs_cases.py",
     "tahaqquq/test_athar_dabit.py",
+    "tahaqquq/test_bawwaba.py",
     "tahaqquq/test_sakk.py",
     "tahaqquq/test_sim_aql.py",
     "tahaqquq/test_tahlil.py",
@@ -2714,6 +2718,7 @@
     "Qari/Mudir.lean",
     "mudaat/test_idaa.py",
     "scripts/bina_ntp_mukhassas.py",
+    "tahaqquq/test_bawwaba.py",
     "tahaqquq/test_ntp_mukhassas.py",
     "tahaqquq/test_sim_aql.py"
    ]

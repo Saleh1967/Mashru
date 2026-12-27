@@ -15,14 +15,21 @@
 التشغيل: python3 -I mudaat/jalb.py [<مجلّد>] [--mahalli <مجلّد مصادر>]
   المجلّدُ الافتراضيّ $MUDAA_DIR أو ~/mudaa_dir. و--mahalli يقرأ المصادرَ من مجلّدٍ محلّيّ بأسماء الملفّات (للاختبار، بلا شبكة).
   الخروج: 0 إن حضر كلُّ ما له مصدر، 1 إن رُفض شيءٌ أو تعذّر جلبُه.
+
+إعادةُ المحاولة (2026-12-27؛ ضُبط على CI: وظائفُ tafrat الستّ تجلب كلٌّ وحدها، فردّ raw.githubusercontent.com 503 لأحدَ عشرَ مودَعًا في
+الطلبين #157 و#161، فتخطّت اختباراتٌ نفسَها وعاشت طفراتٌ قاتلُها فيها — P1703 وP1658): الخطأُ العابر (`abir`: حالاتُ HTTP
+408/429/500/502/503/504 بخروج curl 22، أو خروجُه 7/18/28/35/52/55/56: انقطاعٌ أو مهلة) يُعاد بعده الجلبُ حتى MUHAWALAT مرّات
+بتراجعٍ يتضاعف من TARAJU ثانية؛ وما سواه (404 ونحوُه) لا يُعاد. والبصمةُ تحكم على المجلوب كما كانت.
 """
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 JADHR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = "https://raw.githubusercontent.com/OpenITI/"
@@ -107,8 +114,30 @@ def sijill():
     return json.load(open(os.path.join(JADHR, "mudaat", "sijill.json"), encoding="utf-8"))["sijill"]
 
 
-def ijlib(milaf, d, mahalli):
-    """يجلب ملفًّا من OpenITI إلى ملفٍّ مؤقّت ويعيد مساره، أو (None، سبب)."""
+MUHAWALAT = 5          # عددُ محاولات الجلب على الخطأ العابر (كان 3؛ فردّ 503 ثلاثًا على CI 52063904651، tafrat (3)، لـqatr.txt)
+TARAJU = 5             # ثوانٍ قبل المحاولة الثانية، وتتضاعف بعدها (5 ثمّ 10 ثمّ 20 ثمّ 40: 75 ثانيةً في الكلّ)
+HTTP_ABIR = {408, 429, 500, 502, 503, 504}
+CURL_ABIR = {7, 18, 28, 35, 52, 55, 56}   # تعذّر الاتّصال، نقلٌ ناقص، مهلة، خطأ TLS، جوابٌ فارغ، فشلُ إرسالٍ أو استقبال
+
+
+def abir(ramz, khata):
+    """أخطأٌ عابرٌ يُعاد بعده الجلب؟ خروجُ curl 22 (مع -f) بحالة HTTP من HTTP_ABIR، أو خروجٌ من CURL_ABIR؛ وما سواه (404…) لا."""
+    if ramz in CURL_ABIR:
+        return True
+    if ramz == 22:
+        m = re.search(r"returned error: (\d{3})", khata)
+        return bool(m) and int(m.group(1)) in HTTP_ABIR
+    return False
+
+
+def marra(url, tmp):
+    """محاولةُ جلبٍ واحدة بـcurl: (رمزُ الخروج، آخرُ مخرج الخطأ)."""
+    r = subprocess.run(["curl", "-sS", "-f", "--max-time", "900", "-o", tmp, url], capture_output=True, text=True)
+    return r.returncode, r.stderr.strip()[-160:]
+
+
+def ijlib(milaf, d, mahalli, marra=marra, nawm=time.sleep):
+    """يجلب ملفًّا من مصدره إلى ملفٍّ مؤقّت ويعيد مساره، أو (None، سبب). على الخطأ العابر يعيد المحاولة MUHAWALAT مرّات بتراجع."""
     fd, tmp = tempfile.mkstemp(dir=d, prefix=".jalb_")
     os.close(fd)
     if mahalli:
@@ -118,11 +147,15 @@ def ijlib(milaf, d, mahalli):
             return None, "لا مصدرَ محلّيّ"
         shutil.copyfile(src, tmp)
         return tmp, ""
-    r = subprocess.run(["curl", "-sS", "-f", "--max-time", "900", "-o", tmp, URL[milaf]], capture_output=True, text=True)
-    if r.returncode != 0:
-        os.remove(tmp)
-        return None, "تعذّر الجلب: " + r.stderr.strip()[-160:]
-    return tmp, ""
+    for i in range(1, MUHAWALAT + 1):
+        ramz, khata = marra(URL[milaf], tmp)
+        if ramz == 0:
+            return tmp, ""
+        if not abir(ramz, khata) or i == MUHAWALAT:
+            break
+        nawm(TARAJU * 2 ** (i - 1))
+    os.remove(tmp)
+    return None, f"تعذّر الجلب بعد {i} محاولة: " + khata
 
 
 def main(argv):
