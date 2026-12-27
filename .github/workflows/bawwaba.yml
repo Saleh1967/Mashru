@@ -147,10 +147,13 @@ jobs:
           gh api -X POST "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments" -F body=@comment.md
 
       - name: hook protocol test
+        # البوّابةُ داخل نسخة الخطّاف تبدأ بالبند ٠ أيضًا؛ فتُعطى المودَعاتِ المعادةَ نفسَها (MUDAA_DIR)، وإلّا جلبت إلى .mudaa في النسخة
+        # وردّت a1.txt وa2.txt («أداةُ توليده غائبة (pandoc)»: pandoc في وظيفة mudaat وحدها) ففشل البند ٠ — كما وقع على ffa695b (52065697844).
         env:
           TAFRAT_ASAS_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
           export PATH="$HOME/.elan/bin:$HOME/.lean/lean-4.34.1-linux/bin:$PATH"
+          export MUDAA_DIR="$RUNNER_TEMP/mudaa"
           python3 -I tahaqquq/test_khattaf.py
 
       - name: upload audit

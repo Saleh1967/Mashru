@@ -63,7 +63,12 @@
   `fail-on-cache-miss`) إلى `${{ runner.temp }}/mudaa` بلا جلب (كانت وظائفُ tafrat تجلب كلٌّ وحدها إلى `.mudaa` بلا تخبئةٍ ولا pandoc، فتخطّت a1.txt
   وa2.txt دائمًا؛ ثمّ بمفتاح وظيفة bawwaba وهي تبدأ معها فلا مخبَّأَ بعد: 52063904651). مفحوصٌ في `tahaqquq/test_bawwaba.py` (QismTests:
   `test_missing_fetchable_deposit_refuses_item_6`، `test_rejected_deposit_refuses_item_6`، `test_owner_only_deposits_do_not_refuse`،
-  `test_fetch_not_run_refuses`؛ والجلبُ مصنوعٌ للوحدة كلِّها بـ`bawwaba.ijlab`؛ P1929–P1932). ولم يُفحص حتى يجري على CI: وصلُ الوظائف في `bawwaba.yml`.
+  `test_fetch_not_run_refuses`؛ والجلبُ مصنوعٌ للوحدة كلِّها بـ`bawwaba.ijlab`؛ P1929–P1932). **وعلى CI** (التشغيل 52065697844 على `ffa695b`): وظيفةُ
+  `mudaat` جلبت «25 من 25» وخبّأت بالمفتاح `mudaa-4d21cb2f…`؛ ووظيفةُ `bawwaba` أعادت المخبَّأ («Cache restored from key: mudaa-4d21cb2f…») ومرّت البنودُ ٠–٥
+  («٠ المودَعات: الجلب: 25 من 25 … ٥د بصمات المودَعات الحاضرة: 25 مطابق») — ثمّ فشلت خطوةُ «hook protocol test» وحدها: `test_khattaf.py` يشغّل البوّابةَ في
+  نسخةٍ من المشروع، وكانت الخطوةُ بلا `MUDAA_DIR`، فجلب البندُ ٠ إلى `.mudaa` في النسخة وردّ a1.txt وa2.txt («أداةُ توليده غائبة (pandoc)»؛ pandoc في وظيفة mudaat
+  وحدها) فخرجت البوّابةُ 2 (هذا السببُ ظهر في `AssertionError` الخطوة بنصّه). فصارت الخطوةُ تصدّر `MUDAA_DIR="$RUNNER_TEMP/mudaa"` كخطوتَي البوّابة وtafrat.
+  وخضرةُ وظائف tafrat وtafrat-jam على هذا الوصل تُكتب هنا بعد أن تُشاهَد.
 - سجلُّ «ما ضُبطتُ عليه» لا ينقص (البند ٤ج في البوّابة؛ قولُ المالك 2026-10-21، 12:15: «موافق على الاصلاح»، ثمّ اختار 12:16 من سؤالٍ
   متعدّد الخيارات «الاثنان: ابنِ فحص البوّابة أيضًا (موصى به)»، و«موصى به» وسمُ البنّاء): كلُّ بندٍ فيه عند نقطة التقاء الفرع بـ main
   حاضرٌ بنصّه، فالتصحيحُ بندٌ جديد، وتعديلُ بندٍ قائم أو حذفُه بقيدٍ ببصمته في `tahaqquq/dabt_maadhun.json` بسببٍ وإذنٍ يراجعه المالك في
