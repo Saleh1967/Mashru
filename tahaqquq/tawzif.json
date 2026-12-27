@@ -4,9 +4,9 @@
   "wahdat": 510,
   "muwazzafa": 322,
   "ghayr_muwazzafa": 188,
-  "mudaat": 46,
-  "mudaat_ghayr_mustamala": 2,
-  "mudaat_la_tujlab": 21,
+  "mudaat": 62,
+  "mudaat_ghayr_mustamala": 14,
+  "mudaat_la_tujlab": 37,
   "tanfidhiyyat": {
    "a116-jadwal": 156,
    "athar": 74,
@@ -221,10 +221,28 @@
  ],
  "mudaat_ghayr_mustamala": [
   "A116_Marja.pdf",
-  "badiha.docx"
+  "JAIS_SLGE116_C1.ipynb",
+  "JAIS_SLGE116_C2.snapshot1.ipynb",
+  "JAIS_SLGE116_C2.snapshot2.ipynb",
+  "JAIS_SLGE116_C2_v2.ipynb",
+  "badiha.docx",
+  "behavioral_baseline_v1.jsonl",
+  "behavioral_baseline_v1.preexecution.json",
+  "behavioral_baseline_v1.preexecution.v2.json",
+  "behavioral_baseline_v1.run.json",
+  "build_behavioral_baseline.patched.py",
+  "build_behavioral_baseline.py",
+  "build_behavioral_baseline_v2.py",
+  "delivery_manifest.json"
  ],
  "mudaat_la_tujlab": [
   "A116_Marja.pdf",
+  "JAIS_SLGE116_C1.ipynb",
+  "JAIS_SLGE116_C2.ipynb",
+  "JAIS_SLGE116_C2.snapshot1.ipynb",
+  "JAIS_SLGE116_C2.snapshot2.ipynb",
+  "JAIS_SLGE116_C2_v2.ipynb",
+  "JAIS_SLGE3_C0.ipynb",
   "a3.doc",
   "ajnas.tsv",
   "ajnas_jamad.tsv",
@@ -232,9 +250,19 @@
   "awamil_mia.xlsx",
   "awwaliyyat.tsv",
   "azmina.tsv",
+  "behavioral_baseline_v1.jsonl",
+  "behavioral_baseline_v1.preexecution.json",
+  "behavioral_baseline_v1.preexecution.v2.json",
+  "behavioral_baseline_v1.run.json",
+  "build_behavioral_baseline.patched.py",
+  "build_behavioral_baseline.py",
+  "build_behavioral_baseline_v2.py",
+  "delivery_manifest.json",
   "hawass.tsv",
   "isnad.tsv",
+  "jais_delta_bridge.py",
   "jisr_dal.tsv",
+  "lean_bits_pipeline.py",
   "makan.tsv",
   "mirsat.tsv",
   "mizan_anmat18.txt",
@@ -2753,6 +2781,128 @@
     "mudaat/test_idaa.py",
     "tahaqquq/test_mizan.py"
    ]
+  },
+  "JAIS_SLGE3_C0.ipynb": {
+   "ism": "دفتر C0 الأصل (JAIS_SLGE3_C0.ipynb) كما على Drive",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": [
+    "scripts/istikhraj_c2.py",
+    "tahaqquq/bawwaba.py",
+    "tahaqquq/test_c2.py"
+   ]
+  },
+  "JAIS_SLGE116_C1.ipynb": {
+   "ism": "دفتر C1 (JAIS_SLGE116_C1.ipynb): الحلقة الأولى للتدريب",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "JAIS_SLGE116_C2.ipynb": {
+   "ism": "دفتر C2 المعبَّأ (JAIS_SLGE116_C2.ipynb) بلا مخرجات",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": [
+    "scripts/istikhraj_c2.py"
+   ]
+  },
+  "JAIS_SLGE116_C2.snapshot1.ipynb": {
+   "ism": "دفتر C2 بعد التشغيل الأوّل (snapshot1: KeyError في v1)",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "JAIS_SLGE116_C2.snapshot2.ipynb": {
+   "ism": "دفتر C2 بعد التشغيل الثاني (snapshot2: AssertionError على بصمة v1)",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "JAIS_SLGE116_C2_v2.ipynb": {
+   "ism": "دفتر C2 v2 المنفَّذ (JAIS_SLGE116_C2_v2.ipynb): استخراجُ خطّ الأساس ثمّ نفادُ الذاكرة",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "build_behavioral_baseline.py": {
+   "ism": "مستخرِجُ خطّ الأساس v1 (build_behavioral_baseline.py)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "build_behavioral_baseline.patched.py": {
+   "ism": "رقعةُ المالك العرضيّة لمستخرِج v1 (build_behavioral_baseline.patched.py)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "build_behavioral_baseline_v2.py": {
+   "ism": "مستخرِجُ خطّ الأساس v2 (build_behavioral_baseline_v2.py) — يسبق v1 والرقعة",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "jais_delta_bridge.py": {
+   "ism": "الموصّل jais_delta_bridge.py (حزمة C2)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": [
+    "scripts/istikhraj_c2.py"
+   ]
+  },
+  "lean_bits_pipeline.py": {
+   "ism": "الموصّل lean_bits_pipeline.py (حزمة C2)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": [
+    "scripts/istikhraj_c2.py"
+   ]
+  },
+  "delivery_manifest.json": {
+   "ism": "بيانُ تسليم حزمة C2 (delivery_manifest.json، NABTLeanBitsC2Delivery:v1)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "behavioral_baseline_v1.preexecution.json": {
+   "ism": "تسجيلُ ما قبل التنفيذ لخطّ الأساس v1 (behavioral_baseline_v1.preexecution.json)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "behavioral_baseline_v1.preexecution.v2.json": {
+   "ism": "تسجيلُ ما قبل التنفيذ لخطّ الأساس v2 (behavioral_baseline_v1.preexecution.v2.json)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "behavioral_baseline_v1.run.json": {
+   "ism": "سجلُّ تشغيل مستخرِج v2 (behavioral_baseline_v1.run.json)",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "behavioral_baseline_v1.jsonl": {
+   "ism": "خطُّ الأساس السلوكيّ المستخرَج من سجلّ C0 (behavioral_baseline_v1.jsonl، 64 صفًّا)",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": []
   }
  }
 }
