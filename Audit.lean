@@ -171,6 +171,7 @@ import Aql.SimAql
 import Aql.Muhakat
 import Aql.TalaqqiFikri
 import Nizam.Bitat
+import Nizam.HadafTaallum
 import Nizam.Nand
 import Nizam.AqdTamthil
 import Nizam.Iisal
@@ -6732,3 +6733,16 @@ import Nizam.Tamayuz
 #print axioms Nizam.Tamayuz.hawamil_la_takfi_sigha
 #print axioms Nizam.Tamayuz.akhraja_yakhruju
 #print axioms Nizam.Tamayuz.yasar_la_yutawafiq
+-- هدفُ التعلّم هو الحساب (قولُ المالك 2026-12-27، 08:07 و08:21؛ Nizam/HadafTaallum.lean): الخانتان في البتّات، وضرورةُ كلّ محور، وهامشُ الصفر، والحدُّ الأدنى المكتمل على البتّات
+#print axioms Nizam.HadafTaallum.bitat_hamil_hala
+#print axioms Nizam.HadafTaallum.khaliya7_hamil_hala
+#print axioms Nizam.HadafTaallum.farq_le
+#print axioms Nizam.HadafTaallum.khaliya_bit_lazim
+#print axioms Nizam.HadafTaallum.hala_bit_lazim
+#print axioms Nizam.HadafTaallum.kull_bit_khaliya_lazim
+#print axioms Nizam.HadafTaallum.kull_bit_hala_lazim
+#print axioms Nizam.HadafTaallum.kull_bit_yaqlib_qubul
+#print axioms Nizam.HadafTaallum.hamish_sifr
+#print axioms Nizam.HadafTaallum.farq_shahid
+#print axioms Nizam.HadafTaallum.kamil3_bitat
+#print axioms Nizam.HadafTaallum.shahid_kamil3_bitat

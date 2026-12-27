@@ -10660,5 +10660,89 @@
   "milaf": "Madlul/MizanSarfi.lean",
   "min": "(.tafaala, .musharakaLazima, 16581,",
   "ila": "(.tafaala, .binaa, 16581,"
+ },
+ {
+  "ism": "P1933_hadaf_bila_tabdil",
+  "milaf": "scripts/hadaf_taallum.py",
+  "min": "            m = 4 * perm[a // 4] + a % 4",
+  "ila": "            m = a"
+ },
+ {
+  "ism": "P1934_hadaf_bitat_adna_awwalan",
+  "milaf": "scripts/hadaf_taallum.py",
+  "min": "    return [(n >> (w - 1 - i)) & 1 for i in range(w)]",
+  "ila": "    return [(n >> i) & 1 for i in range(w)]"
+ },
+ {
+  "ism": "P1935_hadaf_jadhr_aw",
+  "milaf": "scripts/hadaf_taallum.py",
+  "min": "                    j = int(wy and wf)",
+  "ila": "                    j = int(wy or wf)"
+ },
+ {
+  "ism": "P1936_hadaf_dhal_kulfa_maqlub",
+  "milaf": "scripts/hadaf_taallum.py",
+  "min": "            dhal[q][m], kulfa[q][m] = d[\"transitions\"][q][a]",
+  "ila": "            kulfa[q][m], dhal[q][m] = d[\"transitions\"][q][a]"
+ },
+ {
+  "ism": "P1937_hadaf_bila_basma",
+  "milaf": "scripts/hadaf_taallum.py",
+  "min": "    if sha(LAW) != LAW_SHA:",
+  "ila": "    if False:"
+ },
+ {
+  "ism": "P1938_hadaf_badhra_hurra",
+  "milaf": "scripts/hadaf_taallum.py",
+  "min": "    rnd = random.Random(badhra)",
+  "ila": "    rnd = random.Random()"
+ },
+ {
+  "ism": "P1939_hadaf_masar_bila_sifr",
+  "milaf": "scripts/hadaf_taallum.py",
+  "min": "    q, masar = 0, [0]",
+  "ila": "    q, masar = 0, []"
+ },
+ {
+  "ism": "P1940_hadaf_yafal_damma",
+  "milaf": "scripts/hadaf_taallum.py",
+  "min": "    return [4 * 11 + 0, 4 * a + 3, 4 * b + 0, 4 * c + 1]",
+  "ila": "    return [4 * 11 + 1, 4 * a + 3, 4 * b + 0, 4 * c + 1]"
+ },
+ {
+  "ism": "P1941_hadaf_check_yaqbal",
+  "milaf": "scripts/hadaf_taallum.py",
+  "min": "        if farq or qadim[\"law_sha256\"] != jadid[\"law_sha256\"]:",
+  "ila": "        if False:"
+ },
+ {
+  "ism": "P1942_hadaf_shahid_la_yafruq",
+  "milaf": "Nizam/HadafTaallum.lean",
+  "min": "def shM : List Nat := [8, 8, 8, 0, 8, 1, 2]",
+  "ila": "def shM : List Nat := [8, 8, 8, 4, 8, 1, 2]"
+ },
+ {
+  "ism": "P1943_hadaf_wazn_maqlub",
+  "milaf": "Nizam/HadafTaallum.lean",
+  "min": "def wazn (i : Nat) : Nat := 1 <<< (6 - i)",
+  "ila": "def wazn (i : Nat) : Nat := 1 <<< i"
+ },
+ {
+  "ism": "P1944_bitat_kamil3_wasl_maqlub",
+  "milaf": "Qari/Bitat.lean",
+  "min": "    some s!\"kamil3\\t{a}\\t{b}\\t{c}\\t{bits}\\t{bb wy}\\t{bb wf}\\t{bb j}\"",
+  "ila": "    some s!\"kamil3\\t{a}\\t{b}\\t{c}\\t{bits}\\t{bb wf}\\t{bb wy}\\t{bb j}\""
+ },
+ {
+  "ism": "P1945_bitat_lazim_qubul_mukarrar",
+  "milaf": "Qari/Bitat.lean",
+  "min": "\\t{b (SLGE.Law.Fwaqf (SLGE.Law.δ q m'))}\")",
+  "ila": "\\t{b (SLGE.Law.Fwaqf (SLGE.Law.δ q m))}\")"
+ },
+ {
+  "ism": "P1946_hadaf_adad_naqis",
+  "milaf": "scripts/hadaf_taallum.py",
+  "min": "            C[w][q] = sum(C[w - 1][dr(q, c)] for c in range(29))",
+  "ila": "            C[w][q] = sum(C[w - 1][dr(q, c)] for c in range(28))"
  }
 ]
