@@ -15,17 +15,20 @@ BADHRA = 20261228
 BW = dict(zip("'|>&<}AbptvjHxd*rzs$SDTZEgfqklmnhwyY{`", "ءءءءءءابتتثجحخدذرزسشصضطظعغفقكلمنهوياءا"))
 HR = {"a": 0, "u": 1, "i": 2, "o": 3, "F": 0, "N": 1, "K": 2}
 H = B.H
-W, Y, A, HMZ = H["و"], H["ي"], H["ا"], H["ء"]
-# لواحقُ العدد والتأنيث داخل الجذع في QAC (حواملُها؛ وآخرُ خليّةٍ حالتُها مرسَلة)
-T3, N3, W3, Y3, A3 = (H["ت"], 3), (H["ن"], 3), (W, 3), (Y, 3), (A, 3)
-LAWAHIQ = [[], [T3], [A3, N3], [Y3, N3], [W3, N3], [A3, T3], [A3], [Y3], [W3]]
+W, Y, HMZ = H["و"], H["ي"], H["ء"]
+MURSAL = 9
+# اللواحقُ من الجدول نفسِه، ومعها «لا لاحقة»
+LAWAHIQ = [[]] + [[(c, h) for _, c, h in x[8]] for x in B.lawahiq()]
 
 
 def khalaya(f):
     """خلايا الجذع: (الحامل، الحالة). الشدّةُ أوّلَ الجذع إدغامُ ما قبله فلا تُعدّ."""
+    f = re.sub(r"FA$|(?<=w)[~^]*A@?$", lambda m: "F" if m[0][0] == "F" else m[0].split("A")[0], f)   # ألفُ التنوين وألفُ الجماعة رسمٌ لا خليّة
     o = []
     for c in f:
-        if c in BW:
+        if c == "{":                      # همزةُ الوصل: حركتُها لا يكتبها الرسم
+            o.append([HMZ, MURSAL, False])
+        elif c in BW:
             o.append([H[BW[c]], 3, False])
         elif c in HR and o:
             o[-1][1] = HR[c]
@@ -58,7 +61,7 @@ def ahjiba(x, j, jadwal):
         baq = x[n:]
         if not any(len(t) == len(baq) and all(a[0] == b[0] and (k == len(t) - 1 or a[1] == b[1]) for k, (a, b) in enumerate(zip(t, baq))) for t in LAWAHIQ):
             continue
-        if all((j[c] if t == "a" else c) == x[k][0] and (k == n - 1 or h == x[k][1]) for k, (t, c, h) in enumerate(kh)):
+        if all((j[c] if t == "a" else c) == x[k][0] and (k == n - 1 or h == x[k][1] or x[k][1] == MURSAL) for k, (t, c, h) in enumerate(kh)):
             out.append(i)
     return out
 
