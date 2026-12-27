@@ -10792,5 +10792,53 @@
   "milaf": "Qari/Jabr.lean",
   "min": "  | none, _, _ => IO.eprintln s!\"قسمٌ مجهول: {qismS}\"; return 2",
   "ila": "  | none, _, _ => IO.eprintln s!\"قسمٌ مجهول: {qismS}\"; return 0"
+ },
+ {
+  "ism": "P1960_inqita_qanun_ne_P",
+  "milaf": "Nizam/JisrTawrith.lean",
+  "min": "    (hq : S.qanun (n + 1) u ≠ N) (hN : ∀ v ∈ S.ajza n u, rukhsa S n v ≠ N)",
+  "ila": "    (hq : S.qanun (n + 1) u ≠ P) (hN : ∀ v ∈ S.ajza n u, rukhsa S n v ≠ N)"
+ },
+ {
+  "ism": "P1961_jisr_mahalli_lt",
+  "milaf": "Nizam/JisrTawrith.lean",
+  "min": "    (∀ T : Sullam W, (∀ m ≤ n, S.qanun m = T.qanun m) → (∀ m < n, S.ajza m = T.ajza m) →",
+  "ila": "    (∀ T : Sullam W, (∀ m < n, S.qanun m = T.qanun m) → (∀ m < n, S.ajza m = T.ajza m) →"
+ },
+ {
+  "ism": "P1962_khaliya_hadd_115",
+  "milaf": "Nizam/JisrTawrith.lean",
+  "min": "    SLGE.cellEnc y.1 y.2 < 116 ∧ SLGE.cellDec (SLGE.cellEnc y.1 y.2) = y ∧\n    ∃ k : Fin 116, k.val = SLGE.cellEnc y.1 y.2 ∧ (Bitat.khaliya7 k).length = 7 ∧\n      Bitat.minBitat7 (Bitat.khaliya7 k) = some k := by",
+  "ila": "    SLGE.cellEnc y.1 y.2 < 115 ∧ SLGE.cellDec (SLGE.cellEnc y.1 y.2) = y ∧\n    ∃ k : Fin 116, k.val = SLGE.cellEnc y.1 y.2 ∧ (Bitat.khaliya7 k).length = 7 ∧\n      Bitat.minBitat7 (Bitat.khaliya7 k) = some k := by"
+ },
+ {
+  "ism": "P1963_iqfal_thunaiya_U",
+  "milaf": "Nizam/JisrTawrith.lean",
+  "min": "    (rukhsa slge 4 s = P ∨ rukhsa slge 4 s = N) ∧",
+  "ila": "    (rukhsa slge 4 s = P ∨ rukhsa slge 4 s = U) ∧"
+ },
+ {
+  "ism": "P1964_iqfal_khaliya_maqluba",
+  "milaf": "Qari/Jabr.lean",
+  "min": "\\t{ismK3 (rukhsa slge 0 (m, k))}\\t{ismK3 (rukhsa slge 1 (c, s))}\"",
+  "ila": "\\t{ismK3 (rukhsa slge 0 (m, k))}\\t{ismK3 (rukhsa slge 1 (s, c))}\""
+ },
+ {
+  "ism": "P1965_iqfal_bitat_maqluba",
+  "milaf": "Qari/Jabr.lean",
+  "min": "      s!\"{bitatNass bs}\\t{match minBitat7 bs with | some k => toString k.val | none => \"-\"}\"",
+  "ila": "      s!\"{bitatNass bs.reverse}\\t{match minBitat7 bs with | some k => toString k.val | none => \"-\"}\""
+ },
+ {
+  "ism": "P1966_lif_furud_kull_mutaghayyir",
+  "milaf": "tahaqquq/lif_mubarhanat.py",
+  "min": "      if (← whnf s).isProp then h := h + 1",
+  "ila": "      h := h + 1"
+ },
+ {
+  "ism": "P1967_lif_taarif_mubarhana",
+  "milaf": "tahaqquq/lif_mubarhanat.py",
+  "min": "  | some (.thmInfo _) => true\n  | _ => false",
+  "ila": "  | some (.thmInfo _) | some (.defnInfo _) => true\n  | _ => false"
  }
 ]

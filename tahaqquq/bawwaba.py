@@ -166,6 +166,11 @@
       المقدّمات (malik) وΔ (naqs) وحكمُ دفتر nabt على شجرة القطعتين، والقطعُ في منتصف السلسلة والنافذةُ المحلّيّة والأفعالُ الأربعة، وسجلُّ Δ
       بصيغة JSON يُقرأ ويطابق أسطرَ المخرج، والاستعمالُ الخاطئ يخرج 2 بلا مخرج، دائمًا. توقّعاتُه أعدادُ مبرهنات الشاهد في Lean، وأسطرُه حارسُ
       تراجعٍ على مخرجٍ رآه البنّاء. (الرقمُ ٥ت٢٧ في الفرع لأنّ #158 و#159 المفتوحَين يأخذان ٥ت٢٥ و٥ت٢٦ عند دمجهما؛ يُعاد ترقيمُه إن لزم.)
+  ٥ت٢٨. جسرا التوريث والترقيع وإغلاقُ سلّم SLGE (tahaqquq/test_jisr_tawrith.py؛ Nizam/JisrTawrith.lean والأداةُ `jabr --iqfal` وليفُ المبرهنات
+      tahaqquq/lif_mubarhanat.py): بتّاتُ الخانات السبع وفكُّها والحاملُ والحالةُ ومخرجُ الحامل وترخيصُ الطبقات على «كَتَبَ بِنْتْ» وعلى خانةٍ
+      ليست دون 116، والاستعمالُ الخاطئ يخرج 2 بلا مخرج، والليفُ المباشر لكلّ مبرهنةٍ من الثلاث عشرة وعددُ فروضها من بيئة Lean، واستقلالُ
+      الجسرين، والليفُ الكامل لـjisr_amud، ولكلّ مبرهنةٍ سطرٌ في Audit.lean، دائمًا. توقّعاتُه باليد من الحساب ومن نصّ البراهين، وصيغةُ
+      الأسطر حارسُ تراجعٍ على مخرجٍ رآه البنّاء. (الرقمُ ٥ت٢٨ في الفرع فوق ٥ت٢٧ من #160؛ يُعاد ترقيمُه إن لزم.)
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
       مثلُ ٥ص، وبصمةُ الشفرة كلُّ ملفٍّ فيه ثابتٌ يبلغه حسابُ natijaHala (SHIFRA، ويحسبها Lean من البيئة المبنيّة فتُقارَن بها)، بحقلٍ مسؤولٍ في
       كلّ حالة (القوّة أو القيد)، دائمًا؛
@@ -333,6 +338,8 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_mizan.py",
     # مبكّرًا: ثوانٍ معدودة. يشغّل jabr --naqs (Madlul/NaqsWiratha.lean وQari/Jabr.lean) ويقرأ lakefile.toml.
     "tahaqquq/test_naqs.py",
+    # مبكّرًا: ثوانٍ معدودة. يشغّل jabr --iqfal وبيئةَ Lean على Nizam.JisrTawrith وما تستورده (Nizam/JabrTadriji، Madlul/NaqsWiratha، Nizam/Bitat).
+    "tahaqquq/test_jisr_tawrith.py",
     # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات السبعةَ عشرَ، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_wiratha.py",
     # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
@@ -1400,6 +1407,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٧ {out.strip().splitlines()[-1] if out.strip() else 'نقص الوراثة: ?'}")
     if code != 0:
         fails.append("اختبار نقص الوراثة فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_jisr_tawrith.py"])
+    report.append(f"٥ت٢٨ {out.strip().splitlines()[-1] if out.strip() else 'جسر التوريث: ?'}")
+    if code != 0:
+        fails.append("اختبار جسر التوريث فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
     report.append(f"٥ص١٤ {out.strip().splitlines()[-1] if out.strip() else 'ضابط أثر العقد: ?'}")
     if code != 0:

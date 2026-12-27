@@ -219,6 +219,7 @@ import Awzan.TarkibJadwal
 import Nizam.JabrTadriji
 import Nizam.Hankel
 import Nizam.Tamayuz
+import Nizam.JisrTawrith
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -6794,3 +6795,18 @@ import Nizam.Tamayuz
 #print axioms Nizam.Tamayuz.hawamil_la_takfi_sigha
 #print axioms Nizam.Tamayuz.akhraja_yakhruju
 #print axioms Nizam.Tamayuz.yasar_la_yutawafiq
+
+-- جسرا التوريث والترقيع وإغلاقُ سلّم SLGE من البتّات إلى الجملة (Nizam/JisrTawrith.lean؛ رسالةُ المالك 2026-12-27، 18:15: «… وأثبت جسور الربط من الباينري إلى المخارج والحروف والحركات و١١٦ ثم المقاطع الستة بجبر تدريجي يحفظ المعرفة السابقة ويمنع الدور …»)
+#print axioms Nizam.JisrTawrith.wa_U
+#print axioms Nizam.JisrTawrith.kull_U
+#print axioms Nizam.JisrTawrith.inqita_yasad
+#print axioms Nizam.JisrTawrith.inqita_la_yurakhkhas
+#print axioms Nizam.JisrTawrith.bridge_no_inheritance
+#print axioms Nizam.JisrTawrith.jisr_amud
+#print axioms Nizam.JisrTawrith.iqfal_qubul
+#print axioms Nizam.JisrTawrith.bridge_no_patch
+#print axioms Nizam.JisrTawrith.naqs_yasad
+#print axioms Nizam.JisrTawrith.naqs_la_yusqat_illa_bi_malik
+#print axioms Nizam.JisrTawrith.khaliya_bitat
+#print axioms Nizam.JisrTawrith.maqta_khalaya
+#print axioms Nizam.JisrTawrith.iqfal_slge

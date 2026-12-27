@@ -1,5 +1,6 @@
 import Nizam.JabrTadriji
 import Madlul.NaqsWiratha
+import Nizam.JisrTawrith
 
 /-!
 # أداةُ الجبر التدريجيّ (`jabr`)
@@ -20,6 +21,9 @@ import Madlul.NaqsWiratha
   والتدخّلات: `--qat` يقطع السلسلةَ عند العقدة (`qat`)، و`--sahb` يسحب بتَّ الخاصّة من فصل العقدة (`badal` بـ«لا حكم»)،
   و`--taghyir` يبدّل بتَّها (`badal` بقطب). الأسماءُ بالحروف اللاتينيّة كما في Lean (mawjud، hayy، jamad، nabat، hayawanJins، hayawan،
   insan؛ jamad، nabat، hayawan، insan؛ taghadhdhi، numuw، mawt، intiqal، aql).
+- `jabr --iqfal <كلمة>...`: الإغلاقُ من البتّات إلى الجملة (`Nizam/JisrTawrith.lean`): لكلّ خانةٍ سطر
+  `khaliya⇥i⇥j⇥رقمُها⇥بتّاتُها السبع (`Nizam.Bitat.khaliya7`)⇥فكُّها (`minBitat7`)⇥الحاملُ,الحالة (`SLGE.cellDec`)⇥المخرجُ,موضعُه (`SLGE.carrierDec`)⇥ترخيصُ المخرج⇥ترخيصُ الخانة`
+  — ورقمٌ ليس دون 116 بتّاتُه `خارج_116` وفكُّه `-` —، ثمّ أسطرُ `--khalaya` نفسُها (الكلمةُ بمقاطعها وترخيص طبقاتها، والجملة).
 - الاستعمالُ الخاطئ (وسيطٌ ليس عددًا، أو شاهدٌ خارج الطبقة، أو اسمٌ مجهول) يخرج 2 بلا سطرٍ في المخرج: تُقرأ الوسائطُ كلُّها قبل أيّ طباعة.
 -/
 
@@ -49,6 +53,49 @@ def kalimaSatr (i : Nat) (l : List Nat) : IO (Option (List SLGE.Syl)) := do
     IO.println s!"kalima\t{i}\t{kh}\t{ms}\t{r1}\t{r2}\t{ismK3 (rukhsa slge 3 w)}"
     return some w
 
+
+/-! ## الإغلاق: من البتّات إلى الجملة -/
+
+section Iqfal
+open Nizam.Bitat
+
+def bitatNass (bs : List Bool) : String := String.ofList (bs.map fun b => if b then '1' else '0')
+
+/-- سطرُ الخانة: بتّاتُها السبع وفكُّها، والحاملُ والحالة بفكّ رقمها، ومخرجُ الحامل، وترخيصُ الطبقتين 0 و1. -/
+def khaliyaSatr (i j n : Nat) : IO Unit := do
+  let bits := if h : n < 116 then
+      let bs := khaliya7 ⟨n, h⟩
+      s!"{bitatNass bs}\t{match minBitat7 bs with | some k => toString k.val | none => "-"}"
+    else "خارج_116\t-"
+  let (c, s) := SLGE.cellDec n
+  let (m, k) := SLGE.carrierDec c
+  IO.println s!"khaliya\t{i}\t{j}\t{n}\t{bits}\t{c},{s}\t{m},{k}\t{ismK3 (rukhsa slge 0 (m, k))}\t{ismK3 (rukhsa slge 1 (c, s))}"
+
+def iqfalMode (ws : List String) : IO UInt32 := do
+  if ws.isEmpty then
+    IO.eprintln "الاستعمال: jabr --iqfal <خلايا الكلمة مفصولةً بفاصلة>..."
+    return 2
+  match ws.mapM qiraAdad with
+  | none =>
+    IO.eprintln s!"خلايا ليست أعدادًا: {" ".intercalate (ws.filter fun s => (qiraAdad s).isNone)}"
+    return 2
+  | some ls =>
+    let mut kalimat : List (Option (List SLGE.Syl)) := []
+    let mut i := 1
+    for l in ls do
+      let mut j := 1
+      for n in l do
+        khaliyaSatr i j n
+        j := j + 1
+      let r ← kalimaSatr i l
+      kalimat := kalimat ++ [r]
+      i := i + 1
+    match kalimat.mapM id with
+    | some s => IO.println s!"jumla\t{ismK3 (rukhsa slge 4 s)}"
+    | none => IO.println s!"jumla\t{ismK3 .U}\tkalimaBilaTaqti"
+    return 0
+
+end Iqfal
 
 /-! ## النقصُ Δ على سلسلة الوراثة -/
 
@@ -260,6 +307,7 @@ def main (args : List String) : IO UInt32 := do
       IO.eprintln "الاستعمال: jabr --lasq <L> <a> <b> <حد>..."
       return 2
   | "--naqs" :: qismS :: uqdaS :: rest => naqsMode qismS uqdaS rest
+  | "--iqfal" :: ws => iqfalMode ws
   | _ =>
-    IO.eprintln "الاستعمال: jabr --khalaya <كلمة>... | jabr --lasq <L> <a> <b> <حد>... | jabr --naqs <قسم> <عقدة> [--waqud k] [--qat <عقدة>] [--sahb <عقدة> <خاصّة>] [--taghyir <عقدة> <خاصّة> <naam|la>]"
+    IO.eprintln "الاستعمال: jabr --khalaya <كلمة>... | jabr --lasq <L> <a> <b> <حد>... | jabr --naqs <قسم> <عقدة> [--waqud k] [--qat <عقدة>] [--sahb <عقدة> <خاصّة>] [--taghyir <عقدة> <خاصّة> <naam|la>] | jabr --iqfal <كلمة>..."
     return 2
