@@ -10660,5 +10660,41 @@
   "milaf": "Madlul/MizanSarfi.lean",
   "min": "(.tafaala, .musharakaLazima, 16581,",
   "ila": "(.tafaala, .binaa, 16581,"
+ },
+ {
+  "ism": "P1947_c2_marji_conflict_yasqut",
+  "milaf": "scripts/istikhraj_c2.py",
+  "min": "conflict.append(1 if (req and known and denied) else 0)",
+  "ila": "conflict.append(0)"
+ },
+ {
+  "ism": "P1948_c2_hadaf_khilaf_la_yuadd",
+  "milaf": "scripts/istikhraj_c2.py",
+  "min": "        if project(r[\"target\"]) != exp:\n            mismatch += 1",
+  "ila": "        if project(r[\"target\"]) != exp:\n            mismatch += 0"
+ },
+ {
+  "ism": "P1949_c2_majmu_khatwa_bila_fahs",
+  "milaf": "scripts/istikhraj_c2.py",
+  "min": "        if abs(h[\"total_loss\"] - (h[\"lm_loss\"] + aux_w * h[\"algebraic_loss\"])) > 1e-4 * max(1.0, abs(h[\"total_loss\"])):",
+  "ila": "        if False:"
+ },
+ {
+  "ism": "P1950_c2_failed_field_bila_fahs",
+  "milaf": "scripts/istikhraj_c2.py",
+  "min": "                if ff != e[\"failed_field\"]:",
+  "ila": "                if False:"
+ },
+ {
+  "ism": "P1951_c2_bawwaba_bila_taqyim",
+  "milaf": "scripts/istikhraj_c2.py",
+  "min": "    if not met.get(\"full_evaluation_executed\") and met.get(\"bit_bridge_gate_pass\"):",
+  "ila": "    if False:"
+ },
+ {
+  "ism": "P1952_c2_mawasafa_bila_radd",
+  "milaf": "scripts/istikhraj_c2.py",
+  "min": "        if ghariba:\n            raise SystemExit",
+  "ila": "        if False:\n            raise SystemExit"
  }
 ]
