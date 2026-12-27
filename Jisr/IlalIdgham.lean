@@ -17,7 +17,12 @@ import Jisr.AwzanJami
 «فُعْلَى» و«فَعْلَى»، والجمعُ من المفرد في «فُعُول») وجهان؛ وآخرُ المضعَّف المجزوم مفتوحٌ حيث أُدغم؛ والمستثنى بالمعنى («عَوِرَ»، «اجْتَوَرَ») جذورُه المسمّاة وحدها.
 
 **حدُّه.** الكلمةُ الواحدة، وثلاثيّةٌ أصولُها. ولا تخفيفَ للهمز («يَرَى»، «سَلْ») ولا إمالةَ ولا وقف. ومبرهناتُ «لكلّ» خواصُّ التصميم، لا مطابقتُه للمصدر:
-تلك يقيسها الضابط. والاسترجاعُ سليمٌ ولم يُبرهَن تمامُه.
+تلك يقيسها الضابط. والاسترجاعُ `istirjaS` سليمٌ تامٌّ على مرشَّحيه وحدهم (`istirjaS_iff`)، والمرشَّحون يُعطَون: مولِّدُهم من اللفظ `Jisr/IstirjaIlal.lean`، ولم
+يُبرهَن تمامُه.
+
+**ما غُيّر بعد قراءة الحالات الخائبة** (التشغيلُ الأوّل 77 من 89؛ والتفصيلُ في `tahaqquq/dawabit/ilal/mulhaq_1.md`): قائمةُ ما يصحّ من الافتعال لمعنى
+التفاعل، و«جور» بوجهين، و`sahihaFial`، و`hamzaTa`، ومُضَّجِع، وهمزةُ الوصل في مضارع التفاعل، و«عِدة»، و«مبيوع»، و«عِصِيّ»، و`hAful` كلُّه. وما بعده على مادّةٍ
+مكشوفة.
 -/
 
 namespace Jisr.IlalIdgham
@@ -79,8 +84,14 @@ def sifa (fil : Bool) (r : List Nat) (w : Kalima) : Sifa :=
 
 /-- ما استثناه المصدرُ من إعلال العين لمعناه، بجذوره المسمّاة: عور، حول، صيد (الكتاب س19945)، غيد (الألفيّة س1244). -/
 def sahihaAyn : List (List Nat) := [[3, 28, 15], [4, 28, 13], [21, 11, 17], [5, 11, 17]]
-/-- «اجتوروا واعتونوا» بمعنى «تفاعلوا» (الكتاب س19950–19952). -/
-def sahihaIftial : List (List Nat) := [[9, 28, 15], [3, 28, 14]]
+/-- «اجتوروا واعتونوا وازدوجوا واعتوروا»، و«احتوشوا واهتوشوا»، بمعنى «تفاعلوا» (الكتاب س19992–19998). -/
+def sahihaIftial : List (List Nat) := [[3, 28, 14], [19, 28, 9], [3, 28, 15], [4, 28, 10], [1, 28, 10]]
+/-- «اجتاروا إلا أن يقول ابنه على معنى تفاعلوا فتقول اجتوروا» (الكتاب س19983–19984): وجهان. -/
+def iftialWajhan : List (List Nat) := [[9, 28, 15]]
+/-- «الجوار والحوار … عاونته عوانا»: على الأصل لصحّته في الفعل (الكتاب س20204–20207). -/
+def sahihaFial : List (List Nat) := [[9, 28, 15], [4, 28, 15], [3, 28, 14]]
+/-- «صلاءة وعباءة وعظاءة»، ومن قال «صلاية وعباية» (الكتاب س20561–20568). -/
+def hamzaTa : List (List Nat) := [[21, 13, 11], [3, 26, 11], [3, 22, 11]]
 /-- «خذ وكل ومر» (الكتاب س18368). -/
 def khudhKulMur : List (List Nat) := [[0, 6, 23], [0, 8, 13], [0, 27, 15]]
 
@@ -104,7 +115,7 @@ def hIftial : Hukm := ⟨"تاء الافتعال", "الألفيّة س1267–1
     match f.c with
     | 28 | 11 => some [b (ta, ta)]
     | 21 => some [b (21, 16)]
-    | 12 => some [b (12, 16)]
+    | 12 => some [b (12, 16), b (12, 12)]
     | 16 => some [b (16, 16)]
     | 22 => some [b (22, 16), b (16, 16), b (22, 22)]
     | 17 => some [b (17, 17)]
@@ -129,8 +140,8 @@ def hTafaul : Hukm := ⟨"تاء التفاعل والتفعّل", "الكتاب
       (x.a == 1 || (zaida x && x.c == alif)) && (fi w (j + 3)).a == 1 then
     let idgham := if muqariba.contains f.c then
         (if j == 0 then [⟨9, hmz, 2⟩ :: ⟨9, f.c, 3⟩ :: w.drop 1] else [w.set j ⟨9, f.c, 3⟩]) else []
-    let taan := if j == 1 && (fi w 0).c == ta && (fi w 0).h == 0 then
-        [bila w 0, ⟨9, hmz, 2⟩ :: bihal w 0 3] else []
+    -- ولا تُسكَّن ويُلحق بها ألفُ الوصل (الكتاب س21772–21776)
+    let taan := if j == 1 && (fi w 0).c == ta && (fi w 0).h == 0 then [bila w 0] else []
     if idgham.isEmpty && taan.isEmpty then none else some (w :: taan ++ idgham)
   else none⟩
 
@@ -157,7 +168,8 @@ def hMithal : Hukm := ⟨"حذف الواو فاءً", "الألفيّة س1273"
     if s.fil && i == 1 && f.h == 3 && n.a == 1 && n.h == 2 && zaida (fi w 0) && ((fi w 0).h == 0 || s.wasl) &&
         !((fi w 0).c == hmz && (fi w 0).h == 0 && (fi w (w.length - 1)).h == 3) then some [bila w 1]
     else if !s.fil && i == 0 && f.h == 2 && n.a == 1 && n.h == 3 && (fi w 2).a == 2 && taTanith (fi w 3) && w.length == 4 then
-      some [bihal (bila w 0) 0 2]
+      -- «فإن بنيت اسما من وعد على فعلة قلت وعدة وإن بنيت مصدرا قلت عدة» (الكتاب س19854–19855)
+      some [bihal (bila w 0) 0 2, w]
     else none
   else none⟩
 
@@ -172,6 +184,8 @@ def hAyn : Hukm := ⟨"إعلال العين", "الألفيّة س1240–1260؛
   if !(illa a.c) || adad w 1 != 1 || illa (fi w (mawdi w 2)).c || i == 0 then none
   else if s.fil && sahihaAyn.contains s.jidhr && ((s.madi && a.h == 2) || (!s.madi && a.h == 0 && p.a == 0 && i == 2)) then none
   else if s.fil && iftial && sahihaIftial.contains s.jidhr then none
+  else if s.fil && iftial && iftialWajhan.contains s.jidhr && a.h == 0 && p.h == 0 then
+    some [w, if lam2 then bila w i else w.set i ⟨1, alif, 3⟩]
   else if a.h != 3 && p.h == 0 && (p.a == 0 || iftial) then
     if s.fil && lam2 then
       if s.madi then some [bihal (bila w i) (i - 1) (if a.h == 0 then (if a.c == waw then 1 else 2) else a.h)]
@@ -183,7 +197,7 @@ def hAyn : Hukm := ⟨"إعلال العين", "الألفيّة س1240–1260؛
   else if a.h == 2 && p.h == 1 && s.fil && (p.a == 0 || iftial) then
     if lam2 then some [bila (bihal w (i - 1) 2) i] else some [(bihal w (i - 1) 2).set i ⟨1, ya, 3⟩]
   else if a.h == 0 && a.c == waw && p.h == 2 && !s.fil && (p.a == 0 || iftial) then
-    if zaida n && n.c == alif then some [biharf w i ya]
+    if zaida n && n.c == alif then (if i == 1 && sahihaFial.contains s.jidhr then none else some [biharf w i ya])
     else if w.length == 3 && i == 1 then some [biharf w i ya, w] else none
   else if a.h != 3 && p.h == 3 && p.a == 0 then
     if n.a == 2 && (fi w (i + 2)).a == 2 then none
@@ -195,8 +209,11 @@ def hAyn : Hukm := ⟨"إعلال العين", "الألفيّة س1240–1260؛
       else
         let h := if !s.fil && a.c == ya && a.h == 1 then 2 else a.h
         let v := (bihal w (i - 1) h).set i ⟨1, madd h, 3⟩
-        some [if maful then bila v (i + 1) else if lam2 then bila v i else v]
-  else if a.h == 2 && zaida p && p.c == alif && !s.fil && (fi w 0).a == 0 && n.a == 2 then some [biharf w i hmz]
+        -- «وفي ذي اليا اشتهر» التصحيح (الألفيّة س1259)
+        some ((if maful then bila v (i + 1) else if lam2 then bila v i else v) :: if maful && a.c == ya then [w] else [])
+  else if a.h == 2 && zaida p && p.c == alif && !s.fil && (fi w 0).a == 0 && n.a == 2 then
+    -- «عاور غدا» لصحّته في «عورت» (الكتاب س20130–20132)
+    if sahihaAyn.contains s.jidhr then none else some [biharf w i hmz]
   else if a.h == 3 && p.a == 0 && p.h == 1 && a.c == ya && !s.fil then
     if n.a == 2 && zaida (fi w (i + 2)) && (fi w (i + 2)).c == alif then some [biharf w i waw, bihal w (i - 1) 2]
     else some [bihal w (i - 1) 2]
@@ -208,6 +225,12 @@ def iltiqa (s : Sifa) (w : Kalima) : Option Nat :=
     let x := fi w i
     let y := fi w (i + 1)
     illa x.c && illa y.c && x.c != y.c && x.h == 3 && x.a != 8 && y.a != 8 && !(s.fil && zaida x && y.a == 1 && (qabl w i).a == 0)
+
+def hAful : Hukm := ⟨"الواو المضمومة في أفعُل همزةً", "الكتاب س20052–20054، س20060", fun s w =>
+  let x := fi w 0
+  let a := fi w 2
+  if !s.fil && w.length == 4 && zaida x && x.c == hmz && x.h == 0 && (fi w 1).a == 0 && (fi w 1).h == 3 && a.a == 1 && a.c == waw &&
+      a.h == 1 then some [w, biharf w 2 hmz] else none⟩
 
 def hIltiqa : Hukm := ⟨"اجتماع الواو والياء", "الألفيّة س1238–1239؛ الكتاب س20249–20255", fun s w =>
   match iltiqa s w with
@@ -228,9 +251,11 @@ def hLam : Hukm := ⟨"إعلال اللام", "الألفيّة س1216–1226،
   else if !(illa l.c) then none
   else if p.h == 3 then
     if p.c == alif && zaida p then
-      if akhir then some [biharf w i hmz] else if taTanith n && l.h == 0 then some [biharf w i hmz, w] else none
+      if akhir then some [biharf w i hmz] else if taTanith n && l.h == 0 && hamzaTa.contains s.jidhr then some [biharf w i hmz, w] else none
     else if p.c == waw && zaida p && l.c == waw && !s.fil && akhir then
-      some [w, biharf (biharf (bihal w (i - 2) 2) (i - 1) ya) i ya]
+      let v := biharf (biharf (bihal w (i - 2) 2) (i - 1) ya) i ya
+      -- «وقد يكسرون أول الحروف … وهي لغة جيدة» (الكتاب س20528–20529)
+      some (w :: v :: if i == 3 && (fi w 0).a == 0 && (fi w 0).h == 1 then [bihal v 0 2] else [])
     else if zaida n && n.c == alif && i + 2 == w.length && !s.fil && mawdi w 0 == 0 then
       if (fi w 0).h == 0 && l.c == ya then some [biharf w i waw, w]
       else if (fi w 0).h == 1 && l.c == waw then some [biharf w i ya] else none
@@ -285,7 +310,7 @@ def hWasl : Hukm := ⟨"سقوط همزة الوصل قبل متحرّك", "ال
   if s.wasl && (fi w 0).c == hmz && zaida (fi w 0) && (fi w 1).h != 3 && w.length ≥ 2 then some [bila w 0] else none⟩
 
 def ahkam : List Hukm :=
-  [hKhudh, hIftial, hTafaul, hIdgham, hMithal, hAyn, hIltiqa, hLam, hSakina, hHamzatan, hWawAwwal, hWasl]
+  [hKhudh, hIftial, hTafaul, hIdgham, hMithal, hAyn, hAful, hIltiqa, hLam, hSakina, hHamzatan, hWawAwwal, hWasl]
 
 /-! ## ٣. التحويل -/
 

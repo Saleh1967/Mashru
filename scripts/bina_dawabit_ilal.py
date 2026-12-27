@@ -87,7 +87,7 @@ def dawabit(cases):
 
 def shawahid(satr):
     o = ["/-", "  Jisr/IlalShawahid.lean — مولَّدٌ بـ `python3 -I scripts/bina_dawabit_ilal.py` من tahaqquq/ilal_amthila.txt. لا يُحرَّر يدويًّا.",
-         "  أمثلةٌ كتبها البنّاء من المصدرين ومن معرفته، قبل قراءة حالات الضابط؛ فهي شواهدُ الشفرة لا ضابطُها.", "-/", "import Jisr.IlalIdgham", "",
+         "  أمثلةٌ كتبها البنّاء من المصدرين ومن معرفته، قبل قراءة حالات الضابط (إلّا ستّةً عُدّلت بعدها، مسمّاةً في الملفّ)؛ فهي شواهدُ الشفرة لا ضابطُها.", "-/", "import Jisr.IlalIdgham", "",
          "namespace Jisr.IlalIdgham", "", "/-- (فعل؟، الوزن، الجذر، اللاحقة، الصور كلُّها). -/",
          "def amthila : List (Bool × List Jisr.TanahiMufrad.Khana × List Nat × List Nat × List (List Nat)) := ["]
     r = []
