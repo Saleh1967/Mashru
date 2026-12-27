@@ -91,6 +91,7 @@ MUSHTAQQ = {
     "awzan_jami.tsv": (["sibawayhi.txt", "alfiyya.txt", "qatr.txt"], lambda d: [sys.executable, "-I", os.path.join(JADHR, "scripts", "bina_awzan.py"), d], lambda d: None),
     "shawahid_mufrad.tsv": (["sibawayhi.txt", "alfiyya.txt", "qatr.txt", "quranic-corpus-morphology-0.4.txt"],
                             lambda d: [sys.executable, "-I", os.path.join(JADHR, "scripts", "bina_shawahid.py"), d], lambda d: None),
+    "adawat.tsv": (["sibawayhi.txt", "alfiyya.txt", "qatr.txt"], lambda d: [sys.executable, "-I", os.path.join(JADHR, "scripts", "bina_adawat.py"), d], lambda d: None),
     "qisma.tsv": ([], lambda d: [sys.executable, "-I", os.path.join(JADHR, "scripts", "bina_qisma.py"), d], lambda d: None),
     # فكُّ ضغط معجم التشكيل كما هو (بايتاتُه بلا تغيير)، ليقرأه وكيلُ `a116-tashkil` في Lean.
     "tashkil_mujam.tsv": (["tashkil_mujam.tsv.gz"], lambda d: [sys.executable, "-I", "-c", FAKK, d], lambda d: None),
