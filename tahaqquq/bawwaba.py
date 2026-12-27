@@ -166,6 +166,9 @@
   ٥ت٢٩. تناهي اللفظ المفرد (tahaqquq/test_tanahi.py؛ Jisr/TanahiMufrad.lean والأداة `mufrad`): أعدادُ المرخَّص بكلّ طولٍ إلى سبعة من عرّافٍ
       مستقلٍّ عن آلة الحالات، والحدودُ الأربعة والاشتقاقُ المسترجَع على ثماني كلماتٍ باليد، والاستعمالُ الخاطئ، دائمًا؛ وسندُ حدّ السبعة وحروفِ
       الزيادة من الكتاب والألفيّة في أسطره إن حضر المودَعان.
+  ٥ت٣٠. الجدولُ الجامع للأوزان وشواهدُ المبرهنات (tahaqquq/test_awzan_jami.py؛ Jisr/AwzanJami.lean): المولَّدان بايتًا وبصمتاهما المختومتان،
+      وخاناتُ أوزانٍ باليد، ومخرجُ `mufrad --awzan` باليد، ولكلّ مبرهنةٍ شاهد، دائمًا؛ وأسانيدُ الصفوف والشواهد وأعدادُ القياس على شطرَي
+      القرآن (hawkama/قياس_الأوزان.md) إن حضرت المودَعات.
   ٥ت٢٥. استخراجُ سجلّ baseline_v0 من دفتر Colab (tahaqquq/test_nabt65.py؛ scripts/istikhraj_nabt65.py): على دفترٍ مصنوعٍ بصورة الأصل
       (أصولٌ مضمَّنة، تشغيلان، كتلُ SLGE3_FILE بمخرجٍ مقطَّع) يخرج المستخرِجُ 0 والملفّاتُ بايتًا والشهودُ الأربعة صادقةٌ والمقاييسُ المعادةُ والعدُّ
       المتساهل باليد؛ وأربعةُ مداخلَ معيبة (بصمةٌ مزروعة، سطرُ RAW مخالف، sha256 في metrics مخالف، خليّةُ 7 بعددٍ مخالف) كلٌّ يُسمّى ويخرج 1، دائمًا؛
@@ -338,6 +341,7 @@ IKHTIBARAT_TAFRAT = (
     # مبكّرًا: ثانيةٌ واحدة. يشغّل mufrad (Jisr/TanahiMufrad وJisr/Intrubiya وSLGE/Law وما تحتها)؛ فطفرةٌ على هذه الملفّات تمرّ بالبناء
     # وتغيّر عددَ المرخَّص قد يقتلها هذا قبل قاتلها القديم.
     "tahaqquq/test_tanahi.py",
+    "tahaqquq/test_awzan_jami.py",
     # مبكّرًا: ثوانٍ. يشغّل scripts/istikhraj_nabt65.py على دفاترَ مصنوعة، ولا يستورد من Lean شيئًا.
     "tahaqquq/test_nabt65.py",
     # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات السبعةَ عشرَ، فلا يجري إلّا على ما نجا ممّا قبله.
@@ -1414,6 +1418,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٩ {out.strip().splitlines()[-1] if out.strip() else 'تناهي المفرد: ?'}")
     if code != 0:
         fails.append("اختبار تناهي المفرد فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_awzan_jami.py"])
+    report.append(f"٥ت٣٠ {out.strip().splitlines()[-1] if out.strip() else 'الجدول الجامع للأوزان: ?'}")
+    if code != 0:
+        fails.append("اختبار الجدول الجامع للأوزان فشل:\n" + out[-800:])
 
     code, out = run([sys.executable, "-I", "tahaqquq/test_nabt65.py"])
     report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'استخراج baseline_v0: ?'}")

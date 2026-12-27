@@ -12,7 +12,7 @@ import bina_awzan as B
 QAC = "quranic-corpus-morphology-0.4.txt"
 BASMA = "a1d12923"
 BADHRA = 20261228
-BW = dict(zip("'|>&<}AbptvjHxd*rzs$SDTZEgfqklmnhwyY{`", "ءءءءءءابتتثجحخدذرزسشصضطظعغفقكلمنهوياءا"))
+BW = dict(zip("'|>&<}#AbptvjHxd*rzs$SDTZEgfqklmnhwyY{`", "ءءءءءءءابتتثجحخدذرزسشصضطظعغفقكلمنهوياءا"))
 HR = {"a": 0, "u": 1, "i": 2, "o": 3, "F": 0, "N": 1, "K": 2}
 H = B.H
 W, Y, HMZ = H["و"], H["ي"], H["ء"]
@@ -25,9 +25,11 @@ def khalaya(f):
     """خلايا الجذع: (الحامل، الحالة). الشدّةُ أوّلَ الجذع إدغامُ ما قبله فلا تُعدّ."""
     f = re.sub(r"FA$|(?<=w)[~^]*A@?$", lambda m: "F" if m[0][0] == "F" else m[0].split("A")[0], f)   # ألفُ التنوين وألفُ الجماعة رسمٌ لا خليّة
     o = []
-    for c in f:
+    for i, c in enumerate(f):
         if c == "{":                      # همزةُ الوصل: حركتُها لا يكتبها الرسم
             o.append([HMZ, MURSAL, False])
+        elif c == "Y" and f[i + 1:i + 2] in tuple("~auiNK"):   # ى مشدَّدةٌ أو محرّكة: ياءٌ في رسم المرجع
+            o.append([Y, 3, False])
         elif c in BW:
             o.append([H[BW[c]], 3, False])
         elif c in HR and o:

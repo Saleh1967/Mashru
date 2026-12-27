@@ -10792,5 +10792,89 @@
   "milaf": "Qari/Mufrad.lean",
   "min": "if n > 12 then",
   "ila": "if n > 13 then"
+ },
+ {
+  "ism": "P1980_awzan_saf_mubaddal",
+  "milaf": "scripts/bina_awzan.py",
+  "min": "فَعُل|18631|رجل",
+  "ila": "فِعُل|18631|رجل"
+ },
+ {
+  "ism": "P1981_awzan_hadd_sitta",
+  "milaf": "Jisr/AwzanJami.lean",
+  "min": "decide (w.length ≤ 7) &&",
+  "ila": "decide (w.length ≤ 6) &&"
+ },
+ {
+  "ism": "P1982_awzan_wajh_wahid",
+  "milaf": "Jisr/AwzanJami.lean",
+  "min": "(List.finRange 4).map fun h => biakhir h w",
+  "ila": "[biakhir 3 w]"
+ },
+ {
+  "ism": "P1983_awzan_jidhr_zaid",
+  "milaf": "Jisr/AwzanJami.lean",
+  "min": "| 3 => [12, 15, 26]",
+  "ila": "| 3 => [18, 15, 26]"
+ },
+ {
+  "ism": "P1984_awzan_tarkhis_bila_qanun",
+  "milaf": "Jisr/AwzanJami.lean",
+  "min": "[lafz x, qanun x], mufrad x",
+  "ila": "[lafz x], mufrad x"
+ },
+ {
+  "ism": "P1985_awzan_ada_bila_irsal",
+  "milaf": "Qari/Mufrad.lean",
+  "min": "biakhir 3 s.wazn == biakhir 3 w",
+  "ila": "s.wazn == w"
+ },
+ {
+  "ism": "P1986_qiyas_wasl_alif",
+  "milaf": "scripts/qiyas_awzan.py",
+  "min": "o.append([HMZ, MURSAL, False])",
+  "ila": "o.append([H[\"ا\"], 3, False])"
+ },
+ {
+  "ism": "P1987_qiyas_bila_akhir",
+  "milaf": "scripts/qiyas_awzan.py",
+  "min": "(k == n - 1 or h == x[k][1] or",
+  "ila": "(h == x[k][1] or"
+ },
+ {
+  "ism": "P1988_awzan_jadwal_khana",
+  "milaf": "Jisr/AwzanJadwal.lean",
+  "min": "⟨1, 0, 3, 0, [.asl 0 0,",
+  "ila": "⟨1, 0, 3, 0, [.asl 0 1,"
+ },
+ {
+  "ism": "P1989_shawahid_naqs_yamurr",
+  "milaf": "scripts/bina_shawahid.py",
+  "min": "if sorted(a) != sorted(b):",
+  "ila": "if set(b) - set(a):"
+ },
+ {
+  "ism": "P1990_shawahid_qadiyya",
+  "milaf": "Jisr/MufradShawahid.lean",
+  "min": "(mukarrar [32, 72, 104] 4).length = 12",
+  "ila": "(mukarrar [32, 72, 104] 4).length = 13"
+ },
+ {
+  "ism": "P1991_awzan_madd_haraka",
+  "milaf": "scripts/bina_awzan.py",
+  "min": "madd = c in \"اىوي\" and j > 0 and not sh",
+  "ila": "madd = c in \"اى\" and j > 0 and not sh"
+ },
+ {
+  "ism": "P1992_awzan_jam_masdar",
+  "milaf": "scripts/bina_awzan.py",
+  "min": "فُعْلُل|19013|سردد;فُعْلَل|19014|عندد",
+  "ila": "فُعْلَل|19013|سردد;فُعْلُل|19014|عندد"
+ },
+ {
+  "ism": "P1993_qiyas_ya_mushaddada",
+  "milaf": "scripts/qiyas_awzan.py",
+  "min": "elif c == \"Y\" and f",
+  "ila": "elif c == \"Z\" and f"
  }
 ]
