@@ -4,10 +4,12 @@
 # (tahaqquq/jam_tafrat.py). والتقسيمُ بقرار المالك 2026-10-28: اختار من سؤالٍ متعدّد الخيارات «الاثنان (موصى به)»، ووصفُه:
 # «طلبٌ أوّل يرفع timeout-minutes إلى 360 الآن، ثمّ طلبٌ ثانٍ يقسم البند ٦ على وظائف متوازية (matrix) فينزل الزمنُ تحت الساعة.»
 # (نصُّ الخيار و«موصى به» من البنّاء؛ ونزولُ الزمن تحت الساعة توقّعٌ لم يُقس بعد).
-# المودَعاتُ لا تُرفع إلى المستودع؛ وظيفةُ «bawwaba» تجلبها ببصماتها (mudaat/jalb.py) وتمرّرها MUDAA_DIR، وما لا جلبَ له تسمّيه البوّابة.
-# ووظائفُ «tafrat» تجلبها كذلك إلى المجلّد المخبَّأ نفسِه (cache بالمفتاح نفسِه، وpandoc 3.1.3 لـa1.txt وa2.txt) — منذ 2026-12-27: كانت
-# تجلب كلٌّ وحدها إلى .mudaa بلا تخبئةٍ ولا pandoc، فردّ raw.githubusercontent.com 503 في #157 و#161 وعاشت طفراتٌ قاتلُها اختبارٌ
-# يتخطّى نفسَه بغياب مودَعه (P1703، P1658)؛ والبوّابةُ الآن ترفض البند ٦ باسم ما لم يُجلب (حارسُ المودَعات في tahaqquq/bawwaba.py).
+# المودَعاتُ لا تُرفع إلى المستودع؛ وظيفةُ «mudaat» (أوّلُ الوظائف) تجلبها ببصماتها مرّةً واحدة (mudaat/jalb.py، وpandoc 3.1.3 لـa1.txt
+# وa2.txt) وتخبّئها بمفتاحٍ من سجلّها، ووظيفتا «bawwaba» و«tafrat» تنتظرانها (needs) فتعيدان المخبَّأ نفسَه وتمرّرانه MUDAA_DIR؛ وما لا جلبَ له
+# تسمّيه البوّابة. منذ 2026-12-27: كانت وظائفُ tafrat تجلب كلٌّ وحدها إلى .mudaa بلا تخبئةٍ ولا pandoc، فردّ raw.githubusercontent.com 503 في
+# #157 و#161 وعاشت طفراتٌ قاتلُها اختبارٌ يتخطّى نفسَه بغياب مودَعه (P1703، P1658)؛ ثمّ خُبّئت بمفتاح وظيفة bawwaba لكنّ الوظائفَ تبدأ معًا فلا
+# مخبَّأَ بعد، وردّ 503 على tafrat (3) في 52063904651 رغم ثلاث محاولات — فصار الجلبُ وظيفةً واحدةً قبلها كلِّها، والمحاولاتُ خمسًا؛
+# والبوّابةُ ترفض البند ٦ باسم ما لم يُجلب (حارسُ المودَعات في tahaqquq/bawwaba.py).
 name: bawwaba
 
 on:
@@ -24,7 +26,43 @@ env:
   LEAN_NUM_THREADS: '2'
 
 jobs:
+  mudaat:
+    # الجلبُ مرّةً واحدةً لكلّ تشغيل: يجلب mudaat/jalb.py المودَعاتِ المختومةَ ببصماتها إلى مجلّدٍ يُخبَّأ بمفتاحٍ من سجلّها، ويفشل باسم ما لم
+    # يُجلب ممّا له مصدر («غائب:») أو خالفت بصمتُه («مرفوض»)؛ فلا تجلب وظيفةٌ بعده شيئًا، والمخبَّأُ هو هو في الوظائف السبع.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: cache sealed deposits (المودَعاتُ المختومة لا تُرفع إلى المستودع؛ تُجلب ببصماتها)
+        id: khabia
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/mudaa
+          key: mudaa-${{ hashFiles('mudaat/sijill.json', 'mudaat/jalb.py', 'scripts/bina_jadawil_rabt.py', 'shabaka/jadwal_luzum.py') }}
+
+      - name: pandoc 3.1.3 (يولّد a1.txt وa2.txt من مودَعَي docx ببصمتيهما المختومتين؛ mudaat/jalb.py)
+        # الإصدارُ مثبَّت: pandoc 3.7 (مستودعُ أوبونتو) يُخرج a2.txt ببصمةٍ أخرى (CI على b6967b6، 2026-11-20). والتحقّقُ ببصمة المخرَج
+        # في jalb.py لا ببصمة الحزمة؛ وتُطبع بصمةُ الحزمة للسجلّ.
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/pandoc.deb" https://github.com/jgm/pandoc/releases/download/3.1.3/pandoc-3.1.3-1-amd64.deb
+          # البصمةُ قبل dpkg: الحزمةُ تُثبَّت بصلاحيّة الجذر، فلا تُشغَّل قبل أن تُطابق (قيست في جلسة 2026-11-20 على هذا الرابط نفسِه).
+          echo "caa7e0410f9e2cb1da2eb8db13cc97b5548fe455985e2c944e3929d22f99bcdc  $RUNNER_TEMP/pandoc.deb" | sha256sum --check --strict
+          sudo dpkg -i "$RUNNER_TEMP/pandoc.deb"
+          pandoc --version | head -1
+
+      - name: fetch sealed deposits (mudaat/jalb.py — لا يُكتب إلّا ما طابقت بصمتُه المختومة)
+        # أمرُ المالك 2026-11-19 (21:45): «… وانت تجلب كل المطلوب …». ما لا جلبَ له (بايتاتُه عند المالك) تسمّيه البوّابة ولا يُفشل؛
+        # وبصمةٌ مخالفة («مرفوض») وما له مصدرٌ ولم يُجلب («غائب:») يُفشلان الوظيفةَ هنا، وjalb.py يعيد المحاولةَ على الخطأ العابر
+        # (503 ونحوه) خمسًا بتراجعٍ يتضاعف من 5 ثوانٍ.
+        run: |
+          set +e
+          python3 -I mudaat/jalb.py "$RUNNER_TEMP/mudaa" | tee jalb_out.txt
+          { echo "## الجلب"; echo '```'; cat jalb_out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          ! grep -qE "^(مرفوض|غائب:)" jalb_out.txt
+
   bawwaba:
+    needs: mudaat
     runs-on: ubuntu-latest
     # السقف 360 دقيقة بقرار المالك 2026-10-28: اختار من سؤالٍ متعدّد الخيارات «الاثنان (موصى به)»، ووصفُه: «طلبٌ أوّل يرفع
     # timeout-minutes إلى 360 الآن، ثمّ طلبٌ ثانٍ يقسم البند ٦ على وظائف متوازية (matrix) فينزل الزمنُ تحت الساعة.»
@@ -66,30 +104,12 @@ jobs:
       - name: prune build artifacts without source (المبنيُّ القديم ليس شاهدًا؛ cache يعيد .lake)
         run: python3 -I scripts/tanqiyat_bina.py
 
-      - name: cache sealed deposits (المودَعاتُ المختومة لا تُرفع إلى المستودع؛ تُجلب ببصماتها)
-        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - name: restore sealed deposits (ما جلبته وظيفةُ mudaat بالمفتاح نفسِه؛ لا جلبَ هنا)
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ${{ runner.temp }}/mudaa
           key: mudaa-${{ hashFiles('mudaat/sijill.json', 'mudaat/jalb.py', 'scripts/bina_jadawil_rabt.py', 'shabaka/jadwal_luzum.py') }}
-
-      - name: pandoc 3.1.3 (يولّد a1.txt وa2.txt من مودَعَي docx ببصمتيهما المختومتين؛ mudaat/jalb.py)
-        # الإصدارُ مثبَّت: pandoc 3.7 (مستودعُ أوبونتو) يُخرج a2.txt ببصمةٍ أخرى (CI على b6967b6، 2026-11-20). والتحقّقُ ببصمة المخرَج
-        # في jalb.py لا ببصمة الحزمة؛ وتُطبع بصمةُ الحزمة للسجلّ.
-        run: |
-          curl -sSfL -o "$RUNNER_TEMP/pandoc.deb" https://github.com/jgm/pandoc/releases/download/3.1.3/pandoc-3.1.3-1-amd64.deb
-          # البصمةُ قبل dpkg: الحزمةُ تُثبَّت بصلاحيّة الجذر، فلا تُشغَّل قبل أن تُطابق (قيست في جلسة 2026-11-20 على هذا الرابط نفسِه).
-          echo "caa7e0410f9e2cb1da2eb8db13cc97b5548fe455985e2c944e3929d22f99bcdc  $RUNNER_TEMP/pandoc.deb" | sha256sum --check --strict
-          sudo dpkg -i "$RUNNER_TEMP/pandoc.deb"
-          pandoc --version | head -1
-
-      - name: fetch sealed deposits (mudaat/jalb.py — لا يُكتب إلّا ما طابقت بصمتُه المختومة)
-        # أمرُ المالك 2026-11-19 (21:45): «… وانت تجلب كل المطلوب …». ما لا جلبَ له (بايتاتُه عند المالك) تسمّيه البوّابة ولا يُفشل؛
-        # وبصمةٌ مخالفة («مرفوض») تُفشل الوظيفةَ هنا؛ وما له مصدرٌ ولم يُجلب («غائب:») تُفشله البوّابةُ في البند ٠ (حارسُ المودَعات،
-        # 2026-12-27)، وjalb.py يعيد المحاولةَ على الخطأ العابر (503 ونحوه) ثلاثًا بتراجع.
-        run: |
-          set +e
-          python3 -I mudaat/jalb.py "$RUNNER_TEMP/mudaa" | tee jalb_out.txt
-          ! grep -q "^مرفوض" jalb_out.txt
+          fail-on-cache-miss: true
 
       - name: lake build (scripts/bina_amin.sh — يعيد ما قتله نفادُ الذاكرة، ويطبع الذروة)
         run: |
@@ -141,6 +161,7 @@ jobs:
           path: audit_ci.txt
 
   tafrat:
+    needs: mudaat
     runs-on: ubuntu-latest
     timeout-minutes: 360   # سقفُ وظيفة bawwaba نفسُه (قرار المالك 2026-10-28)؛ والقسمُ سُدسُ الطفرات
     strategy:
@@ -175,18 +196,12 @@ jobs:
       - name: prune build artifacts without source (المبنيُّ القديم ليس شاهدًا؛ cache يعيد .lake)
         run: python3 -I scripts/tanqiyat_bina.py
 
-      - name: cache sealed deposits (المفتاحُ مفتاحُ وظيفة bawwaba نفسُه؛ فالجلبُ في القسم لا يعيد ما خُبّئ)
-        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      - name: restore sealed deposits (ما جلبته وظيفةُ mudaat بالمفتاح نفسِه؛ لا جلبَ هنا)
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: ${{ runner.temp }}/mudaa
           key: mudaa-${{ hashFiles('mudaat/sijill.json', 'mudaat/jalb.py', 'scripts/bina_jadawil_rabt.py', 'shabaka/jadwal_luzum.py') }}
-
-      - name: pandoc 3.1.3 (كما في وظيفة bawwaba — يولّد a1.txt وa2.txt ببصمتيهما المختومتين إن لم يكونا في المخبَّأ)
-        run: |
-          curl -sSfL -o "$RUNNER_TEMP/pandoc.deb" https://github.com/jgm/pandoc/releases/download/3.1.3/pandoc-3.1.3-1-amd64.deb
-          echo "caa7e0410f9e2cb1da2eb8db13cc97b5548fe455985e2c944e3929d22f99bcdc  $RUNNER_TEMP/pandoc.deb" | sha256sum --check --strict
-          sudo dpkg -i "$RUNNER_TEMP/pandoc.deb"
-          pandoc --version | head -1
+          fail-on-cache-miss: true
 
       - name: lake build
         run: |
@@ -194,7 +209,8 @@ jobs:
           lake build
 
       - name: bawwaba item 6, part ${{ matrix.qism }}
-        # البوّابةُ تجلب المودَعات (البند ٠) إلى MUDAA_DIR قبل البند ٦، وترفض البند ٦ باسم ما لم يُجلب ممّا له مصدر (حارسُ المودَعات).
+        # البوّابةُ تفحص المودَعات (البند ٠) في MUDAA_DIR المعاد من وظيفة mudaat (الجلبُ فيها لا يعيد ما حضر ببصمته)، وترفض البند ٦ باسم
+        # ما لم يُجلب ممّا له مصدر (حارسُ المودَعات).
         run: |
           export PATH="$HOME/.elan/bin:$HOME/.lean/lean-4.34.1-linux/bin:$PATH"
           set +e

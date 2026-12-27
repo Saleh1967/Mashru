@@ -35,10 +35,10 @@ def tahaqqaq(shart, wasf):
 
 
 def iada():
-    """٧: إعادةُ المحاولة في ijlib بمحاولةٍ مصنوعة، بلا شبكة. التوقّعاتُ من رأس jalb.py (MUHAWALAT = 3، TARAJU = 5 يتضاعف)."""
+    """٧: إعادةُ المحاولة في ijlib بمحاولةٍ مصنوعة، بلا شبكة. التوقّعاتُ من رأس jalb.py (MUHAWALAT = 5، TARAJU = 5 يتضاعف)."""
     sys.path.insert(0, str(JADHR / "mudaat"))
     import jalb
-    tahaqqaq(jalb.MUHAWALAT == 3 and jalb.TARAJU == 5, "٧ الثوابتُ غيرُ المعلنة في الرأس")
+    tahaqqaq(jalb.MUHAWALAT == 5 and jalb.TARAJU == 5, "٧ الثوابتُ غيرُ المعلنة في الرأس")
     khamsa03 = "curl: (22) The requested URL returned error: 503"
 
     def masnu(ajwiba):
@@ -60,10 +60,14 @@ def iada():
                  f"٧ 503 مرّتين ثمّ نجاح: {len(sijill)} محاولة، نوم {nawmat}، {sabab}")
         tahaqqaq(sijill and all(u == jalb.URL["lisan.txt"] for u in sijill), "٧ الرابطُ المطلوب ليس رابطَ الملفّ")
         nawmat = []
-        marra, sijill = masnu([(22, khamsa03)] * 3)
+        marra, sijill = masnu([(22, khamsa03)] * 5)
         tmp, sabab = jalb.ijlib("lisan.txt", d, None, marra=marra, nawm=nawmat.append)
-        tahaqqaq(tmp is None and sabab.startswith("تعذّر الجلب بعد 3 محاولة") and "503" in sabab and len(sijill) == 3 and nawmat == [5, 10],
-                 f"٧ 503 ثلاثًا: {sabab}، {len(sijill)}، {nawmat}")
+        tahaqqaq(tmp is None and sabab.startswith("تعذّر الجلب بعد 5 محاولة") and "503" in sabab and len(sijill) == 5 and nawmat == [5, 10, 20, 40],
+                 f"٧ 503 خمسًا: {sabab}، {len(sijill)}، {nawmat}")
+        nawmat = []
+        marra, sijill = masnu([(22, khamsa03)] * 3 + [(0, "")])
+        tmp, sabab = jalb.ijlib("lisan.txt", d, None, marra=marra, nawm=nawmat.append)
+        tahaqqaq(tmp is not None and len(sijill) == 4 and nawmat == [5, 10, 20], f"٧ 503 ثلاثًا ثمّ نجاح (كان يُردّ بثلاث): {len(sijill)}، {nawmat}")
         nawmat = []
         marra, sijill = masnu([(22, "curl: (22) The requested URL returned error: 404")] * 3)
         tmp, sabab = jalb.ijlib("lisan.txt", d, None, marra=marra, nawm=nawmat.append)
@@ -74,7 +78,7 @@ def iada():
         tmp, sabab = jalb.ijlib("lisan.txt", d, None, marra=marra, nawm=nawmat.append)
         tahaqqaq(tmp is not None and len(sijill) == 2 and nawmat == [5], f"٧ انقطاعٌ ثمّ نجاح: {len(sijill)}، {nawmat}")
         tahaqqaq(not [x for x in os.listdir(d) if x.startswith(".jalb_") and not os.path.exists(os.path.join(d, x))]
-                 and len([x for x in os.listdir(d) if x.startswith(".jalb_")]) == 2, "٧ المؤقّتاتُ: يبقى المجلوبان وحدهما")
+                 and len([x for x in os.listdir(d) if x.startswith(".jalb_")]) == 3, "٧ المؤقّتاتُ: يبقى المجلوبون الثلاثة وحدهم")
     for ramz, khata, mutawaqqa in ((22, "returned error: 408", True), (22, "returned error: 429", True), (22, "returned error: 500", True),
                                   (22, "returned error: 502", True), (22, "returned error: 504", True), (22, "returned error: 403", False),
                                   (22, "returned error: 410", False), (22, "", False), (7, "", True), (28, "", True), (35, "", True),
