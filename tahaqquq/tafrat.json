@@ -5564,8 +5564,8 @@
  {
   "ism": "P1165_tafrat_bila_tarikh_yamurr",
   "milaf": "tahaqquq/bawwaba.py",
-  "min": "        bila_tarikh = code_h != 0 or TAKHATTI_HAWADITH in out_h",
-  "ila": "        bila_tarikh = code_h != 0"
+  "min": "        rufida6 = code_h != 0 or TAKHATTI_HAWADITH in out_h",
+  "ila": "        rufida6 = code_h != 0"
  },
  {
   "ism": "P1166_jam_bila_bina",
@@ -5606,8 +5606,8 @@
  {
   "ism": "P1172_hawadith_fashil_yamurr",
   "milaf": "tahaqquq/bawwaba.py",
-  "min": "        bila_tarikh = code_h != 0 or TAKHATTI_HAWADITH in out_h",
-  "ila": "        bila_tarikh = TAKHATTI_HAWADITH in out_h"
+  "min": "        rufida6 = code_h != 0 or TAKHATTI_HAWADITH in out_h",
+  "ila": "        rufida6 = TAKHATTI_HAWADITH in out_h"
  },
  {
   "ism": "P930_intrubiya_off_zaid",
@@ -10660,5 +10660,47 @@
   "milaf": "Madlul/MizanSarfi.lean",
   "min": "(.tafaala, .musharakaLazima, 16581,",
   "ila": "(.tafaala, .binaa, 16581,"
+ },
+ {
+  "ism": "P1926_jalb_bila_iada",
+  "milaf": "mudaat/jalb.py",
+  "min": "        if not abir(ramz, khata) or i == MUHAWALAT:\n            break\n",
+  "ila": "        if True:\n            break\n"
+ },
+ {
+  "ism": "P1927_jalb_404_abir",
+  "milaf": "mudaat/jalb.py",
+  "min": "        return bool(m) and int(m.group(1)) in HTTP_ABIR\n",
+  "ila": "        return bool(m)\n"
+ },
+ {
+  "ism": "P1928_jalb_taraju_thabit",
+  "milaf": "mudaat/jalb.py",
+  "min": "        nawm(TARAJU * 2 ** (i - 1))\n",
+  "ila": "        nawm(TARAJU)\n"
+ },
+ {
+  "ism": "P1929_haris_mudaat_marfud_faqat",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "        marfud = [l for l in sutur if l.startswith(\"مرفوض\") or l.startswith(\"غائب:\")]\n",
+  "ila": "        marfud = [l for l in sutur if l.startswith(\"مرفوض\")]\n"
+ },
+ {
+  "ism": "P1930_haris_mudaat_la_yufrigh",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "                         \"(mudaat/jalb.py) أو عيّن MUDAA_DIR وفيه المودَعات\")\n            tafrat = []\n",
+  "ila": "                         \"(mudaat/jalb.py) أو عيّن MUDAA_DIR وفيه المودَعات\")\n"
+ },
+ {
+  "ism": "P1931_haris_mudaat_bila_jalb_ghaib",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "        marfud = [l for l in sutur if l.startswith(\"مرفوض\") or l.startswith(\"غائب:\")]\n",
+  "ila": "        marfud = [l for l in sutur if l.startswith(\"مرفوض\") or l.startswith(\"غائب\")]\n"
+ },
+ {
+  "ism": "P1932_haris_mudaat_bila_khulasa",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "        if not any(l.startswith(\"الجلب:\") for l in sutur):\n",
+  "ila": "        if False:\n"
  }
 ]
