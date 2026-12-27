@@ -10738,5 +10738,59 @@
   "milaf": "tahaqquq/bawwaba.py",
   "min": "        if not any(l.startswith(\"الجلب:\") for l in sutur):\n",
   "ila": "        if False:\n"
+ },
+ {
+  "ism": "P1970_tanahi_fasl_bila_hadd",
+  "milaf": "Jisr/TanahiMufrad.lean",
+  "min": "fasl : Fwaqf (run 0 (l ++ 116 :: l)) = true",
+  "ila": "fasl : Fwaqf (run 0 (l ++ 117 :: l)) = true"
+ },
+ {
+  "ism": "P1971_tanahi_asl_hala",
+  "milaf": "Jisr/TanahiMufrad.lean",
+  "min": "if j = i then a / 4 else",
+  "ila": "if j = i then a % 4 else"
+ },
+ {
+  "ism": "P1972_tanahi_istirja_bila_mutabaqa",
+  "milaf": "Jisr/TanahiMufrad.lean",
+  "min": "if kalima s w r t = x ∧ (∀ c ∈ r, c < 29) then",
+  "ila": "if (∀ c ∈ r, c < 29) then"
+ },
+ {
+  "ism": "P1973_tanahi_zawaid_tisa",
+  "milaf": "Jisr/TanahiMufrad.lean",
+  "min": "[0, 1, 2, 11, 13, 14, 18, 20, 27, 28]",
+  "ila": "[0, 1, 2, 11, 13, 14, 18, 20, 27]"
+ },
+ {
+  "ism": "P1974_tanahi_muhmal_maqlub",
+  "milaf": "Jisr/TanahiMufrad.lean",
+  "min": "Prop := Murakhkhas x ∧ x ∉ M",
+  "ila": "Prop := Murakhkhas x ∧ x ∈ M"
+ },
+ {
+  "ism": "P1975_mufrad_wasl_waqf",
+  "milaf": "Qari/Mufrad.lean",
+  "min": "nm (Fwasl (run 0 l))",
+  "ila": "nm (Fwaqf (run 0 l))"
+ },
+ {
+  "ism": "P1976_mufrad_fasl_bila_hadd",
+  "milaf": "Qari/Mufrad.lean",
+  "min": "l ++ 116 :: l",
+  "ila": "l ++ l"
+ },
+ {
+  "ism": "P1977_mufrad_nasab_raqm",
+  "milaf": "Qari/Mufrad.lean",
+  "min": "s!\"أصل{i + 1}\"",
+  "ila": "s!\"أصل{i}\""
+ },
+ {
+  "ism": "P1978_mufrad_hadd_adad",
+  "milaf": "Qari/Mufrad.lean",
+  "min": "if n > 12 then",
+  "ila": "if n > 13 then"
  }
 ]

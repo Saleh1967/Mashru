@@ -218,6 +218,7 @@ import Awzan.TarkibJadwal
 import Nizam.JabrTadriji
 import Nizam.Hankel
 import Nizam.Tamayuz
+import Jisr.TanahiMufrad
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -6732,3 +6733,46 @@ import Nizam.Tamayuz
 #print axioms Nizam.Tamayuz.hawamil_la_takfi_sigha
 #print axioms Nizam.Tamayuz.akhraja_yakhruju
 #print axioms Nizam.Tamayuz.yasar_la_yutawafiq
+
+-- تناهي اللفظ المفرد (Jisr/TanahiMufrad.lean؛ رسالةُ المالك 2026-12-27، 23:31)
+#print axioms Jisr.TanahiMufrad.mem_kull
+#print axioms Jisr.TanahiMufrad.tul_le_sum
+#print axioms Jisr.TanahiMufrad.tanahi_iff_hadd
+#print axioms Jisr.TanahiMufrad.run_mukarrar
+#print axioms Jisr.TanahiMufrad.takrar_hudud
+#print axioms Jisr.TanahiMufrad.mukarrar_tul
+#print axioms Jisr.TanahiMufrad.kataba_takrar
+#print axioms Jisr.TanahiMufrad.murakhkhas_ghayr_mutanahi
+#print axioms Jisr.TanahiMufrad.halat_97
+#print axioms Jisr.TanahiMufrad.mem_murakhkhasHatta
+#print axioms Jisr.TanahiMufrad.ala_run
+#print axioms Jisr.TanahiMufrad.adad_ala
+#print axioms Jisr.TanahiMufrad.tabdil_116
+#print axioms Jisr.TanahiMufrad.adad_tul
+#print axioms Jisr.TanahiMufrad.adad_hatta
+#print axioms Jisr.TanahiMufrad.adad_sabaa
+#print axioms Jisr.TanahiMufrad.mem_judhur
+#print axioms Jisr.TanahiMufrad.mem_tawlid
+#print axioms Jisr.TanahiMufrad.adad_tawlid
+#print axioms Jisr.TanahiMufrad.kalima_majal
+#print axioms Jisr.TanahiMufrad.aslMin_imla
+#print axioms Jisr.TanahiMufrad.jidhrMin_imla
+#print axioms Jisr.TanahiMufrad.istirja_iff
+#print axioms Jisr.TanahiMufrad.muwallad_iff
+#print axioms Jisr.TanahiMufrad.tatabbu
+#print axioms Jisr.TanahiMufrad.khanat_adad
+#print axioms Jisr.TanahiMufrad.mem_khanat
+#print axioms Jisr.TanahiMufrad.mem_anmat
+#print axioms Jisr.TanahiMufrad.adad_anmat
+#print axioms Jisr.TanahiMufrad.ghilaf
+#print axioms Jisr.TanahiMufrad.thabat_iff
+#print axioms Jisr.TanahiMufrad.lawasiq_muntahiya
+#print axioms Jisr.TanahiMufrad.jami_mufrad
+#print axioms Jisr.TanahiMufrad.qisma
+#print axioms Jisr.TanahiMufrad.adad_ihmal
+#print axioms Jisr.TanahiMufrad.ihmal_yanqus
+#print axioms Jisr.TanahiMufrad.muhmal_abadan
+#print axioms Jisr.TanahiMufrad.ihmal_nisbi
+#print axioms Jisr.TanahiMufrad.ihmal_mutlaq_iff
+#print axioms Jisr.TanahiMufrad.awzanShahid_tamm
+#print axioms Jisr.TanahiMufrad.shahid_mufrad

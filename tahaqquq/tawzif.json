@@ -1,9 +1,9 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 510,
-  "muwazzafa": 322,
-  "ghayr_muwazzafa": 188,
+  "wahdat": 511,
+  "muwazzafa": 327,
+  "ghayr_muwazzafa": 184,
   "mudaat": 47,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 22,
@@ -18,6 +18,7 @@
    "jabr": 45,
    "mizan": 8,
    "mudir": 92,
+   "mufrad": 31,
    "nabtBridge": 20,
    "qanunJadwal": 4,
    "qari": 62,
@@ -82,8 +83,6 @@
   "Jisr.IbdalAlfiyyaDabit",
   "Jisr.IbdalAlfiyyaDawabit",
   "Jisr.IbdalAlfiyyaQiyas",
-  "Jisr.Intrubiya",
-  "Jisr.IntrubiyaShahada",
   "Jisr.Ishara",
   "Jisr.IsharaDabit",
   "Jisr.IsharaDawabit",
@@ -153,7 +152,6 @@
   "Nabt.AwamilRules",
   "Nabt.BinaryUnitDomain",
   "Nabt.BookCoverage",
-  "Nabt.BoundedLaw",
   "Nabt.ClassicalBoundaryAffixes",
   "Nabt.ClassicalGemination",
   "Nabt.ClassicalHamza",
@@ -162,7 +160,6 @@
   "Nabt.ClassicalWeak",
   "Nabt.ConnectedAcquisitionV3",
   "Nabt.ConstructionEvidence",
-  "Nabt.Count",
   "Nabt.EpistemicMeasurement",
   "Nabt.EvidenceLifecycleV1",
   "Nabt.FourSlotClosure",
@@ -831,6 +828,7 @@
    "athar",
    "faahis",
    "mudir",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -846,6 +844,7 @@
   "Aql.Idaa": [
    "athar",
    "faahis",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -856,6 +855,7 @@
   "Aql.Maratib": [
    "athar",
    "faahis",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -865,6 +865,7 @@
    "athar",
    "bitat",
    "faahis",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -880,6 +881,7 @@
    "faahis",
    "mizan",
    "mudir",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -890,6 +892,7 @@
   "Aql.QawaninDalala": [
    "athar",
    "faahis",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1068,6 +1071,7 @@
   ],
   "Dal.Adad": [
    "bitat",
+   "mufrad",
    "nabtBridge"
   ],
   "Dal.AqsamAlism": [],
@@ -1088,6 +1092,7 @@
    "faahis",
    "jabr",
    "mudir",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1100,6 +1105,7 @@
    "athar",
    "jabr",
    "mudir",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1229,8 +1235,12 @@
    "silsila",
    "tarkib"
   ],
-  "Jisr.Intrubiya": [],
-  "Jisr.IntrubiyaShahada": [],
+  "Jisr.Intrubiya": [
+   "mufrad"
+  ],
+  "Jisr.IntrubiyaShahada": [
+   "mufrad"
+  ],
   "Jisr.Iqtiran": [
    "jabr",
    "qari",
@@ -1284,6 +1294,7 @@
    "tarkib"
   ],
   "Jisr.Nabt": [
+   "mufrad",
    "nabtBridge"
   ],
   "Jisr.NabtExport": [
@@ -1362,6 +1373,9 @@
   "Jisr.TahlilDabit": [],
   "Jisr.TahlilDawabit": [],
   "Jisr.TahlilQiyas": [],
+  "Jisr.TanahiMufrad": [
+   "mufrad"
+  ],
   "Jisr.Tarkib": [],
   "Jisr.TartibMamul": [],
   "Jisr.TasnifAlism": [],
@@ -1386,6 +1400,7 @@
   "Madlul.Dalala": [
    "athar",
    "faahis",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1506,12 +1521,16 @@
   "Nabt.AwamilRules": [],
   "Nabt.BinaryUnitDomain": [],
   "Nabt.BookCoverage": [],
-  "Nabt.BoundedLaw": [],
+  "Nabt.BoundedLaw": [
+   "mufrad"
+  ],
   "Nabt.Bridges": [
+   "mufrad",
    "nabtBridge"
   ],
   "Nabt.Cell": [
    "athar",
+   "mufrad",
    "nabtBridge",
    "qanunJadwal",
    "rabt",
@@ -1525,9 +1544,12 @@
   "Nabt.ClassicalWeak": [],
   "Nabt.ConnectedAcquisitionV3": [],
   "Nabt.ConstructionEvidence": [],
-  "Nabt.Count": [],
+  "Nabt.Count": [
+   "mufrad"
+  ],
   "Nabt.Derivation": [
    "athar",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1552,6 +1574,7 @@
   "Nabt.ImperativeParadigm": [],
   "Nabt.InflectionEvidence": [],
   "Nabt.Law": [
+   "mufrad",
    "qanunJadwal"
   ],
   "Nabt.LearnedModel": [],
@@ -1562,6 +1585,7 @@
   "Nabt.LexicalDenotation": [],
   "Nabt.LexicalGraph": [],
   "Nabt.LicensedDerivation": [
+   "mufrad",
    "nabtBridge"
   ],
   "Nabt.LicensedInference": [],
@@ -1585,6 +1609,7 @@
   "Nabt.QatrRules": [],
   "Nabt.QualifiedInference": [],
   "Nabt.RationalInquiry": [
+   "mufrad",
    "nabtBridge"
   ],
   "Nabt.ReadingEnumeration": [],
@@ -1599,6 +1624,7 @@
   ],
   "Nabt.Sequence": [
    "athar",
+   "mufrad",
    "nabtBridge",
    "rabt",
    "rawabit"
@@ -1610,12 +1636,14 @@
   "Nabt.TextEvidence": [],
   "Nabt.ThinkingRules": [],
   "Nabt.Transition": [
+   "mufrad",
    "nabtBridge",
    "qanunJadwal"
   ],
   "Nabt.UnitCarrier": [],
   "Nabt.UnitDiscovery": [
    "athar",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1765,6 +1793,7 @@
    "hankel",
    "jabr",
    "mudir",
+   "mufrad",
    "qari",
    "rabt",
    "rawabit",
@@ -1777,6 +1806,7 @@
    "hankel",
    "jabr",
    "mudir",
+   "mufrad",
    "qari",
    "rabt",
    "rawabit",
@@ -1799,6 +1829,7 @@
    "hankel",
    "jabr",
    "mudir",
+   "mufrad",
    "qari",
    "rabt",
    "rawabit",
@@ -1821,6 +1852,7 @@
    "hankel",
    "jabr",
    "mudir",
+   "mufrad",
    "qari",
    "rabt",
    "rawabit",
@@ -1844,6 +1876,7 @@
    "hankel",
    "jabr",
    "mudir",
+   "mufrad",
    "qari",
    "rabt",
    "rawabit",
@@ -2128,6 +2161,7 @@
     "tahaqquq/test_qawaid.py",
     "tahaqquq/test_sakk.py",
     "tahaqquq/test_shabaka.py",
+    "tahaqquq/test_tanahi.py",
     "tahaqquq/test_waqf.py"
    ]
   },
@@ -2247,7 +2281,8 @@
     "tahaqquq/test_nisab_asnaf.py",
     "tahaqquq/test_qawaid.py",
     "tahaqquq/test_sakk.py",
-    "tahaqquq/test_shabaka.py"
+    "tahaqquq/test_shabaka.py",
+    "tahaqquq/test_tanahi.py"
    ]
   },
   "janadani.txt": {
