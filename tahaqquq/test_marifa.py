@@ -1,22 +1,28 @@
 """المعرفةُ المحسوبةُ المرخَّصة على كلّ ثنائيّ: الأداةُ `marifa` (Qari/Marifa.lean) ودوالُّ `Nizam/MarifaMahsuba.lean`.
 
-العرّافُ هنا مكتوبٌ بقواعد القانون في صورتين لا تنقلان حالاتِ Lean ولا أرقامَها:
-- `murakhkhas`: الجملةُ كلماتٌ، والكلمةُ مقاطعُ (متحرّكٌ وسواكنُه)، وشروطُها على المقاطع المتجاورة.
-- `khutwa`: القاعدةُ رمزًا رمزًا بحالةٍ مسمّاةٍ وسببِ المنع بالاسم.
+العرّافُ كتبه البنّاءُ نفسُه في بايثون بصياغتين للقانون، فاتّفاقُهما مع Lean يكشف خطأَ نقلٍ لا خطأَ فهمٍ مشترك:
+- `murakhkhas` صياغةٌ أخرى بلا حالات: الجملةُ كلماتٌ، والكلمةُ مقاطعُ (متحرّكٌ وسواكنُه)، وشروطُها على المقاطع المتجاورة. وعليها وحدها أحكامُ ٣أ
+  الثلاثة على كلّ ثنائيٍّ إلى 11 خانة، ومعرفةُ المقبول في ٣ و٦.
+- `khutwa` إعادةُ كتابةٍ للقاعدة رمزًا رمزًا بحالات `SLGE/Law.lean` مسمّاةً بدل أرقامها، ومعها سببُ المنع بالاسم. وعليها ٣ (الأسبابُ والأطول)
+  و٤ و٥؛ وتوافقُ الأولى على ما في ١.
 والمخارجُ مكتوبةٌ باليد من جدول المالك (سيبويه، خمسةَ عشرَ مخرجًا). وما يفحصه (بلا مودَع):
-١. الصورتان تتّفقان: على كلّ سلسلةٍ إلى ثلاثة رموزٍ من أبجديّةٍ مختارة، وعلى آلاف السلاسل العشوائيّة (بذرةٌ ثابتة).
-٢. حالاتٌ باليد: حكمُ كلٍّ منها وخانتُه وأسبابُه، ولكلّ سببٍ من التسعة ثنائيٌّ يُردّ به وحده. (وتوقّعان منها أخطأتُهما في الكتابة
-   الأولى فردّهما أوّلُ تشغيل، وصُحّحا بحساب الرموز التي تبدأ بما قُرئ لا بنسخ المخرج: «117» ابتداءً كان «عند 7 بسببٍ واحد» والرموزُ
-   116–119 كلُّها ممنوعةٌ منذ الخامسة؛ و«0,3,3,116» كانت بأسباب الفرع 0 والخانةُ 1 فرموزُها 64–127 ولا ألفَ فيها.)
-٣. `fassir` على كلّ ثنائيٍّ إلى 11 خانة، وعلى عشوائيٍّ إلى 150: المقبولُ ⟺ سبعاتٌ تامّةٌ ترخّصها `murakhkhas`؛ والناقصُ يُتمّه المذكورُ
+١. الصياغتان تتّفقان: على كلّ سلسلةٍ إلى ثلاثة رموزٍ من أبجديّةٍ مختارة، وعلى آلاف السلاسل العشوائيّة (بذرةٌ ثابتة).
+٢. حالاتٌ باليد: حكمُ كلٍّ منها وخانتُه وأسبابُه في الأداة؛ ولكلّ سببٍ من التسعة سلسلةُ رموزٍ يقف عندها العرّافُ به (فحصٌ للعرّاف لا للأداة: وأسبابُ
+   الأداة عند خانةٍ قد تكون أكثر). (وتوقّعان منها أخطأتُهما في الكتابة الأولى فردّهما أوّلُ تشغيل، وصُحّحا بحساب الرموز التي تبدأ بما قُرئ لا بنسخ
+   المخرج: «117» ابتداءً كان «عند 7 بسببٍ واحد» والرموزُ 116–119 كلُّها ممنوعةٌ منذ الخامسة؛ و«0,3,3,116» كانت بأسباب الفرع 0 والخانةُ 1 فرموزُها
+   64–127 ولا ألفَ فيها.)
+٣. `fassir` على كلّ ثنائيٍّ إلى 11 خانة، وعلى 1500 عشوائيٍّ إلى 140: المقبولُ ⟺ سبعاتٌ تامّةٌ ترخّصها `murakhkhas`؛ والناقصُ يُتمّه المذكورُ
    ولا إتمامَ أقصر (بحثٌ بالعرض على العرّاف)؛ والمردودُ عند أوّل خانةٍ لا يُتمّ منها، وأسبابُه أسبابُ كلّ رمزٍ يبدأ بما قُرئ.
+   ٣أ. والأحكامُ الثلاثةُ إلى 11 خانة بالصياغة الأولى وحدها، بالاستنفاد: أقصرُ إتمامٍ وخانةُ الردّ (والردُّ مفحوصٌ على كلّ رمزٍ وكلّ رمزين، وعلى ثلاثةٍ
+   ثانيها وثالثُها من أبجديّة ١).
 ٤. `mizan` = عدُّ العرّاف خانةً خانة إلى الطول 70، ومجموعُه ‎2ⁿ‎؛ وعند 7 و14 و21 أعدادٌ معروفةٌ في المشروع بغير هذا الطريق: 84
    (`SLGE.Law.cell_count`)، و9436 (`Jisr.Utur.itar_dal_anmat_2`)، و1059184 = 1052128 (ثلاثُ خلايا: `Jisr/IntrubiyaShahada.lean`) + ‎84²‎
    (خليّتان بينهما حدّ).
-٥. أصنافُ العرّاف بعد تصغيره (تجزئةٌ مستقلّة عن المولِّد) 574، منها ميّتٌ واحد؛ وأطولُ إتمامٍ أدنى 9.
+٥. أصنافُ العرّاف بعد تصغيره (تجزئةٌ مكتوبةٌ غيرَ التي في المولِّد) 574، منها ميّتٌ واحد؛ وأطولُ إتمامٍ أدنى 9؛ وأصنافُه على الرموز بلا ترميز 83.
 ٦. `wallid` على الثنائيّات كلّها إلى 10 خانات (2047) = الكتاباتُ المرخَّصةُ الأولى بترتيب الطول ثمّ الأبجديّة، يعدّها العرّاف؛ والعنوانُ يُستردّ،
    وعلى عشوائيٍّ إلى 300 خانة ذهابًا وإيابًا.
-٧. المولِّدُ `scripts/bina_ala_bitat.py --check`: «مطابق».
+٧. المولِّدُ `scripts/bina_ala_bitat.py --check`: «مطابق»؛ و`--tarmiz`: 574 بالترميز المعلن، و530 بترتيبٍ آخر للحوامل والحدّ، و459 بإسنادٍ آخر للرموز
+   (والأعدادُ بعدّ العرّاف أيضًا).
 ٨. المُدخَلُ الخاطئ: خروجٌ بـ2 بلا مخرج.
 ٩. عدُّ `scripts/marifa_mushaf.py` (`ihsa`) على آيتين مصنوعتين: كلمةٌ مقبولة، وعلامةُ `<sel>`، واثنتان لا تتحوّلان بسببين، واثنتان يردّهما القانون بسببين
    (وتوقّعُ سببَي المردود كُتب بعد رؤية مخرجهما على نصّ المصحف، ومعه اشتقاقُه من القاعدة).
@@ -31,6 +37,7 @@ import sys
 import tempfile
 
 JADHR = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(JADHR / "scripts"))
 MARIFA = JADHR / ".lake" / "build" / "bin" / "marifa"
 
 HAWAMIL = "ءهاعحغخقكجشيضلنرطدتزسصظذثفبمو"
@@ -198,6 +205,33 @@ def tasghir(halat, bud):
         sinf = jadid
 
 
+def adad_bi_tarmiz(ramz):
+    """عددُ أصناف العرّاف على الخانات إذا دلّت كلُّ قيمةٍ من 128 على ‎`ramz`‎ منها (وNone لا تدلّ على شيء)."""
+    def khana_bi(s, b):
+        if s is None:
+            return None
+        hal, p = s[0], s[1] + b
+        if len(p) < 7:
+            return (hal, p)
+        a = ramz[int(p, 2)]
+        hal = None if a is None else khutwa(hal, a)[0]
+        return None if hal is None else (hal, "")
+    halat, saff = {None}, [(IBTIDA, "")]
+    while saff:
+        s = saff.pop()
+        if s not in halat:
+            halat.add(s)
+            saff += [khana_bi(s, "0"), khana_bi(s, "1")]
+    ila = {s: (khana_bi(s, "0"), khana_bi(s, "1")) for s in halat}
+    sinf = {s: s is not None and s[1] == "" and yuqbal(s[0]) for s in halat}
+    while True:
+        ism = {}
+        jadid = {s: ism.setdefault((sinf[s], sinf[ila[s][0]], sinf[ila[s][1]]), len(ism)) for s in halat}
+        if len(ism) == len(set(sinf.values())):
+            return len(ism)
+        sinf = jadid
+
+
 def shaghghil(*wasait):
     r = subprocess.run([str(MARIFA), *wasait], capture_output=True, text=True, timeout=600)
     return r.returncode, r.stdout, r.stderr
@@ -345,6 +379,47 @@ def main():
     tahaqqaq(khata == [], f"٣ fassir: {len(khata)} خلافًا، أوّلُه {khata[:1]}")
     tahaqqaq(min(adad.values()) > 300, f"٣ العيّنةُ لا تبلغ الأحكامَ الثلاثة: {adad}")
 
+    # ٣أ. بالصياغة الأولى وحدها، بلا حالات
+    wahida = [murakhkhas((a,)) for a in range(128)]
+    ithnan = [[murakhkhas((a, b)) for b in range(128)] for a in range(128)]
+    thalath = {}
+
+    def tul_itmam(bs):
+        """طولُ أقصر إتمامٍ إلى مرخَّص بالاستنفاد: الرمزُ الجاري، ثمّ رمزٌ بعده؛ وNone إن لم يوجد."""
+        n = len(bs) // 7
+        tamm, baqi = [int(bs[7 * i:7 * i + 7], 2) for i in range(n)], bs[7 * n:]
+        if baqi == "" and tamm and wahida[tamm[0]]:
+            return 0
+        mumkin = tabdi(None, baqi)
+        if any(wahida[a] if n == 0 else ithnan[tamm[0]][a] for a in mumkin):
+            return 7 - len(baqi)
+        for a in mumkin:
+            if n == 0:
+                if any(ithnan[a]):
+                    return 14 - len(baqi)
+            elif a in abjad:
+                k = (tamm[0], a)
+                if k not in thalath:
+                    thalath[k] = any(murakhkhas((*k, b)) for b in abjad)
+                if thalath[k]:
+                    return 14 - len(baqi)
+        return None
+
+    qisar = {bs: tul_itmam(bs) for bs in thunaiyat[:4095]}
+    khata = []
+    for bs, h in zip(thunaiyat[:4095], makhraj or []):
+        tul = qisar[bs]
+        if tul is None:
+            ok = h[1] == "mardud" and int(h[2]) == next(i for i in range(len(bs) + 1) if qisar[bs[:i]] is None)
+        elif tul == 0:
+            ok = h[1] == "maqbul"
+        else:
+            tamm = bs + h[2]
+            ok = h[1] == "naqis" and len(h[2]) == tul and murakhkhas([int(tamm[i:i + 7], 2) for i in range(0, len(tamm), 7)])
+        if not ok:
+            khata.append((bs, tul, h))
+    tahaqqaq(len(qisar) == 4095 and khata == [], f"٣أ بلا حالات: {len(khata)} خلافًا، أوّلُه {khata[:1]}")
+
     # ٤. الميزان
     tawzi = {(IBTIDA, ""): 1}
     mutawaqqa = []
@@ -367,6 +442,17 @@ def main():
     tahaqqaq(len(set(sinf.values())) == 574, f"٥ الأصناف: {len(set(sinf.values()))}")
     tahaqqaq(len({sinf[s] for s in halat if s not in bud}) == 1, "٥ الميّتُ صنفٌ واحد")
     tahaqqaq(max(bud.values()) == 9, f"٥ أطولُ إتمامٍ أدنى: {max(bud.values())}")
+
+    hudud = [s[0] for s in halat if s is not None and s[1] == ""] + [None]
+    intiqal = {h: [None if h is None else khutwa(h, a)[0] for a in range(117)] for h in hudud}
+    sinf = {h: yuqbal(h) for h in hudud}
+    while True:
+        tawqi = {h: (sinf[h], tuple(sinf[t] for t in intiqal[h])) for h in hudud}
+        ism = {t: i for i, t in enumerate(dict.fromkeys(tawqi.values()))}
+        if len(ism) == len(set(sinf.values())):
+            break
+        sinf = {h: ism[tawqi[h]] for h in hudud}
+    tahaqqaq(len(ism) == 83, f"٥ الأصنافُ على الرموز: {len(ism)}")
 
     # ٦. التوليد
     awail = [katib(l) for n in (1, 2) for l in itertools.product(range(128), repeat=n) if murakhkhas(l)][:2047]
@@ -392,6 +478,15 @@ def main():
     r = subprocess.run([sys.executable, "-I", str(JADHR / "scripts" / "bina_ala_bitat.py"), "--check"], capture_output=True, text=True,
                        timeout=600, cwd=JADHR)
     tahaqqaq(r.returncode == 0 and "مطابق" in r.stdout, f"٧ bina_ala_bitat --check: {(r.stdout + r.stderr).strip()[-200:]}")
+    r = subprocess.run([sys.executable, "-I", str(JADHR / "scripts" / "bina_ala_bitat.py"), "--tarmiz"], capture_output=True, text=True,
+                       timeout=600, cwd=JADHR)
+    import bina_ala_bitat
+    mutawaqqa = []
+    for ramz in (bina_ala_bitat.tarmiz(bina_ala_bitat.MUALAN), bina_ala_bitat.tarmiz(bina_ala_bitat.AKHAR), bina_ala_bitat.ISNAD):
+        tahaqqaq(len(ramz) == 128 and sorted(a for a in ramz if a is not None) == list(range(117)), "٧ الترتيبُ يُسقط رمزًا أو يكرّره")
+        mutawaqqa.append(str(adad_bi_tarmiz(ramz)))
+    tahaqqaq(r.returncode == 0 and [x.split("\t")[1] for x in r.stdout.splitlines()] == mutawaqqa == ["574", "530", "459"],
+             f"٧ --tarmiz: {r.stdout!r} ≠ {mutawaqqa}")
 
     # ٨. المُدخَلُ الخاطئ
     for wasait in (["fassir", "012"], ["fassir", ""], ["jumla", "128"], ["jumla", "0,x"], ["mizan", "1001"], ["raqm", "x"],
@@ -400,7 +495,6 @@ def main():
         tahaqqaq(rc == 2 and out == "" and err.startswith("خطأ: "), f"٨ {wasait}: rc={rc} out={out!r}")
 
     # ٩. عدُّ `scripts/marifa_mushaf.py` على آيتين مصنوعتين، والتوقّعُ باليد
-    sys.path.insert(0, str(JADHR / "scripts"))
     import marifa_mushaf
     adad_k, alamat, maqbul, muallaq, marfud = marifa_mushaf.ihsa({"1": "كَتَبَ <sel> اكْتُبْ حم", "2": "بَسَطتَ لِلنَّاسِ"})
     tahaqqaq((adad_k, alamat, maqbul) == (5, 1, 1), f"٩ الأعداد: {adad_k} {alamat} {maqbul}")

@@ -11332,5 +11332,17 @@
   "milaf": "scripts/marifa_mushaf.py",
   "min": "if a <= m[0] and m[1] <= b and m[2] in \"PF\"",
   "ila": "if m[2] in \"PF\""
+ },
+ {
+  "ism": "P2055_marifa_tarmiz_82",
+  "milaf": "Nizam/MarifaMahsuba.lean",
+  "min": "      ∀ l, runA δ' q0 l < 83 ∧ (F' (runA δ' q0 l) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l)) ∧\n",
+  "ila": "      ∀ l, runA δ' q0 l < 82 ∧ (F' (runA δ' q0 l) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l)) ∧\n"
+ },
+ {
+  "ism": "P2056_tarmiz_la_yubaddal",
+  "milaf": "scripts/bina_ala_bitat.py",
+  "min": "(\"ترتيبٌ آخرُ للحوامل والحدّ\", tarmiz(AKHAR))",
+  "ila": "(\"ترتيبٌ آخرُ للحوامل والحدّ\", tarmiz(MUALAN))"
  }
 ]

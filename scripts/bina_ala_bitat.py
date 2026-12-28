@@ -16,6 +16,7 @@
 
 التشغيل: python3 -I scripts/bina_ala_bitat.py          (يكتب الملفّ)
          python3 -I scripts/bina_ala_bitat.py --check  (يقارن ولا يكتب؛ يخرج 1 إن اختلف)
+         python3 -I scripts/bina_ala_bitat.py --tarmiz (حالاتُ أصغر آلةٍ بثلاثة ترميزات، ولا يكتب: العددُ تابعٌ للترميز)
 """
 import collections
 import os
@@ -27,19 +28,39 @@ from bina_hankel import qanun  # noqa: E402
 
 HADAF = os.path.join(ROOT, "Nizam", "AlaBitatJadwal.lean")
 
+# ترتيبُ الكتل: الرموزُ الـ128 اثنتان وثلاثون كتلةً رباعيّة، كلٌّ منها حاملٌ بحالاته الأربع بترتيبها، أو الحدُّ ("H" في أوّلها)، أو فارغة.
+MUALAN = list(range(29)) + ["H", None, None]
+# ترتيبٌ وُجد بالبحث (المراجعُ المستقلّ، 2026-12-28)، لا يُدّعى أنّه أفضلُها: به تنزل الآلةُ الدنيا عن المعلن.
+AKHAR = [None, "H", 2, None, 7, 28, 25, 8, 12, 11, 15, 13, 27, 4, 26, 0, 6, 9, 21, 5, 22, 17, 19, 14, 18, 3, 24, 20, 10, 16, 23, 1]
 
-def ala():
-    """الأزواجُ البالغةُ وانتقالُها وقبولُها."""
+# وإسنادٌ للقيم رمزًا رمزًا بلا كتل، وُجد بالبحث نفسِه: حالاتُه دون 512، فتكفيه ذاكرةٌ من تسع خاناتٍ ثابتة.
+ISNAD = [104, 106, 105, 60, 21, 22, 61, 20, 25, 26, 24, 92, 94, None, None, 93, 4, 6, 5, 76, 78, None, 10, 77, 89, 90, 88, 56, 68, 69, 70, 62,
+         64, 66, 65, 112, 1, 2, 113, 0, 53, 54, 52, 28, 30, None, None, 29, 32, 34, 33, 96, 98, None, 8, 97, 57, None, 9, 58, 44, 45, 46, 114,
+         40, 42, 41, 48, 109, 110, 49, 108, 13, 14, 12, 84, 86, None, None, 85, 36, 38, 37, 72, 74, None, None, 73, 81, 82, 80, 100, 16, 17, 18, 50,
+         31, 59, 35, 55, 23, 7, 111, 39, 99, 75, 3, 67, 15, 87, 79, 19, 43, 83, 71, 91, 107, 51, 27, 95, 101, 11, 116, 102, 115, 103, 47, 63]
+
+
+def tarmiz(kutal):
+    """الرمزُ الذي تدلّ عليه كلُّ قيمةٍ من 128، وNone لما لا يدلّ على شيء."""
+    code = []
+    for k in kutal:
+        code += [116, None, None, None] if k == "H" else [None if k is None else 4 * k + h for h in range(4)]
+    return code
+
+
+def ala(code=None):
+    """الأزواجُ البالغةُ وانتقالُها وقبولُها؛ و‎`code`‎ ما تدلّ عليه كلُّ قيمةٍ من 128 (والمعلنُ إن لم يُعطَ)."""
     d, T = qanun()
     F = d["final_waqf"]
+    code = tarmiz(MUALAN) if code is None else code
 
     def khatwa(s, b):
         q, m = s
         m = 2 * m + b
         if m < 128:
             return q, m
-        a = m - 128
-        return (T[q][a] if a < 117 else 96), 1
+        a = code[m - 128]
+        return (96 if a is None else T[q][a]), 1
 
     start = (0, 1)
     rutba = {start: 0}
@@ -245,6 +266,11 @@ end Nizam.AlaBitatJadwal
 
 
 def main():
+    if "--tarmiz" in sys.argv:
+        for ism, code in (("المعلن", tarmiz(MUALAN)), ("ترتيبٌ آخرُ للحوامل والحدّ", tarmiz(AKHAR)), ("إسنادٌ آخرُ للرموز", ISNAD)):
+            _, naql, qabul = ala(code)
+            print(f"{ism}\t{len(adna(naql, qabul)[1])}")
+        return 0
     j = jadwal()
     out = nass(j)
     if "--check" in sys.argv:

@@ -7083,6 +7083,7 @@ import Nizam.MarifaMahsuba
 #print axioms Nizam.Taghtiya.ighlaq_adna
 #print axioms Nizam.Taghtiya.taghtiya_tamma
 #print axioms Nizam.Taghtiya.la_adaaf
+#print axioms Nizam.Taghtiya.la_adaaf_shart
 #print axioms Nizam.Taghtiya.wilada_adna
 #print axioms Nizam.Taghtiya.Marifa.maqbul_iff
 #print axioms Nizam.Taghtiya.Marifa.bila_fashal
@@ -7145,7 +7146,7 @@ import Nizam.MarifaMahsuba
 #print axioms Nizam.AsbabRadd.sabab_iff
 #print axioms Nizam.AsbabRadd.sabab_waqi
 #print axioms Nizam.AsbabRadd.mana_tamm
-#print axioms Nizam.AsbabRadd.mana_adna
+#print axioms Nizam.AsbabRadd.mana_lazima
 #print axioms Nizam.AsbabRadd.mem_asbabM
 #print axioms Nizam.AsbabRadd.mumkinaB
 #print axioms Nizam.AsbabRadd.mem_mumkina
@@ -7218,5 +7219,11 @@ import Nizam.MarifaMahsuba
 #print axioms Nizam.MarifaMahsuba.khanat
 #print axioms Nizam.MarifaMahsuba.hayy_raqm
 #print axioms Nizam.MarifaMahsuba.radd_iff
-#print axioms Nizam.MarifaMahsuba.asbab_adna
+#print axioms Nizam.MarifaMahsuba.asbab_lazima
+#print axioms Nizam.MarifaMahsuba.sabab_wahid
+#print axioms Nizam.MarifaMahsuba.maqbul_silsila
+#print axioms Nizam.MarifaMahsuba.rumuz_83
+#print axioms Nizam.MarifaMahsuba.tarmiz_83
+#print axioms Nizam.MarifaMahsuba.dhakira_mutaghayyira
+#print axioms Nizam.MarifaMahsuba.khanat_mutaghayyira
 #print axioms Nizam.MarifaMahsuba.burhan_marifa
