@@ -220,6 +220,7 @@ import Awzan.TarkibJadwal
 import Nizam.JabrTadriji
 import Nizam.Hankel
 import Nizam.Tamayuz
+import Nizam.JisrTawrith
 import Dal.Thulathiyya
 import Dal.TahsilIktimal
 import Dal.WaqfJisr
@@ -6807,6 +6808,21 @@ import Nizam.MarifaMahsuba
 #print axioms Nizam.Tamayuz.hawamil_la_takfi_sigha
 #print axioms Nizam.Tamayuz.akhraja_yakhruju
 #print axioms Nizam.Tamayuz.yasar_la_yutawafiq
+
+-- جسرا التوريث والترقيع وإغلاقُ سلّم SLGE من البتّات إلى الجملة (Nizam/JisrTawrith.lean؛ رسالةُ المالك 2026-12-27، 18:15: «… وأثبت جسور الربط من الباينري إلى المخارج والحروف والحركات و١١٦ ثم المقاطع الستة بجبر تدريجي يحفظ المعرفة السابقة ويمنع الدور …»)
+#print axioms Nizam.JisrTawrith.wa_U
+#print axioms Nizam.JisrTawrith.kull_U
+#print axioms Nizam.JisrTawrith.inqita_yasad
+#print axioms Nizam.JisrTawrith.inqita_la_yurakhkhas
+#print axioms Nizam.JisrTawrith.bridge_no_inheritance
+#print axioms Nizam.JisrTawrith.jisr_amud
+#print axioms Nizam.JisrTawrith.iqfal_qubul
+#print axioms Nizam.JisrTawrith.bridge_no_patch
+#print axioms Nizam.JisrTawrith.naqs_yasad
+#print axioms Nizam.JisrTawrith.naqs_la_yusqat_illa_bi_malik
+#print axioms Nizam.JisrTawrith.khaliya_bitat
+#print axioms Nizam.JisrTawrith.maqta_khalaya
+#print axioms Nizam.JisrTawrith.iqfal_slge
 -- هدفُ التعلّم هو الحساب (قولُ المالك 2026-12-27، 08:07 و08:21؛ Nizam/HadafTaallum.lean): الخانتان في البتّات، وضرورةُ كلّ محور، وهامشُ الصفر، والحدُّ الأدنى المكتمل على البتّات
 #print axioms Nizam.HadafTaallum.bitat_hamil_hala
 #print axioms Nizam.HadafTaallum.khaliya7_hamil_hala
