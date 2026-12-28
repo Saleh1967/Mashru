@@ -469,7 +469,7 @@ set_option maxHeartbeats 0 in
   sayr s!"مغلقة {S.size}"
   S ← nashr (baqi S) S
   sayr s!"نشر {S.size}"
-  for (dawra, mizan, qadr) in [(1, 4000000, 120), (2, 6000000, 60), (3, 12000000, 90)] do
+  for (dawra, mizan, qadr) in [(1, 4000000, 120), (2, 6000000, 60), (3, 9000000, 90)] do
     for (_, s) in S.toArray do if s.naw != "مغلقة" then M := M.zid s.burhan s.ibara
     for n in L do
       if S.contains n then continue

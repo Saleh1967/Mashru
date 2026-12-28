@@ -220,6 +220,13 @@ import Nizam.Hankel
 import Nizam.Tamayuz
 import Jisr.TanahiMufrad
 import Jisr.AwzanJami
+import Jisr.IlalIdgham
+import Jisr.IlalDabit
+import Jisr.IlalShawahid
+import Jisr.IlalQiyas
+import Jisr.Adawat
+import Jisr.IstirjaIlal
+import Nizam.TartibMubarhanat
 import Jisr.MufradShawahid
 
 -- المرحلة ١: الدال وحده
@@ -6802,3 +6809,33 @@ import Jisr.MufradShawahid
 #print axioms Jisr.AwzanJami.mujarrad_ashara
 #print axioms Jisr.AwzanJami.kull_murakhkhas
 #print axioms Jisr.AwzanJami.shahid_katiban
+
+-- من الأصل إلى الصورة (الإعلال والإدغام والإبدال) وضابطُه واسترجاعُه في القارئ، وجدولُ الأدوات والمبنيّات، وترتيبُ المبرهنات واحدةً واحدة
+#print axioms Jisr.IlalIdgham.khatwa_ghayr_khali
+#print axioms Jisr.IlalIdgham.tahwilBi_ghayr_khali
+#print axioms Jisr.IlalIdgham.tahwil_ghayr_khali
+#print axioms Jisr.IlalIdgham.tahwilBi_thabit
+#print axioms Jisr.IlalIdgham.athar_farigh
+#print axioms Jisr.IlalIdgham.bila_hukm
+#print axioms Jisr.IlalIdgham.sijill_min_ahkam
+#print axioms Jisr.IlalIdgham.raqm_asl
+#print axioms Jisr.IlalIdgham.istirjaS_iff
+#print axioms Jisr.IlalIdgham.istirjaS_sahih
+#print axioms Jisr.IlalIdgham.Dabit.qarin_sawab
+#print axioms Jisr.IlalIdgham.shawahid_amthila
+#print axioms Jisr.IlalIdgham.Dabit.majal
+#print axioms Jisr.IlalIdgham.Dabit.natija
+#print axioms Jisr.IlalIdgham.Dabit.natija_fia
+#print axioms Jisr.IlalIdgham.Dabit.akhta_2
+#print axioms Jisr.Adawat.mem_sufuf
+#print axioms Jisr.Adawat.jadwal_salim
+#print axioms Jisr.Adawat.mushtaraka_ashara
+#print axioms Jisr.Adawat.awamil_bila_adat
+#print axioms Jisr.IstirjaIlal.istirjaMin_sahih
+#print axioms Jisr.IstirjaIlal.istirja_sahih
+#print axioms Jisr.IstirjaIlal.istirja_min_jadwal
+#print axioms Nizam.TartibMubarhanat.rutba_daraja
+#print axioms Nizam.TartibMubarhanat.qabl_natija
+#print axioms Nizam.TartibMubarhanat.kull_murakhkhas
+#print axioms Nizam.TartibMubarhanat.jadwal_maqbul
+#print axioms Nizam.TartibMubarhanat.kull_mubarhana_murakhkhasa

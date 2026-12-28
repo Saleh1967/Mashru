@@ -10876,5 +10876,95 @@
   "milaf": "scripts/qiyas_awzan.py",
   "min": "elif c == \"Y\" and f",
   "ila": "elif c == \"Z\" and f"
+ },
+ {
+  "ism": "P1994_ilal_natija_adad",
+  "milaf": "tahaqquq/dawabit/ilal/natija_2.json",
+  "min": "\"صواب\": 86",
+  "ila": "\"صواب\": 87"
+ },
+ {
+  "ism": "P1995_ilal_tajmid_halat",
+  "milaf": "tahaqquq/dawabit/ilal/tajmid.json",
+  "min": "e648279f",
+  "ila": "e648279e"
+ },
+ {
+  "ism": "P1996_ilal_muwallid_madda",
+  "milaf": "scripts/bina_dawabit_ilal.py",
+  "min": "out += [(0, 0), (2, 3)]",
+  "ila": "out += [(0, 0)]"
+ },
+ {
+  "ism": "P1997_ilal_silsilat_sijillat",
+  "milaf": "tahaqquq/dawabit/ilal/natija_2.json",
+  "min": "ffcb2f73",
+  "ila": "ffcb2f74"
+ },
+ {
+  "ism": "P1998_ilal_sihhat_iftial",
+  "milaf": "Jisr/IlalIdgham.lean",
+  "min": "[[3, 28, 14], [19, 28, 9], [3, 28, 15], [4, 28, 10], [1, 28, 10]]",
+  "ila": "[]"
+ },
+ {
+  "ism": "P1999_ilal_madd_damma",
+  "milaf": "Jisr/IlalIdgham.lean",
+  "min": "| 1 => waw | _ => ya",
+  "ila": "| 1 => ya | _ => ya"
+ },
+ {
+  "ism": "P2000_istirja_thulathi",
+  "milaf": "Jisr/IstirjaIlal.lean",
+  "min": "fun s => s.usul == 3).flatMap",
+  "ila": "fun s => s.usul == 9).flatMap"
+ },
+ {
+  "ism": "P2001_jami_khatm",
+  "milaf": "Qari/Jami.lean",
+  "min": "if h != b then return",
+  "ila": "if h == \"\" then return"
+ },
+ {
+  "ism": "P2002_jami_shart_qism",
+  "milaf": "Qari/Jami.lean",
+  "min": "if q.shart.all (· == b) then out := out.modify i (·.push ⟨q, b, 3, d⟩)",
+  "ila": "if true then out := out.modify i (·.push ⟨q, b, 3, d⟩)"
+ },
+ {
+  "ism": "P2003_jami_nun_niswa",
+  "milaf": "Qari/Jami.lean",
+  "min": ", ([56], \"نَ\")]",
+  "ila": "]"
+ },
+ {
+  "ism": "P2004_jami_tawlid_harf",
+  "milaf": "Qari/Jami.lean",
+  "min": "k.c == c / 10 && (i + 1 == n",
+  "ila": "(i + 1 == n"
+ },
+ {
+  "ism": "P2005_jami_ghaib",
+  "milaf": "Qari/Jami.lean",
+  "min": "| none => return .error \"غائب\"",
+  "ila": "| none => return .ok {}"
+ },
+ {
+  "ism": "P2006_adawat_basma",
+  "milaf": "Jisr/AdawatJadwal.lean",
+  "min": "String := \"3746677551",
+  "ila": "String := \"3746677552"
+ },
+ {
+  "ism": "P2007_tartib_tabaqa",
+  "milaf": "Nizam/TartibMubarhanat.lean",
+  "min": "r.any (fun m => Nat.ble q m)",
+  "ila": "r.any (fun m => Nat.ble b m)"
+ },
+ {
+  "ism": "P2008_tartib_rutba",
+  "milaf": "scripts/tartib_mubarhanat.py",
+  "min": "max((r[m] + 1 for m",
+  "ila": "max((r[m] for m"
  }
 ]

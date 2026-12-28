@@ -169,6 +169,13 @@
   ٥ت٣٠. الجدولُ الجامع للأوزان وشواهدُ المبرهنات (tahaqquq/test_awzan_jami.py؛ Jisr/AwzanJami.lean): المولَّدان بايتًا وبصمتاهما المختومتان،
       وخاناتُ أوزانٍ باليد، ومخرجُ `mufrad --awzan` باليد، ولكلّ مبرهنةٍ شاهد، دائمًا؛ وأسانيدُ الصفوف والشواهد وأعدادُ القياس على شطرَي
       القرآن (hawkama/قياس_الأوزان.md) إن حضرت المودَعات.
+  ٥ص١٨. ضابطُ «من الأصل إلى الصورة» المجمَّد (tahaqquq/test_ilal.py؛ الإعلالُ والإدغامُ والإبدال في الألفيّة والكتاب، Jisr/IlalIdgham.lean): مثلُ
+      ٥ص، بفئاته الستّ وأصناف حكمه الخمسة، دائمًا؛ وفاحصُ المؤلّف على المودَعين إن حضرا.
+  ٥ت٣١. القارئُ على الجداول المختومة وجدولُ الأدوات (tahaqquq/test_qari_jami.py؛ الأداة jami، Jisr/Adawat.lean، Jisr/IstirjaIlal.lean): جذورُ كلماتٍ
+      وخلايا أدواتٍ باليد، والجداولُ بالختم وحده (المغيَّرُ والغائبُ متروكان باسمهما)، والتوليد، والردّ والاستعمالُ الخاطئ، دائمًا؛ والمولَّدان بايتًا
+      والجداولُ السبعةُ وأعدادُ hawkama/قياس_الأوزان.md §٥ إن حضرت المودَعات.
+  ٥ت٣٢. ترتيبُ المبرهنات واحدةً واحدة وشواهدُها (tahaqquq/test_tartib_mubarhanat.py؛ Nizam/TartibMubarhanat.lean): الجدولُ = البيئةُ المبنيّة،
+      والرتبُ من المقدّمات، ولكلّ مبرهنةٍ سطرُ شاهدٍ أو «بلا شاهد» بعددٍ معلَن، والبحثُ معادًا على عيّنة، دائمًا.
   ٥ت٢٥. استخراجُ سجلّ baseline_v0 من دفتر Colab (tahaqquq/test_nabt65.py؛ scripts/istikhraj_nabt65.py): على دفترٍ مصنوعٍ بصورة الأصل
       (أصولٌ مضمَّنة، تشغيلان، كتلُ SLGE3_FILE بمخرجٍ مقطَّع) يخرج المستخرِجُ 0 والملفّاتُ بايتًا والشهودُ الأربعة صادقةٌ والمقاييسُ المعادةُ والعدُّ
       المتساهل باليد؛ وأربعةُ مداخلَ معيبة (بصمةٌ مزروعة، سطرُ RAW مخالف، sha256 في metrics مخالف، خليّةُ 7 بعددٍ مخالف) كلٌّ يُسمّى ويخرج 1، دائمًا؛
@@ -342,6 +349,9 @@ IKHTIBARAT_TAFRAT = (
     # وتغيّر عددَ المرخَّص قد يقتلها هذا قبل قاتلها القديم.
     "tahaqquq/test_tanahi.py",
     "tahaqquq/test_awzan_jami.py",
+    "tahaqquq/test_ilal.py",
+    "tahaqquq/test_qari_jami.py",
+    "tahaqquq/test_tartib_mubarhanat.py",
     # مبكّرًا: ثوانٍ. يشغّل scripts/istikhraj_nabt65.py على دفاترَ مصنوعة، ولا يستورد من Lean شيئًا.
     "tahaqquq/test_nabt65.py",
     # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات السبعةَ عشرَ، فلا يجري إلّا على ما نجا ممّا قبله.
@@ -1422,7 +1432,18 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٣٠ {out.strip().splitlines()[-1] if out.strip() else 'الجدول الجامع للأوزان: ?'}")
     if code != 0:
         fails.append("اختبار الجدول الجامع للأوزان فشل:\n" + out[-800:])
-
+    code, out = run([sys.executable, "-I", "tahaqquq/test_ilal.py"])
+    report.append(f"٥ص١٨ {out.strip().splitlines()[-1] if out.strip() else 'ضابطُ الإعلال والإدغام: ?'}")
+    if code != 0:
+        fails.append("اختبار ضابطُ الإعلال والإدغام فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_qari_jami.py"])
+    report.append(f"٥ت٣١ {out.strip().splitlines()[-1] if out.strip() else 'القارئُ على الجداول: ?'}")
+    if code != 0:
+        fails.append("اختبار القارئُ على الجداول فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_tartib_mubarhanat.py"])
+    report.append(f"٥ت٣٢ {out.strip().splitlines()[-1] if out.strip() else 'ترتيبُ المبرهنات وشواهدُها: ?'}")
+    if code != 0:
+        fails.append("اختبار ترتيبُ المبرهنات وشواهدُها فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_nabt65.py"])
     report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'استخراج baseline_v0: ?'}")
     if code != 0:

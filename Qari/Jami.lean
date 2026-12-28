@@ -3,6 +3,7 @@ import Jisr.Adawat
 import Jisr.QawaidJadwal
 import Dal.QiraaTahsil
 import Faahis.SijillMakhtum
+import Nizam.TartibMubarhanat
 import Std.Data.HashMap
 
 /-!
@@ -15,6 +16,9 @@ import Std.Data.HashMap
   (`jadwal⇥الجدول⇥المفتاح⇥العدد⇥أوّلُ الصفوف`)؛ وإن لم يكن شيءٌ من ذلك فـ`la_hukm`.
 - `jami --judhur <ملفّ>`: سطرٌ لكلّ سطرٍ (كلمةٍ مشكولة): `الكلمة⇥عددُ صفوف الأدوات⇥ف|ا:الجذر …`، بلا جداول ملفّات.
 - `jami --khalaya <ملفّ>`: خلايا كلّ كلمة، أو سببُ ردّها.
+- `jami --tawlid <ملفّ>`: لسطرٍ `مفتاح⇥جذر⇥جذع` (الجذعُ أزواجُ حاملٍ×10+حالة، و9 مجهولة) أوّلُ ما يولّده من الأحكام، أو `نعم` بلا حكم، أو `لا` (`scripts/qiyas_ilal.py`).
+- `jami --mubarhana <اسم>`: صفُّ المبرهنة في ترتيبها (`jadawil/mubarhanat.tsv` ببصمته في `Nizam/MubarhanatJadwal.lean`): رقمُها ورتبتُها ووحدتُها، ومقدّماتُها بأسمائها،
+  وشاهدُها (`jadawil/shawahid_mubarhanat.tsv`). يُشغَّل من جذر المستودع.
 
 **جدولُ الملفّ لا يُقرأ إلّا وبصمتُه بصمةُ مودَعٍ مختوم** في `Faahis/SijillMakhtum.lean` باسمه (`jadawil`)، وما غاب أو خالف سُمّي في سطر `jadwal_hal` ولم يُقرأ. وإضافةُ
 جدولٍ سطرٌ واحد في `jadawil`. والمرجعان المحجوبان (QAC، MASAQ) لا يُقرآن أبدًا.
@@ -92,10 +96,10 @@ def bilAl (qabl : String) (x : List Nat) : List (String × List Nat × Bool) :=
 def sawabiqKhalaya : List (Nat × String × Option Bool) :=
   [(106, "بِ+", some false), (32, "كَ+", some false), (54, "لِ+", none), (52, "لَ+", none), (80, "سَ+", some true)]
 
-/-- الضمائرُ المتّصلةُ من جدول الأدوات. -/
+/-- الضمائرُ المتّصلةُ من جدول الأدوات، ومعها ياءُ المتكلّم ونونُ النسوة مسمّاتين هنا (ليستا في الجدول وحدهما). -/
 def damair : List (List Nat × String) :=
   ((Jisr.Adawat.jadwal.filter fun a => a.bab.startsWith "ضمير متّصل" || a.bab.startsWith "ضمير منفصل مرفوع، ومتّصل").map fun a => (a.khalaya, a.lafz)).eraseDups
-    ++ [([47], "ي"), ([44], "يَ")]
+    ++ [([47], "ي"), ([44], "يَ"), ([56], "نَ")]
 
 def lahiqaTanhi (t x : List Nat) : Bool := t.length < x.length && x.drop (x.length - t.length) == t
 
@@ -163,8 +167,9 @@ def ishtiqaqat (kalimat : Array (List Nat)) : Array (Array Natij) := Id.run do
       for k in [4, 5] do
         if q.badan.length ≥ k then
           for (_, w, r, t) in Jisr.TanahiMufrad.istirja [[]] (Jisr.AwzanJami.awzan k) k Jisr.AwzanJami.lawahiqKhalaya q.badan do
-            for s in (Jisr.AwzanJami.jadwal.filter fun s => s.usul == k && Jisr.AwzanJami.biakhir 3 s.wazn == Jisr.AwzanJami.biakhir 3 w).take 1 do
-              let b := (Jisr.AwzanJami.abwab.getD s.bab "").startsWith "فعل"
+            let bi := (Jisr.AwzanJami.jadwal.filter fun s => s.usul == k && Jisr.AwzanJami.biakhir 3 s.wazn == Jisr.AwzanJami.biakhir 3 w).map
+              fun s => (Jisr.AwzanJami.abwab.getD s.bab "").startsWith "فعل"
+            for b in bi.eraseDups do
               if q.shart.all (· == b) then out := out.modify i (·.push ⟨q, b, k, ⟨w, r, t, []⟩⟩)
   return out
 
@@ -252,6 +257,33 @@ def iqra (dir nassK : String) : IO UInt32 := do
     if !shay then IO.println "la_hukm\tلا صفَّ للكلمة في جدولٍ مقروء، ولا اشتقاقَ لها في الجدول الجامع"
   return 0
 
+/-- أيولّد الجدولُ الجامع والأحكامُ جذعًا من جذره؟ الحالةُ 9 مجهولةٌ في المرجع (همزةُ الوصل)، وحالةُ الآخر مرسَلة. -/
+def yuwallid (aw : List (Bool × List Khana)) (r x : List Nat) : Option (List String) := Id.run do
+  let n := x.length
+  let sawa (y : Kalima) : Bool := y.length == n && (y.zip x).zipIdx.all fun ((k, c), i) => k.c == c / 10 && (i + 1 == n || c % 10 == 9 || k.h == c % 10)
+  for t in lawahiqKull do
+    if t.length < n && ((t.zip (x.drop (n - t.length))).zipIdx.all fun ((a, c), i) => a / 4 == c / 10 && (i + 1 == t.length || a % 4 == c % 10)) then
+      for (b, w) in aw do
+        if w.length + t.length ≤ n + 3 && n ≤ w.length + t.length + 2 then
+          for (y, s) in tahwil b r (asl w r t) do
+            if sawa y then return some s
+  return none
+
+def mubarhana (ism : String) : IO UInt32 := do
+  let p := "jadawil/mubarhanat.tsv"
+  if (← basmaMalaf p) != some Nizam.TartibMubarhanat.basma then
+    IO.eprintln "jadawil/mubarhanat.tsv غائبٌ أو بصمتُه غيرُ بصمة الجدول المبرهَن"; return 3
+  let L := ((← IO.FS.lines p).toList.drop 1).toArray.map fun l => (l.splitOn "\t").toArray
+  let some r := L.find? fun f => f.getD 2 "" == ism | IO.println "la_hukm\tلا مبرهنةَ عامّةً بهذا الاسم في الجدول"; return 0
+  IO.println s!"mubarhana\t{r.getD 0 ""}\tالرتبة {r.getD 1 ""}\t{r.getD 3 ""}\tفروض {r.getD 4 ""}"
+  for m in (r.getD 5 "").splitOn "," do
+    if let some i := m.toNat? then
+      let q := L.getD i #[]
+      IO.println s!"muqaddima\t{i}\tالرتبة {q.getD 1 ""}\t{q.getD 2 ""}"
+  for l in ← IO.FS.lines "jadawil/shawahid_mubarhanat.tsv" do
+    if let [n, naw, bi, ib] := l.splitOn "\t" then if n == ism then IO.println s!"shahid\t{naw}\t{bi}\t{ib}"
+  return 0
+
 def main (args : List String) : IO UInt32 := do
   match args with
   | ["--judhur", p] =>
@@ -268,5 +300,13 @@ def main (args : List String) : IO UInt32 := do
       | .ok k => IO.println s!"{w}\t{nass k}"
       | .error e => IO.println s!"{w}\tمردودة: {e}"
     return 0
+  | ["--tawlid", p] =>
+    let aw := awzanThulathi.eraseDups
+    let arqam (s : String) : List Nat := (s.splitOn ",").filterMap (·.toNat?)
+    for l in ← IO.FS.lines p do
+      if let [m, r, x] := l.splitOn "\t" then
+        IO.println s!"{m}\t{match yuwallid aw (arqam r) (arqam x) with | some s => if s.isEmpty then "نعم" else "، ".intercalate s | none => "لا"}"
+    return 0
+  | ["--mubarhana", n] => mubarhana n
   | [dir, n] => if dir.startsWith "--" then do IO.eprintln "وسيطٌ مجهول"; return 2 else iqra dir n
-  | _ => IO.eprintln "الاستعمال: jami <MUDAA_DIR> <نصّ مشكول> | jami --judhur <ملفّ> | jami --khalaya <ملفّ>"; return 2
+  | _ => IO.eprintln "الاستعمال: jami <MUDAA_DIR> <نصّ مشكول> | jami --judhur <ملفّ> | jami --khalaya <ملفّ> | jami --mubarhana <اسم>"; return 2
