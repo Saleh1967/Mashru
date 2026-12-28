@@ -113,6 +113,9 @@ with tempfile.TemporaryDirectory() as TMP:
                 g = [int(x) for t in re.findall(r"قبلُ (\d+) وبعدُ (\d+) من (\d+)", r.stdout) for x in t]
                 chk(g == q, f"٦ القياسُ على «{s}»: {g}")
         z = "؛ وعلى المودَعات"
+_o = subprocess.run([BIN, "--ilal"], capture_output=True, text=True)
+_L = [l.split("\t") for l in _o.stdout.splitlines()]
+chk(_o.returncode == 0 and ["mithal", "قول", "28,11,52", "إعلال العين"] in _L and ["hala", "A39", "زيادة"] in _L and _L[-1] == ["ihsa", "86 0 3 0 0"] and sum(l[0] == "hala" for l in _L) == 89, "٧ أمثلةُ الإعلال وحالاتُ ضابطه (كاشف)")
 if nfail:
     print(f"القارئ على الجداول: فشل {nfail} من {nchk}")
     sys.exit(1)

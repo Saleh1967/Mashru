@@ -2,8 +2,8 @@
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
   "wahdat": 524,
-  "muwazzafa": 338,
-  "ghayr_muwazzafa": 186,
+  "muwazzafa": 342,
+  "ghayr_muwazzafa": 182,
   "mudaat": 50,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 22,
@@ -16,7 +16,7 @@
    "faahis": 13,
    "hankel": 9,
    "jabr": 45,
-   "jami": 97,
+   "jami": 101,
    "mizan": 8,
    "mudir": 92,
    "mufrad": 34,
@@ -82,10 +82,6 @@
   "Jisr.IbdalAlfiyyaDabit",
   "Jisr.IbdalAlfiyyaDawabit",
   "Jisr.IbdalAlfiyyaQiyas",
-  "Jisr.IlalDabit",
-  "Jisr.IlalDawabit",
-  "Jisr.IlalQiyas",
-  "Jisr.IlalShawahid",
   "Jisr.Ishara",
   "Jisr.IsharaDabit",
   "Jisr.IsharaDawabit",
@@ -1278,13 +1274,21 @@
    "silsila",
    "tarkib"
   ],
-  "Jisr.IlalDabit": [],
-  "Jisr.IlalDawabit": [],
+  "Jisr.IlalDabit": [
+   "jami"
+  ],
+  "Jisr.IlalDawabit": [
+   "jami"
+  ],
   "Jisr.IlalIdgham": [
    "jami"
   ],
-  "Jisr.IlalQiyas": [],
-  "Jisr.IlalShawahid": [],
+  "Jisr.IlalQiyas": [
+   "jami"
+  ],
+  "Jisr.IlalShawahid": [
+   "jami"
+  ],
   "Jisr.Intrubiya": [
    "jami",
    "mufrad"

@@ -1,4 +1,5 @@
 import Jisr.IstirjaIlal
+import Jisr.IlalQiyas
 import Jisr.Adawat
 import Jisr.QawaidJadwal
 import Aql.Makan
@@ -20,6 +21,7 @@ import Std.Data.HashMap
 - `jami --tawlid <ملفّ>`: لسطرٍ `مفتاح⇥جذر⇥جذع` (الجذعُ أزواجُ حاملٍ×10+حالة، و9 مجهولة) أوّلُ ما يولّده من الأحكام، أو `نعم` بلا حكم، أو `لا` (`scripts/qiyas_ilal.py`).
 - `jami --mubarhana <اسم>`: صفُّ المبرهنة في ترتيبها (`jadawil/mubarhanat.tsv` ببصمته في `Nizam/MubarhanatJadwal.lean`): رقمُها ورتبتُها ووحدتُها، ومقدّماتُها بأسمائها،
   وشاهدُها (`jadawil/shawahid_mubarhanat.tsv`). يُشغَّل من جذر المستودع.
+- `jami --ilal`: أمثلةُ الإعلال بأصولها وأحكامها (`mithal⇥الجذر⇥الصورة⇥الأحكام`)، ثمّ حالاتُ الضابط المجمَّد بنتيجتها (`hala⇥الرقم⇥النتيجة`) ومجموعُها (`ihsa`).
 
 **جدولُ الملفّ لا يُقرأ إلّا وبصمتُه بصمةُ مودَعٍ مختوم** في `Faahis/SijillMakhtum.lean` باسمه (`jadawil`)، وما غاب أو خالف سُمّي في سطر `jadwal_hal` ولم يُقرأ. وإضافةُ
 جدولٍ سطرٌ واحد في `jadawil`. والمرجعان المحجوبان (QAC، MASAQ) لا يُقرآن،
@@ -330,5 +332,14 @@ def main (args : List String) : IO UInt32 := do
         IO.println s!"{m}\t{match yuwallid aw (arqam r) (arqam x) with | some s => if s.isEmpty then "نعم" else "، ".intercalate s | none => "لا"}"
     return 0
   | ["--mubarhana", n] => mubarhana n
+  | ["--ilal"] =>
+    for (f, w, j, l, _) in Jisr.IlalIdgham.amthila do
+      for (x, a) in Jisr.IlalIdgham.suwar f w j l do
+        IO.println s!"mithal\t{jidhrNass j}\t{nass x}\t{"، ".intercalate a}"
+    let n : Jisr.IlalIdgham.Dabit.Natija → String
+      | .sawab => "صواب" | .naqs => "نقص" | .ziyada => "زيادة" | .tajawuz => "تجاوز" | .khata => "خطأ"
+    for x in Jisr.IlalIdgham.Dabit.natayij do IO.println s!"hala\t{x.1}\t{n x.2.2.2}"
+    IO.println s!"ihsa\t{" ".intercalate ((Jisr.IlalIdgham.Dabit.ihsa Jisr.IlalIdgham.Dabit.natayij).map toString)}"
+    return 0
   | [dir, n] => if dir.startsWith "--" then do IO.eprintln "وسيطٌ مجهول"; return 2 else iqra dir n
-  | _ => IO.eprintln "الاستعمال: jami <MUDAA_DIR> <نصّ مشكول> | jami --judhur <ملفّ> | jami --khalaya <ملفّ> | jami --tawlid <ملفّ> | jami --mubarhana <اسم>"; return 2
+  | _ => IO.eprintln "الاستعمال: jami <MUDAA_DIR> <نصّ مشكول> | jami --judhur <ملفّ> | jami --khalaya <ملفّ> | jami --tawlid <ملفّ> | jami --mubarhana <اسم> | jami --ilal"; return 2
