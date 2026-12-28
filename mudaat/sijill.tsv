@@ -44,6 +44,22 @@ mudaa	b2ae248930060619fd97dd2a94554042f2f43f94c33b86864e8c25dacbef48e2	معلو�
 mudaa	f7fcc683237681e8d24dfeb59afb5e9b2e8536822a925eab010e9bed05f5d83c	معلومات-سابقة	التفكير — نصّ المكتبة الشاملة
 mudaa	e9fe293e16dae75f0ef7904b63ddff42eae3f14f07cf481f4f8d23142de5ae58	معلومات-سابقة	جدول القسمة — القطعة الأولى (الكون والإنسان والحياة)
 mudaa	4d67e67d62abef968e45214c818b884bd1f0d037dca06b5e257e9ca50b059cdc	معلومات-سابقة	الميزان الصرفي ومصفوفة الأنماط الثمانية عشر — مرفق المالك
+mudaa	69f7a6afa6a2f2f85d296f15deb94fea8ac49e795e7ffc341d207ba8e46869a0	واقع-مختوم	دفتر C0 الأصل (JAIS_SLGE3_C0.ipynb) كما على Drive
+mudaa	fd32412bdfb34e6d8fa53f631f80e58aa40dc7fd37f98e0f4006713d2bbe27b1	معلومات-سابقة	دفتر C1 (JAIS_SLGE116_C1.ipynb): الحلقة الأولى للتدريب
+mudaa	899468dae1168e1c27788c3d87bb0922119346fb808b4d7af414bff0ba89bb1d	معلومات-سابقة	دفتر C2 المعبَّأ (JAIS_SLGE116_C2.ipynb) بلا مخرجات
+mudaa	727df2b58a66bd3d7a25c159696c494541fb6deafa29df9d167d245f20a39528	واقع-مختوم	دفتر C2 بعد التشغيل الأوّل (snapshot1: KeyError في v1)
+mudaa	4207f4bac32ce4e1b31880fa9f24f84bc92f1e4b20623ba3dc6f553cc3d19e41	واقع-مختوم	دفتر C2 بعد التشغيل الثاني (snapshot2: AssertionError على بصمة v1)
+mudaa	df18754d6d9c6e4730ea595c53b921d6566620e27e6eaa2b0eadf1247ac66b6b	واقع-مختوم	دفتر C2 v2 المنفَّذ (JAIS_SLGE116_C2_v2.ipynb): استخراجُ خطّ الأساس ثمّ نفادُ الذاكرة
+mudaa	0eec4fdce5cab3ac0e63fb458b70d7155b14b2160ef1a9dd9c5c98729d73ad43	معلومات-سابقة	مستخرِجُ خطّ الأساس v1 (build_behavioral_baseline.py)
+mudaa	3a10c3e246aedf2c476bcc7d23504635b46e96bd4294c64c58f2ea866672dc94	معلومات-سابقة	رقعةُ المالك العرضيّة لمستخرِج v1 (build_behavioral_baseline.patched.py)
+mudaa	1bf59eaf69dd9b964b0400e3eaaea5a1b4d96b4d98960dd58f019845a4c03070	معلومات-سابقة	مستخرِجُ خطّ الأساس v2 (build_behavioral_baseline_v2.py) — يسبق v1 والرقعة
+mudaa	4e1ade9022b5bc25cc49445e5b0d0b6d19a6b984e79e87c3ce09f3adb0f01cd2	معلومات-سابقة	الموصّل jais_delta_bridge.py (حزمة C2)
+mudaa	6718039f960c793d529f71960cd2c9589191b19e4145e8052de43ffd30149748	معلومات-سابقة	الموصّل lean_bits_pipeline.py (حزمة C2)
+mudaa	921ad319b25bdc0790e5685f6d404e3624b3e17bd6317a99fc0080643845fd2b	معلومات-سابقة	بيانُ تسليم حزمة C2 (delivery_manifest.json، NABTLeanBitsC2Delivery:v1)
+mudaa	81a4ccf42780a1b034771f8cc0734dbf73a830b165df2bb79ac2932505fc111c	معلومات-سابقة	تسجيلُ ما قبل التنفيذ لخطّ الأساس v1 (behavioral_baseline_v1.preexecution.json)
+mudaa	6b0833e05ad54c9fb945d112c5cfd12611ea6181540ad28115ff0cf6a7b62cf6	معلومات-سابقة	تسجيلُ ما قبل التنفيذ لخطّ الأساس v2 (behavioral_baseline_v1.preexecution.v2.json)
+mudaa	228e35f90c6c18113806b5fafcf8c94b204cb61f7b276a7a023cf64159c53648	واقع-مختوم	سجلُّ تشغيل مستخرِج v2 (behavioral_baseline_v1.run.json)
+mudaa	4fce6f76e64c6b8e478678bd110b084f56eff4c035353bc2d11fb23eac3af223	واقع-مختوم	خطُّ الأساس السلوكيّ المستخرَج من سجلّ C0 (behavioral_baseline_v1.jsonl، 64 صفًّا)
 mudaa	07aef83cff3b23e6e4bbe33f4cadfc540cc46aa6da73a6822e9c7aed80d0b6ff	واقع-مختوم	دفتر baseline_v0 لتجربة جيس (SLGE v3 · C0) بمخرجاته
 mudaa	6c4c1568077a4273ac7bb53e9ecd2e7282fe43a5737acafad4db5823281fa2d2	معلومات-سابقة	الجدول الجامع للأوزان — القطعة الأولى
 mudaa	b2b4ae97e9faee839967acabb8221171b82210d7e796ced13e003380ac991fd4	معلومات-سابقة	شواهد مبرهنات المفرد والأوزان

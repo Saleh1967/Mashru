@@ -7,16 +7,24 @@
   "mudaat": 50,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 22,
+  "wahdat": 531,
+  "muwazzafa": 357,
+  "ghayr_muwazzafa": 174,
+  "mudaat": 65,
+  "mudaat_ghayr_mustamala": 14,
+  "mudaat_la_tujlab": 38,
   "tanfidhiyyat": {
    "a116-jadwal": 156,
    "athar": 74,
    "awzan": 86,
-   "bitat": 54,
+   "bitat": 62,
    "dhakira": 3,
    "faahis": 13,
    "hankel": 9,
    "jabr": 45,
    "jami": 101,
+   "jabr": 166,
+   "marifa": 116,
    "mizan": 8,
    "mudir": 92,
    "mufrad": 34,
@@ -52,10 +60,8 @@
   "Aql.WaqiShawahid",
   "Dal.AqsamAlism",
   "Dal.AqsamAllafz",
-  "Dal.WaqfSibawayhi",
   "Dal.WaqfSibawayhiDawabit",
   "Dal.WaqfSibawayhiQiyas",
-  "Dal.WiladaJadhr",
   "Dal.WiladaJumla",
   "Dal.WiladaKalima",
   "Jisr.Abniya",
@@ -88,14 +94,11 @@
   "Jisr.IsharaQiyas",
   "Jisr.JadwalLuzum",
   "Jisr.JisrDalUtur",
-  "Jisr.Khabar",
   "Jisr.KhabarDabit",
   "Jisr.KhabarDawabit",
   "Jisr.KhabarQiyas",
-  "Jisr.MajariKalim",
   "Jisr.MajariKalimDawabit",
   "Jisr.MajariKalimQiyas",
-  "Jisr.MarjaMutabaqa",
   "Jisr.Mawsul",
   "Jisr.MawsulDabit",
   "Jisr.MawsulDawabit",
@@ -186,7 +189,6 @@
   "Nabt.ProductiveClauseV1",
   "Nabt.ProductiveForms",
   "Nabt.Program",
-  "Nabt.PropertyEvidence",
   "Nabt.ProsodicUnits",
   "Nabt.QatrReading",
   "Nabt.QatrRules",
@@ -217,10 +219,28 @@
  ],
  "mudaat_ghayr_mustamala": [
   "A116_Marja.pdf",
-  "badiha.docx"
+  "JAIS_SLGE116_C1.ipynb",
+  "JAIS_SLGE116_C2.snapshot1.ipynb",
+  "JAIS_SLGE116_C2.snapshot2.ipynb",
+  "JAIS_SLGE116_C2_v2.ipynb",
+  "badiha.docx",
+  "behavioral_baseline_v1.jsonl",
+  "behavioral_baseline_v1.preexecution.json",
+  "behavioral_baseline_v1.preexecution.v2.json",
+  "behavioral_baseline_v1.run.json",
+  "build_behavioral_baseline.patched.py",
+  "build_behavioral_baseline.py",
+  "build_behavioral_baseline_v2.py",
+  "delivery_manifest.json"
  ],
  "mudaat_la_tujlab": [
   "A116_Marja.pdf",
+  "JAIS_SLGE116_C1.ipynb",
+  "JAIS_SLGE116_C2.ipynb",
+  "JAIS_SLGE116_C2.snapshot1.ipynb",
+  "JAIS_SLGE116_C2.snapshot2.ipynb",
+  "JAIS_SLGE116_C2_v2.ipynb",
+  "JAIS_SLGE3_C0.ipynb",
   "JAIS_SLGE3_C0_baseline_v0.ipynb",
   "a3.doc",
   "ajnas.tsv",
@@ -229,9 +249,19 @@
   "awamil_mia.xlsx",
   "awwaliyyat.tsv",
   "azmina.tsv",
+  "behavioral_baseline_v1.jsonl",
+  "behavioral_baseline_v1.preexecution.json",
+  "behavioral_baseline_v1.preexecution.v2.json",
+  "behavioral_baseline_v1.run.json",
+  "build_behavioral_baseline.patched.py",
+  "build_behavioral_baseline.py",
+  "build_behavioral_baseline_v2.py",
+  "delivery_manifest.json",
   "hawass.tsv",
   "isnad.tsv",
+  "jais_delta_bridge.py",
   "jisr_dal.tsv",
+  "lean_bits_pipeline.py",
   "makan.tsv",
   "mirsat.tsv",
   "mizan_anmat18.txt",
@@ -254,6 +284,8 @@
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.AmaliyyaHafiza": [
@@ -292,12 +324,16 @@
   ],
   "A116.Boundary": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Cells": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Certificate": [
@@ -310,17 +346,23 @@
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Count": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Dal": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Dalalat": [
    "a116-jadwal"
@@ -335,14 +377,20 @@
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.ExhaustPause": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Fasl": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "jabr",
+   "marifa"
   ],
   "A116.Fiber": [
    "a116-jadwal"
@@ -351,12 +399,16 @@
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Fold": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Fractal": [
@@ -387,17 +439,23 @@
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Hadd": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Hajah": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Hamza": [
    "a116-jadwal"
@@ -459,7 +517,9 @@
   ],
   "A116.Ilal": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Iltiqa": [
    "a116-jadwal"
@@ -473,7 +533,9 @@
   ],
   "A116.Ishtiqaq": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Istiqama": [
    "a116-jadwal",
@@ -483,23 +545,33 @@
    "a116-jadwal"
   ],
   "A116.Jadwal": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "jabr",
+   "marifa"
   ],
   "A116.Jisr": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.JisrCount": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "jabr",
+   "marifa"
   ],
   "A116.JisrWazaif": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Junction": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Khawass": [
@@ -513,6 +585,8 @@
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Lazim": [
@@ -523,7 +597,9 @@
   ],
   "A116.Ledger": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.LineEmpty": [
    "a116-jadwal"
@@ -533,10 +609,14 @@
    "mudir"
   ],
   "A116.Makharij": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "jabr",
+   "marifa"
   ],
   "A116.MakharijIdgham": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "jabr",
+   "marifa"
   ],
   "A116.Malumat": [
    "a116-jadwal",
@@ -559,16 +639,22 @@
    "a116-jadwal"
   ],
   "A116.Maqayis": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "jabr",
+   "marifa"
   ],
   "A116.MaqayisData": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "jabr",
+   "marifa"
   ],
   "A116.Marakib": [
    "a116-jadwal"
   ],
   "A116.Marja": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "jabr",
+   "marifa"
   ],
   "A116.Mizan": [
    "a116-jadwal"
@@ -583,11 +669,15 @@
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Mudari": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Mufrad": [
    "a116-jadwal",
@@ -604,46 +694,62 @@
   ],
   "A116.Neutral": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Nizam": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.NizamHadd": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.NizamLine": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.NizamTree": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Numbering": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Pause": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.PauseCount": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Qabil": [
@@ -677,33 +783,45 @@
   ],
   "A116.Qufl": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Recovery": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Residue": [
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.RootGrade": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Rubai": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Sawabiq": [
    "a116-jadwal"
   ],
   "A116.Sawt": [
-   "a116-jadwal"
+   "a116-jadwal",
+   "jabr",
+   "marifa"
   ],
   "A116.Shannon": [
    "a116-jadwal"
@@ -725,11 +843,15 @@
   ],
   "A116.Sijill": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.SijillData": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Silsila": [
    "a116-jadwal",
@@ -745,6 +867,8 @@
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Tadwir": [
@@ -768,7 +892,9 @@
   ],
   "A116.Tasrif": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Tawafiq": [
    "a116-jadwal"
@@ -795,6 +921,8 @@
    "a116-jadwal",
    "awzan",
    "bitat",
+   "jabr",
+   "marifa",
    "mudir"
   ],
   "A116.Umum": [
@@ -802,7 +930,9 @@
   ],
   "A116.Unicode": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Wad": [
    "a116-jadwal"
@@ -815,11 +945,15 @@
   ],
   "A116.Wazn": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "A116.Zawaid": [
    "a116-jadwal",
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "Aql.AdawatMaani": [],
   "Aql.AlaqaMajaz": [],
@@ -827,6 +961,7 @@
    "athar",
    "faahis",
    "jami",
+   "jabr",
    "mudir",
    "mufrad",
    "nabtBridge",
@@ -837,17 +972,20 @@
   "Aql.Awwaliyyat": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
   "Aql.Azmina": [
    "jami"
+   "jabr"
   ],
   "Aql.Badiha": [],
   "Aql.Idaa": [
    "athar",
    "faahis",
    "jami",
+   "jabr",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -857,11 +995,17 @@
   "Aql.Isnad": [],
   "Aql.Makan": [
    "jami"
+  "Aql.Isnad": [
+   "jabr"
+  ],
+  "Aql.Makan": [
+   "jabr"
   ],
   "Aql.Maratib": [
    "athar",
    "faahis",
    "jami",
+   "jabr",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -873,13 +1017,17 @@
    "bitat",
    "faahis",
    "jami",
+   "jabr",
+   "marifa",
    "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
    "rawabit"
   ],
-  "Aql.Mirsat": [],
+  "Aql.Mirsat": [
+   "jabr"
+  ],
   "Aql.Muhakat": [],
   "Aql.Naql": [],
   "Aql.NizamMarifi": [],
@@ -888,6 +1036,8 @@
    "bitat",
    "faahis",
    "jami",
+   "jabr",
+   "marifa",
    "mizan",
    "mudir",
    "mufrad",
@@ -902,6 +1052,7 @@
    "athar",
    "faahis",
    "jami",
+   "jabr",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -910,6 +1061,7 @@
   ],
   "Aql.SababShartMani": [],
   "Aql.SalamaMaqbul": [
+   "jabr",
    "rabt",
    "rawabit"
   ],
@@ -929,6 +1081,7 @@
    "athar",
    "faahis",
    "jami",
+   "jabr",
    "qari",
    "rabt",
    "rawabit"
@@ -1083,6 +1236,8 @@
   "Dal.Adad": [
    "bitat",
    "jami",
+   "jabr",
+   "marifa",
    "mufrad",
    "nabtBridge"
   ],
@@ -1092,6 +1247,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1099,12 +1255,16 @@
    "silsila",
    "tarkib"
   ],
+  "Dal.JumlaMawdi": [
+   "jabr"
+  ],
   "Dal.Khaliya": [
    "athar",
    "bitat",
    "faahis",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "mufrad",
    "nabtBridge",
@@ -1119,6 +1279,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "mufrad",
    "nabtBridge",
@@ -1133,6 +1294,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1140,9 +1302,13 @@
    "silsila",
    "tarkib"
   ],
+  "Dal.QattaTamm": [
+   "marifa"
+  ],
   "Dal.QiraaTahsil": [
    "athar",
    "jami",
+   "jabr",
    "qari",
    "rabt",
    "rawabit",
@@ -1152,6 +1318,7 @@
   "Dal.Tahsil": [
    "athar",
    "jami",
+   "jabr",
    "qari",
    "rabt",
    "rawabit",
@@ -1159,13 +1326,31 @@
    "tahsil",
    "tarkib"
   ],
+  "Dal.TahsilIktimal": [
+   "jabr"
+  ],
   "Dal.Tamthil": [
    "bitat"
   ],
-  "Dal.WaqfSibawayhi": [],
+  "Dal.Thulathiyya": [
+   "jabr",
+   "marifa"
+  ],
+  "Dal.ThulathiyyaShuhud": [
+   "jabr",
+   "marifa"
+  ],
+  "Dal.WaqfJisr": [
+   "jabr"
+  ],
+  "Dal.WaqfSibawayhi": [
+   "jabr"
+  ],
   "Dal.WaqfSibawayhiDawabit": [],
   "Dal.WaqfSibawayhiQiyas": [],
-  "Dal.WiladaJadhr": [],
+  "Dal.WiladaJadhr": [
+   "bitat"
+  ],
   "Dal.WiladaJumla": [],
   "Dal.WiladaKalima": [],
   "Faahis.Lib": [
@@ -1193,6 +1378,7 @@
   "Jisr.AqsamAwamil": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
@@ -1201,6 +1387,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1212,6 +1399,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1223,6 +1411,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1244,6 +1433,7 @@
   "Jisr.BabJaza": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
@@ -1267,6 +1457,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1299,6 +1490,7 @@
   ],
   "Jisr.Iqtiran": [
    "jabr",
+   "marifa",
    "qari",
    "rawabit"
   ],
@@ -1314,6 +1506,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "qari",
    "rabt",
    "rawabit",
@@ -1321,26 +1514,38 @@
    "tarkib"
   ],
   "Jisr.JisrDalUtur": [],
-  "Jisr.Khabar": [],
+  "Jisr.Khabar": [
+   "jabr"
+  ],
   "Jisr.KhabarDabit": [],
   "Jisr.KhabarDawabit": [],
   "Jisr.KhabarQiyas": [],
   "Jisr.KhulasaIkhbar": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
-  "Jisr.MajariKalim": [],
+  "Jisr.MabniJabr": [
+   "jabr"
+  ],
+  "Jisr.MajariKalim": [
+   "jabr"
+  ],
   "Jisr.MajariKalimDawabit": [],
   "Jisr.MajariKalimQiyas": [],
   "Jisr.MantuqMafhum": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
-  "Jisr.MarjaMutabaqa": [],
+  "Jisr.MarjaMutabaqa": [
+   "jabr",
+   "marifa"
+  ],
   "Jisr.Mawsul": [],
   "Jisr.MawsulDabit": [],
   "Jisr.MawsulDawabit": [],
@@ -1352,6 +1557,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1373,6 +1579,7 @@
   "Jisr.NassItar": [
    "athar",
    "jami",
+   "jabr",
    "qari",
    "rabt",
    "rawabit",
@@ -1386,6 +1593,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1394,9 +1602,11 @@
    "tarkib"
   ],
   "Jisr.NisabAsnaf": [
+   "jabr",
    "rawabit"
   ],
   "Jisr.QabiliyyaJins": [
+   "jabr",
    "mudir",
    "rabt",
    "rawabit"
@@ -1404,6 +1614,7 @@
   "Jisr.QawaidJadwal": [
    "athar",
    "jami",
+   "jabr",
    "qari",
    "rabt",
    "rawabit",
@@ -1413,6 +1624,7 @@
   "Jisr.QawaidSitta": [
    "athar",
    "jami",
+   "jabr",
    "qari",
    "rabt",
    "rawabit",
@@ -1422,6 +1634,7 @@
   "Jisr.QaydMafhum": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
@@ -1432,6 +1645,7 @@
   "Jisr.SakkJumla": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
@@ -1439,6 +1653,7 @@
   "Jisr.SakkJumlaQiyas": [],
   "Jisr.TabaqatQawaid": [],
   "Jisr.Tahlil": [
+   "jabr",
    "rabt",
    "rawabit",
    "tarkib"
@@ -1464,6 +1679,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1476,6 +1692,7 @@
    "athar",
    "faahis",
    "jami",
+   "jabr",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -1483,12 +1700,14 @@
    "rawabit"
   ],
   "Madlul.Fard116": [
+   "jabr",
    "mudir",
    "rabt",
    "rawabit",
    "tarkib"
   ],
   "Madlul.Fard116Data": [
+   "jabr",
    "mudir",
    "rabt",
    "rawabit",
@@ -1498,17 +1717,20 @@
   "Madlul.Hawass": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
   "Madlul.Ishtirak": [],
   "Madlul.IshtirakData": [],
   "Madlul.JadwalLuzum": [
+   "jabr",
    "rabt",
    "rawabit"
   ],
   "Madlul.JadwalLuzumData": [
    "jabr",
+   "marifa",
    "qari",
    "rabt",
    "rawabit"
@@ -1516,6 +1738,7 @@
   "Madlul.JadwalLuzumNaql": [],
   "Madlul.JadwalLuzumNaw": [
    "jabr",
+   "marifa",
    "qari",
    "rabt",
    "rawabit"
@@ -1523,6 +1746,7 @@
   "Madlul.Jamad": [
    "athar",
    "jami",
+   "jabr",
    "mizan",
    "rabt",
    "rawabit"
@@ -1531,6 +1755,7 @@
    "mizan"
   ],
   "Madlul.NTP.Muallij": [
+   "jabr",
    "mudir"
   ],
   "Madlul.NTP.Mukhassas": [
@@ -1543,10 +1768,14 @@
    "mudir"
   ],
   "Madlul.NTP.Wasl": [
+   "jabr",
    "mudir"
   ],
   "Madlul.Naht": [],
   "Madlul.NahtData": [],
+  "Madlul.NaqsWiratha": [
+   "jabr"
+  ],
   "Madlul.Nawat": [
    "rabt"
   ],
@@ -1555,6 +1784,7 @@
   "Madlul.Shabaka": [
    "athar",
    "jami",
+   "jabr",
    "mizan",
    "rabt",
    "rawabit"
@@ -1571,6 +1801,7 @@
   "Madlul.Tayin": [
    "athar",
    "jami",
+   "jabr",
    "mizan",
    "mudir",
    "rabt",
@@ -1579,6 +1810,7 @@
   "Madlul.Wiratha": [
    "athar",
    "jami",
+   "jabr",
    "mizan",
    "mudir",
    "rabt",
@@ -1595,6 +1827,7 @@
   "Nabt.ArabicReading": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
@@ -1615,6 +1848,7 @@
   "Nabt.Cell": [
    "athar",
    "jami",
+   "jabr",
    "mufrad",
    "nabtBridge",
    "qanunJadwal",
@@ -1636,6 +1870,7 @@
   "Nabt.Derivation": [
    "athar",
    "jami",
+   "jabr",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -1648,6 +1883,7 @@
   "Nabt.DiscourseEvidence": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
@@ -1657,6 +1893,7 @@
   "Nabt.Governors": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
@@ -1694,7 +1931,9 @@
   "Nabt.ProductiveClauseV1": [],
   "Nabt.ProductiveForms": [],
   "Nabt.Program": [],
-  "Nabt.PropertyEvidence": [],
+  "Nabt.PropertyEvidence": [
+   "jabr"
+  ],
   "Nabt.ProsodicUnits": [],
   "Nabt.QatrReading": [],
   "Nabt.QatrRules": [],
@@ -1712,12 +1951,14 @@
   "Nabt.SemanticInference": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
   "Nabt.Sequence": [
    "athar",
    "jami",
+   "jabr",
    "mufrad",
    "nabtBridge",
    "rabt",
@@ -1739,6 +1980,7 @@
   "Nabt.UnitDiscovery": [
    "athar",
    "jami",
+   "jabr",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -1750,8 +1992,15 @@
   ],
   "Nabt.VerifiedReading": [],
   "Nabt.Words": [],
+  "Nizam.AlaBitat": [
+   "marifa"
+  ],
+  "Nizam.AlaBitatJadwal": [
+   "marifa"
+  ],
   "Nizam.Aqd": [
    "jabr",
+   "marifa",
    "qari",
    "rawabit"
   ],
@@ -1760,13 +2009,18 @@
   ],
   "Nizam.Asas": [
    "jabr",
+   "marifa",
    "mudir",
    "qari",
    "rawabit"
   ],
+  "Nizam.AsbabRadd": [
+   "marifa"
+  ],
   "Nizam.Athar": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit"
   ],
@@ -1775,26 +2029,47 @@
   "Nizam.AtharQiyas": [],
   "Nizam.Baqi": [],
   "Nizam.Bitat": [
-   "bitat"
+   "bitat",
+   "jabr",
+   "marifa"
   ],
   "Nizam.Damj": [],
+  "Nizam.HadafTaallum": [
+   "bitat"
+  ],
   "Nizam.Hankel": [
-   "hankel"
+   "hankel",
+   "jabr",
+   "marifa"
   ],
   "Nizam.HankelJadwal": [
-   "hankel"
+   "hankel",
+   "jabr",
+   "marifa"
   ],
   "Nizam.Iisal": [
    "bitat"
   ],
   "Nizam.JabrTadriji": [
-   "jabr"
+   "jabr",
+   "marifa"
   ],
   "Nizam.Jada": [
-   "dhakira"
+   "dhakira",
+   "marifa"
+  ],
+  "Nizam.Jami": [
+   "jabr"
+  ],
+  "Nizam.JisrTawrith": [
+   "jabr"
   ],
   "Nizam.Kifaya": [
-   "dhakira"
+   "dhakira",
+   "marifa"
+  ],
+  "Nizam.MarifaMahsuba": [
+   "marifa"
   ],
   "Nizam.MubarhanatJadwal": [
    "jami"
@@ -1807,17 +2082,20 @@
   ],
   "Nizam.Phi": [
    "jabr",
+   "marifa",
    "rawabit"
   ],
   "Nizam.QawaidB": [],
   "Nizam.Qiyas": [],
   "Nizam.Rabt": [
+   "jabr",
    "rabt",
    "rawabit"
   ],
   "Nizam.Shahada": [
    "athar",
    "jami",
+   "jabr",
    "qari",
    "rabt",
    "rawabit",
@@ -1828,22 +2106,30 @@
   "Nizam.Silsila": [
    "athar",
    "jami",
+   "jabr",
    "rabt",
    "rawabit",
    "silsila",
    "tarkib"
   ],
+  "Nizam.Taghtiya": [
+   "marifa"
+  ],
   "Nizam.Talab": [
    "mudir"
   ],
   "Nizam.Tamayuz": [
-   "hankel"
+   "hankel",
+   "jabr",
+   "marifa"
   ],
   "Nizam.TarkibKhalaya": [
    "rawabit"
   ],
   "Nizam.TartibMubarhanat": [
    "jami"
+  "Nizam.TarqimThunai": [
+   "marifa"
   ],
   "Nizam.WahdatJadwal": [],
   "Nizam.WaslRawabit": [
@@ -1854,6 +2140,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1865,6 +2152,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1877,6 +2165,7 @@
    "awzan",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1889,6 +2178,7 @@
    "awzan",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1899,9 +2189,11 @@
   "SLGE.Core": [
    "athar",
    "awzan",
+   "bitat",
    "hankel",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "mufrad",
    "qari",
@@ -1913,9 +2205,11 @@
   "SLGE.Count": [
    "athar",
    "awzan",
+   "bitat",
    "hankel",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "mufrad",
    "qari",
@@ -1928,6 +2222,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1938,9 +2233,11 @@
   "SLGE.HisabSinfi": [
    "athar",
    "awzan",
+   "bitat",
    "hankel",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "mufrad",
    "qari",
@@ -1953,6 +2250,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1963,9 +2261,11 @@
   "SLGE.Ladder": [
    "athar",
    "awzan",
+   "bitat",
    "hankel",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "mufrad",
    "qari",
@@ -1979,6 +2279,7 @@
    "awzan",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -1989,9 +2290,11 @@
   "SLGE.Law": [
    "athar",
    "awzan",
+   "bitat",
    "hankel",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "mufrad",
    "qari",
@@ -2005,6 +2308,7 @@
    "awzan",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2017,6 +2321,7 @@
    "awzan",
    "jabr",
    "jami",
+   "marifa",
    "mizan",
    "mudir",
    "qari",
@@ -2029,6 +2334,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2040,6 +2346,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2052,6 +2359,7 @@
    "awzan",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2062,8 +2370,10 @@
   "SLGE.Root": [
    "athar",
    "awzan",
+   "bitat",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2075,6 +2385,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2086,6 +2397,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2097,6 +2409,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2109,6 +2422,7 @@
    "awzan",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2120,6 +2434,7 @@
    "athar",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2132,6 +2447,7 @@
    "awzan",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2144,6 +2460,7 @@
    "awzan",
    "jabr",
    "jami",
+   "marifa",
    "mudir",
    "qari",
    "rabt",
@@ -2324,6 +2641,7 @@
     "Jisr/Ishara.lean",
     "Jisr/Khabar.lean",
     "Jisr/KhulasaIkhbar.lean",
+    "Jisr/MabniJabr.lean",
     "Jisr/Mawsul.lean",
     "Jisr/MufradShawahid.lean",
     "Jisr/SakkJumla.lean",
@@ -2353,6 +2671,7 @@
     "tahaqquq/test_isnad.py",
     "tahaqquq/test_jisrdal.py",
     "tahaqquq/test_khabar.py",
+    "tahaqquq/test_mabni.py",
     "tahaqquq/test_makan.py",
     "tahaqquq/test_mawsul.py",
     "tahaqquq/test_nass.py",
@@ -2394,6 +2713,7 @@
     "Jisr/IbdalAlfiyya.lean",
     "Jisr/Ishara.lean",
     "Jisr/Khabar.lean",
+    "Jisr/MabniJabr.lean",
     "Jisr/Mawsul.lean",
     "Jisr/MufradShawahid.lean",
     "Jisr/SakkJumla.lean",
@@ -2423,6 +2743,7 @@
     "tahaqquq/test_ilal.py",
     "tahaqquq/test_ishara.py",
     "tahaqquq/test_khabar.py",
+    "tahaqquq/test_mabni.py",
     "tahaqquq/test_mawsul.py",
     "tahaqquq/test_nass.py",
     "tahaqquq/test_nisab_asnaf.py",
@@ -2749,6 +3070,7 @@
     "Awzan/nusakh/v21/tadrib_v21.py",
     "Awzan/nusakh/v22/tadrib_v21.py",
     "mudaat/test_idaa.py",
+    "scripts/marifa_mushaf.py",
     "scripts/muhakat_dayn.py",
     "scripts/qiyas_intrubiya.py",
     "tahaqquq/test_intrubiya.py",
@@ -2956,6 +3278,128 @@
     "mudaat/test_idaa.py",
     "tahaqquq/test_mizan.py"
    ]
+  },
+  "JAIS_SLGE3_C0.ipynb": {
+   "ism": "دفتر C0 الأصل (JAIS_SLGE3_C0.ipynb) كما على Drive",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": [
+    "scripts/istikhraj_c2.py",
+    "tahaqquq/bawwaba.py",
+    "tahaqquq/test_c2.py"
+   ]
+  },
+  "JAIS_SLGE116_C1.ipynb": {
+   "ism": "دفتر C1 (JAIS_SLGE116_C1.ipynb): الحلقة الأولى للتدريب",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "JAIS_SLGE116_C2.ipynb": {
+   "ism": "دفتر C2 المعبَّأ (JAIS_SLGE116_C2.ipynb) بلا مخرجات",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": [
+    "scripts/istikhraj_c2.py"
+   ]
+  },
+  "JAIS_SLGE116_C2.snapshot1.ipynb": {
+   "ism": "دفتر C2 بعد التشغيل الأوّل (snapshot1: KeyError في v1)",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "JAIS_SLGE116_C2.snapshot2.ipynb": {
+   "ism": "دفتر C2 بعد التشغيل الثاني (snapshot2: AssertionError على بصمة v1)",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "JAIS_SLGE116_C2_v2.ipynb": {
+   "ism": "دفتر C2 v2 المنفَّذ (JAIS_SLGE116_C2_v2.ipynb): استخراجُ خطّ الأساس ثمّ نفادُ الذاكرة",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "build_behavioral_baseline.py": {
+   "ism": "مستخرِجُ خطّ الأساس v1 (build_behavioral_baseline.py)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "build_behavioral_baseline.patched.py": {
+   "ism": "رقعةُ المالك العرضيّة لمستخرِج v1 (build_behavioral_baseline.patched.py)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "build_behavioral_baseline_v2.py": {
+   "ism": "مستخرِجُ خطّ الأساس v2 (build_behavioral_baseline_v2.py) — يسبق v1 والرقعة",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "jais_delta_bridge.py": {
+   "ism": "الموصّل jais_delta_bridge.py (حزمة C2)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": [
+    "scripts/istikhraj_c2.py"
+   ]
+  },
+  "lean_bits_pipeline.py": {
+   "ism": "الموصّل lean_bits_pipeline.py (حزمة C2)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": [
+    "scripts/istikhraj_c2.py"
+   ]
+  },
+  "delivery_manifest.json": {
+   "ism": "بيانُ تسليم حزمة C2 (delivery_manifest.json، NABTLeanBitsC2Delivery:v1)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "behavioral_baseline_v1.preexecution.json": {
+   "ism": "تسجيلُ ما قبل التنفيذ لخطّ الأساس v1 (behavioral_baseline_v1.preexecution.json)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "behavioral_baseline_v1.preexecution.v2.json": {
+   "ism": "تسجيلُ ما قبل التنفيذ لخطّ الأساس v2 (behavioral_baseline_v1.preexecution.v2.json)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "behavioral_baseline_v1.run.json": {
+   "ism": "سجلُّ تشغيل مستخرِج v2 (behavioral_baseline_v1.run.json)",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": []
+  },
+  "behavioral_baseline_v1.jsonl": {
+   "ism": "خطُّ الأساس السلوكيّ المستخرَج من سجلّ C0 (behavioral_baseline_v1.jsonl، 64 صفًّا)",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": []
   },
   "JAIS_SLGE3_C0_baseline_v0.ipynb": {
    "ism": "دفتر baseline_v0 لتجربة جيس (SLGE v3 · C0) بمخرجاته",
