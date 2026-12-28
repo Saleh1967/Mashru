@@ -1,16 +1,10 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 514,
-  "muwazzafa": 330,
-  "ghayr_muwazzafa": 184,
-  "mudaat": 49,
-  "mudaat_ghayr_mustamala": 2,
-  "mudaat_la_tujlab": 22,
-  "wahdat": 528,
-  "muwazzafa": 354,
+  "wahdat": 531,
+  "muwazzafa": 357,
   "ghayr_muwazzafa": 174,
-  "mudaat": 63,
+  "mudaat": 65,
   "mudaat_ghayr_mustamala": 14,
   "mudaat_la_tujlab": 38,
   "tanfidhiyyat": {
