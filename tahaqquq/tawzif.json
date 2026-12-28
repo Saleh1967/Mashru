@@ -1,15 +1,9 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 511,
-  "muwazzafa": 327,
-  "ghayr_muwazzafa": 184,
-  "mudaat": 47,
-  "mudaat_ghayr_mustamala": 2,
-  "mudaat_la_tujlab": 22,
-  "wahdat": 527,
-  "muwazzafa": 349,
-  "ghayr_muwazzafa": 178,
+  "wahdat": 528,
+  "muwazzafa": 354,
+  "ghayr_muwazzafa": 174,
   "mudaat": 63,
   "mudaat_ghayr_mustamala": 14,
   "mudaat_la_tujlab": 38,
@@ -977,8 +971,8 @@
   "Aql.Idaa": [
    "athar",
    "faahis",
-   "mufrad",
    "jabr",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -993,8 +987,8 @@
   "Aql.Maratib": [
    "athar",
    "faahis",
-   "mufrad",
    "jabr",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1004,9 +998,9 @@
    "athar",
    "bitat",
    "faahis",
-   "mufrad",
    "jabr",
    "marifa",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1037,8 +1031,8 @@
   "Aql.QawaninDalala": [
    "athar",
    "faahis",
-   "mufrad",
    "jabr",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1219,9 +1213,9 @@
   ],
   "Dal.Adad": [
    "bitat",
-   "mufrad",
    "jabr",
    "marifa",
+   "mufrad",
    "nabtBridge"
   ],
   "Dal.AqsamAlism": [],
@@ -1611,8 +1605,8 @@
   "Madlul.Dalala": [
    "athar",
    "faahis",
-   "mufrad",
    "jabr",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1758,8 +1752,8 @@
   ],
   "Nabt.Cell": [
    "athar",
-   "mufrad",
    "jabr",
+   "mufrad",
    "nabtBridge",
    "qanunJadwal",
    "rabt",
@@ -1778,8 +1772,8 @@
   ],
   "Nabt.Derivation": [
    "athar",
-   "mufrad",
    "jabr",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
@@ -1859,8 +1853,8 @@
   ],
   "Nabt.Sequence": [
    "athar",
-   "mufrad",
    "jabr",
+   "mufrad",
    "nabtBridge",
    "rabt",
    "rawabit"
@@ -1879,8 +1873,8 @@
   "Nabt.UnitCarrier": [],
   "Nabt.UnitDiscovery": [
    "athar",
-   "mufrad",
    "jabr",
+   "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
