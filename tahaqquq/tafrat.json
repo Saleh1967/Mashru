@@ -11320,5 +11320,17 @@
   "milaf": "scripts/bina_ala_bitat.py",
   "min": "            kh[c] = 0 if d[T[c][0]] == d[c] - 1 else 1\n",
   "ila": "            kh[c] = 1 if d[T[c][1]] == d[c] - 1 else 0\n"
+ },
+ {
+  "ism": "P2053_mushaf_sel_kalima",
+  "milaf": "scripts/marifa_mushaf.py",
+  "min": "if lafz == \"<sel>\":",
+  "ila": "if lafz == \"<SEL>\":"
+ },
+ {
+  "ism": "P2054_mushaf_sabab_min_al_aya",
+  "milaf": "scripts/marifa_mushaf.py",
+  "min": "if a <= m[0] and m[1] <= b and m[2] in \"PF\"",
+  "ila": "if m[2] in \"PF\""
  }
 ]

@@ -2839,6 +2839,7 @@
     "Awzan/nusakh/v21/tadrib_v21.py",
     "Awzan/nusakh/v22/tadrib_v21.py",
     "mudaat/test_idaa.py",
+    "scripts/marifa_mushaf.py",
     "scripts/muhakat_dayn.py",
     "scripts/qiyas_intrubiya.py",
     "tahaqquq/test_intrubiya.py",

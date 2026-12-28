@@ -18,6 +18,8 @@
    وعلى عشوائيٍّ إلى 300 خانة ذهابًا وإيابًا.
 ٧. المولِّدُ `scripts/bina_ala_bitat.py --check`: «مطابق».
 ٨. المُدخَلُ الخاطئ: خروجٌ بـ2 بلا مخرج.
+٩. عدُّ `scripts/marifa_mushaf.py` (`ihsa`) على آيتين مصنوعتين: كلمةٌ مقبولة، وعلامةُ `<sel>`، واثنتان لا تتحوّلان بسببين، واثنتان يردّهما القانون بسببين
+   (وتوقّعُ سببَي المردود كُتب بعد رؤية مخرجهما على نصّ المصحف، ومعه اشتقاقُه من القاعدة).
 ما لا يفحصه: المبرهناتُ نفسُها (البناءُ وAudit.lean).
 التشغيل: python3 -I tahaqquq/test_marifa.py
 """
@@ -396,6 +398,18 @@ def main():
                    ["majhul", "0"], ["fassir", "0", "2"], ["unwan", "0"], []):
         rc, out, err = shaghghil(*wasait)
         tahaqqaq(rc == 2 and out == "" and err.startswith("خطأ: "), f"٨ {wasait}: rc={rc} out={out!r}")
+
+    # ٩. عدُّ `scripts/marifa_mushaf.py` على آيتين مصنوعتين، والتوقّعُ باليد
+    sys.path.insert(0, str(JADHR / "scripts"))
+    import marifa_mushaf
+    adad_k, alamat, maqbul, muallaq, marfud = marifa_mushaf.ihsa({"1": "كَتَبَ <sel> اكْتُبْ حم", "2": "بَسَطتَ لِلنَّاسِ"})
+    tahaqqaq((adad_k, alamat, maqbul) == (5, 1, 1), f"٩ الأعداد: {adad_k} {alamat} {maqbul}")
+    tahaqqaq({k: dict(v) for k, v in muallaq.items()} == {"قاعدة همزة الوصل": {"اكْتُبْ": 1}, "حرف بلا حركة في غير آخر الكلمة": {"حم": 1}},
+             f"٩ غيرُ المحوَّل: {dict(muallaq)}")
+    tahaqqaq({k: dict(v) for k, v in marfud.items()} == {
+        "tajawur": {"بَسَطتَ": 1},  # طاءٌ ساكنةٌ ثمّ تاءٌ من مخرجها
+        # لامٌ ساكنةٌ (بلا علامة) ونونٌ ساكنة، فالخانةُ 0 بعدهما رموزُ 0–63: متحرّكٌ وساكنٌ وألفٌ بحركةٍ وألفٌ ساكنة، ولا حدَّ فيها
+        "waslBadSakinayn,thalathSawakin,alifMutaharrika,alifBadGhayrFatha": {"لِلنَّاسِ": 1}}, f"٩ المردود: {dict(marfud)}")
 
     for w in fashal:
         print(f"فشل: {w}")
