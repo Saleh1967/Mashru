@@ -10966,5 +10966,11 @@
   "milaf": "scripts/tartib_mubarhanat.py",
   "min": "max((r[m] + 1 for m",
   "ila": "max((r[m] for m"
+ },
+ {
+  "ism": "P2009_ilal_tiwal",
+  "milaf": "Jisr/IlalIdgham.lean",
+  "min": ", [16, 28, 13]]",
+  "ila": "]"
  }
 ]

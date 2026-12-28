@@ -1,7 +1,7 @@
 /-
   Nizam/WahdatJadwal.lean — مولَّدٌ من رؤوس وحدات حزمة lake في المشروع بـ `python3 -I scripts/bina_wahdat.py`؛ لا يُحرَّر يدويًّا.
   يطابقه `tahaqquq/test_wiratha.py` بايتًا، ويطابق استيرادَه محلّلُ رؤوس Lean نفسُه. وقاعدتُه وترخيصُه في `Nizam/Wiratha.lean`.
-  542 ملفًّا، و1059 استيرادًا بينها، ودرجاتُ الاشتقاق من 0 إلى 28.
+  542 ملفًّا، و1060 استيرادًا بينها، ودرجاتُ الاشتقاق من 0 إلى 28.
 -/
 
 namespace Nizam
@@ -514,7 +514,7 @@ def wahdat : List (String × List Nat) := [
   ("Qari.Dhakira", [482]),
   ("Qari.Hankel", [493]),
   ("Qari.Jabr", [480]),
-  ("Qari.Jami", [236, 247, 252, 294, 326, 495]),
+  ("Qari.Jami", [163, 236, 247, 252, 294, 326, 495]),
   ("Qari.Main", [232, 236, 245, 319, 467]),
   ("Qari.Mizan", [362]),
   ("Qari.Mudir", [484]),

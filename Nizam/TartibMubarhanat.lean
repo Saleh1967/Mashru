@@ -71,7 +71,8 @@ private theorem fahsT_mem : ∀ (J : Jadwal) (q b : Nat), fahsT q b J = true →
         obtain ⟨m, hm, hq⟩ := H.2.2 i rfl (by rw [e] at hb; exact hb)
         exact ⟨m, hm, by rw [e]; exact hq⟩
 
-/-- **الرتبةُ درجةُ الاشتقاق:** في جدولٍ يقبله الفاحص، مقدّماتُ مبرهنة الطبقة k كلُّها قبل بدايتها، وفي ما فوق الأولى مقدّمةٌ من الطبقة قبلها. -/
+/-- **الرتبةُ درجةُ الاشتقاق:** في جدولٍ يقبله الفاحص، مقدّماتُ مبرهنة الطبقة k كلُّها قبل بدايتها، وفي ما فوق الأولى، إن لم يخلُ ما قبلها من المبرهنات، مقدّمةٌ من
+الطبقة قبلها. -/
 theorem rutba_daraja (J : Jadwal) (h : fahsT 0 0 J = true) (k : Nat) (hk : k < J.length) (r : Saff) (hr : r ∈ J[k]) :
     (∀ m ∈ r, m < bidaya J k) ∧ (∀ j, k = j + 1 → bidaya J k ≠ 0 → ∃ m ∈ r, bidaya J j ≤ m) := by
   have H := fahsT_mem J 0 0 h k hk r hr
