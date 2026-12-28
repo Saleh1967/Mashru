@@ -26,13 +26,11 @@ import Jisr.MabniJabr
 - `jabr --iqfal <كلمة>...`: الإغلاقُ من البتّات إلى الجملة (`Nizam/JisrTawrith.lean`): لكلّ خانةٍ سطر
   `khaliya⇥i⇥j⇥رقمُها⇥بتّاتُها السبع (`Nizam.Bitat.khaliya7`)⇥فكُّها (`minBitat7`)⇥الحاملُ,الحالة (`SLGE.cellDec`)⇥المخرجُ,موضعُه (`SLGE.carrierDec`)⇥ترخيصُ المخرج⇥ترخيصُ الخانة`
   — ورقمٌ ليس دون 116 بتّاتُه `خارج_116` وفكُّه `-` —، ثمّ أسطرُ `--khalaya` نفسُها (الكلمةُ بمقاطعها وترخيص طبقاتها، والجملة).
-- الاستعمالُ الخاطئ (وسيطٌ ليس عددًا، أو شاهدٌ خارج الطبقة، أو اسمٌ مجهول) يخرج 2 بلا سطرٍ في المخرج: تُقرأ الوسائطُ كلُّها قبل أيّ طباعة.
 - `jabr --jami <ملفّ>`: لكلّ سطرٍ «مفتاح⇥جملة مشكولة» السلسلةُ الجامعة (`Nizam/Jami.lean`): قراءةُ القارئ على التحصيل، وخلايا الكلمات،
   وسلسلةُ الوصل موسومةً بأصولها (`Dal.JumlaMawdi.rakkibT`: خليّةُ الكلمة i في موضعها j، أو حدٌّ، أو همزةُ وصل، أو تحريكُ التقاء)، وموضعُها من
   الثلاثة والثمانين (`Dal.Thulathiyya.mawdiOf`) وحكمُها وقفًا (`F83`)، وإطاراتُ ل1 بأدوارها وحكمُ الجملة بصفّ الستّة (`hukmNass`)، وحكمُ
   التفسير بالعوامل (`Nizam.Rabt.hukmTafsir`). الأسطر: `مفتاح⇥KALIMAT⇥…`، `مفتاح⇥SILSILA⇥…`، `مفتاح⇥MAWDI⇥c⇥F83`، `مفتاح⇥ITARAT⇥…⇥hukmNass`،
   `مفتاح⇥TAFSIR⇥…`؛ أو `مفتاح⇥RAFD⇥السبب` إن ردّ القارئُ كلمة.
-- الاستعمالُ الخاطئ (وسيطٌ ليس عددًا، أو شاهدٌ خارج الطبقة، أو ملفٌّ غائب) يخرج 2 بلا سطرٍ في المخرج: تُقرأ الوسائطُ كلُّها قبل أيّ طباعة.
 - `jabr --mabni <لفظ> <واقعة>... [--iqtirah <صنف> [<علامة>]]`: الجبرُ المرخَّص المتدرّج لتوليد المبنيّ (`Jisr/MabniJabr.lean`) على
   تحليلٍ يُعطى: الوقائعُ `fia:<harf|ismMutamakkin|ghayrMutamakkin|zarfQablBad>`، `qalib:<madi|amr|mudari>`،
   `lahiqa:<bila|wawJamaa|damirRafMutaharrik|niswa|tawkidMubashir|alifIthnayn|yaMukhataba>`، `bunya:<sahih|mutall>`،
@@ -40,8 +38,8 @@ import Jisr.MabniJabr
   الفاحص `maqbul⇥<القضيّة>⇥<سلسلتُه>`، ثمّ `hukm⇥<murab|mabni|laHukm>⇥<نوعُ البناء أو ->⇥<العلاماتُ المرخَّصة أو ->`، وبالاقتراح
   `iqtirah⇥<صنف>⇥<علامة أو ->⇥<مرخَّص|ممتنع|لا حكم>`. والموضعُ ووضعُ السطح وتحقيقُ العلامة ثابتةٌ هنا (بلا عامل، وصل، ظاهرة)،
   ولا يقرؤها الحكم (`hukm_mawdi`، `hukm_wad`، `hukm_tahqiq`).
-- الاستعمالُ الخاطئ (وسيطٌ ليس عددًا، أو شاهدٌ خارج الطبقة، أو واقعةٌ أو صنفٌ أو علامةٌ لا تُعرف) يخرج 2 بلا سطرٍ في المخرج:
-  تُقرأ الوسائطُ كلُّها قبل أيّ طباعة.
+- الاستعمالُ الخاطئ (وسيطٌ ليس عددًا، أو شاهدٌ خارج الطبقة، أو اسمٌ أو واقعةٌ أو صنفٌ أو علامةٌ لا تُعرف، أو ملفٌّ غائب) يخرج 2 بلا
+  سطرٍ في المخرج: تُقرأ الوسائطُ كلُّها قبل أيّ طباعة.
 -/
 
 open Nizam.Phi
@@ -497,6 +495,5 @@ def main (args : List String) : IO UInt32 := do
   | "--naqs" :: qismS :: uqdaS :: rest => naqsMode qismS uqdaS rest
   | "--iqfal" :: ws => iqfalMode ws
   | _ =>
-    IO.eprintln "الاستعمال: jabr --khalaya <كلمة>... | jabr --lasq <L> <a> <b> <حد>... | jabr --naqs <قسم> <عقدة> [--waqud k] [--qat <عقدة>] [--sahb <عقدة> <خاصّة>] [--taghyir <عقدة> <خاصّة> <naam|la>] | jabr --iqfal <كلمة>..."
-    IO.eprintln "الاستعمال: jabr --khalaya <كلمة>... | jabr --lasq <L> <a> <b> <حد>... | jabr --mabni <لفظ> <واقعة>... [--iqtirah <صنف> [<علامة>]] | jabr --jami <ملفّ> | jabr --naqs <قسم> <عقدة> [--waqud k] [--qat <عقدة>] [--sahb <عقدة> <خاصّة>] [--taghyir <عقدة> <خاصّة> <naam|la>]"
+    IO.eprintln "الاستعمال: jabr --khalaya <كلمة>... | jabr --lasq <L> <a> <b> <حد>... | jabr --mabni <لفظ> <واقعة>... [--iqtirah <صنف> [<علامة>]] | jabr --jami <ملفّ> | jabr --naqs <قسم> <عقدة> [--waqud k] [--qat <عقدة>] [--sahb <عقدة> <خاصّة>] [--taghyir <عقدة> <خاصّة> <naam|la>] | jabr --iqfal <كلمة>..."
     return 2
