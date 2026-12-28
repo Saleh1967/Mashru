@@ -1,6 +1,7 @@
 import Nizam.Nand
 import Nizam.AqdTamthil
 import Nizam.Iisal
+import Nizam.HadafTaallum
 
 /-!
 # أداةُ البتّات (`bitat`)
@@ -18,6 +19,10 @@ import Nizam.Iisal
 - `hirasa` — حارسُ الخليّة: `hirasa⇥عددُ العُقَد⇥جدولُه على الأنماط الـ128`.
 - `barnamaj` — برنامجٌ فيه فجوةٌ في فرع: نتيجتُه بأسبابها على ثلاث حالات، واتّفاقُ إسقاط السبب، وفجواتُه الساكنة.
 - `iisal` — حارسٌ مجرّدٌ على خمسة طلبات: الحالُ والسببُ والنتيجةُ والسلطة.
+- `lazim` — شواهدُ ضرورة كلّ بتٍّ (`Nizam/HadafTaallum.lean`): لكلّ فهرسٍ ‎i < 7‎ سطرُ خليّة `lazim⇥khaliya⇥i⇥q⇥m⇥m'⇥δ q m⇥δ q m'⇥Fwaqf⇥Fwaqf'`
+  (الخليّتان تختلفان في البتّ ‎i‎ وحده) وسطرُ حالة `lazim⇥hala⇥i⇥q⇥q'⇥m⇥δ q m⇥δ q' m`؛ القيمُ من `SLGE.Law.δ` نفسِها.
+- `kamil3 <a> <b> <c>` — الحوامل الثلاثة دون 29: `kamil3⇥a⇥b⇥c⇥البتّات الخمسةَ عشرَ⇥وصلُ يَفْعَلُ⇥وصلُ فَعْلُ⇥الجذر` (الجذرُ `Mroot.F`، والوصلان
+  `Fwasl ∘ run`؛ ومساواتُهما مبرهنةٌ `kamil3_bitat`).
 -/
 
 open Nizam.Nand Nizam.Nand.Ibara
@@ -128,8 +133,33 @@ def iisalSatr : List String :=
 
 end Iisal
 
+/-- شواهدُ ضرورة البتّات، من تعريفات `Nizam.HadafTaallum` و`SLGE.Law.δ`. -/
+def lazimSutur : List String :=
+  let b := fun (x : Bool) => if x then "1" else "0"
+  ((List.range 7).map fun i =>
+    let q := Nizam.HadafTaallum.shQ.getD i 0
+    let m := Nizam.HadafTaallum.shM.getD i 0
+    let m' := m ^^^ Nizam.HadafTaallum.wazn i
+    s!"lazim\tkhaliya\t{i}\t{q}\t{m}\t{m'}\t{SLGE.Law.δ q m}\t{SLGE.Law.δ q m'}\t{b (SLGE.Law.Fwaqf (SLGE.Law.δ q m))}\t{b (SLGE.Law.Fwaqf (SLGE.Law.δ q m'))}") ++
+  ((List.range 7).map fun i =>
+    let q := Nizam.HadafTaallum.shH.getD i 0
+    let q' := q ^^^ Nizam.HadafTaallum.wazn i
+    let m := Nizam.HadafTaallum.shHM.getD i 0
+    s!"lazim\thala\t{i}\t{q}\t{q'}\t{m}\t{SLGE.Law.δ q m}\t{SLGE.Law.δ q' m}")
+
+/-- الحدُّ الأدنى المكتمل على ثلاثة حوامل: البتّاتُ الخمسةَ عشرَ والوصلان والجذر. -/
+def kamil3Satr (a b c : Nat) : Option String :=
+  if a < 29 ∧ b < 29 ∧ c < 29 then
+    let bits := bitStr (Nizam.Bitat.bitat 5 a ++ Nizam.Bitat.bitat 5 b ++ Nizam.Bitat.bitat 5 c)
+    let bb := fun (x : Bool) => if x then "1" else "0"
+    let wy := SLGE.Law.Fwasl (SLGE.Law.run 0 (Dal.WiladaJadhr.yafal a b c))
+    let wf := SLGE.Law.Fwasl (SLGE.Law.run 0 (Dal.WiladaJadhr.fal a b c))
+    let j := SLGE.Law.Mroot.F ([a, b, c].foldl SLGE.Law.δr 0)
+    some s!"kamil3\t{a}\t{b}\t{c}\t{bits}\t{bb wy}\t{bb wf}\t{bb j}"
+  else none
+
 def istimal : String :=
-  "الاستعمال: bitat khaliya <n>... | adad <خلايا> | nand <k> <جدول> | ibara shannon|dnf <k> <جدول> | ibara hirasa | hirasa | barnamaj | iisal"
+  "الاستعمال: bitat khaliya <n>... | adad <خلايا> | nand <k> <جدول> | ibara shannon|dnf <k> <جدول> | ibara hirasa | hirasa | barnamaj | iisal | lazim | kamil3 <a> <b> <c>"
 
 def main (args : List String) : IO UInt32 := do
   match args with
@@ -164,4 +194,13 @@ def main (args : List String) : IO UInt32 := do
                     return 0
   | ["iisal"] => for l in iisalSatr do IO.println l
                  return 0
+  | ["lazim"] => for l in lazimSutur do IO.println l
+                 return 0
+  | ["kamil3", sa, sb, sc] =>
+    match sa.toNat?, sb.toNat?, sc.toNat? with
+    | some a, some b, some c =>
+      match kamil3Satr a b c with
+      | some l => IO.println l; return 0
+      | none => IO.eprintln "حاملٌ ليس دون 29"; return 2
+    | _, _, _ => IO.eprintln "حاملٌ ليس عددًا"; return 2
   | _ => IO.eprintln istimal; return 2

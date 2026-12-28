@@ -1,9 +1,9 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 518,
-  "muwazzafa": 339,
-  "ghayr_muwazzafa": 179,
+  "wahdat": 519,
+  "muwazzafa": 341,
+  "ghayr_muwazzafa": 178,
   "mudaat": 47,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 22,
@@ -11,7 +11,7 @@
    "a116-jadwal": 156,
    "athar": 74,
    "awzan": 86,
-   "bitat": 54,
+   "bitat": 62,
    "dhakira": 3,
    "faahis": 13,
    "hankel": 9,
@@ -50,7 +50,6 @@
   "Dal.AqsamAllafz",
   "Dal.WaqfSibawayhiDawabit",
   "Dal.WaqfSibawayhiQiyas",
-  "Dal.WiladaJadhr",
   "Dal.WiladaJumla",
   "Dal.WiladaKalima",
   "Jisr.Abniya",
@@ -1220,7 +1219,9 @@
   ],
   "Dal.WaqfSibawayhiDawabit": [],
   "Dal.WaqfSibawayhiQiyas": [],
-  "Dal.WiladaJadhr": [],
+  "Dal.WiladaJadhr": [
+   "bitat"
+  ],
   "Dal.WiladaJumla": [],
   "Dal.WiladaKalima": [],
   "Faahis.Lib": [
@@ -1778,6 +1779,9 @@
    "bitat"
   ],
   "Nizam.Damj": [],
+  "Nizam.HadafTaallum": [
+   "bitat"
+  ],
   "Nizam.Hankel": [
    "hankel",
    "jabr"
@@ -1896,6 +1900,7 @@
   "SLGE.Core": [
    "athar",
    "awzan",
+   "bitat",
    "hankel",
    "jabr",
    "mudir",
@@ -1908,6 +1913,7 @@
   "SLGE.Count": [
    "athar",
    "awzan",
+   "bitat",
    "hankel",
    "jabr",
    "mudir",
@@ -1930,6 +1936,7 @@
   "SLGE.HisabSinfi": [
    "athar",
    "awzan",
+   "bitat",
    "hankel",
    "jabr",
    "mudir",
@@ -1952,6 +1959,7 @@
   "SLGE.Ladder": [
    "athar",
    "awzan",
+   "bitat",
    "hankel",
    "jabr",
    "mudir",
@@ -1975,6 +1983,7 @@
   "SLGE.Law": [
    "athar",
    "awzan",
+   "bitat",
    "hankel",
    "jabr",
    "mudir",
@@ -2041,6 +2050,7 @@
   "SLGE.Root": [
    "athar",
    "awzan",
+   "bitat",
    "jabr",
    "mudir",
    "qari",

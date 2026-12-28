@@ -163,6 +163,10 @@
       في Lean اقتباسًا من NUQUL = مداه هناك، دائمًا؛ والأسطرُ واقتباساتُ الرأس وادّعاءاتُ الغياب على المودَعات إن حضرت، ومدى كلّ نقلٍ عابرٍ لسطرين
       أدنى ما يحويه، وحدّا صفوف asanid وlazimKitab عند أوّل السطر (قبله «|» أو قوسان آخرَ السطر الذي قبله فيهما «باب») وآخره.
       (كان ٥ت١٨ في الفرع، وصار ٥ت٢٤ عند دمج main فيه لأنّ ٥ت١٨ أخذها #152 و٥ت٢٣ أخذها #149.)
+  ٥ت٢٨. هدفُ التعلّم هو الحساب (tahaqquq/test_hadaf.py؛ scripts/hadaf_taallum.py وNizam/HadafTaallum.lean والأداة bitat: lazim وkamil3؛ قولُ المالك
+      2026-12-27، 08:07 و08:21): المولِّدُ يقرأ jadawil/law.json (بصمتُه حارس) ويُخرج الانتقالَ الواحد والثلاثيّاتِ والكلماتِ بمسارها وجبرَ K3؛ والاختبارُ
+      يقرأ الجدولَ ثانيةً مستقلًّا، وأعدادُه من Lean (20,430 من wilada_awwal) ومن wasl_khatwa باليد، وشواهدُ ضرورة البتّات التي تطبعها bitat lazim
+      تُحقَّق على الجدول المقروء هنا، وkamil3 من Lean = صفوفُ المولِّد على 22 ثلاثيًّا، دائمًا وبلا مودَع. (الرقمُ ٥ت٢٨ لأنّ ٥ت٢٥–٥ت٢٧ في #158–#160.)
   ٥ت٢٧. النقصُ Δ على سلسلة الوراثة (tahaqquq/test_naqs.py؛ Madlul/NaqsWiratha.lean والأداة `jabr --naqs`): مسارُ التعلّق الكامل وأصحابُ
       المقدّمات (malik) وΔ (naqs) وحكمُ دفتر nabt على شجرة القطعتين، والقطعُ في منتصف السلسلة والنافذةُ المحلّيّة والأفعالُ الأربعة، وسجلُّ Δ
       بصيغة JSON يُقرأ ويطابق أسطرَ المخرج، والاستعمالُ الخاطئ يخرج 2 بلا مخرج، دائمًا. توقّعاتُه أعدادُ مبرهنات الشاهد في Lean، وأسطرُه حارسُ
@@ -340,6 +344,9 @@ IKHTIBARAT_TAFRAT = (
     # وAql/Mawsua وAql/Qaida، وA116/AmaliyyaHafiza وما تحتها؛ وطفراتُ تلك الملفّات القائمةُ قبله شُغّلت معه بـtafrat_juz.py، وقاتلُها في CLAUDE.md
     # (بندُ «البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال»).
     "tahaqquq/test_bitat.py",
+    # مبكّرًا: ثلاثُ ثوانٍ. يقرأ jadawil/law.json وNabt/Law.lean (نصًّا) وDal/WiladaJadhr.lean (نصًّا) ويشغّل scripts/hadaf_taallum.py وbitat
+    # (lazim، kamil3: Nizam/HadafTaallum وSLGE/Law وDal/WiladaJadhr). طفراتُ SLGE/Law وDal/WiladaJadhr القائمة يقتلها البناءُ قبله.
+    "tahaqquq/test_hadaf.py",
     # مبكّرًا: ثانيةٌ واحدة. يقرأ Madlul/MizanSarfi.lean وMadlul/Shabaka.lean (نصًّا) وAudit.lean وقيدَ المرفق في mudaat/sijill.json، ويشغّل
     # mizan (MizanSarfi وShabaka وQari/Mizan.lean)؛ وطفراتُ Shabaka القائمة (P93–P95) لا تغيّر مخرجَ mizan ولا نصًّا يقرؤه، فلا يتغيّر قاتلُها.
     "tahaqquq/test_mizan.py",
@@ -1423,6 +1430,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٤ {out.strip().splitlines()[-1] if out.strip() else 'الميزان الصرفي: ?'}")
     if code != 0:
         fails.append("اختبار الميزان الصرفي فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_hadaf.py"])
+    report.append(f"٥ت٢٨ {out.strip().splitlines()[-1] if out.strip() else 'هدف التعلّم: ?'}")
+    if code != 0:
+        fails.append("اختبار هدف التعلّم فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_naqs.py"])
     report.append(f"٥ت٢٧ {out.strip().splitlines()[-1] if out.strip() else 'نقص الوراثة: ?'}")
     if code != 0:
