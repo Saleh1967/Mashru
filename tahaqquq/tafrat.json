@@ -1970,8 +1970,8 @@
  {
   "ism": "P240_mash_qaima_naqisa",
   "milaf": "tahaqquq/bawwaba.py",
-  "min": "            for x in IKHTIBARAT_TAFRAT:\n",
-  "ila": "            for x in IKHTIBARAT_TAFRAT[:1]:\n"
+  "min": "            for x in tartib_ikhtibarat(t, nusus):\n",
+  "ila": "            for x in tartib_ikhtibarat(t, nusus)[:1]:\n"
  },
  {
   "ism": "P241_mash_la_yaqif",
@@ -11404,5 +11404,95 @@
   "milaf": "Nizam/MarifaMahsuba.lean",
   "min": "def badal (a : Nat) : Nat := if a < 117 then a else 8",
   "ila": "def badal (a : Nat) : Nat := if a < 117 then a else 0"
+ },
+ {
+  "ism": "P2061_tartib_bila_raqm",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "        if yadhkur_raqm(nass, t[\"ism\"]):\n            return 0\n",
+  "ila": "        if False:\n            return 0\n"
+ },
+ {
+  "ism": "P2062_tartib_bila_milaf",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "        return 1 if os.path.basename(x) == samiyyuh or t[\"milaf\"] in nass else 2\n",
+  "ila": "        return 1 if os.path.basename(x) == samiyyuh else 2\n"
+ },
+ {
+  "ism": "P2063_tartib_bila_samiyy",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "        return 1 if os.path.basename(x) == samiyyuh or t[\"milaf\"] in nass else 2\n",
+  "ila": "        return 1 if t[\"milaf\"] in nass else 2\n"
+ },
+ {
+  "ism": "P2064_tartib_akhir_yataqaddam",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "    return sorted(awail, key=sinf) + [akhir]",
+  "ila": "    return sorted(awail + [akhir], key=sinf)"
+ },
+ {
+  "ism": "P2065_tartib_yusqit",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "    return sorted(awail, key=sinf) + [akhir]",
+  "ila": "    return sorted([x for x in awail if sinf(x) < 2] or awail, key=sinf) + [akhir]"
+ },
+ {
+  "ism": "P2066_mada_bila_nihaya",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "<= int(d.group(3) or d.group(2))",
+  "ila": "<= int(d.group(2))"
+ },
+ {
+  "ism": "P2067_raqm_bila_harf",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "any(d.group(1) == m.group(1) and int(d.group(2))",
+  "ila": "any(int(d.group(2))"
+ },
+ {
+  "ism": "P2068_juz_bi_tartib_alqaima",
+  "milaf": "tahaqquq/tafrat_juz.py",
+  "min": "                    for x in bawwaba.tartib_ikhtibarat(t, nusus):\n",
+  "ila": "                    for x in bawwaba.IKHTIBARAT_TAFRAT:\n"
+ },
+ {
+  "ism": "P2069_raqm_bila_hadd_qabl",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "RAQM_TAFRA = re.compile(r\"(?<![A-Za-z0-9])([PM])",
+  "ila": "RAQM_TAFRA = re.compile(r\"([PM])"
+ },
+ {
+  "ism": "P2070_mada_bila_ism",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "([0-9]+)(?:_\\w+)?(?:\\s*[–-]",
+  "ila": "([0-9]+)(?:\\s*[–-]"
+ },
+ {
+  "ism": "P2071_mada_bila_masafa",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "(?:\\s*[–-]\\s*\\1([0-9]+))?\")",
+  "ila": "(?:[–-]\\1([0-9]+))?\")"
+ },
+ {
+  "ism": "P2072_mada_bila_sharta_qasira",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "\\s*[–-]\\s*",
+  "ila": "\\s*[–]\\s*"
+ },
+ {
+  "ism": "P2073_mada_harfan",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "\\s*\\1([0-9]+))?\")",
+  "ila": "\\s*[PM]([0-9]+))?\")"
+ },
+ {
+  "ism": "P2074_ism_bila_raqm_yanhar",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "    return bool(m) and any(",
+  "ila": "    return any("
+ },
+ {
+  "ism": "P2075_bawwaba_bi_tartib_alqaima",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "            for x in tartib_ikhtibarat(t, nusus):\n",
+  "ila": "            for x in IKHTIBARAT_TAFRAT:\n"
  }
 ]
