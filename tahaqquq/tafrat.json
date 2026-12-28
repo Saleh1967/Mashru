@@ -11416,5 +11416,47 @@
   "milaf": "tahaqquq/tafrat_juz.py",
   "min": "                    for x in bawwaba.tartib_ikhtibarat(t, nusus):\n",
   "ila": "                    for x in bawwaba.IKHTIBARAT_TAFRAT:\n"
+ },
+ {
+  "ism": "P2069_raqm_bila_hadd_qabl",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "RAQM_TAFRA = re.compile(r\"(?<![A-Za-z0-9])([PM])",
+  "ila": "RAQM_TAFRA = re.compile(r\"([PM])"
+ },
+ {
+  "ism": "P2070_mada_bila_ism",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "([0-9]+)(?:_\\w+)?(?:\\s*[–-]",
+  "ila": "([0-9]+)(?:\\s*[–-]"
+ },
+ {
+  "ism": "P2071_mada_bila_masafa",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "(?:\\s*[–-]\\s*\\1([0-9]+))?\")",
+  "ila": "(?:[–-]\\1([0-9]+))?\")"
+ },
+ {
+  "ism": "P2072_mada_bila_sharta_qasira",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "\\s*[–-]\\s*",
+  "ila": "\\s*[–]\\s*"
+ },
+ {
+  "ism": "P2073_mada_harfan",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "\\s*\\1([0-9]+))?\")",
+  "ila": "\\s*[PM]([0-9]+))?\")"
+ },
+ {
+  "ism": "P2074_ism_bila_raqm_yanhar",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "    return bool(m) and any(",
+  "ila": "    return any("
+ },
+ {
+  "ism": "P2075_bawwaba_bi_tartib_alqaima",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "            for x in tartib_ikhtibarat(t, nusus):\n",
+  "ila": "            for x in IKHTIBARAT_TAFRAT:\n"
  }
 ]

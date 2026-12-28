@@ -1089,11 +1089,12 @@ class TafraNassTests(unittest.TestCase):
         self.assertEqual(sorted(band5), sorted(bawwaba.IKHTIBARAT_TAFRAT))
 
 class TartibTests(unittest.TestCase):
-    """tartib_ikhtibarat: تبديلٌ لقائمة اختبارات البند ٦ لكلّ طفرة. التوقّعاتُ على قائمةٍ ونصوصٍ مصنوعة، مكتوبةٌ باليد."""
+    """tartib_ikhtibarat: تبديلٌ لقائمة اختبارات البند ٦ لكلّ طفرة. التوقّعاتُ على قائمةٍ ونصوصٍ مصنوعة، مكتوبةٌ باليد، بأرقامٍ لا طفرةَ لها؛
+    إلّا الأخيرَ (test_order_is_a_permutation_on_the_real_lists) فعلى القائمة والنصوص الحقيقيّة، وعيّنةٍ من الطفرات: كلِّ خامسةٍ وعشرين."""
 
     QAIMA = ("t/test_a.py", "t/test_b.py", "t/test_c.py", "t/test_d.py", "t/test_f.py", "t/test_z.py")
-    NUSUS = {"t/test_a.py": "بلا ذكر", "t/test_b.py": "يفحص Dal/G.lean وحده", "t/test_c.py": "الطفرات P10–P12، وM7",
-             "t/test_d.py": "P11_ism، وP110", "t/test_f.py": "", "t/test_z.py": "P11 وDal/G.lean"}
+    NUSUS = {"t/test_a.py": "بلا ذكر", "t/test_b.py": "يفحص Dal/G.lean وحده", "t/test_c.py": "الطفرات P90010–P90012، وM90007",
+             "t/test_d.py": "P90011_ism، وP900110", "t/test_f.py": "", "t/test_z.py": "P90011 وDal/G.lean"}
 
     def tartib(self, ism, milaf):
         with patch.object(bawwaba, "IKHTIBARAT_TAFRAT", self.QAIMA):
@@ -1101,25 +1102,35 @@ class TartibTests(unittest.TestCase):
         return "".join(x[len("t/test_"):-len(".py")] for x in r)
 
     def test_number_then_file_then_the_rest(self):
-        self.assertEqual(self.tartib("P11_x", "Dal/G.lean"), "cdbafz")   # c بالمدى، وd بالاسم، ثمّ b بالملفّ، ثمّ الباقي بترتيبه
-        self.assertEqual(self.tartib("P12_x", "Dal/G.lean"), "cbadfz")   # آخرُ المدى داخلٌ فيه
-        self.assertEqual(self.tartib("P13_x", "Dal/G.lean"), "bacdfz")   # بعد المدى
+        self.assertEqual(self.tartib("P90011_x", "Dal/G.lean"), "cdbafz")   # c بالمدى، وd بالاسم، ثمّ b بالملفّ، ثمّ الباقي بترتيبه
+        self.assertEqual(self.tartib("P90012_x", "Dal/G.lean"), "cbadfz")   # آخرُ المدى داخلٌ فيه
+        self.assertEqual(self.tartib("P90013_x", "Dal/G.lean"), "bacdfz")   # بعد المدى
 
     def test_number_is_whole_and_letter_counts(self):
-        self.assertEqual(self.tartib("P1_x", "Dal/H.lean"), "abcdfz")    # P1 ليست P10 ولا P11 ولا P110
-        self.assertEqual(self.tartib("P110_x", "Dal/H.lean"), "dabcfz")
-        self.assertEqual(self.tartib("M11_x", "Dal/H.lean"), "abcdfz")   # المدى P10–P12 لا يشمل M11
-        self.assertEqual(self.tartib("M7_x", "Dal/H.lean"), "cabdfz")
+        self.assertEqual(self.tartib("P9001_x", "Dal/H.lean"), "abcdfz")    # P9001 ليست P90010 ولا P90011 ولا P900110
+        self.assertEqual(self.tartib("P900110_x", "Dal/H.lean"), "dabcfz")
+        self.assertEqual(self.tartib("M90011_x", "Dal/H.lean"), "abcdfz")   # المدى P90010–P90012 لا يشمل M90011
+        self.assertEqual(self.tartib("M90007_x", "Dal/H.lean"), "cabdfz")
+
+    def test_forms_of_mention(self):
+        # صورُ الذكر التي يقرؤها النمط وما لا يقرؤه، صورةً صورة
+        d = bawwaba.yadhkur_raqm
+        self.assertTrue(d("P90010_awwal–P90012_akhir", "P90011_x"))     # مدًى أوّلُه باسمه
+        self.assertTrue(d("P90010 – P90012", "P90011_x"))               # مسافةٌ حول الشرطة
+        self.assertTrue(d("P90010-P90012", "P90011_x"))                 # شرطةٌ قصيرة
+        self.assertFalse(d("P90010–M90012", "P90011_x"))                # حرفان مختلفان: ليس مدًى
+        self.assertFalse(d("SP90011، و7P90011", "P90011_x"))            # يسبقه حرفٌ لاتينيٌّ أو رقم: ليس رقمَ طفرة
+        self.assertFalse(d("P90011", "bila_raqm"))                      # اسمٌ بلا رقمٍ لا يُذكر، ولا تنهار به البوّابة
 
     def test_namesake_of_the_mutated_file(self):
-        self.assertEqual(self.tartib("P99_x", "s/f.py"), "fabcdz")       # f.py ← test_f.py وإن لم يسمِّه نصُّه
+        self.assertEqual(self.tartib("P90099_x", "s/f.py"), "fabcdz")       # f.py ← test_f.py وإن لم يسمِّه نصُّه
 
     def test_last_stays_last(self):
         # الأخيرُ يقيس زمنًا: لا يتقدّم ولو ذكر الطفرةَ وملفَّها
-        self.assertTrue(self.tartib("P11_x", "Dal/G.lean").endswith("z"))
+        self.assertTrue(self.tartib("P90011_x", "Dal/G.lean").endswith("z"))
 
-    def test_order_is_a_permutation_for_every_mutation(self):
-        # على القائمة والنصوص والطفرات الحقيقيّة: لا يُسقط الترتيبُ اختبارًا ولا يكرّره، والأخيرُ test_sura.py
+    def test_order_is_a_permutation_on_the_real_lists(self):
+        # على القائمة والنصوص الحقيقيّة وعيّنةٍ من الطفرات: لا يُسقط الترتيبُ اختبارًا ولا يكرّره، والأخيرُ test_sura.py
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         nusus = bawwaba.nusus_ikhtibarat(root)
         self.assertNotIn("", nusus.values())     # كلُّ اختبارٍ في القائمة مقروء
