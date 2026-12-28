@@ -1090,7 +1090,14 @@ class TafraNassTests(unittest.TestCase):
 
 class TartibTests(unittest.TestCase):
     """tartib_ikhtibarat: تبديلٌ لقائمة اختبارات البند ٦ لكلّ طفرة. التوقّعاتُ على قائمةٍ ونصوصٍ مصنوعة، مكتوبةٌ باليد، بأرقامٍ لا طفرةَ لها؛
-    إلّا الأخيرَ (test_order_is_a_permutation_on_the_real_lists) فعلى القائمة والنصوص الحقيقيّة، وعيّنةٍ من الطفرات: كلِّ خامسةٍ وعشرين."""
+    إلّا الأخيرَ (test_order_is_a_permutation_on_the_real_lists) فعلى القائمة والنصوص الحقيقيّة، وعيّنةٍ من الطفرات: كلِّ خامسةٍ وعشرين.
+    الطفرات (بـtafrat_juz.py على 02d6bbf: قُتلت كلُّها بهذا الملفّ، والأسماءُ من مخرجه): P2061 (بلا الرقم) test_number_is_whole_and_letter_counts
+    وtest_number_then_file_then_the_rest وtest_order_is_the_gates_order وtest_sweep_starts_with_the_test_that_names_the_mutation؛ وP2062 (بلا الملفّ)
+    test_number_then_file_then_the_rest؛ وP2063 (بلا السميّ) test_namesake_of_the_mutated_file؛ وP2064 (الأخيرُ يتقدّم) test_last_stays_last، ومعه
+    test_number_then_file_then_the_rest والأخير؛ وP2065 (يُسقط اختبارات) الأخيرُ، ومعه ثلاثةٌ من الصنف؛ وP2066 (المدى بلا نهايته) test_forms_of_mention
+    وtest_number_then_file_then_the_rest؛ وP2067 (الحرفُ لا يُنظر) test_number_is_whole_and_letter_counts؛ وP2068 (tafrat_juz.py بترتيب القائمة)
+    test_order_is_the_gates_order؛ وP2069–P2074 (صورُ الذكر، واسمٌ بلا رقم) test_forms_of_mention؛ وP2075 (حلقةُ البوّابة بترتيب القائمة)
+    test_sweep_starts_with_the_test_that_names_the_mutation."""
 
     QAIMA = ("t/test_a.py", "t/test_b.py", "t/test_c.py", "t/test_d.py", "t/test_f.py", "t/test_z.py")
     NUSUS = {"t/test_a.py": "بلا ذكر", "t/test_b.py": "يفحص Dal/G.lean وحده", "t/test_c.py": "الطفرات P90010–P90012، وM90007",
