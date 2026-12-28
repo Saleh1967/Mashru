@@ -47,6 +47,7 @@ Madlul.QismaJadwal	T5	لا	صفوفُ «جدول القسمة — القطعة �
 Madlul.Qisma	T5	لا	القسمة: الكون والإنسان والحياة؛ الأحياءُ والأشياءُ من حياة فصول الأقسام
 Madlul.MizanSarfi	T5	لا	الميزان الصرفي: الأوزان التسعة ومعانيها بأسطر الكتاب (غيرُ حاصرة) ومقابلتها بالعمود الثاني من مرفق المالك
 Madlul.Wiratha	T5	لا	التوريث والوراثة على شجرة الأجناس
+Madlul.NaqsWiratha	T5	لا	النقصُ Δ على سلسلة الوراثة: مسارُ التعلّق (masar) وصاحبُ المقدّمة (malik: أعلى عقدةٍ بتّت الخاصّة) وΔ (naqs) هو Missing في دفتر nabt (naqs_missing، murakhkhas_iff، mardud_iff، muallaq_iff، la_conflict)، والقطعُ في منتصف السلسلة يسمّي الناقصَ بصاحبه (naqs_qat، naqs_qat_shajara) والنافذةُ المحلّيّة بادئةٌ منه (naqs_nafidha)، والأفعالُ الأربعة (taghyir_malik، hifz_duna_malik، sahb، radd_yuid)؛ تبلغه الأداة jabr --naqs لا Qari.Main
 Madlul.Jamad	T5	لا	الجماد وحالاته
 Madlul.Hawass	T5	لا	الحواسّ الخمس
 Madlul.Shabaka	T5	لا	شبكة العلاقات بين الأجناس والأفعال

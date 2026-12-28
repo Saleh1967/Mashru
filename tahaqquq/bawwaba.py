@@ -163,6 +163,10 @@
       في Lean اقتباسًا من NUQUL = مداه هناك، دائمًا؛ والأسطرُ واقتباساتُ الرأس وادّعاءاتُ الغياب على المودَعات إن حضرت، ومدى كلّ نقلٍ عابرٍ لسطرين
       أدنى ما يحويه، وحدّا صفوف asanid وlazimKitab عند أوّل السطر (قبله «|» أو قوسان آخرَ السطر الذي قبله فيهما «باب») وآخره.
       (كان ٥ت١٨ في الفرع، وصار ٥ت٢٤ عند دمج main فيه لأنّ ٥ت١٨ أخذها #152 و٥ت٢٣ أخذها #149.)
+  ٥ت٢٧. النقصُ Δ على سلسلة الوراثة (tahaqquq/test_naqs.py؛ Madlul/NaqsWiratha.lean والأداة `jabr --naqs`): مسارُ التعلّق الكامل وأصحابُ
+      المقدّمات (malik) وΔ (naqs) وحكمُ دفتر nabt على شجرة القطعتين، والقطعُ في منتصف السلسلة والنافذةُ المحلّيّة والأفعالُ الأربعة، وسجلُّ Δ
+      بصيغة JSON يُقرأ ويطابق أسطرَ المخرج، والاستعمالُ الخاطئ يخرج 2 بلا مخرج، دائمًا. توقّعاتُه أعدادُ مبرهنات الشاهد في Lean، وأسطرُه حارسُ
+      تراجعٍ على مخرجٍ رآه البنّاء. (٥ت٢٧ باقيةٌ بعد دمج #157 و#158 و#159: أخذت ٥ت٢٥ و٥ت٢٦ و٥ت٣٣.)
   ٥ت٣٣. البرهانُ الجامع بالتركيب (tahaqquq/test_jami.py؛ Nizam/Jami.lean وDal/Thulathiyya.lean وDal/TahsilIktimal.lean وDal/WaqfJisr.lean
       وDal/JumlaMawdi.lean والأداة jabr --jami): على ثماني جملٍ اللا-متغيّرُ (Dal.JumlaMawdi.Sahih) محسوبًا من تعريفه على سطر SILSILA،
       والموضعُ وحكمُ الوقف بمرآة القانون (scripts/bina_hankel.py)، والخلايا والإطاراتُ كما يطبعهما qari (اتّساقٌ بين برنامجين)، والردُّ باسمه،
@@ -339,6 +343,8 @@ IKHTIBARAT_TAFRAT = (
     # مبكّرًا: ثانيةٌ واحدة. يقرأ Madlul/MizanSarfi.lean وMadlul/Shabaka.lean (نصًّا) وAudit.lean وقيدَ المرفق في mudaat/sijill.json، ويشغّل
     # mizan (MizanSarfi وShabaka وQari/Mizan.lean)؛ وطفراتُ Shabaka القائمة (P93–P95) لا تغيّر مخرجَ mizan ولا نصًّا يقرؤه، فلا يتغيّر قاتلُها.
     "tahaqquq/test_mizan.py",
+    # مبكّرًا: ثوانٍ معدودة. يشغّل jabr --naqs (Madlul/NaqsWiratha.lean وQari/Jabr.lean) ويقرأ lakefile.toml.
+    "tahaqquq/test_naqs.py",
     # ثانيةٌ واحدة. يشغّل jabr --jami (Qari/Jabr.lean: Nizam/Jami وما يستورده) وqari، وscripts/bina_thulathiyya.py على مرآة
     # scripts/bina_hankel.py؛ فطفراتُ المرآة (bina_hankel.py) القائمةُ يقتلها test_hankel.py قبله كما كان.
     "tahaqquq/test_jami.py",
@@ -1417,6 +1423,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٤ {out.strip().splitlines()[-1] if out.strip() else 'الميزان الصرفي: ?'}")
     if code != 0:
         fails.append("اختبار الميزان الصرفي فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_naqs.py"])
+    report.append(f"٥ت٢٧ {out.strip().splitlines()[-1] if out.strip() else 'نقص الوراثة: ?'}")
+    if code != 0:
+        fails.append("اختبار نقص الوراثة فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_jami.py"])
     report.append(f"٥ت٣٣ {out.strip().splitlines()[-1] if out.strip() else 'البرهان الجامع: ?'}")
     if code != 0:

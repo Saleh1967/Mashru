@@ -1,9 +1,9 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 517,
-  "muwazzafa": 337,
-  "ghayr_muwazzafa": 180,
+  "wahdat": 518,
+  "muwazzafa": 339,
+  "ghayr_muwazzafa": 179,
   "mudaat": 47,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 22,
@@ -15,7 +15,7 @@
    "dhakira": 3,
    "faahis": 13,
    "hankel": 9,
-   "jabr": 159,
+   "jabr": 163,
    "mizan": 8,
    "mudir": 92,
    "nabtBridge": 20,
@@ -182,7 +182,6 @@
   "Nabt.ProductiveClauseV1",
   "Nabt.ProductiveForms",
   "Nabt.Program",
-  "Nabt.PropertyEvidence",
   "Nabt.ProsodicUnits",
   "Nabt.QatrReading",
   "Nabt.QatrRules",
@@ -1545,6 +1544,7 @@
    "mizan"
   ],
   "Madlul.NTP.Muallij": [
+   "jabr",
    "mudir"
   ],
   "Madlul.NTP.Mukhassas": [
@@ -1557,10 +1557,14 @@
    "mudir"
   ],
   "Madlul.NTP.Wasl": [
+   "jabr",
    "mudir"
   ],
   "Madlul.Naht": [],
   "Madlul.NahtData": [],
+  "Madlul.NaqsWiratha": [
+   "jabr"
+  ],
   "Madlul.Nawat": [
    "rabt"
   ],
@@ -1694,7 +1698,9 @@
   "Nabt.ProductiveClauseV1": [],
   "Nabt.ProductiveForms": [],
   "Nabt.Program": [],
-  "Nabt.PropertyEvidence": [],
+  "Nabt.PropertyEvidence": [
+   "jabr"
+  ],
   "Nabt.ProsodicUnits": [],
   "Nabt.QatrReading": [],
   "Nabt.QatrRules": [],
