@@ -20,6 +20,21 @@ import bawwaba
 
 QISM_FARIGH = "## ما ضُبطتُ عليه\n"   # CLAUDE.md الأساس في الدوالّ البديلة لـ git: القسمُ بلا بنود (٤ج)
 
+# الجلبُ (البند ٠، `bawwaba.ijlab`) مصنوعٌ تامًّا للوحدة كلِّها: المستودعاتُ المصنوعة هنا بلا mudaat/jalb.py، وحارسُ المودَعات (رأسُ البند ٦)
+# يرفض البند ٦ ويُفشل البوّابةَ إن لم يطبع الجلبُ خلاصتَه؛ وQismTests تستبدل سطورَه لكلّ حالة.
+JALB_TAMM = ["حاضر: lisan.txt 34fa56710a5b", "غائبٌ بلا جلب: ajnas.tsv — مصدرُه المسجَّل: المالك",
+             "الجلب: 25 من 25 حاضرٌ في /x/.mudaa؛ وبلا جلب 21، ومرشَّحة 0"]
+
+
+def setUpModule():
+    global _ijlab
+    _ijlab = patch.object(bawwaba, "ijlab", side_effect=lambda d: list(JALB_TAMM))
+    _ijlab.start()
+
+
+def tearDownModule():
+    _ijlab.stop()
+
 
 class InstallerTests(unittest.TestCase):
     def setUp(self):
@@ -986,8 +1001,9 @@ class TafraNassTests(unittest.TestCase):
         self.assertIn("P0_rabit (٤ب: الملفّ خارج المستودع", err)
 
 
-    def mash(self, fashil=None, bina=(0, ""), ramz=1):
-        """البند ٦ على طفرةٍ واحدةٍ سليمة، مع تسجيل ما يُشغَّل في النسخة؛ fashil: رقمُ اختبارٍ يفشل (من 0) برمز ramz؛
+    def mash(self, fashil=None, bina=(0, ""), ramz=1, nusus=()):
+        """البند ٦ على طفرةٍ واحدةٍ سليمة، مع تسجيل ما يُشغَّل في النسخة؛ fashil: رقمُ اختبارٍ يفشل (من 0) برمز ramz؛ nusus: ملفّاتُ اختبارٍ تُكتب
+        في المستودع بنصوصها (وبلاها تغيب كلُّها، فالترتيبُ ترتيبُ القائمة)؛
         bina: خروجُ lake build في النسخة ومخرجُه. ويحفظ رمزَ خروج البوّابة ومخرجَ خطئها في self.khuruj وself.err."""
         with open(os.path.join(self.tmp.name, "m.lean"), "w", encoding="utf-8") as f:
             f.write("def m0 := 1\n")
@@ -997,6 +1013,9 @@ class TafraNassTests(unittest.TestCase):
             f.write('{"mubarhanat": 0}')
         with open(os.path.join(self.tmp.name, "tahaqquq", "tafrat.json"), "w", encoding="utf-8") as f:
             json.dump(tafrat, f)
+        for masar, nass in dict(nusus).items():
+            with open(os.path.join(self.tmp.name, masar), "w", encoding="utf-8") as f:
+                f.write(nass)
         sijill = []
 
         def run(cmd, cwd=None, **kw):
@@ -1054,6 +1073,13 @@ class TafraNassTests(unittest.TestCase):
         self.assertIn("٦ الطفرات: قُتلت 0 من 1، وغيرُ محسومة 1", out)
         self.assertIn(f"P0_m ({bawwaba.IKHTIBARAT_TAFRAT[1]} قُتل بالإشارة 9)", self.err)
 
+    def test_sweep_starts_with_the_test_that_names_the_mutation(self):
+        # المسحُ يجري بترتيب tartib_ikhtibarat لا بترتيب القائمة: ما يذكر P0 في المستودع أوّلًا، ثمّ القائمةُ بلا تكرارٍ ولا سقوط
+        awwal = "tahaqquq/test_waqi.py"
+        sijill, out = self.mash(nusus={awwal: "# الطفرات: P0\n"})
+        self.assertEqual(sijill, ["build", awwal] + [x for x in bawwaba.IKHTIBARAT_TAFRAT if x != awwal])
+        self.assertIn("٦ الطفرات: قُتلت 0 من 1", out)
+
     def test_sweep_list_matches_gate_tests(self):
         # كلُّ اختبارٍ يشغّله البند ٥ (سوى ما يحتاج مودَعًا بوسيط) يشغّله البند ٦ أيضًا
         import re
@@ -1061,6 +1087,67 @@ class TafraNassTests(unittest.TestCase):
         rais = src[src.index("def bunud_2_5(report, fails):"):src.index("def main():")]
         band5 = re.findall(r'run\(\[sys\.executable, "-I", "([^"]+)"\]\)', rais)
         self.assertEqual(sorted(band5), sorted(bawwaba.IKHTIBARAT_TAFRAT))
+
+class TartibTests(unittest.TestCase):
+    """tartib_ikhtibarat: تبديلٌ لقائمة اختبارات البند ٦ لكلّ طفرة. التوقّعاتُ على قائمةٍ ونصوصٍ مصنوعة، مكتوبةٌ باليد، بأرقامٍ لا طفرةَ لها؛
+    إلّا الأخيرَ (test_order_is_a_permutation_on_the_real_lists) فعلى القائمة والنصوص الحقيقيّة، وعيّنةٍ من الطفرات: كلِّ خامسةٍ وعشرين.
+    الطفرات (بـtafrat_juz.py على 02d6bbf: قُتلت كلُّها بهذا الملفّ، والأسماءُ من مخرجه): P2061 (بلا الرقم) test_number_is_whole_and_letter_counts
+    وtest_number_then_file_then_the_rest وtest_order_is_the_gates_order وtest_sweep_starts_with_the_test_that_names_the_mutation؛ وP2062 (بلا الملفّ)
+    test_number_then_file_then_the_rest؛ وP2063 (بلا السميّ) test_namesake_of_the_mutated_file؛ وP2064 (الأخيرُ يتقدّم) test_last_stays_last، ومعه
+    test_number_then_file_then_the_rest والأخير؛ وP2065 (يُسقط اختبارات) الأخيرُ، ومعه ثلاثةٌ من الصنف؛ وP2066 (المدى بلا نهايته) test_forms_of_mention
+    وtest_number_then_file_then_the_rest؛ وP2067 (الحرفُ لا يُنظر) test_number_is_whole_and_letter_counts؛ وP2068 (tafrat_juz.py بترتيب القائمة)
+    test_order_is_the_gates_order؛ وP2069–P2074 (صورُ الذكر، واسمٌ بلا رقم) test_forms_of_mention؛ وP2075 (حلقةُ البوّابة بترتيب القائمة)
+    test_sweep_starts_with_the_test_that_names_the_mutation."""
+
+    QAIMA = ("t/test_a.py", "t/test_b.py", "t/test_c.py", "t/test_d.py", "t/test_f.py", "t/test_z.py")
+    NUSUS = {"t/test_a.py": "بلا ذكر", "t/test_b.py": "يفحص Dal/G.lean وحده", "t/test_c.py": "الطفرات P90010–P90012، وM90007",
+             "t/test_d.py": "P90011_ism، وP900110", "t/test_f.py": "", "t/test_z.py": "P90011 وDal/G.lean"}
+
+    def tartib(self, ism, milaf):
+        with patch.object(bawwaba, "IKHTIBARAT_TAFRAT", self.QAIMA):
+            r = bawwaba.tartib_ikhtibarat({"ism": ism, "milaf": milaf}, self.NUSUS)
+        return "".join(x[len("t/test_"):-len(".py")] for x in r)
+
+    def test_number_then_file_then_the_rest(self):
+        self.assertEqual(self.tartib("P90011_x", "Dal/G.lean"), "cdbafz")   # c بالمدى، وd بالاسم، ثمّ b بالملفّ، ثمّ الباقي بترتيبه
+        self.assertEqual(self.tartib("P90012_x", "Dal/G.lean"), "cbadfz")   # آخرُ المدى داخلٌ فيه
+        self.assertEqual(self.tartib("P90013_x", "Dal/G.lean"), "bacdfz")   # بعد المدى
+
+    def test_number_is_whole_and_letter_counts(self):
+        self.assertEqual(self.tartib("P9001_x", "Dal/H.lean"), "abcdfz")    # P9001 ليست P90010 ولا P90011 ولا P900110
+        self.assertEqual(self.tartib("P900110_x", "Dal/H.lean"), "dabcfz")
+        self.assertEqual(self.tartib("M90011_x", "Dal/H.lean"), "abcdfz")   # المدى P90010–P90012 لا يشمل M90011
+        self.assertEqual(self.tartib("M90007_x", "Dal/H.lean"), "cabdfz")
+
+    def test_forms_of_mention(self):
+        # صورُ الذكر التي يقرؤها النمط وما لا يقرؤه، صورةً صورة
+        d = bawwaba.yadhkur_raqm
+        self.assertTrue(d("P90010_awwal–P90012_akhir", "P90011_x"))     # مدًى أوّلُه باسمه
+        self.assertTrue(d("P90010 – P90012", "P90011_x"))               # مسافةٌ حول الشرطة
+        self.assertTrue(d("P90010-P90012", "P90011_x"))                 # شرطةٌ قصيرة
+        self.assertFalse(d("P90010–M90012", "P90011_x"))                # حرفان مختلفان: ليس مدًى
+        self.assertFalse(d("SP90011، و7P90011", "P90011_x"))            # يسبقه حرفٌ لاتينيٌّ أو رقم: ليس رقمَ طفرة
+        self.assertFalse(d("P90011", "bila_raqm"))                      # اسمٌ بلا رقمٍ لا يُذكر، ولا تنهار به البوّابة
+
+    def test_namesake_of_the_mutated_file(self):
+        self.assertEqual(self.tartib("P90099_x", "s/f.py"), "fabcdz")       # f.py ← test_f.py وإن لم يسمِّه نصُّه
+
+    def test_last_stays_last(self):
+        # الأخيرُ يقيس زمنًا: لا يتقدّم ولو ذكر الطفرةَ وملفَّها
+        self.assertTrue(self.tartib("P90011_x", "Dal/G.lean").endswith("z"))
+
+    def test_order_is_a_permutation_on_the_real_lists(self):
+        # على القائمة والنصوص الحقيقيّة وعيّنةٍ من الطفرات: لا يُسقط الترتيبُ اختبارًا ولا يكرّره، والأخيرُ test_sura.py
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        nusus = bawwaba.nusus_ikhtibarat(root)
+        self.assertNotIn("", nusus.values())     # كلُّ اختبارٍ في القائمة مقروء
+        with open(os.path.join(root, "tahaqquq", "tafrat.json"), encoding="utf-8") as f:
+            tafrat = json.load(f)
+        for t in tafrat[::25]:
+            r = bawwaba.tartib_ikhtibarat(t, nusus)
+            self.assertEqual(sorted(r), sorted(bawwaba.IKHTIBARAT_TAFRAT), t["ism"])
+            self.assertEqual(r[-1], "tahaqquq/test_sura.py", t["ism"])
+
 
 class TafratJuzTests(unittest.TestCase):
     """tahaqquq/tafrat_juz.py: الاستعمالُ الخاطئ يُسمّى ويخرج 2، بلا Traceback وقبل أيّ نسخ."""
@@ -1138,6 +1225,14 @@ class TafratJuzTests(unittest.TestCase):
         self.assertIn("قُتلت بـtahaqquq/test_bawwaba.py", out)
         self.assertNotIn("غيرُ محسومة", out)
 
+    def test_order_is_the_gates_order(self):
+        # الأداةُ تجري بترتيب البوّابة: يفشل test_bawwaba.py (أوّلُ القائمة) وtest_waqi.py معًا، والثاني يذكر P0، فهو القاتلُ المطبوع
+        fashil = "import sys; sys.exit(1)\n"
+        code, out, _ = self.juz_lake("exit 0", self.SALIMA, {"a.lean": "def x := 1\n", "tahaqquq/test_bawwaba.py": fashil,
+                                                             "tahaqquq/test_waqi.py": "# P0\n" + fashil})
+        self.assertEqual(code, 0)
+        self.assertIn("قُتلت بـtahaqquq/test_waqi.py", out)
+
     def test_build_error_names_the_file(self):
         code, out, _ = self.juz_lake('echo "error: a.lean:1:0: x"; exit 1', self.SALIMA, {"a.lean": "def x := 1\n"})
         self.assertEqual(code, 0)
@@ -1198,9 +1293,9 @@ class QismTests(unittest.TestCase):
                 self.assertEqual(sorted(sum(aqsam, []), key=lambda x: int(x[1:])), qaima)
                 self.assertLessEqual(max(map(len, aqsam)) - min(map(len, aqsam)), 1)
 
-    def gate(self, argv, bila_tarikh=False, hawadith_ramz=0):
+    def gate(self, argv, bila_tarikh=False, hawadith_ramz=0, jalb=None):
         """البوّابة على خمس طفراتٍ سليمة؛ يُسجَّل ما يُشغَّل في المستودع وفي النسخ. bila_tarikh: test_hawadith.py يتخطّى نفسَه؛
-        hawadith_ramz: رمزُ خروجه على الشجرة بلا طفرة."""
+        hawadith_ramz: رمزُ خروجه على الشجرة بلا طفرة؛ jalb: سطورُ mudaat/jalb.py المصنوعة (الجلبُ تامٌّ إن لم تُعطَ)، أو استثناءٌ يُرفع."""
         with open(os.path.join(self.tmp.name, "m.lean"), "w", encoding="utf-8") as f:
             f.write("".join(f"def m{k} := 1\n" for k in range(5)))
         tafrat = [{"ism": f"P{k}_m", "milaf": "m.lean", "min": f"def m{k} := 1", "ila": f"def m{k} := 2"} for k in range(5)]
@@ -1226,9 +1321,15 @@ class QismTests(unittest.TestCase):
                 return (0, QISM_FARIGH)
             return (0, "abc1234\n") if args[0] == "merge-base" else (0, json.dumps(tafrat))
 
+        def ijlab(d):
+            if isinstance(jalb, BaseException):
+                raise jalb
+            return list(JALB_TAMM if jalb is None else jalb)
+
         out, err = io.StringIO(), io.StringIO()
         with patch.object(bawwaba, "ROOT", self.tmp.name), patch.object(bawwaba, "run", side_effect=run), \
-                patch.object(bawwaba, "git", side_effect=git), patch.object(sys, "argv", ["bawwaba.py"] + argv), \
+                patch.object(bawwaba, "git", side_effect=git), patch.object(bawwaba, "ijlab", side_effect=ijlab), \
+                patch.object(sys, "argv", ["bawwaba.py"] + argv), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             with self.assertRaises(SystemExit) as khuruj:
                 bawwaba.main()
@@ -1276,6 +1377,49 @@ class QismTests(unittest.TestCase):
         # الحارسُ يقرأ نصَّ تخطّي test_hawadith.py نفسَه؛ فإن تغيّر هناك ولم يتغيّر هنا مرّ البند ٦ بلا تاريخ
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_hawadith.py"), encoding="utf-8") as f:
             self.assertIn(f'print("{bawwaba.TAKHATTI_HAWADITH} ', f.read())
+
+    # حارسُ المودَعات (رأسُ البند ٦ في bawwaba.py؛ 2026-12-27): سطورُ الجلب المصنوعة بصيغة mudaat/jalb.py نفسِها («غائب: …»، «مرفوض: …»،
+    # «غائبٌ بلا جلب: …»، وخلاصةُ «الجلب: …»)، والتوقّعاتُ باليد.
+    def test_missing_fetchable_deposit_refuses_item_6(self):
+        jalb = ["حاضر: lisan.txt 34fa56710a5b",
+                "غائب: mukhassas.txt (تعذّر الجلب بعد 3 محاولة: curl: (22) The requested URL returned error: 503)",
+                "غائب: ntp_mukhassas.tsv (أصولُه غائبة: mukhassas.txt)",
+                "الجلب: 23 من 25 حاضرٌ في /x/.mudaa؛ وبلا جلب 21، ومرشَّحة 0"]
+        code, out, err, fi_mustawda, fi_nuskha = self.gate(["--tafrat-faqat", "--qism", "1/2"], jalb=jalb)
+        self.assertEqual(code, 2)
+        self.assertEqual(fi_nuskha, [])          # لا طفرةَ تُشغَّل
+        self.assertIn("٠ المودَعات: الجلب: 23 من 25", out)
+        self.assertIn("٦ الطفرات: لم تُشغَّل (مودَعاتٌ لها مصدرٌ لم تُجلب: غائب: mukhassas.txt", out)
+        self.assertNotIn("قُتلت", out)
+        self.assertIn("البند ٠: مودَعاتٌ لها مصدرٌ لم تُجلب", err)
+        self.assertIn("البند ٦ يحتاج كلَّ مودَعٍ له مصدر", err)
+
+    def test_rejected_deposit_refuses_item_6(self):
+        jalb = ["مرفوض: a2.txt أداةُ توليده غائبة (pandoc)", "الجلب: 24 من 25 حاضرٌ في /x/.mudaa؛ وبلا جلب 21، ومرشَّحة 0"]
+        code, out, _, _, fi_nuskha = self.gate(["--tafrat-faqat", "--qism", "1/2"], jalb=jalb)
+        self.assertEqual(code, 2)
+        self.assertEqual(fi_nuskha, [])
+        self.assertIn("٦ الطفرات: لم تُشغَّل (مودَعاتٌ لها مصدرٌ لم تُجلب: مرفوض: a2.txt", out)
+
+    def test_owner_only_deposits_do_not_refuse(self):
+        # «غائبٌ بلا جلب» بايتاتُه عند المالك وحده: ليس نقصَ جلب، والبند ٦ يجري
+        code, out, err, _, fi_nuskha = self.gate(["--tafrat-faqat", "--qism", "1/2"])
+        self.assertEqual(code, 0)
+        self.assertEqual(fi_nuskha, ["build", "build", "build"])   # P0 وP2 وP4
+        self.assertIn("٠أ مختومٌ لا مصدرَ لجلبه (بايتاتُه عند المالك وحده): ajnas.tsv", out)
+        self.assertIn("٦ الطفرات (القسم 1 من 2): قُتلت 3 من 3", out)
+        self.assertNotIn("لم تُجلب", err)
+
+    def test_fetch_not_run_refuses(self):
+        for jalb in (OSError("no jalb"), []):
+            with self.subTest(jalb=jalb):
+                code, out, err, _, fi_nuskha = self.gate(["--tafrat-faqat", "--qism", "1/2"], jalb=jalb)
+                self.assertEqual(code, 2)
+                self.assertEqual(fi_nuskha, [])
+                self.assertIn("٦ الطفرات: لم تُشغَّل (مودَعاتٌ لها مصدرٌ لم تُجلب: ", out)
+                self.assertIn("البند ٠:", err)
+        code, out, _, _, _ = self.gate(["--tafrat-faqat", "--qism", "1/2"], jalb=OSError("no jalb"))
+        self.assertIn("٠ المودَعات: لم يُشغَّل الجلب (no jalb)", out)
 
     def test_bad_shard_stops_before_anything(self):
         code, _, err, fi_mustawda, fi_nuskha = self.gate(["--qism", "4/3"])

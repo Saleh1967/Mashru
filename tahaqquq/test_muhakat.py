@@ -5,10 +5,16 @@
    والوجودُ من الحسّ والأثر والمتواتر قطعيّ وإلّا ظنّيّ (التفكير [38]، [82]، [90])؛ والصفةُ والكنهُ من الأثر ليسا فكرًا (التفكير [83]–[84])،
    ومن المتواتر قطعيّان (التفكير [90])، وإلّا ظنّيّان (التفكير [38])؛ ووجودُ الصفة كالوجود إلّا من الحسّ فظنّيٌّ إلّا بسياسة إسماعيل
    والأثرِ فظنّيّ؛ والملاءمةُ ظنّيّة.
+٢أ. المرآةُ بلا مودَع (يجري دائمًا؛ وُضع 2026-12-27 بعد أن عاشت P1703 في وظيفة tafrat (6) للطلب #157 — التشغيل 51948088369،
+   الوظيفة 160613517043 — لأنّ قاتلها الوحيد كان ٢ وهو يتخطّى نفسَه حين يغيب مودَع، وتعذّر جلبُ maqayis.txt هناك بـ503؛ القاعدةُ
+   المسجَّلة 2026-11-22: قاتلُ الطفرة يُعزل بلا MUDAA_DIR): `jumal` على سطرٍ مصنوعٍ بعلامتي `<sel>` (الجملُ ما بينهما، والفارغُ لا يُعدّ)،
+   و`kalima` على معجمٍ مصنوعٍ بثلاث حالاتٍ (مرشَّحٌ واحدٌ بشاهدَيه ظنّيًّا، ومرشَّحون ولا مرشَّح «لا فكر» بلا شاهد)، و`muhakat` عليهما
+   (الوجودُ قطعيٌّ حقيقة، والحكمُ خارجَ النطاق، والمعنى ظنّيٌّ للواحد و«لا فكر» لغيره، والدافعُ لا يغيّر المخرج). طفرتاه P1703 وP1704.
 ٢. آيةُ الدَّين على المودَعات (يُتخطّى بخروج 0 إن غاب مودَع): عددُ الجمل والكلمات بحسابٍ هنا على السطر نفسِه؛ وكلُّ جملةٍ وجودُها قطعيٌّ
    حقيقة وحكمُها خارجَ النطاق؛ ولا معنى قطعيّ؛ والمعنى الظنّيّ بعدد المرشَّح الواحد؛ والدوافعُ الأربعة مخرجٌ واحد (INV-01)؛ وكلُّ سطر
    شاهدٍ عنوانُ مادّةٍ بجذره في معجمه (يُقرأ السطرُ هنا)؛ والملخّصُ يطابق `tahaqquq/muhakat/natija_1.json` (إعادةُ تشغيل: وصفيّ، لا دقّة).
-الطفراتُ في tafrat.json باسم P1697–P1704 (muhakat؛ كانت P1650–P1657 في #140).
+الطفراتُ في tafrat.json باسم P1697–P1704 (muhakat؛ كانت P1650–P1657 في #140): P1697–P1701 يقتلها البناء، وP1702 يقتلها ١،
+وP1703 وP1704 يقتلها ٢أ بلا مودَع (وكان قاتلَهما ٢ وحده).
 """
 import hashlib
 import json
@@ -99,6 +105,45 @@ def bab1():
     check(md.hukm(False, "wujud", "hiss", ["laFikr", "qati"]) == "laFikr", "١: الالتقاءُ في المرآة لا ينزل إلى أضعف المقدّمات")
 
 
+class MujamMasnu:
+    """معجمٌ مصنوعٌ لفحص kalima وmuhakat بلا مودَع: `mursh` يعيد ما في جدوله (موضعُ `Jadhr.mursh` في المرآة)."""
+
+    def __init__(self, jadwal):
+        self.jadwal = jadwal
+
+    def mursh(self, w):
+        return list(self.jadwal.get(w, []))
+
+
+def bab2a():
+    """٢أ بلا مودَع: سطرٌ مصنوعٌ ومعجمٌ مصنوع، والتوقّعُ بالحساب هنا لا من المرآة."""
+    s = "أَلِفٌ بَاءٌ <sel> جِيمٌ <sel> دَالٌ هَاءٌ وَاوٌ"
+    check(md.jumal(s) == [["أَلِفٌ", "بَاءٌ"], ["جِيمٌ"], ["دَالٌ", "هَاءٌ", "وَاوٌ"]],
+          f"٢أ jumal على سطرٍ مصنوع: {md.jumal(s)}")
+    check(md.jumal("<sel> كَلِمَةٌ <sel>") == [["كَلِمَةٌ"]], "٢أ jumal: الفارغُ بين العلامات عُدّ جملة")
+    check(md.jumal("كَلِمَةٌ") == [["كَلِمَةٌ"]], "٢أ jumal: سطرٌ بلا علامةٍ جملةٌ واحدة")
+    J = MujamMasnu({"بَاءٌ": ["بوء"], "جِيمٌ": ["جوم", "جيم"], "دَالٌ": []})
+    satrL, satrQ = {"بوء": 11, "جوم": 12, "جيم": 13}, {"بوء": 21}
+    k1 = md.kalima(J, satrL, satrQ, "بَاءٌ")
+    check(k1 == {"hala": "murashshah_wahid", "jadhr": "بوء", "shuhud": [("lisan", 11), ("maqayis", 21)], "ms": ["zanni", "zanni"]},
+          f"٢أ kalima بمرشَّحٍ واحد: {k1}")
+    k2 = md.kalima(J, satrL, satrQ, "جِيمٌ")
+    check(k2 == {"hala": "murashshahun", "jadhr": None, "shuhud": [], "ms": ["laFikr"], "murashshahun": ["جوم", "جيم"]},
+          f"٢أ kalima بمرشَّحَين: {k2}")
+    k3 = md.kalima(J, satrL, satrQ, "دَالٌ")
+    check(k3 == {"hala": "la_murashshah", "jadhr": None, "shuhud": [], "ms": ["laFikr"], "murashshahun": []},
+          f"٢أ kalima بلا مرشَّح: {k3}")
+    js = md.jumal("بَاءٌ <sel> جِيمٌ دَالٌ")
+    rows = md.muhakat(md.DAWAFI[0], js, J, satrL, satrQ)
+    check([r["jumla"] for r in rows] == [1, 2], f"٢أ muhakat: أرقامُ الجمل {[r['jumla'] for r in rows]}")
+    for r in rows:
+        check(r["wujud"] == "qati" and r["haqiqa"] is True, f"٢أ muhakat: وجودُ الجملة {r['jumla']} ليس قطعيًّا حقيقة")
+        check(r["hukm_shari"] == "kharijNitaq", f"٢أ muhakat: حكمُ الجملة {r['jumla']} ليس خارجَ النطاق")
+    mana = [k["mana"] for r in rows for k in r["kalimat"]]
+    check(mana == ["zanni", "laFikr", "laFikr"], f"٢أ muhakat: المعاني {mana}، والمتوقَّع ظنّيٌّ للمرشَّح الواحد و«لا فكر» لغيره")
+    check(all(md.muhakat(d, js, J, satrL, satrQ) == rows for d in md.DAWAFI), "٢أ muhakat: الدافعُ غيّر المخرج (INV-01)")
+
+
 def bab2(dir_):
     for m in ("quran-simple-enhanced.txt", "lisan.txt", "maqayis.txt"):
         if not os.path.isfile(os.path.join(dir_, m)):
@@ -140,12 +185,13 @@ def bab2(dir_):
 
 def main():
     bab1()
+    bab2a()
     bab2(os.environ.get("MUDAA_DIR", os.path.expanduser("~/mudaa_dir")))
     if fails:
         print("\n".join(fails))
         print(f"محاكاة العقل: فشل {len(fails)}")
         sys.exit(1)
-    print("محاكاة العقل: نجح (جدول السقوف 84 خانة، وآية الدَّين)")
+    print("محاكاة العقل: نجح (جدول السقوف 84 خانة، والمرآةُ بلا مودَع، وآية الدَّين)")
 
 
 if __name__ == "__main__":

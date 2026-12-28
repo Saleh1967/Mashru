@@ -38,7 +38,8 @@
       إيداعٍ عاديّ (الحذفُ المقصود إيداعٌ عاديّ)؛ وسطرٌ أعاد الحلُّ صياغتَه في كتلةٍ يُعدّ ساقطًا (فشلٌ نحو الإذن لا نحو المرور)؛ ودمجُ
       الطلب الاصطناعيّ على CI يساوي محاكاتَه فلا يسقط فيه شيء.
   ٠. المودَعات (`hayyi_mudaat`): بلا MUDAA_DIR مجلّدُه `.mudaa/`، ويُجلب إليه بـ`mudaat/jalb.py` كلُّ ما له مصدرٌ ببصمته المختومة،
-     ويُطبع ما لا جلبَ له باسمه (٠أ)؛ وMUDAA_MUKHASSAS منه إن لم يُعيَّن.
+     ويُطبع ما لا جلبَ له باسمه (٠أ)؛ وMUDAA_MUKHASSAS منه إن لم يُعيَّن. وما له مصدرٌ ولم يُجلب («غائب:»، «مرفوض»، أو تعذّرُ الجلب) فشلٌ
+     باسمه، وبه يُرفض البند ٦ (حارسُ المودَعات، رأسُ البند ٦؛ 2026-12-27).
   ٥. اختبارات بايثون (shabaka/test_shabaka.py) تمرّ، إن وُجد المودَع (MUDAA_MUKHASSAS).
   ٥أ. اختبارات خطّ الأساس والتثبيت (tahaqquq/test_bawwaba.py): رفض JSON التالف وحفظ الحدّ، وفحص بديل تثبيت Lean.
   ٥ب. اختبارات المخزن (mawsua/test_mawsua.py): الفاحص التنفيذيّ المبنيّ من Lean يقبل المخزن ويرفض الفاسد.
@@ -162,6 +163,15 @@
       في Lean اقتباسًا من NUQUL = مداه هناك، دائمًا؛ والأسطرُ واقتباساتُ الرأس وادّعاءاتُ الغياب على المودَعات إن حضرت، ومدى كلّ نقلٍ عابرٍ لسطرين
       أدنى ما يحويه، وحدّا صفوف asanid وlazimKitab عند أوّل السطر (قبله «|» أو قوسان آخرَ السطر الذي قبله فيهما «باب») وآخره.
       (كان ٥ت١٨ في الفرع، وصار ٥ت٢٤ عند دمج main فيه لأنّ ٥ت١٨ أخذها #152 و٥ت٢٣ أخذها #149.)
+  ٥ت٣٥. مستخرِجُ تشغيل C2 (tahaqquq/test_c2.py؛ scripts/istikhraj_c2.py): مُثُلٌ مصنوعةٌ بمواصفةٍ مبدَّلة بـ--mawasafa (48 سجلًّا) — سليمٌ وأربعةُ
+      أعطابٍ كلٌّ باسمه (هدفٌ يخالف المرجع، خطوةٌ مجموعُها ≠ lm + aux، failed_field ليس أوّلَ المختلف، بوّابةٌ ناجحة بتقييمٍ جزئيّ)، ومفتاحٌ
+      مجهولٌ يُردّ، والثوابتُ الحقيقيّة بلا --mawasafa؛ والمرجعُ المستقلّ على الذرّة 32 حالةً باليد؛ وبالمودَع (JAIS_SLGE3_C0.ipynb في MUDAA_DIR)
+      فكُّ dev.jsonl 32 صفًّا وإعادةُ عدّ C0 على تنبّؤاتٍ مصنوعةٍ من ذهبه. (كان ٥ت٢٥ في فرعه، وصار ٥ت٣٥ عند دمج
+      main فيه لأنّ ٥ت٢٥–٥ت٢٨ و٥ت٣٣ و٥ت٣٤ أخذتها #157 و#158 و#160 و#162 و#159 و#168.)
+  ٥ت٢٨. هدفُ التعلّم هو الحساب (tahaqquq/test_hadaf.py؛ scripts/hadaf_taallum.py وNizam/HadafTaallum.lean والأداة bitat: lazim وkamil3؛ قولُ المالك
+      2026-12-27، 08:07 و08:21): المولِّدُ يقرأ jadawil/law.json (بصمتُه حارس) ويُخرج الانتقالَ الواحد والثلاثيّاتِ والكلماتِ بمسارها وجبرَ K3؛ والاختبارُ
+      يقرأ الجدولَ ثانيةً مستقلًّا، وأعدادُه من Lean (20,430 من wilada_awwal) ومن wasl_khatwa باليد، وشواهدُ ضرورة البتّات التي تطبعها bitat lazim
+      تُحقَّق على الجدول المقروء هنا، وkamil3 من Lean = صفوفُ المولِّد على 22 ثلاثيًّا، دائمًا وبلا مودَع. (الرقمُ ٥ت٢٨ لأنّ ٥ت٢٥–٥ت٢٧ في #158–#160.)
   ٥ت٢٧. النقصُ Δ على سلسلة الوراثة (tahaqquq/test_naqs.py؛ Madlul/NaqsWiratha.lean والأداة `jabr --naqs`): مسارُ التعلّق الكامل وأصحابُ
       المقدّمات (malik) وΔ (naqs) وحكمُ دفتر nabt على شجرة القطعتين، والقطعُ في منتصف السلسلة والنافذةُ المحلّيّة والأفعالُ الأربعة، وسجلُّ Δ
       بصيغة JSON يُقرأ ويطابق أسطرَ المخرج، والاستعمالُ الخاطئ يخرج 2 بلا مخرج، دائمًا. توقّعاتُه أعدادُ مبرهنات الشاهد في Lean، وأسطرُه حارسُ
@@ -171,6 +181,23 @@
       ليست دون 116، والاستعمالُ الخاطئ يخرج 2 بلا مخرج، والليفُ المباشر لكلّ مبرهنةٍ من الثلاث عشرة وعددُ فروضها من بيئة Lean، واستقلالُ
       الجسرين، والليفُ الكامل لـjisr_amud، ولكلّ مبرهنةٍ سطرٌ في Audit.lean، دائمًا. توقّعاتُه باليد من الحساب ومن نصّ البراهين، وصيغةُ
       الأسطر حارسُ تراجعٍ على مخرجٍ رآه البنّاء. (الرقمُ ٥ت٢٨ في الفرع فوق ٥ت٢٧ من #160؛ يُعاد ترقيمُه إن لزم.)
+      تراجعٍ على مخرجٍ رآه البنّاء. (٥ت٢٧ باقيةٌ بعد دمج #157 و#158 و#159: أخذت ٥ت٢٥ و٥ت٢٦ و٥ت٣٣.)
+  ٥ت٣٣. البرهانُ الجامع بالتركيب (tahaqquq/test_jami.py؛ Nizam/Jami.lean وDal/Thulathiyya.lean وDal/TahsilIktimal.lean وDal/WaqfJisr.lean
+      وDal/JumlaMawdi.lean والأداة jabr --jami): على ثماني جملٍ اللا-متغيّرُ (Dal.JumlaMawdi.Sahih) محسوبًا من تعريفه على سطر SILSILA،
+      والموضعُ وحكمُ الوقف بمرآة القانون (scripts/bina_hankel.py)، والخلايا والإطاراتُ كما يطبعهما qari (اتّساقٌ بين برنامجين)، والردُّ باسمه،
+      وscripts/bina_thulathiyya.py --check يعيد Dal/ThulathiyyaShuhud.lean بايتًا، دائمًا.
+  ٥ت٣٤. المعرفةُ المحسوبةُ المرخَّصة على كلّ ثنائيّ (tahaqquq/test_marifa.py؛ Nizam/MarifaMahsuba.lean والأداة marifa؛ قولُ المالك 2026-12-28، 19:12):
+      صياغتان للقانون كتبهما البنّاءُ في بايثون (على المقاطع بلا حالات، ورمزًا رمزًا بحالات القانون مسمّاةً وأسبابه) تقابلان `fassir` على كلّ ثنائيٍّ إلى 11
+      خانةً (والأحكامُ الثلاثةُ هناك بالأولى وحدها أيضًا) وعلى عشوائيٍّ إلى 140، و`mizan` إلى الطول 70، و`wallid` على الثنائيّات الـ2047 الأولى، وأصنافَ الخانات
+      الـ574 والرموز الـ83؛ وscripts/bina_ala_bitat.py --check يعيد Nizam/AlaBitatJadwal.lean بايتًا، و--tarmiz أربعةُ أعدادٍ بأربعة ترميزات؛ وعدُّ
+      scripts/marifa_mushaf.py على آيتين مصنوعتين؛ والمُدخَلُ الخاطئ يخرج 2 بلا مخرج، دائمًا وبلا مودَع.
+  ٥ت٢٥. استخراجُ سجلّ baseline_v0 من دفتر Colab (tahaqquq/test_nabt65.py؛ scripts/istikhraj_nabt65.py): على دفترٍ مصنوعٍ بصورة الأصل
+      (أصولٌ مضمَّنة، تشغيلان، كتلُ SLGE3_FILE بمخرجٍ مقطَّع) يخرج المستخرِجُ 0 والملفّاتُ بايتًا والشهودُ الأربعة صادقةٌ والمقاييسُ المعادةُ والعدُّ
+      المتساهل باليد؛ وأربعةُ مداخلَ معيبة (بصمةٌ مزروعة، سطرُ RAW مخالف، sha256 في metrics مخالف، خليّةُ 7 بعددٍ مخالف) كلٌّ يُسمّى ويخرج 1، دائمًا؛
+      والمودَعُ `JAIS_SLGE3_C0_baseline_v0.ipynb` إن حضر ببصمته المختومة: مخرجُ المستخرِج عليه = `tahaqquq/nabt65/istikhraj.json` بايتًا.
+  ٥ت٢٦. المبنيُّ جبرًا (tahaqquq/test_mabni.py؛ Jisr/MabniJabr.lean والأداة `jabr --mabni`): أحكامُ تسعةٍ وعشرين مُدخَلًا بتوقّعاتٍ يدويّة من القطر
+      والألفيّة كُتبت قبل التشغيل، وكلُّ علامةٍ في الحكم لها ادّعاءٌ مقبولٌ بسلسلته في المخرج، والمبرهناتُ الأربع (الموضعُ والسطحُ والتحقيقُ والمكتوبُ
+      لا تغيّر الحكم) بنصّها، والاستعمالُ الخاطئ يخرج 2 بلا مخرج، دائمًا؛ والأسانيدُ (18 من القطر و11 من الألفيّة) في أسطرها إن حضر المودَعان.
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
       مثلُ ٥ص، وبصمةُ الشفرة كلُّ ملفٍّ فيه ثابتٌ يبلغه حسابُ natijaHala (SHIFRA، ويحسبها Lean من البيئة المبنيّة فتُقارَن بها)، بحقلٍ مسؤولٍ في
       كلّ حالة (القوّة أو القيد)، دائمًا؛
@@ -220,6 +247,8 @@
      وخروجُ البناء بغير صفرٍ بلا خطأٍ مسمّى (قتلُ المعالج لنفاد الذاكرة؛ وكذلك خطأُ استيرادٍ أو ملفٍّ مفقود بلا سطر — لا طفرةَ اليوم تمسّ
      `import` أو lakefile) أو اختبارٌ قُتل بإشارة: «غيرُ محسومة»، تفشل بها البوّابة باسمها. وحدُّه: اختبارٌ رمزُه موجبٌ قتلٌ ولو كان سببُه
      نفادَ ذاكرةٍ في عمليّةٍ تابعة له أو MemoryError (لا يُشترط سطرُ FAIL/ERROR).
+     والاختباراتُ لكلّ طفرةٍ بترتيب `tartib_ikhtibarat`: ما يذكر رقمَها، ثمّ ما يسمّي ملفَّها، ثمّ سائرُ IKHTIBARAT_TAFRAT؛ تبديلٌ للقائمة لا يُسقط منها
+     شيئًا، فيتبعه الزمنُ واسمُ القاتل الذي يطبعه tafrat_juz.py (والبندُ ٦ لا يطبع قاتلًا) لا الحكم؛ وشرطُه وحدُّه فوق الدالّة.
 التشغيل: python3 -I tahaqquq/bawwaba.py [--bila-tafrat | --tafrat-faqat] [--qism i/n]
   --bila-tafrat: البنودُ ١–٥ وحدها. --tafrat-faqat: البناءُ ثمّ البند ٦ وحده. --qism i/n: البند ٦ على القسم i من n من tafrat.json
   (ما رتبتُه k وk % n = i − 1). وعلى CI تُجري وظيفةُ «bawwaba» البنودَ ١–٥، وستُّ وظائف «tafrat» البندَ ٦ بأقسامه.
@@ -255,7 +284,8 @@ def ghayr_mahsum_ikhtibar(x, code):
     return None
 
 
-# اختباراتُ البند ٦ بترتيبها بعد lake build: قائمةٌ واحدة يقرؤها tafrat_juz.py أيضًا، فلا تفترق الأداتان.
+# اختباراتُ البند ٦ بعد lake build: قائمةٌ واحدة يقرؤها tafrat_juz.py أيضًا، فلا تفترق الأداتان. وترتيبُها ترتيبُ الأصل؛ ويُقدَّم منها لكلّ
+# طفرةٍ ما يذكرها (`tartib_ikhtibarat`، بعد القائمة)، إلّا الأخيرَ فهو آخرُها دائمًا.
 IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_bawwaba.py",
     # مبكّرًا: ثانيةٌ واحدة، ولا يبلغه إلّا Aql/Tafkir*.lean، فلا يغيّر قاتلَ طفرةٍ قبله.
@@ -278,8 +308,6 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_isnad.py",
     "tahaqquq/test_jisrdal.py",
     "tahaqquq/test_nisab_asnaf.py",
-    "tahaqquq/test_luzum.py",
-    "tahaqquq/test_fard116.py",
     "tahaqquq/test_atlas.py",
     "tahaqquq/test_hawadith.py",
     "tahaqquq/test_qiyas_d.py",
@@ -313,40 +341,109 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_tahlil.py",
     "tahaqquq/test_haml_jins.py",
     "tahaqquq/test_tawlid.py",
-    "tahaqquq/test_intrubiya.py",
     "tahaqquq/test_qiyas_intrubiya.py",
     "tahaqquq/test_nabt_tadqiq.py",
-    "tahaqquq/test_sabq_tajmid.py",
-    "tahaqquq/test_mudir.py",
-    "tahaqquq/test_ntp_mukhassas.py",
     "tahaqquq/test_sim_aql.py",
     "tahaqquq/test_sual.py",
     "tahaqquq/test_jalb.py",
-    "tahaqquq/test_a116.py",
     "tahaqquq/test_tawzif.py",
-    "tahaqquq/test_muhakat.py",
     "tahaqquq/test_jabr.py",
     "tahaqquq/test_hankel.py",
-    "tahaqquq/test_rabt_mufradat.py",
     "tahaqquq/test_qiyas_rawabit.py",
     # مبكّرًا كذلك: ثانيةٌ واحدة. يبلغ ما يستورده Qari/Bitat: Nizam/Bitat وNand وAqdTamthil وIisal، وDal/Khaliya وDal/Adad وDal/Tamthil،
     # وAql/Mawsua وAql/Qaida، وA116/AmaliyyaHafiza وما تحتها؛ وطفراتُ تلك الملفّات القائمةُ قبله شُغّلت معه بـtafrat_juz.py، وقاتلُها في CLAUDE.md
     # (بندُ «البتّاتُ واكتمالُ NAND وعقدُ التمثيل والإيصال»).
     "tahaqquq/test_bitat.py",
+    # مبكّرًا: ثلاثُ ثوانٍ. يقرأ jadawil/law.json وNabt/Law.lean (نصًّا) وDal/WiladaJadhr.lean (نصًّا) ويشغّل scripts/hadaf_taallum.py وbitat
+    # (lazim، kamil3: Nizam/HadafTaallum وSLGE/Law وDal/WiladaJadhr). طفراتُ SLGE/Law وDal/WiladaJadhr القائمة يقتلها البناءُ قبله.
+    "tahaqquq/test_hadaf.py",
     # مبكّرًا: ثانيةٌ واحدة. يقرأ Madlul/MizanSarfi.lean وMadlul/Shabaka.lean (نصًّا) وAudit.lean وقيدَ المرفق في mudaat/sijill.json، ويشغّل
     # mizan (MizanSarfi وShabaka وQari/Mizan.lean)؛ وطفراتُ Shabaka القائمة (P93–P95) لا تغيّر مخرجَ mizan ولا نصًّا يقرؤه، فلا يتغيّر قاتلُها.
     "tahaqquq/test_mizan.py",
+    # مبكّرًا: ثوانٍ. يشغّل scripts/istikhraj_c2.py على مُثُلٍ مصنوعة بلا Lean ولا مودَع (والمودَعُ إن حضر لقسم C0 وحده).
+    "tahaqquq/test_c2.py",
     # مبكّرًا: ثوانٍ معدودة. يشغّل jabr --naqs (Madlul/NaqsWiratha.lean وQari/Jabr.lean) ويقرأ lakefile.toml.
     "tahaqquq/test_naqs.py",
     # مبكّرًا: ثوانٍ معدودة. يشغّل jabr --iqfal وبيئةَ Lean على Nizam.JisrTawrith وما تستورده (Nizam/JabrTadriji، Madlul/NaqsWiratha، Nizam/Bitat).
     "tahaqquq/test_jisr_tawrith.py",
     # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات السبعةَ عشرَ، فلا يجري إلّا على ما نجا ممّا قبله.
+    # ثانيةٌ واحدة. يشغّل jabr --jami (Qari/Jabr.lean: Nizam/Jami وما يستورده) وqari، وscripts/bina_thulathiyya.py على مرآة
+    # scripts/bina_hankel.py؛ فطفراتُ المرآة (bina_hankel.py) القائمةُ يقتلها test_hankel.py قبله كما كان.
+    "tahaqquq/test_jami.py",
+    # مبكّرًا: ثوانٍ. يشغّل scripts/istikhraj_nabt65.py على دفاترَ مصنوعة، ولا يستورد من Lean شيئًا.
+    "tahaqquq/test_nabt65.py",
+    # مبكّرًا: ثانيةٌ واحدة. يشغّل jabr (Jisr/MabniJabr وNizam/JabrTadriji وJisr/MajariKalim وAql/Qaida وNizam/Phi وما تحتها) ويقرأ
+    # Jisr/MabniJabr.lean نصًّا ولakefile.toml؛ وطفراتُ تلك الملفّات القائمة لا تمسّ ما يقرؤه (طفراتُ MajariKalim على jawab والأسانيد لا على mabni).
+    "tahaqquq/test_mabni.py",
+    # أربعُ ثوانٍ. يشغّل marifa (Nizam/MarifaMahsuba وما يستورده) وscripts/bina_ala_bitat.py على مرآة scripts/bina_hankel.py؛ وطفراتُ القانون
+    # القائمةُ (SLGE/Law) يقتلها البناءُ قبله، وطفراتُ المرآة يقتلها test_hankel.py قبله كما كان.
+    "tahaqquq/test_marifa.py",
+    # تسعةٌ هي الأثقلُ زمنًا بأقلّ تشغيلين في الجلسة 2026-12-28 (آلةٌ بنواتين وبالمودَعات: من 9.4 ث إلى 75.7) بعد استثناء test_sura.py (12.6)،
+    # جُعلت قبل الثلاثة الأخيرة، فلا يجري منها على طفرةٍ إلّا ما يذكرها أو يسمّي ملفَّها (tartib_ikhtibarat)، أو ما نجت ممّا قبله.
+    # وtest_athar_dabit.py بقي في موضعه: 45.6 ث في التشغيل الأوّل، و1.4 في الثاني.
+    "tahaqquq/test_sabq_tajmid.py",
+    "tahaqquq/test_rabt_mufradat.py",
+    "tahaqquq/test_fard116.py",
+    "tahaqquq/test_ntp_mukhassas.py",
+    "tahaqquq/test_muhakat.py",
+    "tahaqquq/test_mudir.py",
+    "tahaqquq/test_a116.py",
+    "tahaqquq/test_intrubiya.py",
+    "tahaqquq/test_luzum.py",
+    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات العشرين، فلا يجري إلّا على طفرةٍ يذكرها أو يسمّي ملفَّها
+    # (tartib_ikhtibarat)، أو نجت ممّا قبله.
     "tahaqquq/test_wiratha.py",
-    # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
+    # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على طفرةٍ يذكرها أو يسمّي ملفَّها، أو نجت ممّا قبله.
     "tahaqquq/test_hisab.py",
     # آخرُها عمدًا: نموُّ الزمن (س1) لا يقتل إلّا طفرةً لا تغيّر الدلالة (P466، P467)، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_sura.py",
 )
+
+
+# ترتيبُ اختبارات البند ٦ لكلّ طفرة (2026-12-29؛ مقترحُ البنّاء بتفويض المالك 2026-12-27 07:46 «اعطيك كل الصلاحيات والاذن من انا المالك»؛
+# يسري بعد دمج طلبه). سببُه الزمنُ وحده: أقسامُ tafrat في التشغيل 52308182791 (1866 طفرة) بلغت 5س47د من سقف 6 ساعات، وكانت الطفرةُ التي
+# لا يقتلها البناءُ تدفع زمنَ كلّ اختبارٍ قبل قاتلها. والتبديلُ لا يُسقط اختبارًا، والطفرةُ تُقتل إن فشل أيُّها، فلا يتبع الترتيبَ إلّا الزمنُ واسمُ
+# القاتل الذي يطبعه tafrat_juz.py — ما دام الاختبارُ لا يُفسد ما بعده ولا يحتاج أثرَ ما قبله (رُصد في الجلسة: مرّت كلُّها على نسخةٍ بلا طفرة بترتيبٍ
+# مقلوب، ولم يترك واحدٌ منها أثرًا في النسخة خارج __pycache__؛ وما في __pycache__ لا يُنقل إلى نسخة الطفرة، ويُترجَم فيها من ملفّاتها بعد الطفرة).
+# وحدُّه: طفرةٌ يقتلها اختباران يُسمّى منهما أوّلُهما بهذا الترتيب، فقد يخالف قاتلًا كُتب في رأس اختبارٍ من تشغيلٍ أقدم؛ واختبارٌ قُتل بإشارةٍ
+# («غيرُ محسومة») أو تجاوز المهلةَ (تنهار به البوّابة، وهو حالٌ ثالثة في tafrat_juz.py) يوقف ما بعده، فقد يتبع الحكمُ الترتيبَ في طفرةٍ يقتلها غيرُه.
+RAQM_TAFRA = re.compile(r"(?<![A-Za-z0-9])([PM])([0-9]+)(?:_\w+)?(?:\s*[–-]\s*\1([0-9]+))?")
+
+
+def yadhkur_raqm(nass, ism):
+    """هل يذكر النصُّ رقمَ الطفرة: وحده (P1644)، أو في صدر اسمٍ (P1644_…)، أو في مدًى (P1640–P1650، بشرطةٍ طويلةٍ أو قصيرة)؟ والمفحوصُ الرقمُ
+    وحده، فطفرتان برقمٍ واحد سواء. والاسمُ بلا رقمٍ من «P» أو «M» لا يُذكر، والمدى المقلوب لا يُقرأ."""
+    m = re.match(r"([PM])([0-9]+)", ism)
+    return bool(m) and any(d.group(1) == m.group(1) and int(d.group(2)) <= int(m.group(2)) <= int(d.group(3) or d.group(2))
+                           for d in RAQM_TAFRA.finditer(nass))
+
+
+def nusus_ikhtibarat(root):
+    """نصُّ كلّ اختبارٍ من IKHTIBARAT_TAFRAT في المستودع بلا طفرة؛ والغائبُ نصٌّ فارغ، فلا يُقدَّم إلّا باسم ملفّ الطفرة."""
+    nusus = {}
+    for x in IKHTIBARAT_TAFRAT:
+        try:
+            with open(os.path.join(root, x), encoding="utf-8") as f:
+                nusus[x] = f.read()
+        except OSError:
+            nusus[x] = ""
+    return nusus
+
+
+def tartib_ikhtibarat(t, nusus):
+    """IKHTIBARAT_TAFRAT بترتيبها لهذه الطفرة: ما يذكر رقمَها، ثمّ اختبارُ ملفِّها باسمه (idaa.py ← test_idaa.py) وما يسمّي ملفَّها بمساره، ثمّ
+    سائرُها، وكلُّ صنفٍ بترتيب القائمة؛ والأخيرُ (test_sura.py: يقيس زمنًا، فلا يجري إلّا على ما نجا ممّا قبله) آخرُها دائمًا. تبديلٌ لا يُسقط
+    ولا يزيد."""
+    *awail, akhir = IKHTIBARAT_TAFRAT
+    samiyyuh = "test_" + os.path.splitext(os.path.basename(t["milaf"]))[0] + ".py"
+
+    def sinf(x):
+        nass = nusus.get(x, "")
+        if yadhkur_raqm(nass, t["ism"]):
+            return 0
+        return 1 if os.path.basename(x) == samiyyuh or t["milaf"] in nass else 2
+
+    return sorted(awail, key=sinf) + [akhir]   # sorted يحفظ ترتيبَ المتساويين
 
 
 def run(cmd, cwd=ROOT, timeout=1800):
@@ -958,6 +1055,13 @@ def uyub_tafrat(tafrat, root):
 # رُفض البند ٦ باسمه (test_missing_history_is_refused، test_failing_hawadith_is_refused). والشرطُ شرطُه هو لا «المستودعُ ضحل»:
 # المستودعُ المحلّيّ ضحلٌ وفيه تاريخُ الحوادث. وسائرُ اختبارات البند ٦ على الشجرة بلا طفرة يُجريها البند ٥ (وعلى CI وظيفةُ bawwaba،
 # وخطوةُ jam تشترط نجاحَها).
+# **وحارسُ المودَعات** (2026-12-27؛ مقترحُ البنّاء بتفويض المالك 07:46 «اعطيك كل الصلاحيات والاذن من انا المالك»، ردًّا على فكّ عقدة
+# CI؛ يسري بعد دمج طلبه): اختباراتٌ من البند ٦ تتخطّى نفسَها بخروج 0 إن غاب مودَعُها (٥و، ٥ح … ٥ت١٦)، فطفرةٌ قاتلُها فيها وحده
+# تعيش إن لم يُجلب المودَع، ويُطبع القسمُ «قُتلت N من N» كاذبًا؛ ضُبط على CI في الطلبين #157 (P1703) و#161 (P1658) حين ردّ
+# raw.githubusercontent.com 503 لأحدَ عشرَ مودَعًا في وظائف tafrat. فإن سمّى الجلبُ (`hayyi_mudaat`) مودَعًا له مصدرٌ لم يُجلب أو
+# رُفض («غائب: …»، «مرفوض: …» — لا «غائبٌ بلا جلب»: بايتاتُه عند المالك وحده)، أو لم يجرِ الجلبُ أصلًا، رُفض البند ٦ باسمه
+# قبل أيّ طفرة (test_missing_fetchable_deposit_refuses_item_6، test_owner_only_deposits_do_not_refuse، test_fetch_not_run_refuses)،
+# وفشلت البوّابةُ في وضعيها (البند ٠ باسم ما غاب). والقتلُ بلا مودَع يُعزل محلّيًّا بـtafrat_juz.py على MUDAA_DIR فارغ كما كان.
 TAKHATTI_HAWADITH = "حوادث الدمج: لم يُشغَّل"
 WASAIT = ("--bila-tafrat", "--tafrat-faqat", "--qism")
 
@@ -1403,6 +1507,14 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٤ {out.strip().splitlines()[-1] if out.strip() else 'الميزان الصرفي: ?'}")
     if code != 0:
         fails.append("اختبار الميزان الصرفي فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_c2.py"])
+    report.append(f"٥ت٣٥ {out.strip().splitlines()[-1] if out.strip() else 'مستخرج C2: ?'}")
+    if code != 0:
+        fails.append("اختبار مستخرج تشغيل C2 فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_hadaf.py"])
+    report.append(f"٥ت٢٨ {out.strip().splitlines()[-1] if out.strip() else 'هدف التعلّم: ?'}")
+    if code != 0:
+        fails.append("اختبار هدف التعلّم فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_naqs.py"])
     report.append(f"٥ت٢٧ {out.strip().splitlines()[-1] if out.strip() else 'نقص الوراثة: ?'}")
     if code != 0:
@@ -1411,6 +1523,22 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٨ {out.strip().splitlines()[-1] if out.strip() else 'جسر التوريث: ?'}")
     if code != 0:
         fails.append("اختبار جسر التوريث فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_jami.py"])
+    report.append(f"٥ت٣٣ {out.strip().splitlines()[-1] if out.strip() else 'البرهان الجامع: ?'}")
+    if code != 0:
+        fails.append("اختبار البرهان الجامع فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_marifa.py"])
+    report.append(f"٥ت٣٤ {out.strip().splitlines()[-1] if out.strip() else 'المعرفة المحسوبة: ?'}")
+    if code != 0:
+        fails.append("اختبار المعرفة المحسوبة على كلّ ثنائيّ فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_nabt65.py"])
+    report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'استخراج baseline_v0: ?'}")
+    if code != 0:
+        fails.append("اختبار استخراج baseline_v0 فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_mabni.py"])
+    report.append(f"٥ت٢٦ {out.strip().splitlines()[-1] if out.strip() else 'المبني جبرا: ?'}")
+    if code != 0:
+        fails.append("اختبار المبني جبرا فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
     report.append(f"٥ص١٤ {out.strip().splitlines()[-1] if out.strip() else 'ضابط أثر العقد: ?'}")
     if code != 0:
@@ -1475,29 +1603,42 @@ def bunud_2_5(report, fails):
             fails.append("مودَع تغيّرت بصمته:\n" + out)
 
 
-def hayyi_mudaat(report):
+def ijlab(d):
+    """مخرجُ `mudaat/jalb.py` على المجلّد d سطورًا (عمليّةٌ منفصلة بمهلة ساعة). يُستبدل في الاختبار."""
+    r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "mudaat", "jalb.py"), d], cwd=ROOT,
+                       capture_output=True, text=True, timeout=3600)
+    return r.stdout.strip().splitlines()
+
+
+def hayyi_mudaat(report, fails):
     """٠. المودَعات قبل كلّ شيء (أمرُ المالك 2026-11-20، 05:57: «لا زال كل شي لم يسجل ومعظم النتائج صفر … نفذ كل ما يلزم»):
     إن لم يُعيَّن MUDAA_DIR فمجلّدُه `.mudaa/` في المستودع (لا يُرفع: .gitignore)، ويجلب `mudaat/jalb.py` إليه كلَّ ما له مصدرٌ ببصمته
-    المختومة؛ وMUDAA_MUKHASSAS من MUDAA_DIR إن حضر المخصّص فيه. وما لا جلبَ له يُطبع باسمه (لا يُفترض ولا يُصنع)."""
+    المختومة؛ وMUDAA_MUKHASSAS من MUDAA_DIR إن حضر المخصّص فيه. وما لا جلبَ له يُطبع باسمه (لا يُفترض ولا يُصنع).
+    ويعيد ما له مصدرٌ ولم يُجلب (أسطرَ «غائب:» و«مرفوض»، أو تعذّرَ الجلب نفسِه) — فشلٌ في البند ٠ باسمه، وبه يُرفض البند ٦ (حارسُ
+    المودَعات، رأسُ البند ٦)؛ و«غائبٌ بلا جلب» (بايتاتُه عند المالك وحده) ليس منه."""
     if not os.environ.get("MUDAA_DIR"):
         os.environ["MUDAA_DIR"] = os.path.join(ROOT, ".mudaa")
     d = os.environ["MUDAA_DIR"]
     os.makedirs(d, exist_ok=True)
     try:
-        r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "mudaat", "jalb.py"), d], cwd=ROOT,
-                           capture_output=True, text=True, timeout=3600)
-        sutur = r.stdout.strip().splitlines()
+        sutur = ijlab(d)
         khulasa = sutur[-1] if sutur else "?"
         marfud = [l for l in sutur if l.startswith("مرفوض") or l.startswith("غائب:")]
         report.append(f"٠ المودَعات: {khulasa}" + (f"؛ لم يُجلب: {' · '.join(marfud)}" if marfud else ""))
         ghaib = [l.split(":", 1)[1].split("—")[0].strip() for l in sutur if l.startswith("غائبٌ بلا جلب")]
         if ghaib:
             report.append(f"٠أ مختومٌ لا مصدرَ لجلبه (بايتاتُه عند المالك وحده): {'، '.join(ghaib)}")
+        if not any(l.startswith("الجلب:") for l in sutur):
+            marfud = marfud + ["الجلبُ لم يطبع خلاصتَه (الجلب: …)"]
     except (OSError, subprocess.TimeoutExpired) as e:
         report.append(f"٠ المودَعات: لم يُشغَّل الجلب ({e})")
+        marfud = [f"لم يُشغَّل الجلب ({e})"]
+    if marfud:
+        fails.append("البند ٠: مودَعاتٌ لها مصدرٌ لم تُجلب (فاختباراتُها تتخطّى نفسَها ولا تقتل طفراتِها): " + " · ".join(marfud))
     m = os.path.join(d, "mukhassas.txt")
     if not os.environ.get("MUDAA_MUKHASSAS") and os.path.exists(m):
         os.environ["MUDAA_MUKHASSAS"] = m
+    return marfud
 
 
 def main():
@@ -1507,7 +1648,7 @@ def main():
         print(f"البوّابة: {e}", file=sys.stderr, flush=True)
         sys.exit(2)
     fails, report = [], []
-    hayyi_mudaat(report)
+    naqs_mudaat = hayyi_mudaat(report, fails)
     # تنقيةُ المبنيّ القديم قبل البناء (بروتوكول الدمج ٣): أثرٌ في .lake لوحدةٍ بلا مصدر يُرضي lake env lean ويخدع ٣ و٥خ؛
     # ضُبط على main في 37593b9، وفي نسخة test_khattaf (وحدةٌ مؤقّتة تُحذف بعد بنائها). فتُحذف هنا، وما بقي منها يرفضه ٥خ باسمه.
     run([sys.executable, "-I", "scripts/tanqiyat_bina.py"])
@@ -1527,13 +1668,20 @@ def main():
         if qism:
             tafrat = qism_tafrat(tafrat, *qism)
         code_h, out_h = run([sys.executable, "-I", "tahaqquq/test_hawadith.py"])
-        bila_tarikh = code_h != 0 or TAKHATTI_HAWADITH in out_h
-        if bila_tarikh:
+        rufida6 = code_h != 0 or TAKHATTI_HAWADITH in out_h   # البند ٦ مرفوضٌ باسمه: بلا تاريخ الحوادث، أو بلا مودَعٍ له مصدر
+        if rufida6:
             report.append("٦ الطفرات: لم تُشغَّل (test_hawadith.py لم يجرِ ويمرّ على الشجرة بلا طفرة)")
             fails.append("البند ٦ يحتاج test_hawadith.py يجري ويمرّ على الشجرة بلا طفرة (تاريخُ الحوادث، fetch-depth: 0)، وP237 لا "
                          f"يقتلها غيرُه؛ خرج {code_h}:\n" + out_h[-400:])
             tafrat = []
+        elif naqs_mudaat:   # حارسُ المودَعات (رأسُ البند ٦): طفرةٌ قاتلُها اختبارٌ يتخطّى نفسَه بغياب مودَعٍ ليست مقتولة
+            rufida6 = True
+            report.append(f"٦ الطفرات: لم تُشغَّل (مودَعاتٌ لها مصدرٌ لم تُجلب: {' · '.join(naqs_mudaat)})")
+            fails.append("البند ٦ يحتاج كلَّ مودَعٍ له مصدر (اختباراتُه تتخطّى نفسَها بغيابه فتعيش طفراتُها بصمت)؛ أعد الجلب "
+                         "(mudaat/jalb.py) أو عيّن MUDAA_DIR وفيه المودَعات")
+            tafrat = []
         alive, ghayr = [], []
+        nusus = nusus_ikhtibarat(ROOT)
         for t in tafrat:
             tmp = tempfile.mkdtemp()
             dst = os.path.join(tmp, "p")
@@ -1551,7 +1699,7 @@ def main():
             open(path, "w", encoding="utf-8").write(s.replace(t["min"], t["ila"], 1))
             code, out = run(["lake", "build"], cwd=dst)
             sabab_ghayr = ghayr_mahsum_bina(code, out)
-            for x in IKHTIBARAT_TAFRAT:
+            for x in tartib_ikhtibarat(t, nusus):
                 if code != 0:
                     break
                 code, _ = run([sys.executable, "-I", x], cwd=dst)
@@ -1562,7 +1710,7 @@ def main():
                 alive.append(t["ism"])
             shutil.rmtree(tmp)
         wasf = f" (القسم {qism[0]} من {qism[1]})" if qism else ""
-        if not bila_tarikh:
+        if not rufida6:
             report.append(f"٦ الطفرات{wasf}: قُتلت {len(tafrat) - len(alive) - len(ghayr)} من {len(tafrat)}"
                           + (f"، وغيرُ محسومة {len(ghayr)}" if ghayr else ""))
         if alive:
