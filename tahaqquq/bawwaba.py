@@ -175,6 +175,10 @@
       وDal/JumlaMawdi.lean والأداة jabr --jami): على ثماني جملٍ اللا-متغيّرُ (Dal.JumlaMawdi.Sahih) محسوبًا من تعريفه على سطر SILSILA،
       والموضعُ وحكمُ الوقف بمرآة القانون (scripts/bina_hankel.py)، والخلايا والإطاراتُ كما يطبعهما qari (اتّساقٌ بين برنامجين)، والردُّ باسمه،
       وscripts/bina_thulathiyya.py --check يعيد Dal/ThulathiyyaShuhud.lean بايتًا، دائمًا.
+  ٥ت٣٤. المعرفةُ المحسوبةُ المرخَّصة على كلّ ثنائيّ (tahaqquq/test_marifa.py؛ Nizam/MarifaMahsuba.lean والأداة marifa؛ قولُ المالك 2026-12-28، 19:12):
+      عرّافٌ بصورتين مكتوبتين بقواعد القانون (مقاطعُ، ورمزًا رمزًا بأسبابٍ مسمّاة) يقابل `fassir` على كلّ ثنائيٍّ إلى 11 خانةً وعلى عشوائيٍّ
+      إلى 150، و`mizan` إلى الطول 70، و`wallid` على الثنائيّات الـ2047 الأولى، والأصنافَ الـ574 بتصغيرٍ مستقلّ؛ وscripts/bina_ala_bitat.py --check يعيد
+      Nizam/AlaBitatJadwal.lean بايتًا؛ والمُدخَلُ الخاطئ يخرج 2 بلا مخرج، دائمًا وبلا مودَع.
   ٥ت٢٥. استخراجُ سجلّ baseline_v0 من دفتر Colab (tahaqquq/test_nabt65.py؛ scripts/istikhraj_nabt65.py): على دفترٍ مصنوعٍ بصورة الأصل
       (أصولٌ مضمَّنة، تشغيلان، كتلُ SLGE3_FILE بمخرجٍ مقطَّع) يخرج المستخرِجُ 0 والملفّاتُ بايتًا والشهودُ الأربعة صادقةٌ والمقاييسُ المعادةُ والعدُّ
       المتساهل باليد؛ وأربعةُ مداخلَ معيبة (بصمةٌ مزروعة، سطرُ RAW مخالف، sha256 في metrics مخالف، خليّةُ 7 بعددٍ مخالف) كلٌّ يُسمّى ويخرج 1، دائمًا؛
@@ -360,7 +364,10 @@ IKHTIBARAT_TAFRAT = (
     # مبكّرًا: ثانيةٌ واحدة. يشغّل jabr (Jisr/MabniJabr وNizam/JabrTadriji وJisr/MajariKalim وAql/Qaida وNizam/Phi وما تحتها) ويقرأ
     # Jisr/MabniJabr.lean نصًّا ولakefile.toml؛ وطفراتُ تلك الملفّات القائمة لا تمسّ ما يقرؤه (طفراتُ MajariKalim على jawab والأسانيد لا على mabni).
     "tahaqquq/test_mabni.py",
-    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات السبعةَ عشرَ، فلا يجري إلّا على ما نجا ممّا قبله.
+    # أربعُ ثوانٍ. يشغّل marifa (Nizam/MarifaMahsuba وما يستورده) وscripts/bina_ala_bitat.py على مرآة scripts/bina_hankel.py؛ وطفراتُ القانون
+    # القائمةُ (SLGE/Law) يقتلها البناءُ قبله، وطفراتُ المرآة يقتلها test_hankel.py قبله كما كان.
+    "tahaqquq/test_marifa.py",
+    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات العشرين، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_wiratha.py",
     # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_hisab.py",
@@ -1442,6 +1449,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٣٣ {out.strip().splitlines()[-1] if out.strip() else 'البرهان الجامع: ?'}")
     if code != 0:
         fails.append("اختبار البرهان الجامع فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_marifa.py"])
+    report.append(f"٥ت٣٤ {out.strip().splitlines()[-1] if out.strip() else 'المعرفة المحسوبة: ?'}")
+    if code != 0:
+        fails.append("اختبار المعرفة المحسوبة على كلّ ثنائيّ فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_nabt65.py"])
     report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'استخراج baseline_v0: ?'}")
     if code != 0:
