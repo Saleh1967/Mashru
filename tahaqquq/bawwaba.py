@@ -163,6 +163,11 @@
       في Lean اقتباسًا من NUQUL = مداه هناك، دائمًا؛ والأسطرُ واقتباساتُ الرأس وادّعاءاتُ الغياب على المودَعات إن حضرت، ومدى كلّ نقلٍ عابرٍ لسطرين
       أدنى ما يحويه، وحدّا صفوف asanid وlazimKitab عند أوّل السطر (قبله «|» أو قوسان آخرَ السطر الذي قبله فيهما «باب») وآخره.
       (كان ٥ت١٨ في الفرع، وصار ٥ت٢٤ عند دمج main فيه لأنّ ٥ت١٨ أخذها #152 و٥ت٢٣ أخذها #149.)
+  ٥ت٣٥. مستخرِجُ تشغيل C2 (tahaqquq/test_c2.py؛ scripts/istikhraj_c2.py): مُثُلٌ مصنوعةٌ بمواصفةٍ مبدَّلة بـ--mawasafa (48 سجلًّا) — سليمٌ وأربعةُ
+      أعطابٍ كلٌّ باسمه (هدفٌ يخالف المرجع، خطوةٌ مجموعُها ≠ lm + aux، failed_field ليس أوّلَ المختلف، بوّابةٌ ناجحة بتقييمٍ جزئيّ)، ومفتاحٌ
+      مجهولٌ يُردّ، والثوابتُ الحقيقيّة بلا --mawasafa؛ والمرجعُ المستقلّ على الذرّة 32 حالةً باليد؛ وبالمودَع (JAIS_SLGE3_C0.ipynb في MUDAA_DIR)
+      فكُّ dev.jsonl 32 صفًّا وإعادةُ عدّ C0 على تنبّؤاتٍ مصنوعةٍ من ذهبه. (كان ٥ت٢٥ في فرعه، وصار ٥ت٣٥ عند دمج
+      main فيه لأنّ ٥ت٢٥–٥ت٢٨ و٥ت٣٣ و٥ت٣٤ أخذتها #157 و#158 و#160 و#162 و#159 و#168.)
   ٥ت٢٨. هدفُ التعلّم هو الحساب (tahaqquq/test_hadaf.py؛ scripts/hadaf_taallum.py وNizam/HadafTaallum.lean والأداة bitat: lazim وkamil3؛ قولُ المالك
       2026-12-27، 08:07 و08:21): المولِّدُ يقرأ jadawil/law.json (بصمتُه حارس) ويُخرج الانتقالَ الواحد والثلاثيّاتِ والكلماتِ بمسارها وجبرَ K3؛ والاختبارُ
       يقرأ الجدولَ ثانيةً مستقلًّا، وأعدادُه من Lean (20,430 من wilada_awwal) ومن wasl_khatwa باليد، وشواهدُ ضرورة البتّات التي تطبعها bitat lazim
@@ -349,6 +354,8 @@ IKHTIBARAT_TAFRAT = (
     # مبكّرًا: ثانيةٌ واحدة. يقرأ Madlul/MizanSarfi.lean وMadlul/Shabaka.lean (نصًّا) وAudit.lean وقيدَ المرفق في mudaat/sijill.json، ويشغّل
     # mizan (MizanSarfi وShabaka وQari/Mizan.lean)؛ وطفراتُ Shabaka القائمة (P93–P95) لا تغيّر مخرجَ mizan ولا نصًّا يقرؤه، فلا يتغيّر قاتلُها.
     "tahaqquq/test_mizan.py",
+    # مبكّرًا: ثوانٍ. يشغّل scripts/istikhraj_c2.py على مُثُلٍ مصنوعة بلا Lean ولا مودَع (والمودَعُ إن حضر لقسم C0 وحده).
+    "tahaqquq/test_c2.py",
     # مبكّرًا: ثوانٍ معدودة. يشغّل jabr --naqs (Madlul/NaqsWiratha.lean وQari/Jabr.lean) ويقرأ lakefile.toml.
     "tahaqquq/test_naqs.py",
     # ثانيةٌ واحدة. يشغّل jabr --jami (Qari/Jabr.lean: Nizam/Jami وما يستورده) وqari، وscripts/bina_thulathiyya.py على مرآة
@@ -1491,6 +1498,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٤ {out.strip().splitlines()[-1] if out.strip() else 'الميزان الصرفي: ?'}")
     if code != 0:
         fails.append("اختبار الميزان الصرفي فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_c2.py"])
+    report.append(f"٥ت٣٥ {out.strip().splitlines()[-1] if out.strip() else 'مستخرج C2: ?'}")
+    if code != 0:
+        fails.append("اختبار مستخرج تشغيل C2 فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_hadaf.py"])
     report.append(f"٥ت٢٨ {out.strip().splitlines()[-1] if out.strip() else 'هدف التعلّم: ?'}")
     if code != 0:
