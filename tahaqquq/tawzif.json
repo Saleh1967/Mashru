@@ -1,9 +1,9 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 510,
-  "muwazzafa": 322,
-  "ghayr_muwazzafa": 188,
+  "wahdat": 511,
+  "muwazzafa": 324,
+  "ghayr_muwazzafa": 187,
   "mudaat": 47,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 22,
@@ -15,7 +15,7 @@
    "dhakira": 3,
    "faahis": 13,
    "hankel": 9,
-   "jabr": 45,
+   "jabr": 48,
    "mizan": 8,
    "mudir": 92,
    "nabtBridge": 20,
@@ -94,7 +94,6 @@
   "Jisr.KhabarDabit",
   "Jisr.KhabarDawabit",
   "Jisr.KhabarQiyas",
-  "Jisr.MajariKalim",
   "Jisr.MajariKalimDawabit",
   "Jisr.MajariKalimQiyas",
   "Jisr.MarjaMutabaqa",
@@ -878,6 +877,7 @@
    "athar",
    "bitat",
    "faahis",
+   "jabr",
    "mizan",
    "mudir",
    "nabtBridge",
@@ -1260,7 +1260,12 @@
    "rabt",
    "rawabit"
   ],
-  "Jisr.MajariKalim": [],
+  "Jisr.MabniJabr": [
+   "jabr"
+  ],
+  "Jisr.MajariKalim": [
+   "jabr"
+  ],
   "Jisr.MajariKalimDawabit": [],
   "Jisr.MajariKalimQiyas": [],
   "Jisr.MantuqMafhum": [
@@ -2152,6 +2157,7 @@
     "Jisr/Ishara.lean",
     "Jisr/Khabar.lean",
     "Jisr/KhulasaIkhbar.lean",
+    "Jisr/MabniJabr.lean",
     "Jisr/Mawsul.lean",
     "Jisr/SakkJumla.lean",
     "Jisr/TartibMamul.lean",
@@ -2178,6 +2184,7 @@
     "tahaqquq/test_isnad.py",
     "tahaqquq/test_jisrdal.py",
     "tahaqquq/test_khabar.py",
+    "tahaqquq/test_mabni.py",
     "tahaqquq/test_makan.py",
     "tahaqquq/test_mawsul.py",
     "tahaqquq/test_nass.py",
@@ -2218,6 +2225,7 @@
     "Jisr/IbdalAlfiyya.lean",
     "Jisr/Ishara.lean",
     "Jisr/Khabar.lean",
+    "Jisr/MabniJabr.lean",
     "Jisr/Mawsul.lean",
     "Jisr/SakkJumla.lean",
     "tahaqquq/dawabit/abniya/fahs_cases.py",
@@ -2242,6 +2250,7 @@
     "tahaqquq/test_ibdal.py",
     "tahaqquq/test_ishara.py",
     "tahaqquq/test_khabar.py",
+    "tahaqquq/test_mabni.py",
     "tahaqquq/test_mawsul.py",
     "tahaqquq/test_nass.py",
     "tahaqquq/test_nisab_asnaf.py",

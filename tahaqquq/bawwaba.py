@@ -167,6 +167,9 @@
       (أصولٌ مضمَّنة، تشغيلان، كتلُ SLGE3_FILE بمخرجٍ مقطَّع) يخرج المستخرِجُ 0 والملفّاتُ بايتًا والشهودُ الأربعة صادقةٌ والمقاييسُ المعادةُ والعدُّ
       المتساهل باليد؛ وأربعةُ مداخلَ معيبة (بصمةٌ مزروعة، سطرُ RAW مخالف، sha256 في metrics مخالف، خليّةُ 7 بعددٍ مخالف) كلٌّ يُسمّى ويخرج 1، دائمًا؛
       والمودَعُ `JAIS_SLGE3_C0_baseline_v0.ipynb` إن حضر ببصمته المختومة: مخرجُ المستخرِج عليه = `tahaqquq/nabt65/istikhraj.json` بايتًا.
+  ٥ت٢٦. المبنيُّ جبرًا (tahaqquq/test_mabni.py؛ Jisr/MabniJabr.lean والأداة `jabr --mabni`): أحكامُ تسعةٍ وعشرين مُدخَلًا بتوقّعاتٍ يدويّة من القطر
+      والألفيّة كُتبت قبل التشغيل، وكلُّ علامةٍ في الحكم لها ادّعاءٌ مقبولٌ بسلسلته في المخرج، والمبرهناتُ الأربع (الموضعُ والسطحُ والتحقيقُ والمكتوبُ
+      لا تغيّر الحكم) بنصّها، والاستعمالُ الخاطئ يخرج 2 بلا مخرج، دائمًا؛ والأسانيدُ (18 من القطر و11 من الألفيّة) في أسطرها إن حضر المودَعان.
   ٥ص١٤. ضابطُ «أثر العُقَد» المجمَّد (tahaqquq/test_athar_dabit.py؛ نطاقُ القوّة من الكتاب والمغني والقطر والألفية وج3، ونطاقُ القيد ج3 س1062–1106):
       مثلُ ٥ص، وبصمةُ الشفرة كلُّ ملفٍّ فيه ثابتٌ يبلغه حسابُ natijaHala (SHIFRA، ويحسبها Lean من البيئة المبنيّة فتُقارَن بها)، بحقلٍ مسؤولٍ في
       كلّ حالة (القوّة أو القيد)، دائمًا؛
@@ -334,6 +337,9 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_mizan.py",
     # مبكّرًا: ثوانٍ. يشغّل scripts/istikhraj_nabt65.py على دفاترَ مصنوعة، ولا يستورد من Lean شيئًا.
     "tahaqquq/test_nabt65.py",
+    # مبكّرًا: ثانيةٌ واحدة. يشغّل jabr (Jisr/MabniJabr وNizam/JabrTadriji وJisr/MajariKalim وAql/Qaida وNizam/Phi وما تحتها) ويقرأ
+    # Jisr/MabniJabr.lean نصًّا ولakefile.toml؛ وطفراتُ تلك الملفّات القائمة لا تمسّ ما يقرؤه (طفراتُ MajariKalim على jawab والأسانيد لا على mabni).
+    "tahaqquq/test_mabni.py",
     # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات السبعةَ عشرَ، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_wiratha.py",
     # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
@@ -1408,6 +1414,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'استخراج baseline_v0: ?'}")
     if code != 0:
         fails.append("اختبار استخراج baseline_v0 فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_mabni.py"])
+    report.append(f"٥ت٢٦ {out.strip().splitlines()[-1] if out.strip() else 'المبني جبرا: ?'}")
+    if code != 0:
+        fails.append("اختبار المبني جبرا فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_athar_dabit.py"])
     report.append(f"٥ص١٤ {out.strip().splitlines()[-1] if out.strip() else 'ضابط أثر العقد: ?'}")
     if code != 0:
