@@ -163,7 +163,7 @@
       في Lean اقتباسًا من NUQUL = مداه هناك، دائمًا؛ والأسطرُ واقتباساتُ الرأس وادّعاءاتُ الغياب على المودَعات إن حضرت، ومدى كلّ نقلٍ عابرٍ لسطرين
       أدنى ما يحويه، وحدّا صفوف asanid وlazimKitab عند أوّل السطر (قبله «|» أو قوسان آخرَ السطر الذي قبله فيهما «باب») وآخره.
       (كان ٥ت١٨ في الفرع، وصار ٥ت٢٤ عند دمج main فيه لأنّ ٥ت١٨ أخذها #152 و٥ت٢٣ أخذها #149.)
-  ٥ت٢٥. البرهانُ الجامع بالتركيب (tahaqquq/test_jami.py؛ Nizam/Jami.lean وDal/Thulathiyya.lean وDal/TahsilIktimal.lean وDal/WaqfJisr.lean
+  ٥ت٣٣. البرهانُ الجامع بالتركيب (tahaqquq/test_jami.py؛ Nizam/Jami.lean وDal/Thulathiyya.lean وDal/TahsilIktimal.lean وDal/WaqfJisr.lean
       وDal/JumlaMawdi.lean والأداة jabr --jami): على ثماني جملٍ اللا-متغيّرُ (Dal.JumlaMawdi.Sahih) محسوبًا من تعريفه على سطر SILSILA،
       والموضعُ وحكمُ الوقف بمرآة القانون (scripts/bina_hankel.py)، والخلايا والإطاراتُ كما يطبعهما qari (اتّساقٌ بين برنامجين)، والردُّ باسمه،
       وscripts/bina_thulathiyya.py --check يعيد Dal/ThulathiyyaShuhud.lean بايتًا، دائمًا.
@@ -1418,7 +1418,7 @@ def bunud_2_5(report, fails):
     if code != 0:
         fails.append("اختبار الميزان الصرفي فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_jami.py"])
-    report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'البرهان الجامع: ?'}")
+    report.append(f"٥ت٣٣ {out.strip().splitlines()[-1] if out.strip() else 'البرهان الجامع: ?'}")
     if code != 0:
         fails.append("اختبار البرهان الجامع فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_nabt65.py"])

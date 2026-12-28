@@ -21,10 +21,10 @@
 
 الطفرات (`tahaqquq/tafrat.json`) وقاتلُ كلٍّ من سجلّ `tafrat_juz.py` (شجرةُ العمل على `f3c8bea` قبل الإيداع؛ ثلاثةُ تشغيلات بعد تنقية
 المبنيّ بلا مصدر وتوليد tawzif.json):
-- `lake build` (Nizam/Jami.lean): P1880–P1884 وP1901 (P1880–P1884 أُعيدت على الشجرة الأخيرة بعد إضافة `maqati_mughlaqa`).
-- `lake build` (Dal/JumlaMawdi.lean): P1885–P1887؛ (Dal/Thulathiyya.lean): P1888؛ (Dal/TahsilIktimal.lean): P1889؛ (Dal/WaqfJisr.lean): P1890.
-- هذا الاختبار: P1891–P1899 (Qari/Jabr.lean: أسماءُ الأصول، وقلبُ السلسلة في الموضع، وقلبُ حكم الوقف، وقلبُ الكلمات في حكم الجملة،
-  وزيادةٌ في TAFSIR، والردُّ بلا سبب، والخروجُ بصفرٍ للملفّ الغائب) وP1900 (scripts/bina_thulathiyya.py: الوقفُ وصلًا في المولِّد، يقتلها ٣).
+- `lake build` (Nizam/Jami.lean): P2010–P2014 وP2031 (P2010–P2014 أُعيدت على الشجرة الأخيرة بعد إضافة `maqati_mughlaqa`).
+- `lake build` (Dal/JumlaMawdi.lean): P2015–P2017؛ (Dal/Thulathiyya.lean): P2018؛ (Dal/TahsilIktimal.lean): P2019؛ (Dal/WaqfJisr.lean): P2020.
+- هذا الاختبار: P2021–P2029 (Qari/Jabr.lean: أسماءُ الأصول، وقلبُ السلسلة في الموضع، وقلبُ حكم الوقف، وقلبُ الكلمات في حكم الجملة،
+  وزيادةٌ في TAFSIR، والردُّ بلا سبب، والخروجُ بصفرٍ للملفّ الغائب) وP2030 (scripts/bina_thulathiyya.py: الوقفُ وصلًا في المولِّد، يقتلها ٣).
 التشغيل: python3 -I tahaqquq/test_jami.py
 """
 import os
