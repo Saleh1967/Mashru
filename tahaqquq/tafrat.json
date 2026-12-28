@@ -11344,5 +11344,29 @@
   "milaf": "scripts/bina_ala_bitat.py",
   "min": "(\"ترتيبٌ آخرُ للحوامل والحدّ\", tarmiz(AKHAR))",
   "ila": "(\"ترتيبٌ آخرُ للحوامل والحدّ\", tarmiz(MUALAN))"
+ },
+ {
+  "ism": "P2057_tarmiz_isnad_la_yubaddal",
+  "milaf": "scripts/bina_ala_bitat.py",
+  "min": "(\"إسنادٌ آخرُ للرموز\", ISNAD)",
+  "ila": "(\"إسنادٌ آخرُ للرموز\", tarmiz(AKHAR))"
+ },
+ {
+  "ism": "P2058_tarmiz_aks_bila_aks",
+  "milaf": "scripts/bina_ala_bitat.py",
+  "min": "format(i, \"07b\")[::-1]",
+  "ila": "format(i, \"07b\")"
+ },
+ {
+  "ism": "P2059_marifa_khanat_6",
+  "milaf": "Nizam/MarifaMahsuba.lean",
+  "min": "  adna_khanat : ∀ k, (∃ e : Nat → List Bool, (∀ S, Rukhsa S → ∀ a ∈ Law.sentChain S, (e a).length ≤ k) ∧\n    ∀ S S', Rukhsa S → Rukhsa S' → (Law.sentChain S).flatMap e = (Law.sentChain S').flatMap e → S = S') ↔ 7 ≤ k\n",
+  "ila": "  adna_khanat : ∀ k, (∃ e : Nat → List Bool, (∀ S, Rukhsa S → ∀ a ∈ Law.sentChain S, (e a).length ≤ k) ∧\n    ∀ S S', Rukhsa S → Rukhsa S' → (Law.sentChain S).flatMap e = (Law.sentChain S').flatMap e → S = S') ↔ 6 ≤ k\n"
+ },
+ {
+  "ism": "P2060_marifa_badal_murakhkhas",
+  "milaf": "Nizam/MarifaMahsuba.lean",
+  "min": "def badal (a : Nat) : Nat := if a < 117 then a else 8",
+  "ila": "def badal (a : Nat) : Nat := if a < 117 then a else 0"
  }
 ]

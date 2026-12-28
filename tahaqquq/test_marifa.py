@@ -21,8 +21,8 @@
 ٥. أصنافُ العرّاف بعد تصغيره (تجزئةٌ مكتوبةٌ غيرَ التي في المولِّد) 574، منها ميّتٌ واحد؛ وأطولُ إتمامٍ أدنى 9؛ وأصنافُه على الرموز بلا ترميز 83.
 ٦. `wallid` على الثنائيّات كلّها إلى 10 خانات (2047) = الكتاباتُ المرخَّصةُ الأولى بترتيب الطول ثمّ الأبجديّة، يعدّها العرّاف؛ والعنوانُ يُستردّ،
    وعلى عشوائيٍّ إلى 300 خانة ذهابًا وإيابًا.
-٧. المولِّدُ `scripts/bina_ala_bitat.py --check`: «مطابق»؛ و`--tarmiz`: 574 بالترميز المعلن، و530 بترتيبٍ آخر للحوامل والحدّ، و459 بإسنادٍ آخر للرموز
-   (والأعدادُ بعدّ العرّاف أيضًا).
+٧. المولِّدُ `scripts/bina_ala_bitat.py --check`: «مطابق»؛ و`--tarmiz`: 574 بالترميز المعلن، و864 بالقيم نفسِها الأدنى أوّلًا، و530 بترتيبٍ آخر للحوامل
+   والحدّ، و459 بإسنادٍ آخر للرموز (والأعدادُ بعدّ العرّاف أيضًا؛ وعكسُ الخانات هنا مكتوبٌ غيرَ الذي في المولِّد).
 ٨. المُدخَلُ الخاطئ: خروجٌ بـ2 بلا مخرج.
 ٩. عدُّ `scripts/marifa_mushaf.py` (`ihsa`) على آيتين مصنوعتين: كلمةٌ مقبولة، وعلامةُ `<sel>`، واثنتان لا تتحوّلان بسببين، واثنتان يردّهما القانون بسببين
    (وتوقّعُ سببَي المردود كُتب بعد رؤية مخرجهما على نصّ المصحف، ومعه اشتقاقُه من القاعدة).
@@ -319,7 +319,7 @@ def main():
         if tawaqqu[0] == "mardud":
             hasil = [hqul[1], hqul[2], set(hqul[3].split(","))]
         tahaqqaq(hasil == tawaqqu, f"٢ {amr}: {hqul} ≠ {tawaqqu}")
-    # لكلّ سببٍ ثنائيٌّ يُردّ به وحده
+    # لكلّ سببٍ سلسلةُ رموزٍ يقف عندها العرّافُ به (فحصٌ للعرّاف لا للأداة)
     wahid = {"kharijAbjad": [117], "haddBilaKalima": [116], "waslBadSakinayn": [0, 3, 3, 116], "alifMutaharrika": [8],
              "alifBadGhayrFatha": [1, 11], "idghamLazim": [0, 11, 3, 4], "tajawur": [0, 3, 4], "ibtidaSakin": [3],
              "thalathSawakin": [0, 3, 3, 3]}
@@ -482,10 +482,12 @@ def main():
                        timeout=600, cwd=JADHR)
     import bina_ala_bitat
     mutawaqqa = []
-    for ramz in (bina_ala_bitat.tarmiz(bina_ala_bitat.MUALAN), bina_ala_bitat.tarmiz(bina_ala_bitat.AKHAR), bina_ala_bitat.ISNAD):
+    mualan = list(range(117)) + [None] * 11
+    maqlub = [mualan[sum((i >> k & 1) << (6 - k) for k in range(7))] for i in range(128)]
+    for ramz in (mualan, maqlub, bina_ala_bitat.tarmiz(bina_ala_bitat.AKHAR), bina_ala_bitat.ISNAD):
         tahaqqaq(len(ramz) == 128 and sorted(a for a in ramz if a is not None) == list(range(117)), "٧ الترتيبُ يُسقط رمزًا أو يكرّره")
         mutawaqqa.append(str(adad_bi_tarmiz(ramz)))
-    tahaqqaq(r.returncode == 0 and [x.split("\t")[1] for x in r.stdout.splitlines()] == mutawaqqa == ["574", "530", "459"],
+    tahaqqaq(r.returncode == 0 and [x.split("\t")[1] for x in r.stdout.splitlines()] == mutawaqqa == ["574", "864", "530", "459"],
              f"٧ --tarmiz: {r.stdout!r} ≠ {mutawaqqa}")
 
     # ٨. المُدخَلُ الخاطئ

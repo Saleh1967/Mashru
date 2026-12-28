@@ -7216,6 +7216,9 @@ import Nizam.MarifaMahsuba
 #print axioms Nizam.MarifaMahsuba.dhakira
 #print axioms Nizam.MarifaMahsuba.adad_mustamala
 #print axioms Nizam.MarifaMahsuba.mustamala_iff
+#print axioms Nizam.MarifaMahsuba.adad_zawjiyya
+#print axioms Nizam.MarifaMahsuba.nodup_zawjiyya
+#print axioms Nizam.MarifaMahsuba.khanat_jumal
 #print axioms Nizam.MarifaMahsuba.khanat
 #print axioms Nizam.MarifaMahsuba.hayy_raqm
 #print axioms Nizam.MarifaMahsuba.radd_iff
@@ -7223,7 +7226,13 @@ import Nizam.MarifaMahsuba
 #print axioms Nizam.MarifaMahsuba.sabab_wahid
 #print axioms Nizam.MarifaMahsuba.maqbul_silsila
 #print axioms Nizam.MarifaMahsuba.rumuz_83
+#print axioms Nizam.MarifaMahsuba.badal_lt
+#print axioms Nizam.MarifaMahsuba.delta_badal
+#print axioms Nizam.MarifaMahsuba.f_badal
+#print axioms Nizam.MarifaMahsuba.ramz_83
 #print axioms Nizam.MarifaMahsuba.tarmiz_83
+#print axioms Nizam.MarifaMahsuba.tarmiz_kulli
 #print axioms Nizam.MarifaMahsuba.dhakira_mutaghayyira
+#print axioms Nizam.MarifaMahsuba.dhakira_tarmiz
 #print axioms Nizam.MarifaMahsuba.khanat_mutaghayyira
 #print axioms Nizam.MarifaMahsuba.burhan_marifa

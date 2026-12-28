@@ -11,7 +11,8 @@ import Nizam.TarqimThunai
 
 **النطاق.** الجملةُ كلماتٌ من مقاطع (`Jumla`)، والترخيصُ `Rukhsa` حكمُ طبقة الجملة في سلّم البنّاء `JabrTadriji.slge` على قانون المالك
 `SLGE/Law.lean`، وهو ما تقبله آلةُ المالك `Law.Msent` بعينه (`jumla_salima`، `jumla_tamma`): قانونُ الوقف على آخر السلسلة كما تُعطى، ولا يعالج همزةَ
-الوصل. والكتابةُ سبعُ خاناتٍ لكلّ خليّةٍ وحدّ بالترميز المعلن ‎`4 · الحامل + الحالة`‎ (`katabaJ`). والثنائيُّ أيُّ سلسلةٍ من الخانات، بأيّ طول.
+الوصل. والكتابةُ سبعُ خاناتٍ لكلّ خليّةٍ وحدّ (`katabaJ`): القيمةُ بترميز المالك ‎`4 · الحامل + الحالة`‎ والحدُّ 116، والأعلى أوّلًا تعيينُ البنّاء. والثنائيُّ أيُّ
+سلسلةٍ من الخانات، بأيّ طول.
 
 **البرهان** `burhan_marifa : Burhan`، بلا فرض، وحقولُه الأربعةَ عشرَ قضايا على الترخيص نفسِه:
 1. **التفسير** (`fassir`، دالّةٌ تامّة): مقبولٌ بجملته — ولا جملةَ مرخَّصةً تفشل، ولا كتابةَ لجملتين مرخَّصتين (`maqbul`)؛ أو ناقصٌ بأقصر إتمام
@@ -20,13 +21,15 @@ import Nizam.TarqimThunai
    المرخَّصة كلّها (`murakhkhas`، `istirdad`، `shamil`).
 3. **الحساب:** آلةٌ بـ574 حالةً تحكم بالترخيص (`hisab`)، والميزانُ المحسوبُ هو عددُ نتائج التفسير الثلاث لكلّ طول، ومجموعُه ‎`2ⁿ`‎ (`mizan`).
 4. **الحدودُ الدنيا، كلٌّ من جهتيه وبشرطه:**
-   - على الرموز بلا ترميز: 83 حالةً تكفي، ولا ترميزَ للرموز — بأيّ خاناتٍ وأيّ أطوال — تنزل آلتُه عنها (`adna_tarmiz`)؛
-   - على الخانات **بالترميز المعلن**: 574 لا أقلّ (`adna_halat`). وهو تابعٌ للترميز: ترتيبٌ آخرُ للحوامل ينزل به إلى 530، وإسنادٌ آخرُ للرموز إلى
-     459 (عدُّ أداة: `scripts/bina_ala_bitat.py --tarmiz`)؛
+   - على الرموز: 83 حالةً تكفي آلةً تقرأ رمزًا رمزًا، ولا تكفي أقلّ؛ ولا تنزل عنها آلةٌ على الخانات بأيّ ترميزٍ يكتب كلَّ رمزٍ وحده، بأيّ خاناتٍ وأيّ أطوال
+     (`adna_tarmiz`). و«رمزًا رمزًا» شرط: ترميزُ السلسلة كلِّها دفعةً قد يحمل الحكمَ نفسَه، فتكفي ثلاث (`tarmiz_kulli`)؛
+   - على الخانات **بالترميز المعلن**: 574 لا أقلّ (`adna_halat`). وهو تابعٌ للترميز: القيمُ نفسُها مكتوبةً الأدنى أوّلًا تعطي 864، وترتيبٌ آخرُ للحوامل والحدّ
+     530، وإسنادٌ آخرُ للرموز 459 (مفحوص: `scripts/bina_ala_bitat.py --tarmiz`، `tahaqquq/test_marifa.py` ٧)؛
    - وذاكرةٌ ثابتةُ الطول، بالترميز المعلن: عشرُ خاناتٍ تكفي ولا تكفي تسع (`adna_dhakira`)؛ ولو تغيّر الطولُ لكفت تسعٌ فأقلّ (`dhakira_mutaghayyira`)،
-     وبإسناد الـ459 تكفي تسعٌ ثابتة؛
-   - وترميزٌ ثابتُ الطول للرمز: سبعٌ تكفي ولا تكفي ستّ (`adna_khanat`)؛ ولو تغيّر الطولُ لكفت ستٌّ فأقلّ (`khanat_mutaghayyira`)؛
-   - ولا عنوانَ للجمل أوفرُ (`adna_unwan`).
+     وبإسناد الـ459 تكفي تسعٌ ثابتة، ولا تنزل عن سبعٍ بأيّ ترميزٍ رمزًا رمزًا (`dhakira_tarmiz`)؛
+   - وترميزٌ يكتب كلَّ رمزٍ وحده ولا يخلط بين جملتين مرخَّصتين: أطولُ رمزٍ فيه سبعُ خاناتٍ فأكثر، تساوت الأطوالُ أو تفاوتت، وسبعٌ تكفي (`adna_khanat`)؛
+     وستٌّ فأقلّ تميّز الرموز مفردةً (`khanat_mutaghayyira`) ولا تكتب الجمل؛
+   - ولا ترميزَ للجمل أوفرُ من العناوين (`adna_unwan`).
 5. **والأسبابُ التسعةُ لا زائدَ فيها** (`asbab_lazima`): عدمُ استغناءٍ في قسمةٍ اختارها البنّاء، لا أقلُّ عدد (`sabab_wahid`: سببٌ واحدٌ جامعٌ يستوفيها).
 
 و«no weaker» هنا ثلاثة: في **المدى** (المقبولُ هو المرخَّصُ بعينه، لا أوسعَ ولا أضيق)، وفي **الآلة** (الحدودُ الخمسة بشروطها)، وفي **البرهان** (لا فرضَ
@@ -34,10 +37,10 @@ import Nizam.TarqimThunai
 
 **حدُّه.** (أ) الترخيصُ قانونُ الدالّ المعلَن في `SLGE/Law.lean`؛ ولا يُبرهَن أنّه قانونُ العربيّة: ذلك نقلٌ يُقاس. (ب) الصورةُ وحدها: لا جذرَ ولا
 وزنَ ولا إعرابَ ولا معنى، فالمولَّدُ جملةٌ مرخَّصةُ الصوت لا جملةٌ مستعملة. (ج) الثنائيُّ خاناتُ الرموز لا بايتاتُ UTF-8؛ ووصلُ النصّ بالخلايا في
-`Dal/Tahsil.lean` وله قواعدُ معلَّقة. (د) الأبجديّةُ والحالاتُ والقانونُ معطياتٌ، ومعها الترميزُ في 574 وعشر خانات الذاكرة، وثباتُ الطول في الذاكرة
-والترميز؛ والحدودُ نسبيّةٌ إليها. (هـ) أسماءُ الأسباب وقسمتُها، وترتيبُ العناوين بالطول ثمّ الأبجديّة، تعيينُ البنّاء.
+`Dal/Tahsil.lean` وله قواعدُ معلَّقة. (د) الأبجديّةُ والحالاتُ والقانونُ معطياتٌ، ومعها الترميزُ في 574 وعشر خانات الذاكرة، وثباتُ الطول في
+الذاكرة، والكتابةُ رمزًا رمزًا في 83 وفي سبع خانات الرمز؛ والحدودُ نسبيّةٌ إليها. (هـ) أسماءُ الأسباب وقسمتُها، وترتيبُ العناوين بالطول ثمّ الأبجديّة، تعيينُ البنّاء.
 
-المبرهنات 45 بالمعيار الموحَّد (`Nizam/Asas.lean`): بالاستنفاد 2 (`adad_mustamala`، `hayy_raqm`)، والباقي 43 لكلّ ثنائيٍّ أو جملةٍ أو طولٍ أو آلة. والأداةُ
+المبرهنات 54 بالمعيار الموحَّد (`Nizam/Asas.lean`): بالاستنفاد 3 (`adad_mustamala`، `adad_zawjiyya`، `hayy_raqm`)، والباقي 51 لكلّ ثنائيٍّ أو جملةٍ أو طولٍ أو آلة. والأداةُ
 `marifa` (`Qari/Marifa.lean`) تشغّل الدوالَّ نفسَها، ويقابلها `tahaqquq/test_marifa.py` بصياغتين للقانون كتبهما البنّاء في بايثون.
 -/
 
@@ -179,7 +182,7 @@ def marifa : Marifa Jumla where
 
 theorem maqbul_iffJ (bs : List Bool) : marifa.Maqbul bs ↔ qabulC (sinf bs) = true := qiraatJ_khali bs
 
-/-- **القراءةُ واحدة:** لا ثنائيَّ بجملتين. -/
+/-- **القراءةُ واحدة:** لا ثنائيَّ بجملتين مرخَّصتين. -/
 theorem qiraa_wahida {S S' : Jumla} {bs : List Bool} (h : S ∈ marifa.qiraat bs) (h' : S' ∈ marifa.qiraat bs) : S = S' := by
   have h1 : S ∈ qiraatJ bs := h
   have h2 : S' ∈ qiraatJ bs := h'
@@ -329,7 +332,7 @@ theorem fassir_maqbul (bs : List Bool) (S : Jumla) : fassir bs = .maqbul S ↔ R
     · intro e; split at e <;> exact absurd e (by simp)
     · intro e; exact absurd e List.not_mem_nil
 
-/-- الناقص: لا جملةَ له، وله أقصرُ إتمام. -/
+/-- الناقص: لا جملةَ مرخَّصةً له، وله أقصرُ إتمام. -/
 theorem fassir_naqis (bs v : List Bool) (h : fassir bs = .naqis v) :
     (∀ S, Rukhsa S → katabaJ S ≠ bs) ∧ (∃ S, Rukhsa S ∧ katabaJ S = bs ++ v) ∧
       ∀ v' S, Rukhsa S → katabaJ S = bs ++ v' → v.length ≤ v'.length := by
@@ -622,25 +625,55 @@ theorem rumuz_83 (l : List Nat) :
   rw [← maqbul_silsila]
   exact Bool.eq_iff_iff.mp (Dal.Thulathiyya.ala83.1 l)
 
-/-- **ولا ترميزَ ينزل عنها:** أيًّا كانت خاناتُ كلّ رمزٍ وأطوالُها، فكلُّ آلةٍ على الخانات تحكم على كتابة الجمل حكمَ الترخيص لها عند حدود الرموز
-وحدها 83 حالةً فأكثر. -/
-theorem tarmiz_83 (e : Nat → List Bool) {σ : Type} (δ' : σ → Bool → σ) (F' : σ → Bool) (q0 : σ)
-    (h : ∀ l : List Nat, F' (runA δ' q0 (l.flatMap e)) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l)
-    (L : List σ) (hL : ∀ l : List Nat, runA δ' q0 (l.flatMap e) ∈ L) : 83 ≤ L.length := by
-  have hr : ∀ (l : List Nat) (q : σ), runA (fun s a => runA δ' s (e a)) q l = runA δ' q (l.flatMap e) := by
+/-- بدلُ ما ليس خليّةً ولا حدًّا: ألفٌ بحركة، وكلاهما يردّه القانون من كلّ حالة. -/
+def badal (a : Nat) : Nat := if a < 117 then a else 8
+
+theorem badal_lt (a : Nat) : badal a < 117 := by
+  unfold badal
+  split <;> omega
+
+theorem delta_badal (q a : Nat) : Law.δ q (badal a) = Law.δ q a := by
+  unfold badal
+  split
+  · rfl
+  · unfold Law.δ
+    rw [ite_eq_left (show 96 ≤ q ∨ 117 ≤ a by omega)]
+    split
+    · rfl
+    · simp
+
+theorem f_badal (l : List Nat) : Dal.Thulathiyya.f (l.map badal) = Dal.Thulathiyya.f l := by
+  have h : ∀ (l : List Nat) (q : Nat), Law.run q (l.map badal) = Law.run q l := by
     intro l
     induction l with
     | nil => intro q; rfl
     | cons a l ih =>
       intro q
-      rw [List.flatMap_cons, runA_append]
+      show Law.run (Law.δ q (badal a)) (l.map badal) = Law.run (Law.δ q a) l
+      rw [delta_badal]
       exact ih _
-  have hf : ∀ u, F' (runA (fun s a => runA δ' s (e a)) q0 u) = Dal.Thulathiyya.f u := fun u => by
-    rw [hr u q0]
-    exact Bool.eq_iff_iff.mpr ((h u).trans (maqbul_silsila u).symm)
+  unfold Dal.Thulathiyya.f
+  rw [h]
+
+/-- **ولا آلةَ على الرموز بأقلّ:** كلُّ آلةٍ تقرأ رمزًا رمزًا وتحكم على سلاسل الرموز الـ117 حكمَ الترخيص لها 83 حالةً فأكثر. -/
+theorem ramz_83 {σ : Type} (δ' : σ → Nat → σ) (F' : σ → Bool) (q0 : σ)
+    (h : ∀ l : List Nat, (∀ a ∈ l, a < 117) → (F' (runA δ' q0 l) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l))
+    (L : List σ) (hL : ∀ l : List Nat, (∀ a ∈ l, a < 117) → runA δ' q0 l ∈ L) : 83 ≤ L.length := by
+  have hb : ∀ l : List Nat, ∀ a ∈ l.map badal, a < 117 := by
+    intro l a ha
+    obtain ⟨b, _, rfl⟩ := List.mem_map.mp ha
+    exact badal_lt b
+  have hr : ∀ (l : List Nat) (q : σ), runA (fun s a => δ' s (badal a)) q l = runA δ' q (l.map badal) := by
+    intro l
+    induction l with
+    | nil => intro q; rfl
+    | cons a l ih => intro q; exact ih _
+  have hf : ∀ u, F' (runA (fun s a => δ' s (badal a)) q0 u) = Dal.Thulathiyya.f u := fun u => by
+    rw [hr u q0, ← f_badal u]
+    exact Bool.eq_iff_iff.mpr ((h _ (hb u)).trans (maqbul_silsila _).symm)
   have hm := Dal.Thulathiyya.la_aqall _ F' q0 hf
   have h83 := Dal.Thulathiyya.adad_mawadi.1
-  have hn : (HankelJadwal.kalimatJ.map fun w => runA δ' q0 (w.flatMap e)).Nodup := by
+  have hn : (HankelJadwal.kalimatJ.map fun w => runA δ' q0 (w.map badal)).Nodup := by
     unfold List.Nodup
     rw [List.pairwise_map, List.pairwise_iff_getElem]
     intro i j hi hj hij
@@ -649,9 +682,56 @@ theorem tarmiz_83 (e : Nat → List Bool) {σ : Type} (δ' : σ → Bool → σ)
     exact this
   have := Nizam.Kifaya.tul_le hn (m := L) (fun x hx => by
     obtain ⟨w, _, rfl⟩ := List.mem_map.mp hx
-    exact hL w)
+    exact hL _ (hb w))
   rw [List.length_map, h83] at this
   exact this
+
+/-- **ولا ترميزَ رمزًا رمزًا ينزل عنها:** أيًّا كانت خاناتُ كلّ رمزٍ من الـ117 وأطوالُها، فكلُّ آلةٍ على الخانات تحكم على كتابة سلاسلها حكمَ الترخيص لها
+عند حدود الرموز وحدها 83 حالةً فأكثر. -/
+theorem tarmiz_83 (e : Nat → List Bool) {σ : Type} (δ' : σ → Bool → σ) (F' : σ → Bool) (q0 : σ)
+    (h : ∀ l : List Nat, (∀ a ∈ l, a < 117) →
+      (F' (runA δ' q0 (l.flatMap e)) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l))
+    (L : List σ) (hL : ∀ l : List Nat, (∀ a ∈ l, a < 117) → runA δ' q0 (l.flatMap e) ∈ L) : 83 ≤ L.length := by
+  have hr : ∀ (l : List Nat) (q : σ), runA (fun s a => runA δ' s (e a)) q l = runA δ' q (l.flatMap e) := by
+    intro l
+    induction l with
+    | nil => intro q; rfl
+    | cons a l ih =>
+      intro q
+      rw [List.flatMap_cons, runA_append]
+      exact ih _
+  refine ramz_83 (fun s a => runA δ' s (e a)) F' q0 (fun l hl => ?_) L (fun l hl => ?_)
+  · rw [hr]; exact h l hl
+  · rw [hr]; exact hL l hl
+
+/-- **و«رمزًا رمزًا» شرط:** لو جاز أن تُرمَّز السلسلةُ كلُّها دفعةً لكفت ثلاثُ حالات، بلا فقدٍ في الكتابة: خانةٌ أولى بالحكم، ثمّ الكتابةُ المعلنة. فالحكمُ
+حينئذٍ في الترميز لا في الآلة (مثالُ المراجع المستقلّ). -/
+theorem tarmiz_kulli : ∃ (g : List Nat → List Bool) (δ' : Nat → Bool → Nat) (F' : Nat → Bool),
+    (∀ l l', (∀ a ∈ l, a < 117) → (∀ a ∈ l', a < 117) → g l = g l' → l = l') ∧
+    ∀ l, runA δ' 0 (g l) < 3 ∧ (F' (runA δ' 0 (g l)) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l) := by
+  let d : Nat → Bool → Nat := fun s b => if s = 0 then (if b then 1 else 2) else s
+  have hs : ∀ (bs : List Bool) (s : Nat), s ≠ 0 → runA d s bs = s := by
+    intro bs
+    induction bs with
+    | nil => intro s _; rfl
+    | cons b bs ih =>
+      intro s h
+      show runA d (d s b) bs = s
+      have : d s b = s := by show (if s = 0 then _ else s) = s; rw [ite_eq_right h]
+      rw [this]; exact ih s h
+  refine ⟨fun l => Dal.Thulathiyya.f l :: AlaBitat.kataba l, d, fun s => s == 1, fun l l' hl hl' h => ?_, fun l => ?_⟩
+  · exact kataba_injective (fun a ha => Nat.lt_trans (hl a ha) (by decide)) (fun a ha => Nat.lt_trans (hl' a ha) (by decide))
+      (List.cons.inj h).2
+  · rw [← maqbul_silsila]
+    have key : ∀ b, runA d 0 (b :: AlaBitat.kataba l) = if b then 1 else 2 := by
+      intro b
+      cases b
+      · exact hs _ 2 (by decide)
+      · exact hs _ 1 (by decide)
+    show runA d 0 (Dal.Thulathiyya.f l :: AlaBitat.kataba l) < 3 ∧
+      ((runA d 0 (Dal.Thulathiyya.f l :: AlaBitat.kataba l) == 1) = true ↔ Dal.Thulathiyya.f l = true)
+    rw [key]
+    cases Dal.Thulathiyya.f l <;> decide
 
 /-- **الذاكرة:** آلةٌ حالتُها ‎`k`‎ من الخانات تحكم حكمَ القانون على كلّ ثنائيٍّ إذا وفقط إذا كانت ‎`k ≥ 10`‎. -/
 theorem dhakira (k : Nat) :
@@ -705,6 +785,17 @@ theorem dhakira_mutaghayyira : ∃ (δ' : List Bool → Bool → List Bool) (F' 
   rw [raqm_minRaqm]
   exact maqbul_jumla bs
 
+/-- **وبأيّ ترميزٍ رمزًا رمزًا** لا تنزل ذاكرةٌ ثابتةُ الطول عن سبع خانات. -/
+theorem dhakira_tarmiz (e : Nat → List Bool) (k : Nat) (δ' : List Bool → Bool → List Bool) (F' : List Bool → Bool) (q0 : List Bool)
+    (h : ∀ l : List Nat, (∀ a ∈ l, a < 117) → (runA δ' q0 (l.flatMap e)).length = k ∧
+      (F' (runA δ' q0 (l.flatMap e)) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l)) : 7 ≤ k := by
+  have := tarmiz_83 e δ' F' q0 (fun l hl => (h l hl).2) (kullTul k) (fun l hl => (mem_kullTul k _).mpr (h l hl).1)
+  rw [length_kullTul] at this
+  apply Decidable.byContradiction
+  intro hk
+  have h2 : 2 ^ k ≤ 2 ^ 6 := Nat.pow_le_pow_right (by decide) (by omega)
+  omega
+
 /-- الرموزُ المستعملة: كلُّ خليّةٍ غيرِ الألف المتحرّكة، والحدّ. -/
 def mustamala : List Nat := (List.range 117).filter fun a => !(a == 8 || a == 9 || a == 10)
 
@@ -744,7 +835,58 @@ theorem mustamala_iff (a : Nat) : a ∈ mustamala ↔ ∃ S, Rukhsa S ∧ a ∈ 
     rw [hr] at h
     exact absurd h (by decide)
 
-/-- **سبعُ خاناتٍ للرمز، لا أقلّ:** ترميزٌ بعرضٍ ثابتٍ ‎`k`‎ يميّز رموزَ الجمل المرخَّصة موجودٌ إذا وفقط إذا كانت ‎`k ≥ 7`‎. -/
+/-- السلاسلُ المرخَّصةُ من رمزين. -/
+def zawjiyya : List (List Nat) :=
+  ((List.range 117).flatMap fun a => (List.range 117).map fun b => [a, b]).filter Dal.Thulathiyya.f
+
+theorem adad_zawjiyya : zawjiyya.length = 9436 := by decide +kernel
+
+theorem nodup_zawjiyya : zawjiyya.Nodup := by
+  apply List.Pairwise.filter
+  rw [List.pairwise_flatMap]
+  refine ⟨fun a _ => ?_, ?_⟩
+  · rw [List.pairwise_map]
+    exact List.Pairwise.imp (fun h e => h (List.cons.inj (List.cons.inj e).2).1) (List.nodup_range (n := 117))
+  · refine List.Pairwise.imp ?_ (List.nodup_range (n := 117))
+    intro a a' hne x hx y hy e
+    obtain ⟨b, _, rfl⟩ := List.mem_map.mp hx
+    obtain ⟨b', _, rfl⟩ := List.mem_map.mp hy
+    exact hne (List.cons.inj e).1
+
+/-- **سبعُ خاناتٍ لأطولِ رمز، لا أقلّ، ولو تفاوتت الأطوال:** ترميزٌ يكتب كلَّ رمزٍ وحده بـ‎`k`‎ خاناتٍ فأقلّ ولا يكتب جملتين مرخَّصتين كتابةً واحدة موجودٌ
+إذا وفقط إذا كانت ‎`k ≥ 7`‎. فبستٍّ فأقلّ تُكتب 9436 جملةً من رمزين في 8191 سلسلةً لا يزيد طولُها على اثنتي عشرة خانة. -/
+theorem khanat_jumal (k : Nat) :
+    (∃ e : Nat → List Bool, (∀ S, Rukhsa S → ∀ a ∈ Law.sentChain S, (e a).length ≤ k) ∧
+      ∀ S S', Rukhsa S → Rukhsa S' → (Law.sentChain S).flatMap e = (Law.sentChain S').flatMap e → S = S') ↔ 7 ≤ k := by
+  constructor
+  · rintro ⟨e, hl, hi⟩
+    apply Decidable.byContradiction
+    intro hk
+    have hW : ∀ w ∈ zawjiyya, ∃ S, Rukhsa S ∧ Law.sentChain S = w := fun w hw =>
+      (maqbul_silsila w).mp (List.mem_filter.mp hw).2
+    have hnd : (zawjiyya.map fun w => w.flatMap e).Nodup := by
+      unfold List.Nodup
+      rw [List.pairwise_map]
+      refine List.Pairwise.imp_of_mem (fun {w w'} hw hw' hne he => ?_) nodup_zawjiyya
+      obtain ⟨S, hS, rfl⟩ := hW w hw
+      obtain ⟨S', hS', rfl⟩ := hW w' hw'
+      exact hne (by rw [hi S S' hS hS' he])
+    have hle := Nizam.Kifaya.tul_le hnd (m := dunTul 12) (fun y hy => by
+      obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hy
+      rw [mem_dunTul]
+      obtain ⟨S, hS, hSw⟩ := hW w hw
+      obtain ⟨a, _, hb⟩ := List.mem_flatMap.mp (List.mem_filter.mp hw).1
+      obtain ⟨b, _, rfl⟩ := List.mem_map.mp hb
+      have ha := hl S hS a (by rw [hSw]; simp)
+      have hb := hl S hS b (by rw [hSw]; simp)
+      simp only [List.flatMap_cons, List.flatMap_nil, List.length_append, List.length_nil]
+      omega)
+    rw [List.length_map, adad_zawjiyya, length_dunTul] at hle
+    exact absurd hle (by decide)
+  · intro hk
+    exact ⟨bitat 7, fun _ _ a _ => by rw [length_bitat]; exact hk, fun _ _ hS hS' e => katabaJ_injective hS hS' e⟩
+
+/-- ولتمييز الرموز مفردةً وحده، بعرضٍ ثابتٍ ‎`k`‎: موجودٌ إذا وفقط إذا كانت ‎`k ≥ 7`‎. -/
 theorem khanat (k : Nat) :
     (∃ e : Nat → List Bool, (∀ a ∈ mustamala, (e a).length = k) ∧ ∀ a ∈ mustamala, ∀ b ∈ mustamala, e a = e b → a = b) ↔
       7 ≤ k := by
@@ -770,7 +912,7 @@ theorem khanat (k : Nat) :
     refine ⟨bitat k, fun a _ => length_bitat k a, fun a ha b hb' e => ?_⟩
     rw [← qima_bitat k a (hb a ha), e, qima_bitat k b (hb b hb')]
 
-/-- **وكذلك الرمز:** لو جاز أن يتغيّر طولُ ترميزه لكفت ستُّ خاناتٍ فأقلّ. -/
+/-- **ولا يكفي تمييزُ الرموز مفردةً:** ستُّ خاناتٍ فأقلّ تميّزها إن تفاوتت الأطوال، ولا تكفي لكتابة الجمل (`khanat_jumal`): فالكتابةُ المتّصلةُ تخلط. -/
 theorem khanat_mutaghayyira : ∃ e : Nat → List Bool, (∀ S, Rukhsa S → ∀ a ∈ Law.sentChain S, (e a).length ≤ 6) ∧
     ∀ S S', Rukhsa S → Rukhsa S' → ∀ a ∈ Law.sentChain S, ∀ b ∈ Law.sentChain S', e a = e b → a = b := by
   refine ⟨minRaqm, fun S hS a ha => ?_, fun _ _ _ _ a _ b _ h => ?_⟩
@@ -865,13 +1007,17 @@ structure Burhan : Prop where
   mizan : ∀ n, mizanJ n = ((kullTul n).countP fun bs => (fassir bs).naw = .maqbul,
       (kullTul n).countP fun bs => (fassir bs).naw = .naqis, (kullTul n).countP fun bs => (fassir bs).naw = .mardud) ∧
     (mizanJ n).1 + (mizanJ n).2.1 + (mizanJ n).2.2 = 2 ^ n
-  /-- **الأدنى ١، الحالاتُ بأيّ ترميز:** 83 حالةً تكفي آلةً تقرأ رمزًا رمزًا؛ وأيًّا كانت خاناتُ كلّ رمزٍ وأطوالُها، فلكلّ آلةٍ على الخانات تحكم حكمَ
-  الترخيص عند حدود الرموز وحدها 83 حالةً فأكثر. -/
+  /-- **الأدنى ١، الحالاتُ على الرموز، وبأيّ ترميزٍ رمزًا رمزًا:** 83 حالةً تكفي آلةً تقرأ رمزًا رمزًا، ولا تكفي أقلّ؛ وأيًّا كانت خاناتُ كلّ رمزٍ من الـ117
+  وأطوالُها، فلكلّ آلةٍ على الخانات تحكم على كتابة سلاسلها حكمَ الترخيص عند حدود الرموز وحدها 83 حالةً فأكثر. -/
   adna_tarmiz : (∃ (δ' : Nat → Nat → Nat) (F' : Nat → Bool) (q0 : Nat),
       ∀ l, runA δ' q0 l < 83 ∧ (F' (runA δ' q0 l) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l)) ∧
+    (∀ (σ : Type) (δ' : σ → Nat → σ) (F' : σ → Bool) (q0 : σ),
+      (∀ l : List Nat, (∀ a ∈ l, a < 117) → (F' (runA δ' q0 l) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l)) →
+        ∀ L : List σ, (∀ l : List Nat, (∀ a ∈ l, a < 117) → runA δ' q0 l ∈ L) → 83 ≤ L.length) ∧
     ∀ (e : Nat → List Bool) (σ : Type) (δ' : σ → Bool → σ) (F' : σ → Bool) (q0 : σ),
-      (∀ l : List Nat, F' (runA δ' q0 (l.flatMap e)) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l) →
-        ∀ L : List σ, (∀ l : List Nat, runA δ' q0 (l.flatMap e) ∈ L) → 83 ≤ L.length
+      (∀ l : List Nat, (∀ a ∈ l, a < 117) →
+        (F' (runA δ' q0 (l.flatMap e)) = true ↔ ∃ S, Rukhsa S ∧ Law.sentChain S = l)) →
+        ∀ L : List σ, (∀ l : List Nat, (∀ a ∈ l, a < 117) → runA δ' q0 (l.flatMap e) ∈ L) → 83 ≤ L.length
   /-- **الأدنى ٢، الحالاتُ بالترميز المعلن:** كلُّ آلةٍ تحكم على الخانات حكمَ الترخيص بكتابة `katabaJ` لها 574 حالةً فأكثر. -/
   adna_halat : ∀ (σ : Type) (δ' : σ → Bool → σ) (F' : σ → Bool) (q0 : σ),
     (∀ bs, F' (runA δ' q0 bs) = true ↔ ∃ S, Rukhsa S ∧ katabaJ S = bs) →
@@ -879,9 +1025,10 @@ structure Burhan : Prop where
   /-- **الأدنى ٣، الذاكرة:** ذاكرةٌ طولُها ‎`k`‎ أبدًا تكفي للحكم على كتابة `katabaJ` إذا وفقط إذا كانت ‎`k ≥ 10`‎. -/
   adna_dhakira : ∀ k, (∃ (δ' : List Bool → Bool → List Bool) (F' : List Bool → Bool) (q0 : List Bool),
     ∀ bs, (runA δ' q0 bs).length = k ∧ (F' (runA δ' q0 bs) = true ↔ ∃ S, Rukhsa S ∧ katabaJ S = bs)) ↔ 10 ≤ k
-  /-- **الأدنى ٤، خاناتُ الرمز:** ‎`k`‎ خاناتٍ لكلّ رمزٍ، لا تزيد ولا تنقص، تكفي للتمييز بين رموز الجمل المرخَّصة إذا وفقط إذا كانت ‎`k ≥ 7`‎. -/
-  adna_khanat : ∀ k, (∃ e : Nat → List Bool, (∀ S, Rukhsa S → ∀ a ∈ Law.sentChain S, (e a).length = k) ∧
-    ∀ S S', Rukhsa S → Rukhsa S' → ∀ a ∈ Law.sentChain S, ∀ b ∈ Law.sentChain S', e a = e b → a = b) ↔ 7 ≤ k
+  /-- **الأدنى ٤، خاناتُ الرمز:** ترميزٌ يكتب كلَّ رمزٍ وحده بـ‎`k`‎ خاناتٍ فأقلّ، تساوت الأطوالُ أو تفاوتت، ولا يكتب جملتين مرخَّصتين كتابةً واحدة، موجودٌ إذا
+  وفقط إذا كانت ‎`k ≥ 7`‎. -/
+  adna_khanat : ∀ k, (∃ e : Nat → List Bool, (∀ S, Rukhsa S → ∀ a ∈ Law.sentChain S, (e a).length ≤ k) ∧
+    ∀ S S', Rukhsa S → Rukhsa S' → (Law.sentChain S).flatMap e = (Law.sentChain S').flatMap e → S = S') ↔ 7 ≤ k
   /-- **الأدنى ٥، العنوان:** لكلّ ‎`k`‎ عناوينُنا التي لا تزيد على ‎`k`‎ خاناتٍ تسع ‎`2^(k+1) − 1`‎ جملة، ولا ترميزَ آخرَ يسع أكثر. -/
   adna_unwan : ∀ k, (∃ l : List Jumla, l.Nodup ∧ l.length = 2 ^ (k + 1) - 1 ∧ ∀ S ∈ l, Rukhsa S ∧ (unwanJ S).length ≤ k) ∧
     ∀ g : Jumla → List Bool, (∀ S S', Rukhsa S → Rukhsa S' → g S = g S' → S = S') →
@@ -904,7 +1051,8 @@ theorem burhan_marifa : Burhan where
     have h := mizanJ_sahih n
     simp only [fassir_naw]
     exact h
-  adna_tarmiz := ⟨⟨_, _, _, rumuz_83⟩, fun e _ δ' F' q0 h L hL => tarmiz_83 e δ' F' q0 h L hL⟩
+  adna_tarmiz := ⟨⟨_, _, _, rumuz_83⟩, fun _ δ' F' q0 h L hL => ramz_83 δ' F' q0 h L hL,
+    fun e _ δ' F' q0 h L hL => tarmiz_83 e δ' F' q0 h L hL⟩
   adna_halat σ δ' F' q0 h l hl :=
     la_aqall δ' F' q0 (fun bs => Bool.eq_iff_iff.mpr ((h bs).trans (by rw [← ala_tahsub]; exact (maqbul_jumla bs).symm))) l hl
   adna_dhakira k := by
@@ -912,19 +1060,7 @@ theorem burhan_marifa : Burhan where
       rw [← maqbul_jumla, ala_tahsub]; exact Bool.eq_iff_iff.symm
     rw [← dhakira k]
     simp only [e]
-  adna_khanat k := by
-    rw [← khanat k]
-    constructor
-    · rintro ⟨e, h1, h2⟩
-      refine ⟨e, fun a ha => ?_, fun a ha b hb => ?_⟩
-      · obtain ⟨S, hS, h⟩ := (mustamala_iff a).mp ha
-        exact h1 S hS a h
-      · obtain ⟨S, hS, h⟩ := (mustamala_iff a).mp ha
-        obtain ⟨S', hS', h'⟩ := (mustamala_iff b).mp hb
-        exact h2 S S' hS hS' a h b h'
-    · rintro ⟨e, h1, h2⟩
-      exact ⟨e, fun S hS a ha => h1 a ((mustamala_iff a).mpr ⟨S, hS, ha⟩),
-        fun S S' hS hS' a ha b hb => h2 a ((mustamala_iff a).mpr ⟨S, hS, ha⟩) b ((mustamala_iff b).mpr ⟨S', hS', hb⟩)⟩
+  adna_khanat := khanat_jumal
   adna_unwan k := by
     have hj : ∀ a a', tawlid a = tawlid a' → a = a' := fun a a' e => by rw [← unwanJ_tawlid a, e, unwanJ_tawlid]
     obtain ⟨h1, h2⟩ := la_awfar tawlid hj k

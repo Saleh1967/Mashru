@@ -16,7 +16,7 @@
 
 التشغيل: python3 -I scripts/bina_ala_bitat.py          (يكتب الملفّ)
          python3 -I scripts/bina_ala_bitat.py --check  (يقارن ولا يكتب؛ يخرج 1 إن اختلف)
-         python3 -I scripts/bina_ala_bitat.py --tarmiz (حالاتُ أصغر آلةٍ بثلاثة ترميزات، ولا يكتب: العددُ تابعٌ للترميز)
+         python3 -I scripts/bina_ala_bitat.py --tarmiz (حالاتُ أصغر آلةٍ بأربعة ترميزات، ولا يكتب: العددُ تابعٌ للترميز)
 """
 import collections
 import os
@@ -46,6 +46,11 @@ def tarmiz(kutal):
     for k in kutal:
         code += [116, None, None, None] if k == "H" else [None if k is None else 4 * k + h for h in range(4)]
     return code
+
+
+def aks(code):
+    """القيمُ نفسُها مكتوبةً الأدنى أوّلًا: السبعُ المقروءةُ تدلّ على ما تدلّ عليه معكوستُها."""
+    return [code[int(format(i, "07b")[::-1], 2)] for i in range(128)]
 
 
 def ala(code=None):
@@ -267,7 +272,8 @@ end Nizam.AlaBitatJadwal
 
 def main():
     if "--tarmiz" in sys.argv:
-        for ism, code in (("المعلن", tarmiz(MUALAN)), ("ترتيبٌ آخرُ للحوامل والحدّ", tarmiz(AKHAR)), ("إسنادٌ آخرُ للرموز", ISNAD)):
+        for ism, code in (("المعلن", tarmiz(MUALAN)), ("القيمُ نفسُها، الأدنى أوّلًا", aks(tarmiz(MUALAN))),
+                          ("ترتيبٌ آخرُ للحوامل والحدّ", tarmiz(AKHAR)), ("إسنادٌ آخرُ للرموز", ISNAD)):
             _, naql, qabul = ala(code)
             print(f"{ism}\t{len(adna(naql, qabul)[1])}")
         return 0
