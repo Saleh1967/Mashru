@@ -22,8 +22,8 @@ P1431 (cases_sha256، ٣)، P1432 (بصمةُ ملفٍّ من الشفرة، ٣)
 ولم يُعزل الفحصُ القاتل يومئذٍ). ثمّ نُقلت P1430–P1439 إلى آخر سجلّ (natija_20.json)، وشُغّلت P1419–P1439 وP1443 على bf029b2 (22 من 22: P1419 وP1428
 يقتلهما البناء، والعشرون هذا الاختبار؛ ولم يُعزل الفحصُ القاتل يومئذٍ).
 **أثرُ بصمة الشفرة على غيره:** تشمل ملفّاتٍ لا يبصمها اختبارُ ضابطٍ قبله (منها Jisr/QaydMafhum.lean وJisr/MantuqMafhum.lean وJisr/AqsamAwamil.lean
-وAql/Qaida.lean وDal/Makharij.lean وNizam/Shahada.lean وNizam/Silsila.lean وملفّاتُ المالك في SLGE/ إلّا SLGE/Law.lean الذي يبصمه tahaqquq/test_ibdal.py)، فكلُّ طفرةٍ مقبلةٍ فيها تنجو من الاختبارات قبله يقتلها فحصُ البصمة في ٣، وهو لا يدلّ على عيبٍ سلوكيّ. وقاتلُ
-طفرةٍ قائمة في ملفّات البصمة قد يتغيّر: إن كان اختبارًا بعد هذا في IKHTIBARAT_TAFRAT (tahaqquq/bawwaba.py)، أو قتلها البناءُ (natayij_1 وشواهدُ
+وAql/Qaida.lean وDal/Makharij.lean وNizam/Shahada.lean وNizam/Silsila.lean وملفّاتُ المالك في SLGE/ إلّا SLGE/Law.lean الذي يبصمه tahaqquq/test_ibdal.py)، فكلُّ طفرةٍ مقبلةٍ فيها تنجو من الاختبارات قبله في ترتيبها يقتلها فحصُ البصمة في ٣، وهو لا يدلّ على عيبٍ سلوكيّ. وقاتلُ
+طفرةٍ قائمة في ملفّات البصمة قد يتغيّر: إن كان اختبارًا بعد هذا في ترتيبها (`tartib_ikhtibarat` في tahaqquq/bawwaba.py)، أو قتلها البناءُ (natayij_1 وشواهدُ
 Nizam/Athar.lean) قبل قاتلها المعلَن؛ ويُرى ذلك في تشغيل الطفرات الكامل على CI.
 **ما لا يُعزل:** P1424 (عدٌّ في natija_1.json) يقتلها فحصان: المرساة NATIJA_1، وqablaha في natija_2.json (٣). ولا طفرةَ على: موازنة أعداد `majal` بما
 في cases.json، ومجموعِ كلّ فئةٍ في `natija_fia` (تغييرُ أعداد المبرهنة يقتله البناء، وcases.json مجمَّدٌ ببصمته)؛ ووجودِ أسماء حقل lean مبرهناتٍ (لم تُبنَ
