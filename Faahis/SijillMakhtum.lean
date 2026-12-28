@@ -67,6 +67,7 @@ def sijillMakhtum : List String := [
   "mudaa\t6b0833e05ad54c9fb945d112c5cfd12611ea6181540ad28115ff0cf6a7b62cf6\tمعلومات-سابقة\tتسجيلُ ما قبل التنفيذ لخطّ الأساس v2 (behavioral_baseline_v1.preexecution.v2.json)",
   "mudaa\t228e35f90c6c18113806b5fafcf8c94b204cb61f7b276a7a023cf64159c53648\tواقع-مختوم\tسجلُّ تشغيل مستخرِج v2 (behavioral_baseline_v1.run.json)",
   "mudaa\t4fce6f76e64c6b8e478678bd110b084f56eff4c035353bc2d11fb23eac3af223\tواقع-مختوم\tخطُّ الأساس السلوكيّ المستخرَج من سجلّ C0 (behavioral_baseline_v1.jsonl، 64 صفًّا)",
+  "mudaa\t07aef83cff3b23e6e4bbe33f4cadfc540cc46aa6da73a6822e9c7aed80d0b6ff\tواقع-مختوم\tدفتر baseline_v0 لتجربة جيس (SLGE v3 · C0) بمخرجاته",
   "shahid\tما عرّفه جدول التعريفات في صفّه 1\tمستودع:Mashru\tمعرّف الإيداع المرصود\t2608833b25594379e87b580878ab7556b42c18ad",
   "shahid\tما عرّفه جدول التعريفات في صفّه 1\tمستودع:Mashru\tالأصل البعيد\thttps://github.com/Saleh1967/mashru",
   "shahid\tما عرّفه جدول التعريفات في صفّه 1\tMashru\tتعريفُه في سطره الأوّل\t# المشروع: محرّك عربيّ مبرهن (الدال وحده ← المدلول وحده ← الدال والمدلول معًا ← العقلية ← الجواب)",
