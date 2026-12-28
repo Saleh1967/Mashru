@@ -1001,8 +1001,9 @@ class TafraNassTests(unittest.TestCase):
         self.assertIn("P0_rabit (٤ب: الملفّ خارج المستودع", err)
 
 
-    def mash(self, fashil=None, bina=(0, ""), ramz=1):
-        """البند ٦ على طفرةٍ واحدةٍ سليمة، مع تسجيل ما يُشغَّل في النسخة؛ fashil: رقمُ اختبارٍ يفشل (من 0) برمز ramz؛
+    def mash(self, fashil=None, bina=(0, ""), ramz=1, nusus=()):
+        """البند ٦ على طفرةٍ واحدةٍ سليمة، مع تسجيل ما يُشغَّل في النسخة؛ fashil: رقمُ اختبارٍ يفشل (من 0) برمز ramz؛ nusus: ملفّاتُ اختبارٍ تُكتب
+        في المستودع بنصوصها (وبلاها تغيب كلُّها، فالترتيبُ ترتيبُ القائمة)؛
         bina: خروجُ lake build في النسخة ومخرجُه. ويحفظ رمزَ خروج البوّابة ومخرجَ خطئها في self.khuruj وself.err."""
         with open(os.path.join(self.tmp.name, "m.lean"), "w", encoding="utf-8") as f:
             f.write("def m0 := 1\n")
@@ -1012,6 +1013,9 @@ class TafraNassTests(unittest.TestCase):
             f.write('{"mubarhanat": 0}')
         with open(os.path.join(self.tmp.name, "tahaqquq", "tafrat.json"), "w", encoding="utf-8") as f:
             json.dump(tafrat, f)
+        for masar, nass in dict(nusus).items():
+            with open(os.path.join(self.tmp.name, masar), "w", encoding="utf-8") as f:
+                f.write(nass)
         sijill = []
 
         def run(cmd, cwd=None, **kw):
@@ -1069,6 +1073,13 @@ class TafraNassTests(unittest.TestCase):
         self.assertIn("٦ الطفرات: قُتلت 0 من 1، وغيرُ محسومة 1", out)
         self.assertIn(f"P0_m ({bawwaba.IKHTIBARAT_TAFRAT[1]} قُتل بالإشارة 9)", self.err)
 
+    def test_sweep_starts_with_the_test_that_names_the_mutation(self):
+        # المسحُ يجري بترتيب tartib_ikhtibarat لا بترتيب القائمة: ما يذكر P0 في المستودع أوّلًا، ثمّ القائمةُ بلا تكرارٍ ولا سقوط
+        awwal = "tahaqquq/test_waqi.py"
+        sijill, out = self.mash(nusus={awwal: "# الطفرات: P0\n"})
+        self.assertEqual(sijill, ["build", awwal] + [x for x in bawwaba.IKHTIBARAT_TAFRAT if x != awwal])
+        self.assertIn("٦ الطفرات: قُتلت 0 من 1", out)
+
     def test_sweep_list_matches_gate_tests(self):
         # كلُّ اختبارٍ يشغّله البند ٥ (سوى ما يحتاج مودَعًا بوسيط) يشغّله البند ٦ أيضًا
         import re
@@ -1076,6 +1087,49 @@ class TafraNassTests(unittest.TestCase):
         rais = src[src.index("def bunud_2_5(report, fails):"):src.index("def main():")]
         band5 = re.findall(r'run\(\[sys\.executable, "-I", "([^"]+)"\]\)', rais)
         self.assertEqual(sorted(band5), sorted(bawwaba.IKHTIBARAT_TAFRAT))
+
+class TartibTests(unittest.TestCase):
+    """tartib_ikhtibarat: تبديلٌ لقائمة اختبارات البند ٦ لكلّ طفرة. التوقّعاتُ على قائمةٍ ونصوصٍ مصنوعة، مكتوبةٌ باليد."""
+
+    QAIMA = ("t/test_a.py", "t/test_b.py", "t/test_c.py", "t/test_d.py", "t/test_f.py", "t/test_z.py")
+    NUSUS = {"t/test_a.py": "بلا ذكر", "t/test_b.py": "يفحص Dal/G.lean وحده", "t/test_c.py": "الطفرات P10–P12، وM7",
+             "t/test_d.py": "P11_ism، وP110", "t/test_f.py": "", "t/test_z.py": "P11 وDal/G.lean"}
+
+    def tartib(self, ism, milaf):
+        with patch.object(bawwaba, "IKHTIBARAT_TAFRAT", self.QAIMA):
+            r = bawwaba.tartib_ikhtibarat({"ism": ism, "milaf": milaf}, self.NUSUS)
+        return "".join(x[len("t/test_"):-len(".py")] for x in r)
+
+    def test_number_then_file_then_the_rest(self):
+        self.assertEqual(self.tartib("P11_x", "Dal/G.lean"), "cdbafz")   # c بالمدى، وd بالاسم، ثمّ b بالملفّ، ثمّ الباقي بترتيبه
+        self.assertEqual(self.tartib("P12_x", "Dal/G.lean"), "cbadfz")   # آخرُ المدى داخلٌ فيه
+        self.assertEqual(self.tartib("P13_x", "Dal/G.lean"), "bacdfz")   # بعد المدى
+
+    def test_number_is_whole_and_letter_counts(self):
+        self.assertEqual(self.tartib("P1_x", "Dal/H.lean"), "abcdfz")    # P1 ليست P10 ولا P11 ولا P110
+        self.assertEqual(self.tartib("P110_x", "Dal/H.lean"), "dabcfz")
+        self.assertEqual(self.tartib("M11_x", "Dal/H.lean"), "abcdfz")   # المدى P10–P12 لا يشمل M11
+        self.assertEqual(self.tartib("M7_x", "Dal/H.lean"), "cabdfz")
+
+    def test_namesake_of_the_mutated_file(self):
+        self.assertEqual(self.tartib("P99_x", "s/f.py"), "fabcdz")       # f.py ← test_f.py وإن لم يسمِّه نصُّه
+
+    def test_last_stays_last(self):
+        # الأخيرُ يقيس زمنًا: لا يتقدّم ولو ذكر الطفرةَ وملفَّها
+        self.assertTrue(self.tartib("P11_x", "Dal/G.lean").endswith("z"))
+
+    def test_order_is_a_permutation_for_every_mutation(self):
+        # على القائمة والنصوص والطفرات الحقيقيّة: لا يُسقط الترتيبُ اختبارًا ولا يكرّره، والأخيرُ test_sura.py
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        nusus = bawwaba.nusus_ikhtibarat(root)
+        self.assertNotIn("", nusus.values())     # كلُّ اختبارٍ في القائمة مقروء
+        with open(os.path.join(root, "tahaqquq", "tafrat.json"), encoding="utf-8") as f:
+            tafrat = json.load(f)
+        for t in tafrat[::25]:
+            r = bawwaba.tartib_ikhtibarat(t, nusus)
+            self.assertEqual(sorted(r), sorted(bawwaba.IKHTIBARAT_TAFRAT), t["ism"])
+            self.assertEqual(r[-1], "tahaqquq/test_sura.py", t["ism"])
+
 
 class TafratJuzTests(unittest.TestCase):
     """tahaqquq/tafrat_juz.py: الاستعمالُ الخاطئ يُسمّى ويخرج 2، بلا Traceback وقبل أيّ نسخ."""
@@ -1152,6 +1206,14 @@ class TafratJuzTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("قُتلت بـtahaqquq/test_bawwaba.py", out)
         self.assertNotIn("غيرُ محسومة", out)
+
+    def test_order_is_the_gates_order(self):
+        # الأداةُ تجري بترتيب البوّابة: يفشل test_bawwaba.py (أوّلُ القائمة) وtest_waqi.py معًا، والثاني يذكر P0، فهو القاتلُ المطبوع
+        fashil = "import sys; sys.exit(1)\n"
+        code, out, _ = self.juz_lake("exit 0", self.SALIMA, {"a.lean": "def x := 1\n", "tahaqquq/test_bawwaba.py": fashil,
+                                                             "tahaqquq/test_waqi.py": "# P0\n" + fashil})
+        self.assertEqual(code, 0)
+        self.assertIn("قُتلت بـtahaqquq/test_waqi.py", out)
 
     def test_build_error_names_the_file(self):
         code, out, _ = self.juz_lake('echo "error: a.lean:1:0: x"; exit 1', self.SALIMA, {"a.lean": "def x := 1\n"})

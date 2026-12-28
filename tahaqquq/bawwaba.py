@@ -236,6 +236,8 @@
      وخروجُ البناء بغير صفرٍ بلا خطأٍ مسمّى (قتلُ المعالج لنفاد الذاكرة؛ وكذلك خطأُ استيرادٍ أو ملفٍّ مفقود بلا سطر — لا طفرةَ اليوم تمسّ
      `import` أو lakefile) أو اختبارٌ قُتل بإشارة: «غيرُ محسومة»، تفشل بها البوّابة باسمها. وحدُّه: اختبارٌ رمزُه موجبٌ قتلٌ ولو كان سببُه
      نفادَ ذاكرةٍ في عمليّةٍ تابعة له أو MemoryError (لا يُشترط سطرُ FAIL/ERROR).
+     والاختباراتُ لكلّ طفرةٍ بترتيب `tartib_ikhtibarat`: ما يذكر رقمَها، ثمّ ما يسمّي ملفَّها، ثمّ سائرُ IKHTIBARAT_TAFRAT؛ تبديلٌ للقائمة لا يُسقط منها
+     شيئًا، فيتبعه الزمنُ واسمُ القاتل المطبوع لا الحكم (وشرطُه وحدُّه فوق الدالّة).
 التشغيل: python3 -I tahaqquq/bawwaba.py [--bila-tafrat | --tafrat-faqat] [--qism i/n]
   --bila-tafrat: البنودُ ١–٥ وحدها. --tafrat-faqat: البناءُ ثمّ البند ٦ وحده. --qism i/n: البند ٦ على القسم i من n من tafrat.json
   (ما رتبتُه k وk % n = i − 1). وعلى CI تُجري وظيفةُ «bawwaba» البنودَ ١–٥، وستُّ وظائف «tafrat» البندَ ٦ بأقسامه.
@@ -271,7 +273,8 @@ def ghayr_mahsum_ikhtibar(x, code):
     return None
 
 
-# اختباراتُ البند ٦ بترتيبها بعد lake build: قائمةٌ واحدة يقرؤها tafrat_juz.py أيضًا، فلا تفترق الأداتان.
+# اختباراتُ البند ٦ بعد lake build: قائمةٌ واحدة يقرؤها tafrat_juz.py أيضًا، فلا تفترق الأداتان. وترتيبُها ترتيبُ الأصل؛ ويُقدَّم منها لكلّ
+# طفرةٍ ما يذكرها (`tartib_ikhtibarat`، بعد القائمة)، إلّا الأخيرَ فهو آخرُها دائمًا.
 IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_bawwaba.py",
     # مبكّرًا: ثانيةٌ واحدة، ولا يبلغه إلّا Aql/Tafkir*.lean، فلا يغيّر قاتلَ طفرةٍ قبله.
@@ -294,8 +297,6 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_isnad.py",
     "tahaqquq/test_jisrdal.py",
     "tahaqquq/test_nisab_asnaf.py",
-    "tahaqquq/test_luzum.py",
-    "tahaqquq/test_fard116.py",
     "tahaqquq/test_atlas.py",
     "tahaqquq/test_hawadith.py",
     "tahaqquq/test_qiyas_d.py",
@@ -329,21 +330,14 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_tahlil.py",
     "tahaqquq/test_haml_jins.py",
     "tahaqquq/test_tawlid.py",
-    "tahaqquq/test_intrubiya.py",
     "tahaqquq/test_qiyas_intrubiya.py",
     "tahaqquq/test_nabt_tadqiq.py",
-    "tahaqquq/test_sabq_tajmid.py",
-    "tahaqquq/test_mudir.py",
-    "tahaqquq/test_ntp_mukhassas.py",
     "tahaqquq/test_sim_aql.py",
     "tahaqquq/test_sual.py",
     "tahaqquq/test_jalb.py",
-    "tahaqquq/test_a116.py",
     "tahaqquq/test_tawzif.py",
-    "tahaqquq/test_muhakat.py",
     "tahaqquq/test_jabr.py",
     "tahaqquq/test_hankel.py",
-    "tahaqquq/test_rabt_mufradat.py",
     "tahaqquq/test_qiyas_rawabit.py",
     # مبكّرًا كذلك: ثانيةٌ واحدة. يبلغ ما يستورده Qari/Bitat: Nizam/Bitat وNand وAqdTamthil وIisal، وDal/Khaliya وDal/Adad وDal/Tamthil،
     # وAql/Mawsua وAql/Qaida، وA116/AmaliyyaHafiza وما تحتها؛ وطفراتُ تلك الملفّات القائمةُ قبله شُغّلت معه بـtafrat_juz.py، وقاتلُها في CLAUDE.md
@@ -368,6 +362,17 @@ IKHTIBARAT_TAFRAT = (
     # أربعُ ثوانٍ. يشغّل marifa (Nizam/MarifaMahsuba وما يستورده) وscripts/bina_ala_bitat.py على مرآة scripts/bina_hankel.py؛ وطفراتُ القانون
     # القائمةُ (SLGE/Law) يقتلها البناءُ قبله، وطفراتُ المرآة يقتلها test_hankel.py قبله كما كان.
     "tahaqquq/test_marifa.py",
+    # أثقلُها زمنًا بعد سائرها (رُصدت في الجلسة 2026-12-28 على آلةٍ بنواتين وبالمودَعات، في تشغيلين: من 9 ثوانٍ إلى 96 لكلٍّ منها)، فلا يجري منها
+    # على طفرةٍ إلّا ما يذكرها أو يسمّي ملفَّها (tartib_ikhtibarat)، أو ما نجت ممّا قبله.
+    "tahaqquq/test_sabq_tajmid.py",
+    "tahaqquq/test_rabt_mufradat.py",
+    "tahaqquq/test_fard116.py",
+    "tahaqquq/test_ntp_mukhassas.py",
+    "tahaqquq/test_muhakat.py",
+    "tahaqquq/test_mudir.py",
+    "tahaqquq/test_a116.py",
+    "tahaqquq/test_intrubiya.py",
+    "tahaqquq/test_luzum.py",
     # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات العشرين، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_wiratha.py",
     # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على ما نجا ممّا قبله.
@@ -375,6 +380,50 @@ IKHTIBARAT_TAFRAT = (
     # آخرُها عمدًا: نموُّ الزمن (س1) لا يقتل إلّا طفرةً لا تغيّر الدلالة (P466، P467)، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_sura.py",
 )
+
+
+# ترتيبُ اختبارات البند ٦ لكلّ طفرة (2026-12-29؛ مقترحُ البنّاء بتفويض المالك 2026-12-27 07:46 «اعطيك كل الصلاحيات والاذن من انا المالك»؛
+# يسري بعد دمج طلبه). سببُه الزمنُ وحده: أقسامُ tafrat في التشغيل 52308182791 (1866 طفرة) بلغت 5س47د من سقف 6 ساعات، وكانت الطفرةُ التي
+# لا يقتلها البناءُ تدفع زمنَ كلّ اختبارٍ قبل قاتلها. والتبديلُ لا يُسقط اختبارًا، والطفرةُ تُقتل إن فشل أيُّها، فلا يتبع الترتيبَ إلّا الزمنُ واسمُ
+# القاتل المطبوع — ما دام الاختبارُ لا يُفسد ما بعده ولا يحتاج أثرَ ما قبله (رُصد في الجلسة: مرّت كلُّها على نسخةٍ بلا طفرة بترتيبٍ مقلوب).
+# وحدُّه: طفرةٌ يقتلها اختباران يُطبع قاتلُها الأوّلُ بهذا الترتيب، فقد يخالف قاتلًا كُتب في رأس اختبارٍ من تشغيلٍ أقدم؛ واختبارٌ قُتل بإشارةٍ
+# («غيرُ محسومة») يوقف ما بعده، فقد يختلف به الاسمُ بين «قُتلت» و«غيرُ محسومة».
+RAQM_TAFRA = re.compile(r"(?<![A-Za-z0-9])([PM])([0-9]+)(?:_\w+)?(?:\s*[–-]\s*\1([0-9]+))?")
+
+
+def yadhkur_raqm(nass, ism):
+    """هل يذكر النصُّ رقمَ الطفرة: وحده (P1644)، أو باسمها (P1644_…)، أو في مدًى (P1640–P1650)؟ والاسمُ بلا رقمٍ من «P» أو «M» لا يُذكر."""
+    m = re.match(r"([PM])([0-9]+)", ism)
+    return bool(m) and any(d.group(1) == m.group(1) and int(d.group(2)) <= int(m.group(2)) <= int(d.group(3) or d.group(2))
+                           for d in RAQM_TAFRA.finditer(nass))
+
+
+def nusus_ikhtibarat(root):
+    """نصُّ كلّ اختبارٍ من IKHTIBARAT_TAFRAT في المستودع بلا طفرة؛ والغائبُ نصٌّ فارغ (يبقى في موضعه من القائمة)."""
+    nusus = {}
+    for x in IKHTIBARAT_TAFRAT:
+        try:
+            with open(os.path.join(root, x), encoding="utf-8") as f:
+                nusus[x] = f.read()
+        except OSError:
+            nusus[x] = ""
+    return nusus
+
+
+def tartib_ikhtibarat(t, nusus):
+    """IKHTIBARAT_TAFRAT بترتيبها لهذه الطفرة: ما يذكر رقمَها، ثمّ اختبارُ ملفِّها باسمه (idaa.py ← test_idaa.py) وما يسمّي ملفَّها بمساره، ثمّ
+    سائرُها، وكلُّ صنفٍ بترتيب القائمة؛ والأخيرُ (test_sura.py: يقيس زمنًا، فلا يجري إلّا على ما نجا ممّا قبله) آخرُها دائمًا. تبديلٌ لا يُسقط
+    ولا يزيد."""
+    *awail, akhir = IKHTIBARAT_TAFRAT
+    samiyyuh = "test_" + os.path.splitext(os.path.basename(t["milaf"]))[0] + ".py"
+
+    def sinf(x):
+        nass = nusus.get(x, "")
+        if yadhkur_raqm(nass, t["ism"]):
+            return 0
+        return 1 if os.path.basename(x) == samiyyuh or t["milaf"] in nass else 2
+
+    return sorted(awail, key=sinf) + [akhir]   # sorted يحفظ ترتيبَ المتساويين
 
 
 def run(cmd, cwd=ROOT, timeout=1800):
@@ -1604,6 +1653,7 @@ def main():
                          "(mudaat/jalb.py) أو عيّن MUDAA_DIR وفيه المودَعات")
             tafrat = []
         alive, ghayr = [], []
+        nusus = nusus_ikhtibarat(ROOT)
         for t in tafrat:
             tmp = tempfile.mkdtemp()
             dst = os.path.join(tmp, "p")
@@ -1621,7 +1671,7 @@ def main():
             open(path, "w", encoding="utf-8").write(s.replace(t["min"], t["ila"], 1))
             code, out = run(["lake", "build"], cwd=dst)
             sabab_ghayr = ghayr_mahsum_bina(code, out)
-            for x in IKHTIBARAT_TAFRAT:
+            for x in tartib_ikhtibarat(t, nusus):
                 if code != 0:
                     break
                 code, _ = run([sys.executable, "-I", x], cwd=dst)

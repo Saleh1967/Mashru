@@ -1,6 +1,6 @@
 """تشغيل طفراتٍ مسمّاة وحدها بإجراء البند ٦ في tahaqquq/bawwaba.py نفسِه: يُحكم على نصّ الطفرة (٤ب) في المستودع ثمّ في
-النسخة، وتُنسخ الشجرة مع .lake، ويُستبدل أوّلُ ظهور، ثمّ lake build ثمّ اختباراتُ `bawwaba.IKHTIBARAT_TAFRAT` بترتيبها (القائمةُ
-نفسُها، لا نسخةٌ منها)، بمهلة البوّابة. للفحص المحلّيّ لما تغيّر من الطفرات؛ والمسح الكامل على CI. وليس فيه حارسُ البوّابة قبل
+النسخة، وتُنسخ الشجرة مع .lake، ويُستبدل أوّلُ ظهور، ثمّ lake build ثمّ اختباراتُ `bawwaba.IKHTIBARAT_TAFRAT` بترتيب البوّابة لكلّ طفرة
+(`bawwaba.tartib_ikhtibarat`؛ القائمةُ والدالّةُ نفسُهما، لا نسخةٌ منهما)، بمهلة البوّابة. للفحص المحلّيّ لما تغيّر من الطفرات؛ والمسح الكامل على CI. وليس فيه حارسُ البوّابة قبل
 البند ٦ (test_hawadith.py يجري ويمرّ على الشجرة بلا طفرة): يُفترض المستودعُ المحلّيّ وفيه تاريخُ الحوادث، وبلا تاريخٍ تعيش هنا P237.
 يخرج 1 إن عاشت طفرة، و3 إن بقيت طفرةٌ غيرَ محسومة (حالٌ ثالثة: لا قتلٌ ولا حياة — تجاوزُ المهلة، أو خروجُ lake build بلا خطأٍ في ملفٍّ
 مسمّى كقتل المعالج لنفاد الذاكرة، أو اختبارٌ قُتل بإشارة؛ القاعدةُ من `bawwaba.ghayr_mahsum_bina`/`ghayr_mahsum_ikhtibar`)، و2 لاستعمالٍ خاطئ (بلا أسماء، أو اسمٌ لا قيدَ
@@ -63,8 +63,8 @@ def main(argv):
     if mukarrar:
         print("أسماءٌ مكرَّرة في tafrat.json (البوّابة تشغّل كلَّ قيد):", "، ".join(mukarrar), file=sys.stderr)
         return 2
-    tests = list(bawwaba.IKHTIBARAT_TAFRAT)
-    print("الاختبارات:", len(tests), flush=True)
+    nusus = bawwaba.nusus_ikhtibarat(root)
+    print("الاختبارات:", len(nusus), flush=True)
     alive, muhla = [], []
     for n in names:
         t = tafrat[n]
@@ -94,7 +94,7 @@ def main(argv):
                     raise GhayrMahsum(ghayr)
                 why = "lake build" + sabab(out, bawwaba.KHATA_BINA) if code != 0 else None
                 if why is None:
-                    for x in tests:
+                    for x in bawwaba.tartib_ikhtibarat(t, nusus):
                         code, out = shaghghil([sys.executable, "-I", x], dst)
                         ghayr = bawwaba.ghayr_mahsum_ikhtibar(x, code)
                         if ghayr:
