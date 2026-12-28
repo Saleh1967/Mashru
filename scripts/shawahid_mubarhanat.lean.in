@@ -33,7 +33,7 @@ partial def murashshah (T : Thawabit) (umq : Nat) (ty0 : Expr) : MetaM (Array Ex
       let mut r := #[]
       if (← inferType bt).isProp then return r
       if ← isDefEq d bt then r := r.push (← mkLambdaFVars #[x] x)
-      for c in (← murashshah T (umq - 1) bt) do
+      for c in (← murashshah T umq bt) do
         if r.size < 4 then r := r.push (← mkLambdaFVars #[x] c)
       pure r
     for k in ks do o := o.push k
@@ -41,7 +41,6 @@ partial def murashshah (T : Thawabit) (umq : Nat) (ty0 : Expr) : MetaM (Array Ex
   let .const h ls := w.getAppFn | return out
   if h == ``Nat then return out ++ #[mkNatLit 0, mkNatLit 1, mkNatLit 2, mkNatLit 3, mkNatLit 5]
   if h == ``String then return out ++ #[mkStrLit "", mkStrLit "ا"]
-  if umq == 0 then return out
   match (← getEnv).find? h with
   | some (.inductInfo i) =>
     if (← inferType w).isProp then return out
@@ -49,6 +48,8 @@ partial def murashshah (T : Thawabit) (umq : Nat) (ty0 : Expr) : MetaM (Array Ex
     let mut o := out
     for c in i.ctors do
       if o.size ≥ 8 then break
+      -- عند نفاد العمق: ما لا حقلَ له من المنشئات وحده.
+      if umq == 0 && ((← getEnv).find? c |>.any fun x => match x with | .ctorInfo k => k.numFields != 0 | _ => true) then continue
       let base := mkAppN (mkConst c ls) ps
       let s ← saveState
       try
@@ -457,6 +458,8 @@ set_option maxHeartbeats 0 in
   let mut M := mughlaqa env
   let ma ← IO.getEnv "SHAHID_MATLUB"
   let sijill := (← IO.getEnv "SHAHID_MAKHRAJ").getD ""
+  -- عددُ دورات البحث (ثلاثٌ افتراضًا)؛ وبصفرٍ يُنشر من البراهين وحدها.
+  let dawrat := ((← IO.getEnv "SHAHID_DAWRAT").bind String.toNat?).getD 3
   let ism (l : String) : Name := l.splitOn "." |>.foldl (fun a s => match s.toNat? with | some k => .num a k | none => .str a s) .anonymous
   let L := (← IO.FS.lines (ma.getD "")).map ism
   let mut S : Shuhud := {}
@@ -470,6 +473,7 @@ set_option maxHeartbeats 0 in
   S ← nashr (baqi S) S
   sayr s!"نشر {S.size}"
   for (dawra, mizan, qadr) in [(1, 4000000, 120), (2, 6000000, 60), (3, 9000000, 90)] do
+    if dawra > dawrat then continue
     for (_, s) in S.toArray do if s.naw != "مغلقة" then M := M.zid s.burhan s.ibara
     for n in L do
       if S.contains n then continue

@@ -2,8 +2,8 @@
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
   "wahdat": 524,
-  "muwazzafa": 336,
-  "ghayr_muwazzafa": 188,
+  "muwazzafa": 338,
+  "ghayr_muwazzafa": 186,
   "mudaat": 50,
   "mudaat_ghayr_mustamala": 2,
   "mudaat_la_tujlab": 22,
@@ -16,7 +16,7 @@
    "faahis": 13,
    "hankel": 9,
    "jabr": 45,
-   "jami": 95,
+   "jami": 97,
    "mizan": 8,
    "mudir": 92,
    "mufrad": 34,
@@ -34,10 +34,8 @@
  "ghayr_muwazzafa": [
   "Aql.AdawatMaani",
   "Aql.AlaqaMajaz",
-  "Aql.Azmina",
   "Aql.Badiha",
   "Aql.Isnad",
-  "Aql.Makan",
   "Aql.Mirsat",
   "Aql.Muhakat",
   "Aql.Naql",
@@ -846,7 +844,9 @@
    "rabt",
    "rawabit"
   ],
-  "Aql.Azmina": [],
+  "Aql.Azmina": [
+   "jami"
+  ],
   "Aql.Badiha": [],
   "Aql.Idaa": [
    "athar",
@@ -859,7 +859,9 @@
    "rawabit"
   ],
   "Aql.Isnad": [],
-  "Aql.Makan": [],
+  "Aql.Makan": [
+   "jami"
+  ],
   "Aql.Maratib": [
    "athar",
    "faahis",
@@ -2639,6 +2641,7 @@
     "Awzan/nusakh/v08/tayy.py",
     "Awzan/nusakh/v19/kull.py",
     "Jisr/MufradShawahid.lean",
+    "Qari/Jami.lean",
     "scripts/bina_shawahid.py",
     "scripts/qiyas_awzan.py",
     "tahaqquq/qiyas_d.py",
@@ -2667,6 +2670,7 @@
     "Awzan/nusakh/v21/qiyas_v21.py",
     "Awzan/nusakh/v21/tadrib_v21.py",
     "Awzan/nusakh/v22/tadrib_v21.py",
+    "Qari/Jami.lean",
     "tahaqquq/qiyas_d.py",
     "tahaqquq/qiyas_rawabit.py",
     "tahaqquq/test_qiyas_d.py"

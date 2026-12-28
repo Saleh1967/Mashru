@@ -6,7 +6,7 @@
    Jisr/IlalQiyas.lean.
 ٤. أعدادُ مبرهنة `majal` من cases.json هنا.
 ٥. بالمودَعين (إن حضرا): فاحصُ المؤلّف يخرج 0. كاشفٌ بلا طفرة.
-QATALA
+الطفرات (شُغّلت معزولةً على نسخةٍ بلا مودَع 2026-12-28): هذا الاختبارُ يقتل P1994–P1997، والبناءُ P1998 (Jisr/IlalQiyas.lean) وP1999 وP2009 (Jisr/IlalShawahid.lean).
 التشغيل: python3 -I tahaqquq/test_ilal.py
 """
 import hashlib, importlib.util, json, os, pathlib, re, subprocess, sys
