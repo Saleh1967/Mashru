@@ -5,8 +5,12 @@
   "muwazzafa": 335,
   "ghayr_muwazzafa": 181,
   "mudaat": 46,
+  "wahdat": 511,
+  "muwazzafa": 324,
+  "ghayr_muwazzafa": 187,
+  "mudaat": 47,
   "mudaat_ghayr_mustamala": 2,
-  "mudaat_la_tujlab": 21,
+  "mudaat_la_tujlab": 22,
   "tanfidhiyyat": {
    "a116-jadwal": 156,
    "athar": 74,
@@ -16,6 +20,7 @@
    "faahis": 13,
    "hankel": 9,
    "jabr": 157,
+   "jabr": 48,
    "mizan": 8,
    "mudir": 92,
    "nabtBridge": 20,
@@ -88,7 +93,6 @@
   "Jisr.KhabarDabit",
   "Jisr.KhabarDawabit",
   "Jisr.KhabarQiyas",
-  "Jisr.MajariKalim",
   "Jisr.MajariKalimDawabit",
   "Jisr.MajariKalimQiyas",
   "Jisr.Mawsul",
@@ -218,6 +222,7 @@
  ],
  "mudaat_la_tujlab": [
   "A116_Marja.pdf",
+  "JAIS_SLGE3_C0_baseline_v0.ipynb",
   "a3.doc",
   "ajnas.tsv",
   "ajnas_jamad.tsv",
@@ -1345,7 +1350,12 @@
    "rabt",
    "rawabit"
   ],
-  "Jisr.MajariKalim": [],
+  "Jisr.MabniJabr": [
+   "jabr"
+  ],
+  "Jisr.MajariKalim": [
+   "jabr"
+  ],
   "Jisr.MajariKalimDawabit": [],
   "Jisr.MajariKalimQiyas": [],
   "Jisr.MantuqMafhum": [
@@ -2131,6 +2141,7 @@
     "tahaqquq/test_ajnas.py",
     "tahaqquq/test_awwaliyyat.py",
     "tahaqquq/test_azmina.py",
+    "tahaqquq/test_bawwaba.py",
     "tahaqquq/test_jamad.py",
     "tahaqquq/test_ntp_mukhassas.py",
     "tahaqquq/test_shabaka.py",
@@ -2159,6 +2170,7 @@
     "shabaka/tasis_dalala.py",
     "tahaqquq/test_awwaliyyat.py",
     "tahaqquq/test_azmina.py",
+    "tahaqquq/test_bawwaba.py",
     "tahaqquq/test_fard116.py",
     "tahaqquq/test_hawass.py",
     "tahaqquq/test_isnad.py",
@@ -2273,6 +2285,7 @@
     "Jisr/Ishara.lean",
     "Jisr/Khabar.lean",
     "Jisr/KhulasaIkhbar.lean",
+    "Jisr/MabniJabr.lean",
     "Jisr/Mawsul.lean",
     "Jisr/SakkJumla.lean",
     "Jisr/TartibMamul.lean",
@@ -2299,6 +2312,7 @@
     "tahaqquq/test_isnad.py",
     "tahaqquq/test_jisrdal.py",
     "tahaqquq/test_khabar.py",
+    "tahaqquq/test_mabni.py",
     "tahaqquq/test_makan.py",
     "tahaqquq/test_mawsul.py",
     "tahaqquq/test_nass.py",
@@ -2339,6 +2353,7 @@
     "Jisr/IbdalAlfiyya.lean",
     "Jisr/Ishara.lean",
     "Jisr/Khabar.lean",
+    "Jisr/MabniJabr.lean",
     "Jisr/Mawsul.lean",
     "Jisr/SakkJumla.lean",
     "tahaqquq/dawabit/abniya/fahs_cases.py",
@@ -2363,6 +2378,7 @@
     "tahaqquq/test_ibdal.py",
     "tahaqquq/test_ishara.py",
     "tahaqquq/test_khabar.py",
+    "tahaqquq/test_mabni.py",
     "tahaqquq/test_mawsul.py",
     "tahaqquq/test_nass.py",
     "tahaqquq/test_nisab_asnaf.py",
@@ -2396,6 +2412,7 @@
     "Madlul/Wiratha.lean",
     "tahaqquq/bawwaba.py",
     "tahaqquq/test_ajnas.py",
+    "tahaqquq/test_bawwaba.py",
     "tahaqquq/test_jamad.py",
     "tahaqquq/test_shabaka.py"
    ]
@@ -2820,6 +2837,7 @@
     "tahaqquq/dawabit/athar/fahs_cases.py",
     "tahaqquq/dawabit/sakk/fahs_cases.py",
     "tahaqquq/test_athar_dabit.py",
+    "tahaqquq/test_bawwaba.py",
     "tahaqquq/test_sakk.py",
     "tahaqquq/test_sim_aql.py",
     "tahaqquq/test_tahlil.py",
@@ -2837,6 +2855,7 @@
     "Qari/Mudir.lean",
     "mudaat/test_idaa.py",
     "scripts/bina_ntp_mukhassas.py",
+    "tahaqquq/test_bawwaba.py",
     "tahaqquq/test_ntp_mukhassas.py",
     "tahaqquq/test_sim_aql.py"
    ]
@@ -2876,6 +2895,18 @@
     "Madlul/MizanSarfi.lean",
     "mudaat/test_idaa.py",
     "tahaqquq/test_mizan.py"
+   ]
+  },
+  "JAIS_SLGE3_C0_baseline_v0.ipynb": {
+   "ism": "دفتر baseline_v0 لتجربة جيس (SLGE v3 · C0) بمخرجاته",
+   "hala": "مختوم",
+   "naw": "واقع-مختوم",
+   "yujlab": false,
+   "mustamil": [
+    "mudaat/test_idaa.py",
+    "scripts/istikhraj_nabt65.py",
+    "tahaqquq/bawwaba.py",
+    "tahaqquq/test_nabt65.py"
    ]
   }
  }
