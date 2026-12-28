@@ -1,6 +1,7 @@
 import Jisr.IstirjaIlal
 import Jisr.Adawat
 import Jisr.QawaidJadwal
+import Aql.Makan
 import Dal.QiraaTahsil
 import Faahis.SijillMakhtum
 import Nizam.TartibMubarhanat
@@ -21,9 +22,11 @@ import Std.Data.HashMap
   وشاهدُها (`jadawil/shawahid_mubarhanat.tsv`). يُشغَّل من جذر المستودع.
 
 **جدولُ الملفّ لا يُقرأ إلّا وبصمتُه بصمةُ مودَعٍ مختوم** في `Faahis/SijillMakhtum.lean` باسمه (`jadawil`)، وما غاب أو خالف سُمّي في سطر `jadwal_hal` ولم يُقرأ. وإضافةُ
-جدولٍ سطرٌ واحد في `jadawil`. والمرجعان المحجوبان (QAC، MASAQ) لا يُقرآن أبدًا.
+جدولٍ سطرٌ واحد في `jadawil`. والمرجعان المحجوبان (QAC، MASAQ) لا يُقرآن،
+ولا صفٌّ في «شواهد مبرهنات المفرد والأوزان» مصدرُه أحدُهما (`mahjub`). والمضمَّنُ ببصمةٍ (`mudammana`) إن خالفت المختومةَ خرجت الأداةُ بـ3. والعواملُ المئة
+وألفاظُ الزمن والجهة من تعريفاتها في Lean بلا بصمةٍ تُقابَل، ويُعلَن ذلك في حالها.
 
-**حدُّه:** الكلمةُ تُقرأ في الوصل (`Dal.QiraaTahsil.qiraa`)؛ والتقطيعُ مرشَّحاتٌ لا تعيين: السوابقُ حروفٌ من جدول الأدوات (`و ف ب ك ل س أ`) و«ال»، وما بعد البدن
+**حدُّه:** الكلمةُ تُقرأ في الوصل (`Dal.QiraaTahsil.qiraa`)؛ والتقطيعُ مرشَّحاتٌ لا تعيين: السوابقُ مكتوبةٌ هنا (`و ف ب ك ل س أ`، `sawabiqKhalaya`) لا مقروءةٌ من الجدول، و«ال»، وما بعد البدن
 تنوينٌ أو ضميرٌ متّصلٌ من جدول الأدوات. والإعلالُ في الثلاثيّ وحده، ولم يُبرهَن أنّ الاسترجاعَ يُخرج كلَّ اشتقاق.
 -/
 
@@ -60,6 +63,19 @@ def jadawil : List Wasf :=
    ⟨"qisma.tsv", "جدول القسمة — القطعة الأولى (الكون والإنسان والحياة)", .haykal, 1, [2, 4, 6], none⟩,
    ⟨"tashkil_mujam.tsv", "معجم التشكيل A116 (مفكوك)", .haykal, 0, [1], none⟩,
    ⟨"shawahid_mufrad.tsv", "شواهد مبرهنات المفرد والأوزان", .lafz, 3, [1, 4, 5], none⟩]
+
+/-- المرجعان المحجوبان: لا يُقرآن، ولا يُقرأ صفٌّ مشتقٌّ مصدرُه أحدُهما. -/
+def mahjub : List String := ["quranic-corpus-morphology-0.4.txt", "MASAQ.csv"]
+
+/-- ألفاظُ الزمن والجهة من تعريفاتها في Lean (`Aql.Azmina.asma`، `Aql.Makan.muradif` وأسماءُ الجهات): بلا بصمةٍ فيها تُقابَل بالمودَع. -/
+def tarifat : List (String × String × String) :=
+  let wahda : Aql.Azmina.Wahda → String | .saa => "ساعة" | .yawm => "يوم" | .usbu => "أسبوع" | .shahr => "شهر" | .sana => "سنة"
+  let zaman : Aql.Azmina.Izaha → String := fun i => match Aql.Azmina.zamanOf i with | .madi => "ماضٍ" | .hal => "حال" | .mustaqbal => "مستقبل"
+  let jiha : Aql.Makan.Jiha → String
+    | .fawq => "فوق" | .taht => "تحت" | .yamin => "يمين" | .shimal => "شمال" | .amam => "أمام" | .khalf => "خلف"
+  (Aql.Azmina.asma.map fun (n, i) => (n, "جدول الأزمنة", s!"{i.adad} {wahda i.wahda} | {zaman i}")) ++
+  (Aql.Makan.jihat.map fun j => (jiha j, "جدول التجاور المكانيّ", s!"{jiha j} | نقيضُه {jiha (j.naqid)}")) ++
+  (Aql.Makan.muradif.map fun (n, j) => (n, "جدول التجاور المكانيّ", s!"{jiha j} | نقيضُه {jiha (j.naqid)}"))
 
 /-- الجداولُ المضمَّنةُ في Lean ببصمات ما وُلّدت منه. -/
 def mudammana : List (String × String) :=
@@ -192,7 +208,7 @@ def hammil (dir : String) (w : Wasf) : IO (Except String (Std.HashMap String (Ar
       let mut m : Std.HashMap String (Array String) := {}
       for l in ← IO.FS.lines p do
         let f := (l.splitOn "\t").toArray
-        if w.naw.all (· == f.getD 0 "") then
+        if w.naw.all (· == f.getD 0 "") && !f.any (mahjub.contains ·) then
           let k := f.getD w.amud ""
           m := m.insert k ((m.getD k #[]).push (" | ".intercalate (w.ardh.map fun i => f.getD i "")))
       return .ok m
@@ -200,6 +216,7 @@ def hammil (dir : String) (w : Wasf) : IO (Except String (Std.HashMap String (Ar
 def iqra (dir nassK : String) : IO UInt32 := do
   for (ism, b) in mudammana do
     IO.println s!"jadwal_hal\t{ism}\t{if basmaMakhtuma ism == some b then "مختوم مضمَّن" else "بصمتُه غيرُ المختومة"}"
+  for i in ["جدول العوامل المئة", "جدول الأزمنة", "جدول التجاور المكانيّ"] do IO.println s!"jadwal_hal\t{i}\tمضمَّن بلا بصمةٍ تُقابَل"
   let mut J : Array (Wasf × Std.HashMap String (Array String)) := #[]
   for w in jadawil do
     match ← hammil dir w with
@@ -254,6 +271,9 @@ def iqra (dir nassK : String) : IO UInt32 := do
         if let some rs := m[f]? then
           shay := true
           IO.println s!"jadwal\t{j.ism}\t{f}\t{rs.size}\t{" ¦ ".intercalate (rs.toList.take 3)}"
+    let asl (x : String) := let y := haykal x; if y.startsWith "ال" then String.ofList (y.toList.drop 2) else y
+    for (n, j, v) in tarifat do
+      if asl n == asl w then shay := true; IO.println s!"jadwal\t{j}\t{n}\t1\t{v}"
     if !shay then IO.println "la_hukm\tلا صفَّ للكلمة في جدولٍ مقروء، ولا اشتقاقَ لها في الجدول الجامع"
   return 0
 
@@ -285,6 +305,8 @@ def mubarhana (ism : String) : IO UInt32 := do
   return 0
 
 def main (args : List String) : IO UInt32 := do
+  if let some x := mudammana.find? fun x => basmaMakhtuma x.1 != some x.2 then
+    IO.eprintln s!"{x.1}: بصمةُ المضمَّن غيرُ المختومة"; return 3
   match args with
   | ["--judhur", p] =>
     let ws ← IO.FS.lines p
@@ -309,4 +331,4 @@ def main (args : List String) : IO UInt32 := do
     return 0
   | ["--mubarhana", n] => mubarhana n
   | [dir, n] => if dir.startsWith "--" then do IO.eprintln "وسيطٌ مجهول"; return 2 else iqra dir n
-  | _ => IO.eprintln "الاستعمال: jami <MUDAA_DIR> <نصّ مشكول> | jami --judhur <ملفّ> | jami --khalaya <ملفّ> | jami --mubarhana <اسم>"; return 2
+  | _ => IO.eprintln "الاستعمال: jami <MUDAA_DIR> <نصّ مشكول> | jami --judhur <ملفّ> | jami --khalaya <ملفّ> | jami --tawlid <ملفّ> | jami --mubarhana <اسم>"; return 2

@@ -10908,10 +10908,10 @@
   "ila": "[]"
  },
  {
-  "ism": "P1999_ilal_madd_damma",
+  "ism": "P1999_ilal_madd_fatha",
   "milaf": "Jisr/IlalIdgham.lean",
-  "min": "| 1 => waw | _ => ya",
-  "ila": "| 1 => ya | _ => ya"
+  "min": "match h with | 0 => alif |",
+  "ila": "match h with | 0 => waw |"
  },
  {
   "ism": "P2000_istirja_thulathi",
