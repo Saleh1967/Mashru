@@ -1,16 +1,10 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 524,
-  "muwazzafa": 342,
-  "ghayr_muwazzafa": 182,
-  "mudaat": 50,
-  "mudaat_ghayr_mustamala": 2,
-  "mudaat_la_tujlab": 22,
-  "wahdat": 531,
-  "muwazzafa": 357,
+  "wahdat": 541,
+  "muwazzafa": 367,
   "ghayr_muwazzafa": 174,
-  "mudaat": 65,
+  "mudaat": 66,
   "mudaat_ghayr_mustamala": 14,
   "mudaat_la_tujlab": 38,
   "tanfidhiyyat": {
@@ -21,9 +15,8 @@
    "dhakira": 3,
    "faahis": 13,
    "hankel": 9,
-   "jabr": 45,
-   "jami": 101,
    "jabr": 166,
+   "jami": 101,
    "marifa": 116,
    "mizan": 8,
    "mudir": 92,
@@ -43,8 +36,6 @@
   "Aql.AdawatMaani",
   "Aql.AlaqaMajaz",
   "Aql.Badiha",
-  "Aql.Isnad",
-  "Aql.Mirsat",
   "Aql.Muhakat",
   "Aql.Naql",
   "Aql.NizamMarifi",
@@ -960,8 +951,8 @@
   "Aql.Aqliyya": [
    "athar",
    "faahis",
-   "jami",
    "jabr",
+   "jami",
    "mudir",
    "mufrad",
    "nabtBridge",
@@ -971,41 +962,39 @@
   ],
   "Aql.Awwaliyyat": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
   "Aql.Azmina": [
+   "jabr",
    "jami"
-   "jabr"
   ],
   "Aql.Badiha": [],
   "Aql.Idaa": [
    "athar",
    "faahis",
-   "jami",
    "jabr",
+   "jami",
    "mufrad",
    "nabtBridge",
    "qari",
    "rabt",
    "rawabit"
   ],
-  "Aql.Isnad": [],
-  "Aql.Makan": [
-   "jami"
   "Aql.Isnad": [
    "jabr"
   ],
   "Aql.Makan": [
-   "jabr"
+   "jabr",
+   "jami"
   ],
   "Aql.Maratib": [
    "athar",
    "faahis",
-   "jami",
    "jabr",
+   "jami",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -1016,8 +1005,8 @@
    "athar",
    "bitat",
    "faahis",
-   "jami",
    "jabr",
+   "jami",
    "marifa",
    "mufrad",
    "nabtBridge",
@@ -1035,8 +1024,8 @@
    "athar",
    "bitat",
    "faahis",
-   "jami",
    "jabr",
+   "jami",
    "marifa",
    "mizan",
    "mudir",
@@ -1051,8 +1040,8 @@
   "Aql.QawaninDalala": [
    "athar",
    "faahis",
-   "jami",
    "jabr",
+   "jami",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -1080,8 +1069,8 @@
   "Aql.Waqi": [
    "athar",
    "faahis",
-   "jami",
    "jabr",
+   "jami",
    "qari",
    "rabt",
    "rawabit"
@@ -1235,8 +1224,8 @@
   ],
   "Dal.Adad": [
    "bitat",
-   "jami",
    "jabr",
+   "jami",
    "marifa",
    "mufrad",
    "nabtBridge"
@@ -1307,8 +1296,8 @@
   ],
   "Dal.QiraaTahsil": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "qari",
    "rabt",
    "rawabit",
@@ -1317,8 +1306,8 @@
   ],
   "Dal.Tahsil": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "qari",
    "rabt",
    "rawabit",
@@ -1377,8 +1366,8 @@
   ],
   "Jisr.AqsamAwamil": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -1432,8 +1421,8 @@
   "Jisr.BabFaQiyas": [],
   "Jisr.BabJaza": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -1522,8 +1511,8 @@
   "Jisr.KhabarQiyas": [],
   "Jisr.KhulasaIkhbar": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -1537,8 +1526,8 @@
   "Jisr.MajariKalimQiyas": [],
   "Jisr.MantuqMafhum": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -1578,8 +1567,8 @@
   "Jisr.NafyFilQiyas": [],
   "Jisr.NassItar": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "qari",
    "rabt",
    "rawabit",
@@ -1613,8 +1602,8 @@
   ],
   "Jisr.QawaidJadwal": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "qari",
    "rabt",
    "rawabit",
@@ -1623,8 +1612,8 @@
   ],
   "Jisr.QawaidSitta": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "qari",
    "rabt",
    "rawabit",
@@ -1633,8 +1622,8 @@
   ],
   "Jisr.QaydMafhum": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -1644,8 +1633,8 @@
   ],
   "Jisr.SakkJumla": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -1691,8 +1680,8 @@
   "Madlul.Dalala": [
    "athar",
    "faahis",
-   "jami",
    "jabr",
+   "jami",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -1716,8 +1705,8 @@
   "Madlul.Fard116Shawahid": [],
   "Madlul.Hawass": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -1745,8 +1734,8 @@
   ],
   "Madlul.Jamad": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "mizan",
    "rabt",
    "rawabit"
@@ -1783,8 +1772,8 @@
   "Madlul.QismaJadwal": [],
   "Madlul.Shabaka": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "mizan",
    "rabt",
    "rawabit"
@@ -1800,8 +1789,8 @@
   "Madlul.TasisDalala": [],
   "Madlul.Tayin": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "mizan",
    "mudir",
    "rabt",
@@ -1809,8 +1798,8 @@
   ],
   "Madlul.Wiratha": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "mizan",
    "mudir",
    "rabt",
@@ -1826,8 +1815,8 @@
   "Nabt.ArabicInnaFragment": [],
   "Nabt.ArabicReading": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -1847,8 +1836,8 @@
   ],
   "Nabt.Cell": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "mufrad",
    "nabtBridge",
    "qanunJadwal",
@@ -1869,8 +1858,8 @@
   ],
   "Nabt.Derivation": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -1882,8 +1871,8 @@
   ],
   "Nabt.DiscourseEvidence": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -1892,8 +1881,8 @@
   "Nabt.FourSlotClosure": [],
   "Nabt.Governors": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -1950,15 +1939,15 @@
   "Nabt.RuleRouting": [],
   "Nabt.SemanticInference": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
   "Nabt.Sequence": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "mufrad",
    "nabtBridge",
    "rabt",
@@ -1979,8 +1968,8 @@
   "Nabt.UnitCarrier": [],
   "Nabt.UnitDiscovery": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "mufrad",
    "nabtBridge",
    "qari",
@@ -2019,8 +2008,8 @@
   ],
   "Nizam.Athar": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit"
   ],
@@ -2094,8 +2083,8 @@
   ],
   "Nizam.Shahada": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "qari",
    "rabt",
    "rawabit",
@@ -2105,8 +2094,8 @@
   ],
   "Nizam.Silsila": [
    "athar",
-   "jami",
    "jabr",
+   "jami",
    "rabt",
    "rawabit",
    "silsila",
@@ -2126,10 +2115,11 @@
   "Nizam.TarkibKhalaya": [
    "rawabit"
   ],
-  "Nizam.TartibMubarhanat": [
-   "jami"
   "Nizam.TarqimThunai": [
    "marifa"
+  ],
+  "Nizam.TartibMubarhanat": [
+   "jami"
   ],
   "Nizam.WahdatJadwal": [],
   "Nizam.WaslRawabit": [
