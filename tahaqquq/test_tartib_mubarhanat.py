@@ -11,7 +11,7 @@
 import os, re, subprocess, sys, tempfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(R, ".lake/build/bin/jami")
-BILA_SHAHID = 931
+BILA_SHAHID = 989
 AYYINA = ["Nizam.TartibMubarhanat.jadwal_maqbul", "Nizam.TartibMubarhanat.kull_mubarhana_murakhkhasa", "Dal.fakk_n"]
 nfail = nchk = 0
 

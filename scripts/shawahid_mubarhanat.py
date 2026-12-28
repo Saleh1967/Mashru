@@ -40,8 +40,13 @@ def bahth(asma, out, timeout=None):
         with open(p, "w", encoding="utf-8") as f:
             f.write(src)
         env = dict(os.environ, SHAHID_MATLUB=os.path.abspath(asma), SHAHID_MAKHRAJ=os.path.abspath(out))
+        # التمامُ سطرُ «تمّ» الأخيرُ في السَّير لا رمزُ الخروج: محاولاتُ الدفع الخائبةُ تُسجَّل أخطاءً في مخرج Lean فتخرج بـ1 والبحثُ تامّ.
+        sayr = os.path.abspath(out) + ".sayr"
+        for q in (out, sayr):
+            if os.path.exists(q):
+                os.remove(q)
         r = subprocess.run(["lake", "env", "lean", p], cwd=JADHR, env=env, capture_output=True, text=True, timeout=timeout)
-    if r.returncode:
+    if not (os.path.exists(sayr) and open(sayr, encoding="utf-8").read().splitlines()[-1:] == ["تمّ"]):
         raise RuntimeError((r.stdout + r.stderr)[-1500:])
 
 
