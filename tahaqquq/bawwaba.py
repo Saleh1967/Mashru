@@ -163,6 +163,10 @@
       في Lean اقتباسًا من NUQUL = مداه هناك، دائمًا؛ والأسطرُ واقتباساتُ الرأس وادّعاءاتُ الغياب على المودَعات إن حضرت، ومدى كلّ نقلٍ عابرٍ لسطرين
       أدنى ما يحويه، وحدّا صفوف asanid وlazimKitab عند أوّل السطر (قبله «|» أو قوسان آخرَ السطر الذي قبله فيهما «باب») وآخره.
       (كان ٥ت١٨ في الفرع، وصار ٥ت٢٤ عند دمج main فيه لأنّ ٥ت١٨ أخذها #152 و٥ت٢٣ أخذها #149.)
+  ٥ت٣٣. البرهانُ الجامع بالتركيب (tahaqquq/test_jami.py؛ Nizam/Jami.lean وDal/Thulathiyya.lean وDal/TahsilIktimal.lean وDal/WaqfJisr.lean
+      وDal/JumlaMawdi.lean والأداة jabr --jami): على ثماني جملٍ اللا-متغيّرُ (Dal.JumlaMawdi.Sahih) محسوبًا من تعريفه على سطر SILSILA،
+      والموضعُ وحكمُ الوقف بمرآة القانون (scripts/bina_hankel.py)، والخلايا والإطاراتُ كما يطبعهما qari (اتّساقٌ بين برنامجين)، والردُّ باسمه،
+      وscripts/bina_thulathiyya.py --check يعيد Dal/ThulathiyyaShuhud.lean بايتًا، دائمًا.
   ٥ت٢٥. استخراجُ سجلّ baseline_v0 من دفتر Colab (tahaqquq/test_nabt65.py؛ scripts/istikhraj_nabt65.py): على دفترٍ مصنوعٍ بصورة الأصل
       (أصولٌ مضمَّنة، تشغيلان، كتلُ SLGE3_FILE بمخرجٍ مقطَّع) يخرج المستخرِجُ 0 والملفّاتُ بايتًا والشهودُ الأربعة صادقةٌ والمقاييسُ المعادةُ والعدُّ
       المتساهل باليد؛ وأربعةُ مداخلَ معيبة (بصمةٌ مزروعة، سطرُ RAW مخالف، sha256 في metrics مخالف، خليّةُ 7 بعددٍ مخالف) كلٌّ يُسمّى ويخرج 1، دائمًا؛
@@ -335,6 +339,9 @@ IKHTIBARAT_TAFRAT = (
     # مبكّرًا: ثانيةٌ واحدة. يقرأ Madlul/MizanSarfi.lean وMadlul/Shabaka.lean (نصًّا) وAudit.lean وقيدَ المرفق في mudaat/sijill.json، ويشغّل
     # mizan (MizanSarfi وShabaka وQari/Mizan.lean)؛ وطفراتُ Shabaka القائمة (P93–P95) لا تغيّر مخرجَ mizan ولا نصًّا يقرؤه، فلا يتغيّر قاتلُها.
     "tahaqquq/test_mizan.py",
+    # ثانيةٌ واحدة. يشغّل jabr --jami (Qari/Jabr.lean: Nizam/Jami وما يستورده) وqari، وscripts/bina_thulathiyya.py على مرآة
+    # scripts/bina_hankel.py؛ فطفراتُ المرآة (bina_hankel.py) القائمةُ يقتلها test_hankel.py قبله كما كان.
+    "tahaqquq/test_jami.py",
     # مبكّرًا: ثوانٍ. يشغّل scripts/istikhraj_nabt65.py على دفاترَ مصنوعة، ولا يستورد من Lean شيئًا.
     "tahaqquq/test_nabt65.py",
     # مبكّرًا: ثانيةٌ واحدة. يشغّل jabr (Jisr/MabniJabr وNizam/JabrTadriji وJisr/MajariKalim وAql/Qaida وNizam/Phi وما تحتها) ويقرأ
@@ -1410,6 +1417,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٤ {out.strip().splitlines()[-1] if out.strip() else 'الميزان الصرفي: ?'}")
     if code != 0:
         fails.append("اختبار الميزان الصرفي فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_jami.py"])
+    report.append(f"٥ت٣٣ {out.strip().splitlines()[-1] if out.strip() else 'البرهان الجامع: ?'}")
+    if code != 0:
+        fails.append("اختبار البرهان الجامع فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_nabt65.py"])
     report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'استخراج baseline_v0: ?'}")
     if code != 0:
