@@ -7390,6 +7390,7 @@ import Nizam.AtharTaghyir
 #print axioms Nizam.TaghyirMarifi.irtijaa
 #print axioms Nizam.TaghyirMarifi.irtijaa_iff
 #print axioms Nizam.TaghyirMarifi.irtijaa_shart
+#print axioms Nizam.TaghyirMarifi.saqit_ism
 #print axioms Nizam.TaghyirMarifi.irtijaa_bihuwiyya
 #print axioms Nizam.TaghyirMarifi.kaan_lam_taqa
 #print axioms Nizam.TaghyirMarifi.mutakafi_numuw

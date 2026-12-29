@@ -164,7 +164,7 @@ def fahs_shahada(qaw, mashhud, qawl, nass):
 
 
 rng = random.Random(20261229)
-adad_waqai = adad_zaid = adad_saqit = adad_ism = adad_kaan = 0
+adad_waqai = adad_zaid = adad_saqit = adad_ism = adad_kaan = adad_akhiran = 0
 for hala in range(120):
     n = rng.randint(3, 14)
     P = [f"ق{i}" for i in range(n)]
@@ -229,8 +229,19 @@ for hala in range(120):
             hal.append(set(z[1:]))
         chk(hal[0] == hal[1], f"٢ كأنّها لم تقع {hala} {ism}: {hal}")
         adad_kaan += hal[0] != set()
-chk(adad_waqai > 200 and adad_zaid > 300 and adad_saqit > 100 and adad_ism > 50 and adad_kaan > 50,
-    f"٢ العيّنةُ ضعيفة: {adad_waqai} {adad_zaid} {adad_saqit} {adad_ism} {adad_kaan}")
+        # والساقطُ بسحب الاسم ما كان يزيده ما بقي مودَعًا به لو أُودع آخرًا على سائر السجلّ
+        saqita = []
+        akhiran = [("waqia", k, sorted(v)) for k, v in sorted(D.items()) if k != ism and v] + ([("waqia", ism, sorted(D[ism]))] if D[ism] else [])
+        for sutur, amal in ((satr, ahdath + [("sahb", ism, [])]), ([x for x in satr if not x.startswith("asl\t")] + [f"asl\t{x}" for x in sorted(A)], akhiran)):
+            c, o, e = milaf("\n".join(sutur + ["\t".join((a, b, *w)) for a, b, w in amal]) + "\n")
+            chk(c == 0, f"٢ خروج {c}: {e}")
+            z = o.splitlines()
+            k = max(i for i, x in enumerate(z) if x.split("\t")[0] in ("usul", "waqia", "sahb", "tarh"))
+            saqita.append({x.split("\t")[1] for x in z[k + 1:]} if z[k].split("\t")[1] == ism else set())
+        chk(saqita[0] == saqita[1], f"٢ ما كان يزيده آخرًا {hala} {ism}: {saqita}")
+        adad_akhiran += saqita[0] != set()
+chk(adad_waqai > 200 and adad_zaid > 300 and adad_saqit > 100 and adad_ism > 50 and adad_kaan > 50 and adad_akhiran > 50,
+    f"٢ العيّنةُ ضعيفة: {adad_waqai} {adad_zaid} {adad_saqit} {adad_ism} {adad_kaan} {adad_akhiran}")
 
 # ٣ ------------------------------------------------------------------ جدولُ المبرهنات
 RAS = "raqm\trutba\tism\twahda\tfurud\tmuqaddimat"

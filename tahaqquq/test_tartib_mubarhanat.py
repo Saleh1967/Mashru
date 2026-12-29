@@ -11,7 +11,7 @@
 import os, re, subprocess, sys, tempfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(R, ".lake/build/bin/jami")
-BILA_SHAHID = 1011   # 989 عند main 628f54c، و22 من مبرهنات التغيير المعرفيّ (2026-12-29) لم يجد لها البحثُ الآليّ شاهدًا مغلقًا؛ رفعٌ مؤقّت، تسدّه شواهدُ الفرع nizam/shawahid-2
+BILA_SHAHID = 1011   # 989 عند main 628f54c، و22 من مبرهنات التغيير المعرفيّ (2026-12-29) لم يجد لها البحثُ الآليّ شاهدًا مغلقًا؛ رفعٌ مؤقّتٌ إلى أن تُودَع شواهدُها، ولا يحويها الفرعُ nizam/shawahid-2 بعد
 AYYINA = ["Nizam.TartibMubarhanat.jadwal_maqbul", "Nizam.TartibMubarhanat.kull_mubarhana_murakhkhasa", "Dal.fakk_n"]
 nfail = nchk = 0
 

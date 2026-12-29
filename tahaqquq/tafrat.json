@@ -12016,5 +12016,11 @@
   "milaf": "Qari/Taghyir.lean",
   "min": "mudaa := m.mudaa.filter (· != ism)",
   "ila": "mudaa := m.mudaa"
+ },
+ {
+  "ism": "P2127_tarhD_la_yatrah",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "def tarhD {H : Type} (D : H → P → Prop) (V : P → Prop) : H → P → Prop := fun h => tarh (D h) V",
+  "ila": "def tarhD {H : Type} (D : H → P → Prop) (_ : P → Prop) : H → P → Prop := fun h => D h"
  }
 ]

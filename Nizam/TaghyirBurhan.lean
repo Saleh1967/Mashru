@@ -10,10 +10,10 @@ import Nizam.MarifaMahsuba
 فما ثبت للنوع عرضيًّا يدخل مقدّمةَ الوراثة الجوهريّة كما يدخلها الجوهريّ؛ وهيكلُه (§6) يفصل `essence` عن `properties` ولا صيغةَ تصل الفصلَ بالوراثة. وهنا الوجهان قضايا، والهيئاتُ أربع
 (`Shakl`): الجوهريُّ ينزل من النوع إلى ما تحته؛ واللزومُ الجوهريُّ بين خاصّتين يحفظ الوجه؛ واللزومُ العرضيُّ يحتاج سياقًا ولا يُخرج إلّا عرضيًّا؛ والعرضيُّ يصير جوهريًّا بشاهدِ ترقيةٍ وحده. و«المشتقّ» ليس وجهًا ثالثًا: هو
 طريقُ الثبوت، وسجلُّه السلسلةُ التي يقبلها الفاحص (`TaghyirMarifi.fahis_tamm`). ولكلّ قاعدةٍ من هذه الهيئات وكلّ أصولٍ بلا شاهدِ ترقية: لا يغيّر العرضيُّ حكمًا جوهريًّا (`la_tasarrub`)،
-ولا جوهريَّ بلا أصلٍ جوهريّ (`la_jawhari_bila_asl`)، ولا يتعدّى العرضيُّ نوعَه (`aradi_la_yataadda`)؛ والسلالةُ ترث ما قبلها مهما طالت (`wiratha_silala`)؛ والترقيةُ وسحبُها بالمثال (`tarqiya_bi_shahid`).
+ولا جوهريَّ بلا أصلٍ جوهريّ (`la_jawhari_bila_asl`)، ولا يتعدّى العرضيُّ نوعَه (`aradi_la_yataadda`)؛ والسلالةُ ترث ما قبلها مهما طالت، إن كان في القاعدة قانونُ الوراثة لكلّ نوعين وكلّ خاصّة (`wiratha_silala`)؛ والترقيةُ وسحبُها بالمثال (`tarqiya_bi_shahid`).
 
 **٢. الأمثلةُ المضادّة لصيغ المرفق كما كُتبت.** المشتقُّ يُسرّب (`mushtaqq_yatasarrab`، §2)؛ و«سلالة من» يشترط لها المرفقُ أنّها «علاقة انتقالية» ولا يذكر «لا دورية» التي ذكرها في «فصيلة من»،
-والانتقالُ وحده لا يمنع الدَّور، وتكفي لمنعه رتبةٌ على خطوتها (`intiqal_la_yamna_dawr`، `silala_bila_dawr`، §1)؛ وشرطُ §6 `∀ d, ∃ w, w.certifies d` يستوفيه كلُّ تغييرٍ ما لم يُعرَّف `certifies`
+والانتقالُ وحده لا يمنع الدَّور، وتكفي لمنعه رتبةٌ على خطوتها (`intiqal_la_yamna_dawr`، `silala_bila_dawr`، §1)؛ وشرطُ §6 `∀ d ∈ dk.deltaProps, ∃ w : Witness, w.certifies d` يستوفيه كلُّ تغييرٍ ما لم يُعرَّف `certifies`
 (`shart_la_yamna`)، وإن فُسّر «مستقلة تشهد كل إضافة» (§5) بأن تكون كلُّ إضافةٍ في الواقعة نفسِها لم يُشتقّ من الواقعة شيء (`mustaqill_iff`، ومثالُه `mustaqill_yamna_ishtiqaq`)؛ وبوّابةٌ من
 المصدر وحده لا تفرّق نمطين للّفظ الواحد إن كان المصدرُ اللفظَ وحده كما في مثاله (`bawwaba_min_masdar`، §5–7)؛ ومثالُ §7 على قواعده لا يُخرج «متكرر» الذي أثبته (`mithal_murfaq`).
 
@@ -260,7 +260,7 @@ theorem silala_bila_dawr {T : Type} {fasila : T → T → Prop} (rutba : T → N
     | tail _ hc ih => exact Nat.lt_trans ih (h _ _ hc)
   exact fun a ha => Nat.lt_irrefl _ (key a a ha)
 
-/-- **وشرطُ §6 `∀ d, ∃ w, w.certifies d` لا يمنع شيئًا ما لم يُعرَّف `certifies`:** لكلّ قائمة إضافاتٍ شاهدٌ وشهادةٌ يستوفيانه. -/
+/-- **وشرطُ §6 `∀ d ∈ dk.deltaProps, ∃ w : Witness, w.certifies d` لا يمنع شيئًا ما لم يُعرَّف `certifies`:** لكلّ قائمة إضافاتٍ شاهدٌ وشهادةٌ يستوفيانه. -/
 theorem shart_la_yamna {D : Type} (idafat : List D) :
     ∃ (W : Type) (yashhad : W → D → Prop), ∀ d ∈ idafat, ∃ w, yashhad w d := ⟨Unit, fun _ _ => True, fun _ _ => ⟨(), trivial⟩⟩
 
@@ -394,11 +394,11 @@ structure Burhan : Prop where
   sahb : ∀ {P : Type} (q : Qaida P) (A W : P → Prop) (p : P),
     ((∀ x, A x → ¬ W x) → (saqit q (jam A W) W p ↔ taghyir q A W p)) ∧
     (Murakhkhas q (tarh A W) p ↔ ∃ L : List P, (∀ x ∈ L, A x ∧ ¬ W x) ∧ Murakhkhas q (· ∈ L) p)
-  /-- ٧. وسحبُ الواقعة باسمها كأنّها لم تقع، مهما أُودع أو سُحب بعدها، إن كان الاسمُ جديدًا ولم يُودَع به ثانيةً؛ وقبل أن يُودَع بعدها شيءٌ يُسقط ما زادته بعينه. -/
-  huwiyya : ∀ {P H : Type} (q : Qaida P) (D : H → P → Prop) (h₀ : H) (W : P → Prop), (∀ p, ¬ D h₀ p) →
-    (∀ w : List (Amal H P), (∀ a ∈ w, ∀ V, a ≠ .inl (h₀, V)) →
+  /-- ٧. وسحبُ الواقعة باسمها كأنّها لم تقع، مهما أُودع أو سُحب أو طُرح بعدها، إن كان الاسمُ جديدًا ولم يُودَع به ثانيةً. وسحبُ أيّ اسمٍ من أيّ سجلٍّ يُسقط بعينه ما كان يزيده ما بقي مودَعًا به لو أُودع آخرًا. -/
+  huwiyya : ∀ {P H : Type} (q : Qaida P) (D : H → P → Prop) (h₀ : H),
+    ((∀ p, ¬ D h₀ p) → ∀ (W : P → Prop) (w : List (Amal H P ⊕ (P → Prop))), (∀ a ∈ w, ∀ V, a ≠ .inl (.inl (h₀, V))) →
       ∀ p, Murakhkhas q (fi (radd (baad w (idaa D h₀ W)) (· = h₀))) p ↔ Murakhkhas q (fi (baad w D)) p) ∧
-    ∀ p, Murakhkhas q (fi (idaa D h₀ W)) p ∧ ¬ Murakhkhas q (fi (radd (idaa D h₀ W) (· = h₀))) p ↔ taghyir q (fi D) W p
+    ∀ p, Murakhkhas q (fi D) p ∧ ¬ Murakhkhas q (fi (radd D (· = h₀))) p ↔ taghyir q (fi (radd D (· = h₀))) (D h₀) p
   /-- ٨. وأدنى ما يُحفظ: للنموّ وحده الحالُ؛ وللنموّ والسحب بالقول الأصولُ أنفسُها إن لم يكن في القاعدة قانونٌ بلا مقدّمة؛ وللنموّ والسحب بالأسماء لكلّ اسمٍ حالُ ما أُودع به وحده. -/
   dhakira : ∀ {P : Type} (q : Qaida P),
     (∀ A B : P → Prop, Jada.Mutakafi (numuw q) A B ↔ ∀ p, Murakhkhas q A p ↔ Murakhkhas q B p) ∧
@@ -421,7 +421,7 @@ structure Burhan : Prop where
   tasarrub : ∀ {T K : Type} (q : Qaida (Qadiyya T K)), (∀ r ∈ q.qawanin, Shakl r) → ∀ A B : Qadiyya T K → Prop,
     BilaTarqiya A → BilaTarqiya B → (∀ x, ¬ Aradi x → (A x ↔ B x)) →
     ∀ t k, Murakhkhas q A (.lahu .jawhari t k) ↔ Murakhkhas q B (.lahu .jawhari t k)
-  /-- ١٣. وكلُّ ثنائيٍّ واقعة: كتابةُ الجملة المرخَّصة واقعتُها، والعنوانُ يولّد واقعةَ جملته، وما سواهما لا يغيّر شيئًا. -/
+  /-- ١٣. وكلُّ ثنائيٍّ واقعة: كتابةُ الجملة المرخَّصة واقعتُها، والعنوانُ يولّد واقعةَ جملته، وما ليس كتابةَ جملةٍ مرخَّصة لا يغيّر شيئًا. -/
   thunai : ∀ {P : Type} (q : Qaida P) (A : P → Prop) (wadaa : Jumla → List P) (bs : List Bool),
     (∀ S, Rukhsa S → waqia wadaa (katabaJ S) = wadaa S) ∧ waqia wadaa (wallid bs) = wadaa (tawlid bs) ∧
     ((¬ ∃ S, Rukhsa S ∧ katabaJ S = bs) → ∀ p, ¬ taghyir q A (· ∈ waqia wadaa bs) p)
@@ -436,7 +436,7 @@ theorem burhan_taghyir : Burhan where
   hala _ _ h := la_dalla_min_alwaqia h
   taaqub q A W₁ W₂ p := ⟨TaghyirMarifi.taaqub q A W₁ W₂ p, taaqub_munfasil q A W₁ W₂ p, tikrar q A W₁ p⟩
   sahb q A W p := ⟨fun h => (irtijaa q A W h p).2, baqi_iff q A W p⟩
-  huwiyya q D h₀ W hj := ⟨fun w hw p => by rw [kaan_lam_taqa h₀ W w D hj hw], fun p => (irtijaa_bihuwiyya q D h₀ hj W p).2⟩
+  huwiyya q D h₀ := ⟨fun hj W w hw p => by rw [kaan_lam_taqa h₀ W w D hj hw], saqit_ism q D h₀⟩
   dhakira q := ⟨mutakafi_numuw q, fun h => mutakafi_numuwSahb h, fun D E => mutakafi_bism q D E⟩
   hisab q := ⟨fun l w p => ⟨mem_taghyirL q l w p, mem_saqitL q l w p⟩, fun s h p => mem_saqitIsm q s h p⟩
   shahada q := ⟨fahis_tamm q, fun _ _ _ => shahadat_idafa_maqbula⟩

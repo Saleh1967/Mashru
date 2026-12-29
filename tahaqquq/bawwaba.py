@@ -406,7 +406,7 @@ IKHTIBARAT_TAFRAT = (
     # أربعُ ثوانٍ. يشغّل marifa (Nizam/MarifaMahsuba وما يستورده) وscripts/bina_ala_bitat.py على مرآة scripts/bina_hankel.py؛ وطفراتُ القانون
     # القائمةُ (SLGE/Law) يقتلها البناءُ قبله، وطفراتُ المرآة يقتلها test_hankel.py قبله كما كان.
     "tahaqquq/test_marifa.py",
-    # ستُّ ثوانٍ. يشغّل taghyir (Nizam/TaghyirMarifi وNizam/AtharTaghyir وما يستوردانه من Aql/Qaida وAql/Waqi) ويقرأ jadawil/mubarhanat.tsv؛ وطفراتُ
+    # من 11 إلى 13 ثانية. يشغّل taghyir (Nizam/TaghyirMarifi وNizam/AtharTaghyir وما يستوردانه من Aql/Qaida وAql/Waqi) ويقرأ jadawil/mubarhanat.tsv؛ وطفراتُ
     # Aql/Qaida وAql/Waqi القائمةُ يقتلها البناءُ قبله.
     "tahaqquq/test_taghyir.py",
     # تسعةٌ هي الأثقلُ زمنًا بأقلّ تشغيلين في الجلسة 2026-12-28 (آلةٌ بنواتين وبالمودَعات: من 9.4 ث إلى 75.7) بعد استثناء test_sura.py (12.6)،
