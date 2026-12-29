@@ -399,7 +399,7 @@ structure Burhan : Prop where
     ((∀ p, ¬ D h₀ p) → ∀ (W : P → Prop) (w : List (Amal H P ⊕ (P → Prop))), (∀ a ∈ w, ∀ V, a ≠ .inl (.inl (h₀, V))) →
       ∀ p, Murakhkhas q (fi (radd (baad w (idaa D h₀ W)) (· = h₀))) p ↔ Murakhkhas q (fi (baad w D)) p) ∧
     ∀ p, Murakhkhas q (fi D) p ∧ ¬ Murakhkhas q (fi (radd D (· = h₀))) p ↔ taghyir q (fi (radd D (· = h₀))) (D h₀) p
-  /-- ٨. وأدنى ما يُحفظ: للنموّ وحده الحالُ؛ وللنموّ والسحب بالقول الأصولُ أنفسُها إن لم يكن في القاعدة قانونٌ بلا مقدّمة؛ وللنموّ والسحب بالأسماء لكلّ اسمٍ حالُ ما أُودع به وحده؛ وللأعمال الثلاثة معًا الإيداعاتُ أنفسُها بأسمائها، بشرط السحب بالقول. -/
+  /-- ٨. وأدنى ما يُحفظ: للنموّ وحده الحالُ؛ وللنموّ والسحب بالقول الأصولُ أنفسُها إن لم يكن في القاعدة قانونٌ بلا مقدّمة؛ وللنموّ والسحب بالأسماء لكلّ اسمٍ حالُ ما أُودع به وحده؛ وللأعمال الثلاثة معًا الإيداعاتُ أنفسُها بأسمائها، حيث لا قانونَ بلا مقدّمة. -/
   dhakira : ∀ {P : Type} (q : Qaida P),
     (∀ A B : P → Prop, Jada.Mutakafi (numuw q) A B ↔ ∀ p, Murakhkhas q A p ↔ Murakhkhas q B p) ∧
     ((∀ r ∈ q.qawanin, r.muqaddimat ≠ []) → ∀ A B : P → Prop, Jada.Mutakafi (numuwSahb q) A B ↔ ∀ p, A p ↔ B p) ∧
