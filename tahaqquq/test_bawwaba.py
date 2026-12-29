@@ -243,32 +243,43 @@ class BaselineTests(unittest.TestCase):
         self.assertRegex(out, r"(?m)^٠–٥ الزمن: \d+ ث \(مهلةُ الخطّاف 560 ث\)$")
         self.assertIn("\n٥ الشجرةُ والمودَعات أثناء البند ٥: لم يُكتب فيهما\n", out)
 
-    def test_transient_write_during_item_5_is_named(self):
-        # ملفٌّ يُكتب في الشجرة ثمّ يُحذف لا يراه جردُ الباقي (نمطُ test_muhakat.py قبل 2026-12-29)؛ ومخبَّأُ بايثون ليس كتابةً
+    def test_write_during_item_5_is_named(self):
+        # يُسمّى ما كُتب أثناء البند ولو حُذف (نمطُ test_muhakat.py قبل 2026-12-29) أو رُدّ نصُّه، ولا يراهما جردُ الباقي: في عمق الشجرة، وفي
+        # مجلّد مودَعاتٍ خارجها، وفي ملفٍّ قائم؛ ومخبَّأُ بايثون ليس كتابةً. والأوقاتُ قبله قديمةٌ فلا يتبع الحكمُ دقّةَ الساعة
         self.write(b'{"mubarhanat": 2}')
-        os.makedirs(os.path.join(self.tmp.name, "Aql"))
-        with open(os.path.join(self.tmp.name, "tahaqquq", "x.py"), "w", encoding="utf-8") as f:
-            f.write("")
+        asl = os.path.join(self.tmp.name, "tahaqquq")
+        umq, qaim = os.path.join(asl, "a", "b"), os.path.join(asl, "x.py")
+        os.makedirs(umq)
+        with open(qaim, "w", encoding="utf-8") as f:
+            f.write("x = 1\n")
 
-        def abir(*_):
-            p = os.path.join(self.tmp.name, "Aql", "_Tmp.lean")
-            with open(p, "w", encoding="utf-8") as f:
-                f.write("")
-            os.remove(p)
+        def abir(d):
+            m = os.path.join(d, "_Tmp.lean")
+            with open(m, "w", encoding="utf-8"):
+                pass
+            os.remove(m)
 
-        def mukhabba(*_):
-            d = os.path.join(self.tmp.name, "tahaqquq", "__pycache__")
+        def mardud():
+            for nass in ("x = 2\n", "x = 1\n"):
+                with open(qaim, "w", encoding="utf-8") as f:
+                    f.write(nass)
+
+        def mukhabba():
+            d = os.path.join(asl, "__pycache__")
             os.makedirs(d, exist_ok=True)
-            with open(os.path.join(d, "x.pyc"), "wb") as f:
-                f.write(b"")
+            with open(os.path.join(d, "x.pyc"), "wb"):
+                pass
 
-        with patch.object(bawwaba, "band_5", side_effect=mukhabba):
-            self.assertEqual(self.gate()[0], 0)
-        with patch.object(bawwaba, "band_5", side_effect=abir):
-            code, out, err = self.gate()
-        self.assertEqual(code, 2)
-        self.assertIn("\n٥ الشجرةُ والمودَعات أثناء البند ٥: كُتب في Aql\n", out)
-        self.assertIn("كُتب أثناء البند ٥ في Aql: ", err)
+        with tempfile.TemporaryDirectory() as mudaat, patch.dict(os.environ, {"MUDAA_DIR": mudaat, "MUDAA_MUKHASSAS": ""}):
+            for amal, ism in ((mukhabba, None), (lambda: abir(umq), "tahaqquq/a/b"), (mardud, "tahaqquq/x.py"),
+                              (lambda: abir(mudaat), os.path.relpath(mudaat, self.tmp.name))):
+                for m in (umq, qaim, mudaat):
+                    os.utime(m, (1, 1))
+                with self.subTest(ism=ism), patch.object(bawwaba, "band_5", side_effect=lambda *_: amal()):
+                    code, out, err = self.gate()
+                    self.assertEqual(code, 2 if ism else 0)
+                    self.assertIn("\n٥ الشجرةُ والمودَعات أثناء البند ٥: " + (f"كُتب في {ism}" if ism else "لم يُكتب فيهما") + "\n", out)
+                    self.assertEqual(f"كُتب أثناء البند ٥ في {ism}: " in err, bool(ism))
 
     def test_corrupt_baseline_fails_closed(self):
         for data in (b'{"mubarhanat": 2}\n{"mubarhanat": 0}',
@@ -1533,10 +1544,10 @@ class MahzuratTests(unittest.TestCase):
 class MutawaziTests(unittest.TestCase):
     """البندُ ٥ متوازيًا (`mutawazi`): يبدأ اختباران معًا، والتقريرُ والأسبابُ كما في التتابع، وtest_sura.py وحده بعد سائرها، والخيطُ الواحد هو `run` نفسُها.
 
-    الطفرات (شُغّلت معزولةً بلا مودَع 2026-12-29، 01:26 UTC): P2076 يقتلها test_two_start_together_and_report_keeps_its_order
+    الطفرات (شُغّلت معزولةً بلا مودَع 2026-12-29، 01:53 UTC): P2076 يقتلها test_two_start_together_and_report_keeps_its_order
     وtest_timing_test_runs_alone_after_the_rest معًا، وP2077 هما وtest_exception_stops_the_queue، وP2078
     test_timing_test_runs_alone_after_the_rest وحده، وP2079 test_thread_count، وP2080 test_hook_limit_is_the_hooks_own وtest_valid_baseline معًا،
-    وP2081 وP2082 test_transient_write_during_item_5_is_named (في BaselineTests)، وP2083 test_exception_stops_the_queue."""
+    وP2083 test_exception_stops_the_queue، وP2081 وP2082 وP2084–P2086 test_write_during_item_5_is_named (في BaselineTests)."""
 
     def band(self, n, run):
         report, fails = [], []

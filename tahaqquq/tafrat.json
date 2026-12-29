@@ -11816,8 +11816,8 @@
  {
   "ism": "P2081_bawwaba_kitaba_abira",
   "milaf": "tahaqquq/bawwaba.py",
-  "min": "] = os.stat(d).st_mtime_ns\n",
-  "ila": "] = len(mf)\n"
+  "min": "] = (h.st_mtime_ns, h.st_size)\n",
+  "ila": "] = (len(mf), h.st_size)\n"
  },
  {
   "ism": "P2082_bawwaba_mukhabba_kitaba",
@@ -11830,5 +11830,23 @@
   "milaf": "tahaqquq/bawwaba.py",
   "min": "majma.shutdown(wait=False, cancel_futures=True)",
   "ila": "majma.shutdown(wait=False)"
+ },
+ {
+  "ism": "P2084_bawwaba_mudaat_kharij_alshajara",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "for asl in {ROOT, os.environ.get(\"MUDAA_DIR\") or ROOT}:",
+  "ila": "for asl in {ROOT}:"
+ },
+ {
+  "ism": "P2085_bawwaba_luqta_bila_umq",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "for d, mj, mf in os.walk(asl):",
+  "ila": "for d, mj, mf in [next(os.walk(asl))]:"
+ },
+ {
+  "ism": "P2086_bawwaba_luqta_bila_milaffat",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "for m in [d] + [os.path.join(d, x) for x in mf]:",
+  "ila": "for m in [d]:"
  }
 ]
