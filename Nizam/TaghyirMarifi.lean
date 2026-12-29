@@ -7,32 +7,39 @@ import Madlul.Shabaka
 **الطلب.** المالك (2026-12-29، 08:09 بتوقيت عمّان؛ لفظُه ووقتُه من ملخّص الجلسة بعد ضغطها)، ومعه مرفقٌ عنوانُه «نظام المحرف المحسوب: من الحدث إلى القابلية الأنطولوجية»:
 «حدث وثيقة البرهان بعد تطوير المعرفة المحسوبة التطوير نتيجة تحليل المرفق بعمق وحساب الأثر على mashru»
 والتصميمُ قرارُ البنّاء. والمرفقُ يسمّي مخرجَ النظام «التغيير المعرفي» ‎`ΔK(e,p)`‎ دالّةً في الحدث ونمطه وحدهما، ويشترط لكلّ إضافةٍ شهادةً مستقلّة، ولا مبرهنةَ فيه.
+والقطعةُ تسبق مرحلتَها في خطّة المشروع: اكتمالُ الفاحص والإغلاقُ المحسوب والسحبُ إعادةَ حسابٍ مكتوبةٌ في المرحلة ج٨ (`hawkama/خطة_الجبر_يقود.md`)، وسببُ التقديم الطلبُ أعلاه.
 ونقدُ صيغه بأمثلتها في `Nizam/TaghyirBurhan.lean`، وحسابُ الأثر على جداول المشروع في `Nizam/AtharTaghyir.lean`، والوثيقةُ `hawkama/المعرفة_المحسوبة_المرخصة.md`.
 
 **النطاق.** قاعدةٌ `q` بقوانينَ منتهية، وأصولٌ `A` أيًّا كانت، وواقعةٌ `W` شواهدُها قضايا تُضاف أصولًا. و«الحال» ما ترخّصه القاعدةُ من الأصول (`Qaida.Murakhkhas`):
 - **الحالُ** أصغرُ مغلقٍ يحوي الأصول (`hal_asghar`، `hal_mughlaq`)، رتيبةٌ مستقرّة (`hal_ratib`، `hal_mustaqirr`)، ولكلّ مرخَّصٍ سندٌ منتهٍ (`sanad_muntahi`).
-- **التغييرُ** `taghyir` ما رُخّص بعد الواقعة ولم يكن مرخَّصًا قبلها. فهو دالّةٌ في الحال والواقعة: تكفي الحالُ (`taghyir_min_alhal`) ولا تكفي الواقعةُ وحدها
-  (`la_dalla_min_alwaqia`)، وتكرارُها لا يزيد (`tikrar`). ولا إضافةَ بلا شاهدٍ جديدٍ من الواقعة (`shahid_jadid`)، ولا تغييرَ إذا وفقط إذا كان كلُّ شاهدٍ مرخَّصًا من قبل
-  (`la_taghyir_iff`)، ولكلّ إضافةٍ شهادةٌ منتهيةٌ فيها شاهدٌ جديد (`shahadat_idafa`). وما سدّت الواقعةُ نقصَه منه (`sadd_alnaqs`)،
-  وما لا يُنال إلّا من بوّابةٍ لا يُنال بدونها (`bawwaba_lazima`). والتتابعُ جمعٌ بلا تكرار (`taaqub`، `taaqub_munfasil`)، ومجموعُه لا يتبع الترتيب (`tartib_sawa`).
+- **التغييرُ** `taghyir` ما رُخّص بعد الواقعة ولم يكن مرخَّصًا قبلها. فهو دالّةٌ في الحال والواقعة: تكفي الحالُ (`taghyir_min_alhal`)، ولا تكفي الواقعةُ وحدها إن كان فيها ما لا
+  يُرخَّص بلا أصل (`la_dalla_min_alwaqia`)، وتكرارُها لا يزيد (`tikrar`). ولا إضافةَ بلا شاهدٍ جديدٍ من الواقعة (`shahid_jadid`)، ولا تغييرَ إذا وفقط إذا كان كلُّ شاهدٍ مرخَّصًا من قبل
+  (`la_taghyir_iff`)، ولكلّ إضافةٍ شهادةٌ منتهيةٌ فيها شاهدٌ جديد (`shahadat_idafa`). وإن رُخّصت مقدّماتُ قانونٍ كلُّها أو كانت في الواقعة، ولم تكن نتيجتُه مرخَّصةً، فهي منه (`sadd_alnaqs`)؛
+  وما في مقدّمات كلّ قانونٍ يُنتجه قضيّةٌ بعينها لا تزيده واقعةٌ إلّا وهو فيها، أو تلك القضيّةُ مرخَّصةٌ بعدها (`bawwaba_lazima`). وتغييرُ واقعتين تغييرُ الأولى ثمّ تغييرُ الثانية
+  في الحال بعد الأولى، بلا تكرار (`taaqub`، `taaqub_munfasil`)، ولا يتبع الترتيب (`tartib_sawa`).
 - **وهو الحدُّ الأدنى المكتمل** (`adna_mukammil`): يُغلق ما كان على الواقعة، وكلُّ زيادةٍ تُغلقه عليها تحويه.
-- **والسحبُ** لا يرخّص جديدًا (`sahb_la_yuhdith`)، ويبقى ما له سندٌ منتهٍ لا يمسّ المسحوب وحده (`baqi_iff`، `saqit_iff`)، ويردّ ما زادته الواقعةُ بعينه إن لم يكن شيءٌ منها
-  أصلًا قبلها (`irtijaa`)؛ والشرطُ لازم (`irtijaa_shart`)، ويُغني عنه أن يكون لكلّ إيداعٍ اسمٌ (`irtijaa_bihuwiyya`).
-- **وأدنى ما يُحفظ** (بنظام `Nizam/Jada.lean` وكفاية `Nizam/Kifaya.lean`): للنموّ وحده الحالُ (`mutakafi_numuw`، `dhakira_numuw`)، وللنموّ والسحب الأصولُ أنفسُها في كلّ قاعدةٍ
-  لا قانونَ فيها بلا مقدّمة (`mutakafi_numuwSahb`، `dhakira_sahb`)، والشرطُ لازم (`mutakafi_shart`).
-- **والحسابُ** على أصولٍ منتهية: `hisab` هو الترخيصُ بعينه وسلسلتُه يقبلها الفاحص (`mem_hisab`، `hisab_shahada`)، ومنه التغييرُ والساقطُ قائمتين (`mem_taghyirL`، `mem_saqitL`)،
-  وشهادةٌ مختصرةٌ لكلّ قول (`shahada_maqbula`). **والفاحصُ تامّ** (`fahis_tamm`): كلُّ مرخَّصٍ له سلسلةٌ يقبلها `Qaida.fahs`، وكان المبرهنُ في المشروع سلامتَه وحدها.
+- **والسحبُ** لا يرخّص جديدًا (`sahb_la_yuhdith`)، ويبقى ما له سندٌ منتهٍ لا يمسّ المسحوب وحده (`baqi_iff`، `saqit_iff`). وسحبُ أقوال الواقعة يُسقط ما زادته على سائر الأصول بعينه إن لم يكن
+  شيءٌ منها أصلًا بغيرها (`irtijaa`)، ويعيد الحالَ التي بغيرها إذا وفقط إذا كان كلُّ ما هو أصلٌ منها بغيرها مرخَّصًا ممّا بقي (`irtijaa_iff`)، وقد لا يكون (`irtijaa_shart`). **وسحبُها باسمها**
+  لا يحتاج إلى شرطٍ على القول (`irtijaa_bihuwiyya`)، وهو كأنّها لم تقع مهما أُودع أو سُحب بعدها، إن كان الاسمُ جديدًا ولم يُودَع به ثانيةً (`kaan_lam_taqa`).
+- **وأدنى ما يُحفظ** (بنظام `Nizam/Jada.lean` وكفاية `Nizam/Kifaya.lean`): للنموّ وحده الحالُ (`mutakafi_numuw`، `dhakira_numuw`)؛ وللنموّ والسحب بالقول الأصولُ أنفسُها في كلّ قاعدةٍ
+  لا قانونَ فيها بلا مقدّمة (`mutakafi_numuwSahb`، `dhakira_sahb`)، ولا يصحّ في غيرها (`mutakafi_shart`)؛ وللنموّ والسحب بالأسماء لكلّ اسمٍ حالُ ما أُودع به وحده، في كلّ قاعدة
+  (`mutakafi_bism`، `dhakira_bism`).
+- **والحسابُ** على أصولٍ منتهية: `hisab` هو الترخيصُ بعينه وسلسلتُه يقبلها الفاحص (`mem_hisab`، `hisab_shahada`)، ومنه التغييرُ والساقطُ قائمتين (`mem_taghyirL`، `mem_saqitL`)، ومن السجلّ
+  بأسمائه الساقطُ بسحب اسم (`daftar_amal`، `mem_saqitIsm`)، وشهادةٌ مختصرةٌ لكلّ مرخَّص (`shahada_maqbula`). **والفاحصُ تامّ** (`fahis_tamm`): كلُّ مرخَّصٍ له سلسلةٌ يقبلها `Qaida.fahs`، وكان المبرهنُ
+  في المشروع سلامتَه وحدها. فلكلّ إضافةٍ أصولٌ منتهيةٌ فيها من الواقعة شاهدٌ جديد، وسلسلةٌ عليها وحدها يقبلها الفاحص (`shahadat_idafa_maqbula`).
 - **وإيداعُ قانونٍ أو سحبُه تغييرٌ في الأصول** (`qanun_waqia`): بمفتاحٍ لكلّ قانون، فكلُّ ما سبق يصدق عليه.
 
-**أقربُ الموجود في المشروع**، ولا تغييرَ معرَّفًا في شيءٍ منه: `Nabt.SemanticInference` (رتابةٌ، ولا نتيجةَ بلا واقعة، وسحبُ شهادةٍ قديمة) و`Nabt.LexicalGraph.completed_exact`
-(إغلاقٌ محسوبٌ على لغتها)، و`Madlul.TasisDalala.iqfal_iff`، و`Madlul.Shabaka.murakhkhas_salim` (بها `hal_asghar`)، و`Nizam.Iisal` و`Madlul.NaqsWiratha` و`Aql.TafkirMuharrik.sahb_*`
-(سحبٌ في نماذجَ بأعيانها؛ و«Δ» في `NaqsWiratha` نقصُ غايةٍ عن حالٍ لا ما تزيده واقعة، ويصل بينهما `sadd_alnaqs`)، و`Aql.Waqi.numuw_la_yunzil`.
+**أقربُ الموجود في المشروع**، وليس في شيءٍ منه تغييرُ حالٍ بواقعةٍ على قاعدةٍ من `Aql/Qaida.lean`: `Aql.NizamMarifi` (العقدُ الناظم: القاعدةُ والفاحصُ نفسُهما، وأصولُه ما رتبتُه صفرٌ
+وسندُه مودَعٌ في سجلّه لا أيُّ أصول؛ ووصلُه في `Nizam/AtharTaghyir.lean`)، و`Madlul.NaqsWiratha` (على سلسلة وراثةٍ: `badal` تبديلُ خواصّ عقدة، وأثرُه `taghyir_malik`، وسحبُها `sahb`، وردُّها
+`radd_yuid`، و`la_tasarrub` فيه بمعنًى آخر: قيمةٌ مبتوتةٌ قيمةُ عقدةٍ في المسار؛ و«Δ» فيه نقصُ غايةٍ عن حالٍ لا ما تزيده واقعة؛ ولا مبرهنةَ تصل الملفّين)، و`Nabt.SemanticInference`
+(رتابةٌ، ولا نتيجةَ بلا واقعة، وسحبُ شهادةٍ قديمة) و`Nabt.LexicalGraph.completed_exact` (إغلاقٌ محسوبٌ على لغتها)، و`Madlul.TasisDalala.iqfal_iff`، و`Madlul.Shabaka.murakhkhas_salim`
+(بها `hal_asghar`)، و`Nizam.Iisal` و`Aql.TafkirMuharrik.sahb_*` (سحبٌ في نموذجين بأعيانهما)، و`Aql.Waqi.numuw_la_yunzil`.
 
 **حدُّه.** (أ) الأصولُ يقرّرها مُدخِلُها: المبرهناتُ تقول ما يلزم عنها، لا أنّها صادقة. (ب) القوانينُ موجبةٌ كلُّها: لا قانونَ يُثبت من غياب، فالزيادةُ لا تُسقط شيئًا، وما يُنقض بخبرٍ
-جديدٍ يُسحب باسمه. (ج) لا زمنَ في الواقعة غيرُ ترتيب ورودها. (د) الوقودُ في `hisab` عددُ القوانين، والكلفةُ على القوائم فلا يصلح لمخزنٍ كبير؛ ومسحةُ الجدول المرتَّب في
-`Nizam/AtharTaghyir.lean`. (هـ) `dhakira_sahb` على أصولٍ أيًّا كانت؛ ولم تُحسب سعةٌ بالخانات.
+جديدٍ يُسحب باسمه. (ج) لا زمنَ في الواقعة غيرُ ترتيب ورودها. (د) الوقودُ في `hisab` عددُ القوانين، والحسابُ على القوائم؛ وزمنُه في `hawkama/المعرفة_المحسوبة_المرخصة.md` §٧؛ ومسحةُ الجدول المرتَّب في
+`Nizam/AtharTaghyir.lean`. (هـ) الذاكرةُ الدنيا على أصولٍ وسجلّاتٍ أيًّا كانت؛ ولم تُحسب سعةٌ بالخانات.
 
-المبرهنات 46 بالمعيار الموحَّد (`Nizam/Asas.lean`): 41 لكلّ، و3 تعريفيّة (`hal_mughlaq`، `taaqub_munfasil`، `khutwa_halat`)، و2 وجودٌ بمثالٍ مبنيّ (`irtijaa_shart`، `mutakafi_shart`).
+المبرهنات 56 بالمعيار الموحَّد (`Nizam/Asas.lean`): 52 لكلّ، و3 تعريفيّة (`hal_mughlaq`، `taaqub_munfasil`، `khutwa_halat`)، و1 وجودٌ بمثالٍ مبنيّ (`irtijaa_shart`).
 وعدُّها خارج الضابط المجمَّد (بنيةٌ لا حكمٌ على تركيبٍ من مصدر) قراءةُ البنّاء تنتظر إمضاءَ المالك.
 -/
 
@@ -129,6 +136,13 @@ theorem baad_iff (q : Qaida P) (A W : P → Prop) (p : P) :
     exact (Classical.em (Murakhkhas q A p)).elim Or.inl fun hn => Or.inr ⟨h, hn⟩
   · exact fun h => h.elim (hal_ratib fun _ => Or.inl) (·.1)
 
+/-- وإذا زيدت الأصولُ `A` حتّى صارت `B` فتغييرُها ما ترخّصه `B` ولم ترخّصه `A`. -/
+theorem taghyir_ziyada (q : Qaida P) {A B : P → Prop} (h : ∀ p, A p → B p) (p : P) :
+    taghyir q A B p ↔ Murakhkhas q B p ∧ ¬ Murakhkhas q A p := by
+  have e : jam A B = B := funext fun x => propext ⟨fun hx => hx.elim (h x) id, Or.inr⟩
+  unfold taghyir
+  rw [e]
+
 /-- **لا إضافةَ بلا شاهدٍ جديد:** كلُّ تغييرٍ في الواقعة نفسِها منه شاهدٌ لم يكن مرخَّصًا قبلها. -/
 theorem shahid_jadid {q : Qaida P} {A W : P → Prop} {p : P} (h : taghyir q A W p) : ∃ w, W w ∧ taghyir q A W w := by
   refine Classical.byContradiction fun hn => h.2 ?_
@@ -170,7 +184,7 @@ theorem bawwaba_lazima {q : Qaida P} {A W : P → Prop} {c n : P} (hq : ∀ r �
 theorem tikrar (q : Qaida P) (A W : P → Prop) (p : P) : ¬ taghyir q (jam A W) W p :=
   (la_taghyir_iff q (jam A W) W).2 (fun _ hw => .asl (Or.inr hw)) p
 
-/-- **التغييرُ دالّةٌ في الحال والواقعة لا في الواقعة وحدها:** لا دالّةَ في الواقعة تعطيه في كلّ حال، ما دام فيها ما لا يُرخَّص بلا أصل. -/
+/-- **التغييرُ دالّةٌ في الحال والواقعة لا في الواقعة وحدها:** لا دالّةَ في الواقعة تعطيه في كلّ حال، إن كان فيها ما لا يُرخَّص بلا أصل. -/
 theorem la_dalla_min_alwaqia {q : Qaida P} {W : P → Prop} (h : ∃ w, W w ∧ ¬ Murakhkhas q khali w) :
     ¬ ∃ f : P → Prop, ∀ (A : P → Prop) (p : P), taghyir q A W p ↔ f p := by
   rintro ⟨f, hf⟩
@@ -244,7 +258,7 @@ theorem saqit_iff (q : Qaida P) (A W : P → Prop) (p : P) :
     obtain ⟨x, hx, hw⟩ := h L (fun x hx => (hL x hx).1) hp
     exact (hL x hx).2 hw
 
-/-- **السحبُ يردّ ما زادته الواقعةُ بعينه**، إذا لم يكن شيءٌ منها أصلًا قبلها. -/
+/-- **السحبُ بالقول:** إن لم يكن شيءٌ من الواقعة `W` أصلًا بغيرها، فسحبُ أقوالها يعيد الحالَ إلى ما ترخّصه سائرُ الأصول `A`، ويُسقط ما زادته عليها بعينه. -/
 theorem irtijaa (q : Qaida P) (A W : P → Prop) (h : ∀ p, A p → ¬ W p) (p : P) :
     (Murakhkhas q (tarh (jam A W) W) p ↔ Murakhkhas q A p) ∧ (saqit q (jam A W) W p ↔ taghyir q A W p) := by
   have e : tarh (jam A W) W = A := funext fun x => propext
@@ -253,7 +267,18 @@ theorem irtijaa (q : Qaida P) (A W : P → Prop) (h : ∀ p, A p → ¬ W p) (p 
   rw [e]
   exact ⟨Iff.rfl, Iff.rfl⟩
 
-/-- **وشرطُه لازم:** إن كان الشاهدُ أصلًا قبل الواقعة لم تزد شيئًا، وأسقطه سحبُها. -/
+/-- **ومتى يتمّ الردُّ بالقول:** سحبُ أقوال الواقعة يعيد الحالَ إلى ما ترخّصه سائرُ الأصول إذا وفقط إذا كان كلُّ ما هو أصلٌ منها بغيرها مرخَّصًا ممّا بقي. -/
+theorem irtijaa_iff (q : Qaida P) (A W : P → Prop) :
+    (∀ p, Murakhkhas q (tarh (jam A W) W) p ↔ Murakhkhas q A p) ↔ ∀ p, A p → W p → Murakhkhas q (tarh A W) p := by
+  have e : tarh (jam A W) W = tarh A W := funext fun x => propext
+    ⟨fun hx => ⟨hx.1.resolve_right hx.2, hx.2⟩, fun hx => ⟨Or.inl hx.1, hx.2⟩⟩
+  rw [e]
+  constructor
+  · exact fun h p ha _ => (h p).2 (.asl ha)
+  · refine fun h p => ⟨sahb_la_yuhdith q A W, hal_asghar (fun x hx => ?_) (hal_mughlaq q _) p⟩
+    exact (Classical.em (W x)).elim (h x hx) fun hn => .asl ⟨hx, hn⟩
+
+/-- فقد لا يتمّ: قولٌ أصلٌ قبل الواقعة، لا سندَ له غيرُ نفسه، لا تزيد به شيئًا، ويسقط بسحب أقوالها. -/
 theorem irtijaa_shart : ∃ (q : Qaida (Fin 1)) (A W : Fin 1 → Prop),
     (∀ p, ¬ taghyir q A W p) ∧ ∃ p, saqit q (jam A W) W p := by
   refine ⟨⟨"", []⟩, fun _ => True, fun _ => True, fun p h => h.2 (.asl trivial), 0, .asl (Or.inl trivial), ?_⟩
@@ -265,14 +290,14 @@ def fi {H : Type} (D : H → P → Prop) : P → Prop := fun p => ∃ h, D h p
 /-- إيداعُ واقعةٍ باسمها. -/
 def idaa {H : Type} (D : H → P → Prop) (h₀ : H) (W : P → Prop) : H → P → Prop := fun h p => D h p ∨ (h = h₀ ∧ W p)
 
-/-- سحبُ إيداعٍ باسمه. -/
-def radd {H : Type} (D : H → P → Prop) (h₀ : H) : H → P → Prop := fun h p => D h p ∧ h ≠ h₀
+/-- سحبُ إيداعاتٍ بأسمائها: لا يبقى ممّا أُودع باسمٍ منها شيء. -/
+def radd {H : Type} (D : H → P → Prop) (S : H → Prop) : H → P → Prop := fun h p => D h p ∧ ¬ S h
 
-/-- **وبالهويّة يتمّ الردّ بلا شرطٍ على القول:** واقعةٌ أُودعت باسمٍ جديد، فسحبُ اسمها يردّ الحالَ، ويُسقط ما زادته بعينه، ولو سبق بعضُها في إيداعٍ آخر. -/
+/-- **وبالاسم يتمّ الردّ بلا شرطٍ على القول:** واقعةٌ أُودعت باسمٍ جديد، فسحبُ اسمها قبل أن يُودَع بعدها شيءٌ يردّ الحالَ، ويُسقط ما زادته بعينه، ولو سبق بعضُها في إيداعٍ آخر. -/
 theorem irtijaa_bihuwiyya {H : Type} (q : Qaida P) (D : H → P → Prop) (h₀ : H) (hj : ∀ p, ¬ D h₀ p) (W : P → Prop) (p : P) :
-    (Murakhkhas q (fi (radd (idaa D h₀ W) h₀)) p ↔ Murakhkhas q (fi D) p) ∧
-    (Murakhkhas q (fi (idaa D h₀ W)) p ∧ ¬ Murakhkhas q (fi (radd (idaa D h₀ W) h₀)) p ↔ taghyir q (fi D) W p) := by
-  have e₁ : fi (radd (idaa D h₀ W) h₀) = fi D := funext fun x => propext
+    (Murakhkhas q (fi (radd (idaa D h₀ W) (· = h₀))) p ↔ Murakhkhas q (fi D) p) ∧
+    (Murakhkhas q (fi (idaa D h₀ W)) p ∧ ¬ Murakhkhas q (fi (radd (idaa D h₀ W) (· = h₀))) p ↔ taghyir q (fi D) W p) := by
+  have e₁ : fi (radd (idaa D h₀ W) (· = h₀)) = fi D := funext fun x => propext
     ⟨fun ⟨h, hx, hn⟩ => ⟨h, hx.resolve_right fun hw => hn hw.1⟩, fun ⟨h, hx⟩ => ⟨h, Or.inl hx, fun e => hj x (e ▸ hx)⟩⟩
   have e₂ : fi (idaa D h₀ W) = jam (fi D) W := funext fun x => propext
     ⟨fun ⟨h, hx⟩ => hx.elim (fun hx => Or.inl ⟨h, hx⟩) fun hw => Or.inr hw.2,
@@ -280,6 +305,43 @@ theorem irtijaa_bihuwiyya {H : Type} (q : Qaida P) (D : H → P → Prop) (h₀ 
   unfold taghyir
   rw [e₁, e₂]
   exact ⟨Iff.rfl, Iff.rfl⟩
+
+/-- عملٌ على السجلّ: إيداعٌ باسم، أو سحبُ أسماء. -/
+abbrev Amal (H P : Type) : Type := (H × (P → Prop)) ⊕ (H → Prop)
+
+/-- السجلُّ بعد عملٍ واحد. -/
+def amal {H : Type} : Amal H P → (H → P → Prop) → H → P → Prop
+  | .inl x, D => idaa D x.1 x.2
+  | .inr S, D => radd D S
+
+/-- السجلُّ بعد أعمالٍ بترتيبها. -/
+def baad {H : Type} : List (Amal H P) → (H → P → Prop) → H → P → Prop
+  | [], D => D
+  | a :: w, D => baad w (amal a D)
+
+/-- **وسحبُ الواقعة باسمها كأنّها لم تقع، مهما أُودع أو سُحب بعدها:** إن كان الاسمُ جديدًا ولم يُودَع به ثانيةً، فالسجلُّ بعد أعمالٍ ثمّ سحبِه هو السجلُّ بعد الأعمال نفسِها بلا تلك الواقعة. -/
+theorem kaan_lam_taqa {H : Type} (h₀ : H) (W : P → Prop) (w : List (Amal H P)) (D : H → P → Prop) (hj : ∀ p, ¬ D h₀ p)
+    (hw : ∀ a ∈ w, ∀ V, a ≠ .inl (h₀, V)) : radd (baad w (idaa D h₀ W)) (· = h₀) = baad w D := by
+  have key : ∀ (w : List (Amal H P)) (D E : H → P → Prop), (∀ a ∈ w, ∀ V, a ≠ .inl (h₀, V)) → (∀ p, ¬ E h₀ p) →
+      (∀ h, h ≠ h₀ → ∀ p, D h p ↔ E h p) → radd (baad w D) (· = h₀) = baad w E := by
+    intro w
+    induction w with
+    | nil =>
+      intro D E _ hE hs
+      exact funext fun h => funext fun p => propext
+        ⟨fun hx => (hs h hx.2 p).1 hx.1, fun hx => have hn : h ≠ h₀ := fun e => hE p (e ▸ hx); ⟨(hs h hn p).2 hx, hn⟩⟩
+    | cons a w ih =>
+      intro D E hw hE hs
+      refine ih (amal a D) (amal a E) (fun b hb => hw b (List.mem_cons_of_mem _ hb)) ?_ ?_
+      · intro p hx
+        cases a with
+        | inl x => exact hx.elim (hE p) fun hx => hw _ List.mem_cons_self x.2 (by rw [hx.1])
+        | inr S => exact hE p hx.1
+      · intro h hn p
+        cases a with
+        | inl x => exact or_congr_left (hs h hn p)
+        | inr S => exact and_congr_left fun _ => hs h hn p
+  exact key w _ D hw hj fun h hn p => ⟨fun hx => hx.resolve_right fun hx => hn hx.1, Or.inl⟩
 
 /-! ## ٤. ما يجب أن يُحفظ: الذاكرةُ الدنيا للنموّ، وللنموّ والسحب -/
 
@@ -332,16 +394,24 @@ theorem mutakafi_numuwSahb {q : Qaida P} (hq : ∀ r ∈ q.qawanin, r.muqaddimat
     subst e
     exact fun _ _ => rfl
 
-/-- **وشرطُ «لا قانونَ بلا مقدّمة» لازم:** بقانونٍ بلا مقدّمةٍ يتكافأ أصلان مختلفان. -/
-theorem mutakafi_shart : ∃ (q : Qaida (Fin 1)) (A B : Fin 1 → Prop),
-    Jada.Mutakafi (numuwSahb q) A B ∧ ¬ ∀ p, A p ↔ B p := by
-  refine ⟨⟨"", [⟨"", [], 0⟩]⟩, fun _ => False, fun _ => True, fun w p => ?_, fun h => (h 0).2 trivial⟩
-  have key : ∀ (X : Fin 1 → Prop) (p : Fin 1), Murakhkhas (⟨"", [⟨"", [], 0⟩]⟩ : Qaida (Fin 1)) X p := by
-    intro X p
-    have hp : p = 0 := Subsingleton.elim p 0
-    subst hp
-    exact .qanun ⟨"", [], 0⟩ (by simp) (by simp)
-  exact propext ⟨fun _ => key _ p, fun _ => key _ p⟩
+/-- **وشرطُ «لا قانونَ بلا مقدّمة» لازمٌ في كلّ قاعدة:** لا تفترق فيها كلُّ أصولٍ مختلفةٍ إلّا وهي خاليةٌ من قانونٍ بلا مقدّمة. -/
+theorem mutakafi_shart (q : Qaida P) :
+    (∀ A B : P → Prop, Jada.Mutakafi (numuwSahb q) A B → ∀ p, A p ↔ B p) ↔ ∀ r ∈ q.qawanin, r.muqaddimat ≠ [] := by
+  refine ⟨fun h r hr e => ?_, fun hq A B h => (mutakafi_numuwSahb hq A B).1 h⟩
+  have hr' : ∀ X, Murakhkhas q X r.natija := fun X => .qanun r hr fun m hm => absurd (e ▸ hm) List.not_mem_nil
+  have hal : ∀ X Y : P → Prop, (∀ p, p ≠ r.natija → (X p ↔ Y p)) → ∀ p, Murakhkhas q X p → Murakhkhas q Y p := fun X Y hs =>
+    hal_asghar (fun x hx => (Classical.em (x = r.natija)).elim (fun e => e ▸ hr' Y) fun hn => .asl ((hs x hn).1 hx)) (hal_mughlaq q Y)
+  have key : ∀ (w : List (numuwSahb q).A) (X Y : P → Prop), (∀ p, p ≠ r.natija → (X p ↔ Y p)) →
+      ∀ p, Murakhkhas q (Jada.run (numuwSahb q) w X) p = Murakhkhas q (Jada.run (numuwSahb q) w Y) p := by
+    intro w
+    induction w with
+    | nil => exact fun X Y hs p => propext ⟨hal X Y hs p, hal Y X (fun p hp => (hs p hp).symm) p⟩
+    | cons a w ih =>
+      intro X Y hs
+      cases a with
+      | inl W => exact ih _ _ fun p hp => or_congr_left (hs p hp)
+      | inr W => exact ih _ _ fun p hp => and_congr_left fun _ => hs p hp
+  exact (h khali (· = r.natija) (key · _ _ fun p hp => ⟨False.elim, hp⟩) r.natija).2 rfl
 
 /-- **فكلُّ ذاكرةٍ تكفي للنموّ والسحب تفرّق بين كلّ أصلين مختلفين:** لا أضعفَ من حفظ الأصول. -/
 theorem dhakira_sahb {q : Qaida P} (hq : ∀ r ∈ q.qawanin, r.muqaddimat ≠ []) {C : Type} {ramz : (P → Prop) → C}
@@ -357,6 +427,58 @@ theorem dhakira_numuw (q : Qaida P) :
   refine ⟨⟨fun H w p => Murakhkhas q (Jada.run (numuw q) w H) p, fun A w p => ?_⟩,
     fun h _ _ e => (mutakafi_numuw q _ _).1 (Kifaya.akhshan h e)⟩
   exact (mutakafi_numuw q (Murakhkhas q A) A).2 (hal_mustaqirr q A) w p
+
+/-- ونظامُ النموّ والسحب بالأسماء: الحالةُ السجلُّ، والتحديثُ إيداعٌ باسمٍ أو سحبُ مجموعةِ أسماءٍ دفعةً. -/
+@[reducible] def numuwBism (H : Type) (q : Qaida P) : Jada.Nizam where
+  S := H → P → Prop
+  Q := P
+  O := Prop
+  A := Amal H P
+  sual p D := Murakhkhas q (fi D) p
+  tahdith := amal
+
+/-- **ومع السحب بالأسماء يُحفظ لكلّ اسمٍ حالُ ما أُودع به وحده، لا أقلّ:** سجلّان متكافئان إذا وفقط إذا رخّص ما أُودع بكلّ اسمٍ في الأوّل ما يرخّصه ما أُودع به في الثاني. ولا شرطَ على القاعدة. -/
+theorem mutakafi_bism {H : Type} (q : Qaida P) (D E : H → P → Prop) :
+    Jada.Mutakafi (numuwBism H q) D E ↔ ∀ h p, Murakhkhas q (D h) p ↔ Murakhkhas q (E h) p := by
+  have wahdah : ∀ (D : H → P → Prop) (h : H), fi (radd D (· ≠ h)) = D h := fun D h => funext fun p => propext
+    ⟨fun ⟨_, hx, hn⟩ => Classical.byContradiction fun hp => hn fun e => hp (e ▸ hx), fun hx => ⟨h, hx, fun hn => hn rfl⟩⟩
+  constructor
+  · intro k h p
+    have e : Murakhkhas q (fi (radd D (· ≠ h))) p = Murakhkhas q (fi (radd E (· ≠ h))) p := k [.inr (· ≠ h)] p
+    rw [wahdah, wahdah] at e
+    exact Eq.to_iff e
+  · intro k w
+    induction w generalizing D E with
+    | nil =>
+      have key : ∀ D E : H → P → Prop, (∀ h p, Murakhkhas q (D h) p ↔ Murakhkhas q (E h) p) →
+          ∀ p, Murakhkhas q (fi D) p → Murakhkhas q (fi E) p := fun D E k =>
+        hal_asghar (fun x ⟨h, hx⟩ => hal_ratib (fun _ hy => ⟨h, hy⟩) ((k h x).1 (.asl hx))) (hal_mughlaq q _)
+      exact fun p => propext ⟨key D E k p, key E D (fun h p => (k h p).symm) p⟩
+    | cons a w ih =>
+      refine ih (amal a D) (amal a E) fun h p => ?_
+      cases a with
+      | inl x =>
+        have e : Murakhkhas q (D h) = Murakhkhas q (E h) := funext fun p => propext (k h p)
+        show Murakhkhas q (jam (D h) fun p => h = x.1 ∧ x.2 p) p ↔ Murakhkhas q (jam (E h) fun p => h = x.1 ∧ x.2 p) p
+        rw [← hal_takfi q (D h), ← hal_takfi q (E h), e]
+      | inr S =>
+        refine (Classical.em (S h)).elim (fun hS => ?_) fun hS => ?_
+        · have e : ∀ D : H → P → Prop, radd D S h = khali := fun D => funext fun p => propext ⟨fun hx => hx.2 hS, False.elim⟩
+          show Murakhkhas q (radd D S h) p ↔ Murakhkhas q (radd E S h) p
+          rw [e, e]
+        · have e : ∀ D : H → P → Prop, radd D S h = D h := fun D => funext fun p => propext ⟨And.left, fun hx => ⟨hx, hS⟩⟩
+          show Murakhkhas q (radd D S h) p ↔ Murakhkhas q (radd E S h) p
+          rw [e, e]
+          exact k h p
+
+/-- **فكلُّ ذاكرةٍ تكفي لهما تفرّق بين سجلّين اختلف فيهما حالُ اسم**، وحالُ كلّ اسمٍ تكفي. -/
+theorem dhakira_bism {H : Type} (q : Qaida P) :
+    (∃ fakk, Kifaya.Kafi (numuwBism H q) (fun D h => Murakhkhas q (D h)) fakk) ∧
+    ∀ {C : Type} {ramz : (H → P → Prop) → C} {fakk : C → List (numuwBism H q).A → P → Prop}, Kifaya.Kafi (numuwBism H q) ramz fakk →
+      ∀ {D E : H → P → Prop}, ramz D = ramz E → ∀ h p, Murakhkhas q (D h) p ↔ Murakhkhas q (E h) p := by
+  refine ⟨⟨fun M w p => Murakhkhas q (fi (Jada.run (numuwBism H q) w M)) p, fun D w p => ?_⟩,
+    fun k _ _ e => (mutakafi_bism q _ _).1 (Kifaya.akhshan k e)⟩
+  exact (mutakafi_bism q (fun h => Murakhkhas q (D h)) D).2 (fun h => hal_mustaqirr q (D h)) w p
 
 /-! ## ٥. الحساب: الحالُ والتغييرُ والساقطُ بشهاداتها، على قاعدةٍ منتهيةٍ وأصولٍ منتهية -/
 
@@ -536,7 +658,7 @@ theorem mem_hisab (q : Qaida P) (l : List P) (p : P) : p ∈ (hisab q l).1 ↔ M
 /-- فالترخيصُ على أصولٍ منتهيةٍ مقرَّر. -/
 instance (q : Qaida P) (l : List P) (p : P) : Decidable (Murakhkhas q (· ∈ l) p) := decidable_of_iff _ (mem_hisab q l p)
 
-/-- **الفاحصُ تامّ:** لكلّ قاعدةٍ وكلّ أصول، المرخَّصُ هو ما له سلسلةٌ يقبلها الفاحص. (كان مبرهنًا في اتّجاه السلامة وحده: `maqbul_murakhkhas`.) -/
+/-- **الفاحصُ تامّ:** لكلّ قاعدةٍ وكلّ أصولٍ مقرَّرة (`P → Bool`، والأقوالُ يُقرَّر تساويها)، المرخَّصُ هو ما له سلسلةٌ يقبلها الفاحص. (كان مبرهنًا في اتّجاه السلامة وحده: `maqbul_murakhkhas`.) -/
 theorem fahis_tamm (q : Qaida P) (a : P → Bool) (p : P) :
     Murakhkhas q (fun x => a x = true) p ↔ ∃ ks, maqbul q a ⟨p, ks⟩ = true := by
   constructor
@@ -545,23 +667,25 @@ theorem fahis_tamm (q : Qaida P) (a : P → Bool) (p : P) :
     exact ⟨(hisab q L).2, hisab_maqbul q a L hL ((mem_hisab q L p).2 hp)⟩
   · exact fun ⟨ks, h⟩ => maqbul_murakhkhas q a ⟨p, ks⟩ h
 
+/-- ما في الأولى وليس في الثانية. -/
+def farq (l m : List P) : List P := l.filter fun p => decide (p ∉ m)
+
 /-- **حسابُ التغيير:** ما في الحال بعد الواقعة وليس فيها قبلها. -/
-def taghyirL (q : Qaida P) (l w : List P) : List P := (hisab q (l ++ w)).1.filter fun p => decide (p ∉ (hisab q l).1)
+def taghyirL (q : Qaida P) (l w : List P) : List P := farq (hisab q (l ++ w)).1 (hisab q l).1
 
 /-- **حسابُ الساقط.** -/
-def saqitL (q : Qaida P) (l w : List P) : List P :=
-  (hisab q l).1.filter fun p => decide (p ∉ (hisab q (l.filter fun x => decide (x ∉ w))).1)
+def saqitL (q : Qaida P) (l w : List P) : List P := farq (hisab q l).1 (hisab q (farq l w)).1
 
 theorem mem_taghyirL (q : Qaida P) (l w : List P) (p : P) : p ∈ taghyirL q l w ↔ taghyir q (· ∈ l) (· ∈ w) p := by
   have e : (fun x => x ∈ l ++ w) = jam (· ∈ l) (· ∈ w) := funext fun x => propext List.mem_append
-  unfold taghyirL taghyir
+  unfold taghyirL farq taghyir
   rw [List.mem_filter, decide_eq_true_eq, mem_hisab, mem_hisab, e]
 
 theorem mem_saqitL (q : Qaida P) (l w : List P) (p : P) : p ∈ saqitL q l w ↔ saqit q (· ∈ l) (· ∈ w) p := by
-  have e : (fun x => x ∈ l.filter fun x => decide (x ∉ w)) = tarh (· ∈ l) (· ∈ w) :=
-    funext fun x => propext (by rw [List.mem_filter, decide_eq_true_eq]; exact Iff.rfl)
+  have e : (fun x => x ∈ farq l w) = tarh (· ∈ l) (· ∈ w) :=
+    funext fun x => propext (by unfold farq; rw [List.mem_filter, decide_eq_true_eq]; exact Iff.rfl)
   unfold saqitL saqit
-  rw [List.mem_filter, decide_eq_true_eq, mem_hisab, mem_hisab, e]
+  rw [farq, List.mem_filter, decide_eq_true_eq, mem_hisab, mem_hisab, e]
 
 /-- **وكلُّ إضافةٍ محسوبةٍ تحمل سلسلتَها:** يقبلها الفاحصُ على الأصول والواقعة معًا. -/
 theorem taghyirL_shahada (q : Qaida P) (l w : List P) {p : P} (hp : p ∈ taghyirL q l w) :
@@ -578,19 +702,87 @@ def qassir (q : Qaida P) (p : P) (ks : List (Khatwa P)) : List (Khatwa P) :=
       | none => s
       | some r => if r.natija ∈ s.1 then (s.1.filter (· ≠ r.natija) ++ r.muqaddimat, k :: s.2) else s) ([p], [])).2
 
-/-- **شهادةُ قولٍ من أصول:** السلسلةُ مختصرةً إن قبلها الفاحص، وإلّا فتامّة. -/
-def shahada (q : Qaida P) (l : List P) (p : P) : List (Khatwa P) :=
-  if maqbul q (fun x => decide (x ∈ l)) ⟨p, qassir q p (hisab q l).2⟩ then qassir q p (hisab q l).2 else (hisab q l).2
+/-- من سلسلةٍ محسوبةٍ إلى شهادة قولٍ منها: مختصرةً إن قبلها الفاحص، وإلّا فتامّة. -/
+def shahadaMin (q : Qaida P) (l : List P) (ks : List (Khatwa P)) (p : P) : List (Khatwa P) :=
+  if maqbul q (fun x => decide (x ∈ l)) ⟨p, qassir q p ks⟩ then qassir q p ks else ks
+
+/-- **شهادةُ قولٍ من أصول.** -/
+def shahada (q : Qaida P) (l : List P) (p : P) : List (Khatwa P) := shahadaMin q l (hisab q l).2 p
 
 /-- فهي مقبولةٌ بأيّ الوجهين. -/
 theorem shahada_maqbula (q : Qaida P) (l : List P) {p : P} (hp : Murakhkhas q (· ∈ l) p) :
     maqbul q (fun x => decide (x ∈ l)) ⟨p, shahada q l p⟩ = true := by
-  unfold shahada
+  unfold shahada shahadaMin
   split
   · assumption
   · exact hisab_maqbul q _ l (fun _ hx => decide_eq_true hx) ((mem_hisab q l p).2 hp)
 
+/-- **ولكلّ إضافةٍ شهادةٌ منتهيةٌ يقبلها الفاحص، وفيها من الواقعة شاهدٌ جديد:** أصولٌ منتهيةٌ كلُّها ممّا كان أو من الواقعة، وسلسلةٌ عليها وحدها. -/
+theorem shahadat_idafa_maqbula {q : Qaida P} {A W : P → Prop} {p : P} (h : taghyir q A W p) :
+    ∃ (L : List P) (ks : List (Khatwa P)), (∀ x ∈ L, A x ∨ W x) ∧ (∃ w ∈ L, W w ∧ ¬ Murakhkhas q A w) ∧
+      maqbul q (fun x => decide (x ∈ L)) ⟨p, ks⟩ = true := by
+  obtain ⟨L, hL, hp, hw⟩ := shahadat_idafa h
+  exact ⟨L, shahada q L p, hL, hw, shahada_maqbula q L hp⟩
+
 end Hisab
+
+/-! ### السجلُّ بأسمائه محسوبًا -/
+
+section Sijill
+variable {H : Type}
+
+/-- السجلُّ قائمةَ إيداعاتٍ بأسمائها، مقروءًا: ما أُودع بكلّ اسم. -/
+def daftar (s : List (H × List P)) : H → P → Prop := fun h p => ∃ e ∈ s, e.1 = h ∧ p ∈ e.2
+
+/-- أصولُه قائمةً. -/
+def usulS (s : List (H × List P)) : List P := s.flatMap (·.2)
+
+theorem mem_usulS (s : List (H × List P)) (p : P) : p ∈ usulS s ↔ fi (daftar s) p := by
+  unfold usulS
+  rw [List.mem_flatMap]
+  exact ⟨fun ⟨e, he, hp⟩ => ⟨e.1, e, he, rfl, hp⟩, fun ⟨_, e, he, _, hp⟩ => ⟨e, he, hp⟩⟩
+
+/-- سحبُ اسمٍ من السجلّ. -/
+def raddS [DecidableEq H] (s : List (H × List P)) (h : H) : List (H × List P) := s.filter fun e => decide (e.1 ≠ h)
+
+/-- سحبُ أقوالٍ من كلّ إيداعٍ فيه. -/
+def tarhS [DecidableEq P] (s : List (H × List P)) (w : List P) : List (H × List P) := s.map fun e => (e.1, farq e.2 w)
+
+/-- الإيداعُ في آخر السجلّ وسحبُ اسمٍ منه هما `idaa` و`radd` بعينهما. -/
+theorem daftar_amal [DecidableEq H] (s : List (H × List P)) (h : H) (l : List P) :
+    daftar (s ++ [(h, l)]) = idaa (daftar s) h (· ∈ l) ∧ daftar (raddS s h) = radd (daftar s) (· = h) := by
+  constructor
+  · refine funext fun g => funext fun p => propext ⟨fun ⟨e, he, hg, hp⟩ => ?_, fun hx => ?_⟩
+    · rcases List.mem_append.1 he with he | he
+      · exact Or.inl ⟨e, he, hg, hp⟩
+      · cases List.mem_singleton.1 he
+        exact Or.inr ⟨hg.symm, hp⟩
+    · rcases hx with ⟨e, he, hg, hp⟩ | ⟨rfl, hp⟩
+      · exact ⟨e, List.mem_append.2 (Or.inl he), hg, hp⟩
+      · exact ⟨_, List.mem_append.2 (Or.inr (List.mem_singleton.2 rfl)), rfl, hp⟩
+  · refine funext fun g => funext fun p => propext ⟨fun ⟨e, he, hg, hp⟩ => ?_, fun ⟨⟨e, he, hg, hp⟩, hn⟩ => ?_⟩
+    · obtain ⟨he, hn⟩ := List.mem_filter.1 he
+      exact ⟨⟨e, he, hg, hp⟩, hg ▸ of_decide_eq_true hn⟩
+    · exact ⟨e, List.mem_filter.2 ⟨he, decide_eq_true (hg ▸ hn)⟩, hg, hp⟩
+
+/-- وسحبُ أقوالٍ منه سحبُها من أصوله. -/
+theorem usulS_tarhS [DecidableEq P] (s : List (H × List P)) (w : List P) :
+    usulS (tarhS s w) = farq (usulS s) w := by
+  unfold usulS tarhS farq
+  rw [List.flatMap_map, List.filter_flatMap]
+
+/-- **حسابُ الساقط بسحب اسم.** -/
+def saqitIsm [DecidableEq H] [DecidableEq P] (q : Qaida P) (s : List (H × List P)) (h : H) : List P :=
+  farq (hisab q (usulS s)).1 (hisab q (usulS (raddS s h))).1
+
+/-- **وهو الساقطُ بعينه:** ما رخّصه السجلُّ ولا يرخّصه سائرُ الإيداعات. -/
+theorem mem_saqitIsm [DecidableEq H] [DecidableEq P] (q : Qaida P) (s : List (H × List P)) (h : H) (p : P) :
+    p ∈ saqitIsm q s h ↔ Murakhkhas q (fi (daftar s)) p ∧ ¬ Murakhkhas q (fi (radd (daftar s) (· = h))) p := by
+  have e : ∀ s : List (H × List P), (· ∈ usulS s) = fi (daftar s) := fun s => funext fun p => propext (mem_usulS s p)
+  unfold saqitIsm farq
+  rw [List.mem_filter, decide_eq_true_eq, mem_hisab, mem_hisab, e, e, (daftar_amal s h []).2]
+
+end Sijill
 
 /-! ## ٦. والقانونُ واقعةٌ أيضًا -/
 

@@ -7371,6 +7371,7 @@ import Nizam.AtharTaghyir
 #print axioms Nizam.TaghyirMarifi.sanad_muntahi
 #print axioms Nizam.TaghyirMarifi.khali_la_yurakhkhis
 #print axioms Nizam.TaghyirMarifi.baad_iff
+#print axioms Nizam.TaghyirMarifi.taghyir_ziyada
 #print axioms Nizam.TaghyirMarifi.shahid_jadid
 #print axioms Nizam.TaghyirMarifi.la_taghyir_iff
 #print axioms Nizam.TaghyirMarifi.shahadat_idafa
@@ -7387,11 +7388,15 @@ import Nizam.AtharTaghyir
 #print axioms Nizam.TaghyirMarifi.baqi_iff
 #print axioms Nizam.TaghyirMarifi.saqit_iff
 #print axioms Nizam.TaghyirMarifi.irtijaa
+#print axioms Nizam.TaghyirMarifi.irtijaa_iff
 #print axioms Nizam.TaghyirMarifi.irtijaa_shart
 #print axioms Nizam.TaghyirMarifi.irtijaa_bihuwiyya
+#print axioms Nizam.TaghyirMarifi.kaan_lam_taqa
 #print axioms Nizam.TaghyirMarifi.mutakafi_numuw
 #print axioms Nizam.TaghyirMarifi.mutakafi_numuwSahb
 #print axioms Nizam.TaghyirMarifi.mutakafi_shart
+#print axioms Nizam.TaghyirMarifi.mutakafi_bism
+#print axioms Nizam.TaghyirMarifi.dhakira_bism
 #print axioms Nizam.TaghyirMarifi.dhakira_sahb
 #print axioms Nizam.TaghyirMarifi.dhakira_numuw
 #print axioms Nizam.TaghyirMarifi.khutwa_halat
@@ -7408,6 +7413,11 @@ import Nizam.AtharTaghyir
 #print axioms Nizam.TaghyirMarifi.mem_saqitL
 #print axioms Nizam.TaghyirMarifi.taghyirL_shahada
 #print axioms Nizam.TaghyirMarifi.shahada_maqbula
+#print axioms Nizam.TaghyirMarifi.shahadat_idafa_maqbula
+#print axioms Nizam.TaghyirMarifi.mem_usulS
+#print axioms Nizam.TaghyirMarifi.daftar_amal
+#print axioms Nizam.TaghyirMarifi.usulS_tarhS
+#print axioms Nizam.TaghyirMarifi.mem_saqitIsm
 #print axioms Nizam.TaghyirMarifi.qanun_waqia
 #print axioms Nizam.TaghyirBurhan.la_tasarrub
 #print axioms Nizam.TaghyirBurhan.la_jawhari_bila_asl
@@ -7418,6 +7428,7 @@ import Nizam.AtharTaghyir
 #print axioms Nizam.TaghyirBurhan.intiqal_la_yamna_dawr
 #print axioms Nizam.TaghyirBurhan.silala_bila_dawr
 #print axioms Nizam.TaghyirBurhan.shart_la_yamna
+#print axioms Nizam.TaghyirBurhan.mustaqill_iff
 #print axioms Nizam.TaghyirBurhan.mustaqill_yamna_ishtiqaq
 #print axioms Nizam.TaghyirBurhan.bawwaba_min_masdar
 #print axioms Nizam.TaghyirBurhan.mithal_murfaq
@@ -7440,4 +7451,10 @@ import Nizam.AtharTaghyir
 #print axioms Nizam.AtharTaghyir.khatm_dafa_1
 #print axioms Nizam.AtharTaghyir.mem_usulSh
 #print axioms Nizam.AtharTaghyir.shabaka_hisab
+#print axioms Nizam.AtharTaghyir.mem_qawaninSh
+#print axioms Nizam.AtharTaghyir.shabaka_qaida_sawa
+#print axioms Nizam.AtharTaghyir.shabaka_idaa
+#print axioms Nizam.AtharTaghyir.mem_taghyirSh
 #print axioms Nizam.AtharTaghyir.shabaka_waqia
+#print axioms Nizam.AtharTaghyir.nizam_tamm
+#print axioms Nizam.AtharTaghyir.nizam_idaa

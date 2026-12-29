@@ -11924,8 +11924,8 @@
  {
   "ism": "P2111_adat_sahb_la_yabqa",
   "milaf": "Qari/Taghyir.lean",
-  "min": "l := l.filter fun x => decide (x ∉ w)",
-  "ila": "l := l.filter fun x => decide (x ∉ w ∨ x ∈ w)"
+  "min": "      s := raddS s (some ism)\n",
+  "ila": "      s := s\n"
  },
  {
   "ism": "P2112_adat_adad_albaqi",
@@ -11956,5 +11956,65 @@
   "milaf": "Qari/Taghyir.lean",
   "min": "| _ => .error \"وضعٌ لثنائيٍّ غيرِ مقبول\"",
   "ila": "| _ => .ok m"
+ },
+ {
+  "ism": "P2117_radd_la_yashab",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "fun h p => D h p ∧ ¬ S h",
+  "ila": "fun h p => D h p ∧ (S h → S h)"
+ },
+ {
+  "ism": "P2118_idaa_bikull_ism",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "fun h p => D h p ∨ (h = h₀ ∧ W p)",
+  "ila": "fun h p => D h p ∨ (h = h ∧ W p)"
+ },
+ {
+  "ism": "P2119_saqit_albaqi",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "def saqit (q : Qaida P) (A W : P → Prop) (p : P) : Prop := Murakhkhas q A p ∧ ¬ Murakhkhas q (tarh A W) p",
+  "ila": "def saqit (q : Qaida P) (A W : P → Prop) (p : P) : Prop := Murakhkhas q A p ∧ Murakhkhas q (tarh A W) p"
+ },
+ {
+  "ism": "P2120_saqitIsm_bila_sahb",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "farq (hisab q (usulS s)).1 (hisab q (usulS (raddS s h))).1",
+  "ila": "farq (hisab q (usulS s)).1 (hisab q (usulS s)).1"
+ },
+ {
+  "ism": "P2121_shabaka_bil_qaida_alqadima",
+  "milaf": "Nizam/AtharTaghyir.lean",
+  "min": "taghyirL (qaidaOf sh') (usulSh sh) (usulSh sh')",
+  "ila": "taghyirL (qaidaOf sh) (usulSh sh) (usulSh sh')"
+ },
+ {
+  "ism": "P2122_nizam_ziyada_bila_sijill",
+  "milaf": "Nizam/AtharTaghyir.lean",
+  "min": "{ n with sijill := n.sijill ++ z }",
+  "ila": "{ n with sijill := n.sijill }"
+ },
+ {
+  "ism": "P2123_adat_ism_mukarrar_yuqbal",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "if m.mudaa.contains ism then .error \"اسمٌ مودَعٌ لم يُسحب\" else",
+  "ila": "if false then .error \"اسمٌ مودَعٌ لم يُسحب\" else"
+ },
+ {
+  "ism": "P2124_adat_sahb_ghayr_mudaa",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "if m.mudaa.contains ism then .ok { m with",
+  "ila": "if true then .ok { m with"
+ },
+ {
+  "ism": "P2125_adat_tarh_la_yabqa",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "      s := tarhS s w\n",
+  "ila": "      s := s\n"
+ },
+ {
+  "ism": "P2126_adat_ism_baad_sahbih",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "mudaa := m.mudaa.filter (· != ism)",
+  "ila": "mudaa := m.mudaa"
  }
 ]

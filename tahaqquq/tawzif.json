@@ -2,8 +2,8 @@
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
   "wahdat": 544,
-  "muwazzafa": 371,
-  "ghayr_muwazzafa": 173,
+  "muwazzafa": 372,
+  "ghayr_muwazzafa": 172,
   "mudaat": 66,
   "mudaat_ghayr_mustamala": 14,
   "mudaat_la_tujlab": 38,
@@ -28,7 +28,7 @@
    "rawabit": 105,
    "silsila": 48,
    "tafkir": 2,
-   "taghyir": 131,
+   "taghyir": 132,
    "tahsil": 7,
    "tarkib": 51
   }
@@ -39,7 +39,6 @@
   "Aql.Badiha",
   "Aql.Muhakat",
   "Aql.Naql",
-  "Aql.NizamMarifi",
   "Aql.SababShartMani",
   "Aql.Tafkir",
   "Aql.TalaqqiFikri",
@@ -1075,7 +1074,9 @@
   ],
   "Aql.Muhakat": [],
   "Aql.Naql": [],
-  "Aql.NizamMarifi": [],
+  "Aql.NizamMarifi": [
+   "taghyir"
+  ],
   "Aql.Qaida": [
    "athar",
    "bitat",

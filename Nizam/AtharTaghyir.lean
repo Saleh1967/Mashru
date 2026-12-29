@@ -1,5 +1,6 @@
 import Nizam.TaghyirMarifi
 import Aql.WaqiShawahid
+import Aql.NizamMarifi
 
 /-!
 # أثرُ التغيير على Mashru: ما يسقط بسحب كلّ برهان، وختمُ الواقع واقعةً
@@ -10,16 +11,21 @@ import Aql.WaqiShawahid
 إن حضر برهانُه وبُرهنت مقدّماتُه؛ والواقعةُ سحبُ براهينَ بأرقامها. و`masha` مسحةٌ واحدةٌ على الجدول، وهي الترخيصُ بعد السحب بعينه لكلّ جدولٍ مرتَّبٍ وكلّ سحب (`masha_iff`)، فـ`saqitun`
 الساقطُ بعينه (`mem_saqitun`). والأداةُ `taghyir --jadwal` (`Qari/Taghyir.lean`) تعيدها لكلّ مبرهنةٍ وكلّ وحدة.
 
-**٢. الواقعُ المختوم.** «مفهوم» في `Aql/Waqi.lean` هو الترخيصُ في قاعدةٍ من قانونين — قياسٌ مختوم، أو روايتان مختومتان من مصدرين — لكلّ سجلٍّ وكلّ مشاهدات (`waqi_jisr`). فالختمُ واقعة، وتغييرُه
-ما صار «مفهومًا» ولم يكن (`khatm_waqia`)؛ وختمُ الدفعة الأولى أوّلُ واقعةٍ حقيقيّةٍ في المشروع: من لا مفهومٍ إلى عشرين من سبعٍ وأربعين قضيّة، وختمُها ثانيةً لا يزيد (`khatm_dafa_1`).
+**٢. الواقعُ المختوم.** حكمُ `Waqi.hukm` «مفهوم» (`Aql/Waqi.lean`) هو الترخيصُ في قاعدةٍ قوانينُها على هيئتين — قياسٌ مختوم، أو روايتان مختومتان من مصدرين — لكلّ سجلٍّ وكلّ مشاهدات (`waqi_jisr`).
+فزيادةُ السجلّ واقعة، وتغييرُها ما صار «مفهومًا» ولم يكن (`khatm_waqia`)؛ وختمُ الدفعة الأولى، من كلّ سجلٍّ لا واقعَ مختومًا فيه، يزيد عشرين «مفهومًا» من سبعٍ وأربعين قضيّة، وختمُها ثانيةً
+لا يزيد (`khatm_dafa_1`).
 
-**٣. شبكةُ المدلول** (`Madlul/Shabaka.lean`): أصولُها قائمةٌ (`mem_usulSh`)، فترخيصُ كلّ شبكةٍ محسوبٌ بعينه (`shabaka_hisab`)، وكلُّ إيداعٍ فيها واقعة. وعلى أمثلتها إيداعُ قانون اللسان
-يزيد «السائل شراب» وحدها، وسحبُ أصلٍ يُسقط ما بُني عليه (`shabaka_waqia`).
+**٣. شبكةُ المدلول** (`Madlul/Shabaka.lean`): أصولُها قائمةٌ (`mem_usulSh`)، فترخيصُ كلّ شبكةٍ محسوبٌ بعينه (`shabaka_hisab`). وقاعدتُها مولَّدةٌ من صفوفها (`mem_qawaninSh`)، فتتبدّل بالإيداع؛ لكنّ
+القاعدةَ الجديدةَ على الصفوف القديمة ترخّص ما كانت القديمةُ ترخّصه بعينه (`shabaka_qaida_sawa`). فكلُّ إيداعِ صفوفٍ واقعةٌ على القاعدة الجديدة، وتغييرُها ما ترخّصه الشبكةُ بعد الإيداع ولم ترخّصه قبله
+(`shabaka_idaa`)، محسوبًا (`mem_taghyirSh`). ومثالُه: إيداعُ قانون اللسان يزيد نفسَه و«السائل شراب»، وسحبُ أصلٍ يُسقط ما بُني عليه (`shabaka_waqia`).
+
+**٤. العقدُ الناظم** (`Aql/NizamMarifi.lean`): لكلّ نظامٍ على العقد، يحكم العقدُ «مرخَّص» لسلسلةٍ ما إذا وفقط إذا رخّصت قاعدتُه القولَ على أصوله (`nizam_tamm`). وأصولُه ما رتبتُه صفرٌ وسندُه مودَعٌ في
+سجلّه، فلا تكون كلُّ قضيّةٍ واقعةً فيه: الواقعةُ فيه زيادةٌ في السجلّ (`nizam_idaa`).
 
 **حدُّه.** «الساقط» ما يفقد برهانَه القائمَ في الجدول، لا ما يصير كاذبًا: قد يُبرهَن بطريقٍ آخر. والصلاتُ مبرهنةٌ إلى مبرهنةٍ كما يخرجها `scripts/tartib_mubarhanat.py`، فتغييرُ تعريفٍ ليس منها.
 وأنّ الجدولَ مرتَّبٌ يفحصه المنفّذُ وقت القراءة، لا مبرهنةٌ هنا (و`Nizam/TartibMubarhanat.lean` يبرهن ترخيصَ صفوفه على ترميزٍ آخر).
 
-المبرهنات 14 بالمعيار الموحَّد: 12 لكلّ، و1 على الشاهد (`shabaka_waqia`)، و1 على جدول الدفعة الأولى لكلّ سجلّين (`khatm_dafa_1`، من `Waqi.Shawahid.ihsa`).
+المبرهنات 20 بالمعيار الموحَّد: 17 لكلّ، و1 تعريفيّة (`mem_usulSh`)، و1 على الشاهد (`shabaka_waqia`)، و1 على جدول الدفعة الأولى لكلّ سجلّين (`khatm_dafa_1`، من `Waqi.Shawahid.ihsa`).
 -/
 
 namespace Nizam.AtharTaghyir
@@ -190,7 +196,7 @@ inductive QawlW where
   | mafhum (mawdu sifa qima : String)
   deriving DecidableEq, Repr
 
-/-- قانونا المفهوم من صفوف المشاهدات: قياسٌ مختوم، أو روايتان مختومتان من مصدرين. -/
+/-- هيئتا قوانين «مفهوم»: لكلّ صفِّ قياسٍ قانونٌ مقدّمتُه ختمُ دفعته، ولكلّ روايتين من مصدرين قانونٌ مقدّمتاه ختمُ دفعتيهما. -/
 def qanunQiyas (a : Waqi.Mushahada) : Qanun QawlW := ⟨"qiyas", [.makhtuma a.dafa], .mafhum a.mawdu a.sifa a.qima⟩
 
 def qanunRiwaya (a b : Waqi.Mushahada) : Qanun QawlW :=
@@ -220,7 +226,7 @@ theorem hukm_mafhum_iff (sijill : List (String × Idaa.Naw)) (basmaOf : Nat → 
     refine ⟨fun h' => ?_, fun h' => absurd h' h⟩
     split at h' <;> cases h'
 
-/-- **«مفهوم» في Mashru هو الترخيصُ في هذه القاعدة بعينه**، لكلّ سجلٍّ وكلّ مشاهدات. -/
+/-- **حكمُ `Waqi.hukm` «مفهوم» هو الترخيصُ في هذه القاعدة بعينه**، لكلّ سجلٍّ وكلّ مشاهدات. -/
 theorem waqi_jisr (sijill : List (String × Idaa.Naw)) (basmaOf : Nat → String) (T : List Waqi.Mushahada) (m s q : String) :
     Murakhkhas (qaidaW T) (usulW sijill basmaOf) (.mafhum m s q) ↔ Waqi.hukm sijill basmaOf T m s q = .mafhum := by
   constructor
@@ -287,18 +293,15 @@ theorem usulW_ziyada {sijill sijill' : List (String × Idaa.Naw)} (h : ∀ e ∈
     exact List.any_eq_true.2 ⟨e, h e he, he'⟩
   | .mafhum _ _ _ => exact hx.elim
 
-/-- **الختمُ واقعة:** تغييرُ زيادةِ السجلّ هو ما صار «مفهومًا» ولم يكن، بعينه. -/
+/-- **زيادةُ السجلّ واقعة:** تغييرُها ما صار «مفهومًا» ولم يكن، بعينه. -/
 theorem khatm_waqia {sijill sijill' : List (String × Idaa.Naw)} (h : ∀ e ∈ sijill, e ∈ sijill') (basmaOf : Nat → String)
     (T : List Waqi.Mushahada) (m s q : String) :
     taghyir (qaidaW T) (usulW sijill basmaOf) (usulW sijill' basmaOf) (.mafhum m s q) ↔
       Waqi.hukm sijill' basmaOf T m s q = .mafhum ∧ Waqi.hukm sijill basmaOf T m s q ≠ .mafhum := by
-  have e : jam (usulW sijill basmaOf) (usulW sijill' basmaOf) = usulW sijill' basmaOf :=
-    funext fun x => propext ⟨fun hx => hx.elim (usulW_ziyada h basmaOf x) id, Or.inr⟩
-  unfold taghyir
-  rw [e, waqi_jisr, waqi_jisr]
+  rw [taghyir_ziyada _ (usulW_ziyada h basmaOf), waqi_jisr, waqi_jisr]
 
 open Waqi.Shawahid Waqi.Jadwal in
-/-- **أوّلُ واقعةٍ حقيقيّةٍ في Mashru: ختمُ الدفعة الأولى.** من كلّ سجلٍّ لا واقعَ مختومًا فيه إلى كلّ سجلٍّ يزيد عليه ويحوي قيدَها: التغييرُ عشرون مفهومًا من
+/-- **ختمُ الدفعة الأولى من الواقع واقعةً.** من كلّ سجلٍّ لا واقعَ مختومًا فيه إلى كلّ سجلٍّ يزيد عليه ويحوي قيدَها: التغييرُ عشرون مفهومًا من
 سبعٍ وأربعين قضيّة، وهي ما حكمُه بعد الختم «مفهوم» بعينه؛ والختمُ ثانيةً لا يزيد شيئًا. -/
 theorem khatm_dafa_1 {R₀ R : List (String × Idaa.Naw)} (h : ∀ e ∈ R₀, e ∈ R) (h₀ : ∀ e ∈ R₀, e.2 ≠ .waqiMakhtum)
     (hR : (basma, Idaa.Naw.waqiMakhtum) ∈ R) :
@@ -322,19 +325,141 @@ theorem mem_usulSh (sh : Shabaka) (p : Madlul.Shabaka.Qawl) : p ∈ usulSh sh �
   cases p <;> simp [usulSh, Shabaka.aslB]
 
 open Madlul.Shabaka in
-/-- **فترخيصُ كلّ شبكةٍ محسوبٌ بعينه**، ومنه تغييرُها بكلّ إيداع. -/
+/-- **فترخيصُ كلّ شبكةٍ محسوبٌ بعينه.** -/
 theorem shabaka_hisab (sh : Shabaka) (p : Madlul.Shabaka.Qawl) :
     p ∈ (hisab (qaidaOf sh) (usulSh sh)).1 ↔ Murakhkhas (qaidaOf sh) (fun y => sh.aslB y = true) p := by
   have e : (· ∈ usulSh sh) = fun y => sh.aslB y = true := funext fun y => propext (mem_usulSh sh y)
   rw [mem_hisab, e]
 
 open Madlul.Shabaka in
-/-- **على شبكة المالك المودَعة أمثلتُها:** إيداعُ قانون اللسان (س16599) يزيد نفسَه و«السائل شراب» وحدها؛ وسحبُه يُسقطهما وحدهما؛ وسحبُ «الماء مفعولُ الشرب» يُسقط معه خمسًا. -/
+/-- قوانينُ الشبكة من صفوفها: الهيئاتُ الخمس. -/
+theorem mem_qawaninSh (sh : Shabaka) (r : Qanun Madlul.Shabaka.Qawl) : r ∈ (qaidaOf sh).qawanin ↔
+    (∃ j f m, (j, f) ∈ sh.qabiliyyat ∧ (f, m) ∈ sh.mafooliyyat ∧ r = ⟨"ش1", [.qabiliyya j f, .mafooliyya f m], .nisba j f m⟩) ∨
+    (∃ f m x, (f, m) ∈ sh.mafooliyyat ∧ (x, f) ∈ sh.tasmiyat ∧ r = ⟨"ش2", [.mafooliyya f m, .tasmiya x f], .sifa m x⟩) ∨
+    (∃ x f, (x, f) ∈ sh.tasmiyat ∧ r = ⟨"ش3", [.tasmiya x f], .yufal x f⟩) ∨
+    (∃ j f m b, (j, f) ∈ sh.qabiliyyat ∧ (f, m) ∈ sh.mafooliyyat ∧ (m, b) ∈ sh.sababiyyat ∧
+      r = ⟨"ش4", [.nisba j f m, .sababiyya m b], .natija j b⟩) ∨
+    (∃ h f x, (h, f) ∈ sh.qawaninMujam ∧ (x, f) ∈ sh.tasmiyat ∧ r = ⟨"ش5", [.qanunMujam h f, .tasmiya x f], .jinsSifa h x⟩) := by
+  simp only [qaidaOf, List.mem_append, List.mem_flatMap, List.mem_filterMap, List.mem_map]
+  constructor
+  · rintro ((((⟨⟨j, f⟩, hj, ⟨f', m⟩, hf, hr⟩ | ⟨⟨f, m⟩, hf, ⟨x, f'⟩, hs, hr⟩) | ⟨⟨x, f⟩, hs, rfl⟩) |
+      ⟨⟨j, f⟩, hj, ⟨f', m⟩, hf, ⟨m', b⟩, hb, hr⟩) | ⟨⟨h, f⟩, hh, ⟨x, f'⟩, hs, hr⟩)
+    · obtain ⟨e, hr⟩ := Option.ite_none_right_eq_some.1 hr
+      cases beq_iff_eq.1 e
+      exact .inl ⟨_, _, _, hj, hf, (Option.some.inj hr).symm⟩
+    · obtain ⟨e, hr⟩ := Option.ite_none_right_eq_some.1 hr
+      cases beq_iff_eq.1 e
+      exact .inr (.inl ⟨_, _, _, hf, hs, (Option.some.inj hr).symm⟩)
+    · exact .inr (.inr (.inl ⟨_, _, hs, rfl⟩))
+    · obtain ⟨e, hr⟩ := Option.ite_none_right_eq_some.1 hr
+      obtain ⟨e₁, e₂⟩ := Bool.and_eq_true_iff.1 e
+      cases beq_iff_eq.1 e₁
+      cases beq_iff_eq.1 e₂
+      exact .inr (.inr (.inr (.inl ⟨_, _, _, _, hj, hf, hb, (Option.some.inj hr).symm⟩)))
+    · obtain ⟨e, hr⟩ := Option.ite_none_right_eq_some.1 hr
+      cases beq_iff_eq.1 e
+      exact .inr (.inr (.inr (.inr ⟨_, _, _, hh, hs, (Option.some.inj hr).symm⟩)))
+  · rintro (⟨j, f, m, hj, hf, rfl⟩ | ⟨f, m, x, hf, hs, rfl⟩ | ⟨x, f, hs, rfl⟩ | ⟨j, f, m, b, hj, hf, hb, rfl⟩ | ⟨h, f, x, hh, hs, rfl⟩)
+    · exact .inl (.inl (.inl (.inl ⟨(j, f), hj, (f, m), hf, by simp⟩)))
+    · exact .inl (.inl (.inl (.inr ⟨(f, m), hf, (x, f), hs, by simp⟩)))
+    · exact .inl (.inl (.inr ⟨(x, f), hs, rfl⟩))
+    · exact .inl (.inr ⟨(j, f), hj, (f, m), hf, (m, b), hb, by simp⟩)
+    · exact .inr ⟨(h, f), hh, (x, f), hs, by simp⟩
+
+open Madlul.Shabaka in
+/-- **والقاعدةُ بعد الإيداع على الصفوف القديمة هي القديمةُ في ما ترخّصه:** كلُّ صفٍّ في الأولى صفٌّ في الثانية، فما تزيده الثانيةُ من قوانينَ في مقدّمات كلٍّ منها صفٌّ جديد. -/
+theorem shabaka_qaida_sawa {sh sh' : Shabaka} (h : ∀ p, sh.aslB p = true → sh'.aslB p = true) (p : Madlul.Shabaka.Qawl) :
+    Murakhkhas (qaidaOf sh') (fun y => sh.aslB y = true) p ↔ Murakhkhas (qaidaOf sh) (fun y => sh.aslB y = true) p := by
+  have fi : ∀ (l : List (String × String)) (x : String × String), l.contains x = true ↔ x ∈ l := fun l x => by simp
+  constructor
+  · refine hal_asghar (fun _ hx => .asl hx) (fun r hr hm => ?_) p
+    have sem : ∀ m ∈ r.muqaddimat, sh.semB m = true := fun m hm' => shabaka_salima sh m (hm m hm')
+    refine .qanun r ((mem_qawaninSh sh r).2 ?_) hm
+    rcases (mem_qawaninSh sh' r).1 hr with ⟨j, f, m, _, _, rfl⟩ | ⟨f, m, x, _, _, rfl⟩ | ⟨x, f, _, rfl⟩ | ⟨j, f, m, b, _, _, _, rfl⟩ |
+      ⟨g, f, x, _, _, rfl⟩ <;> simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at sem
+    · exact .inl ⟨_, _, _, (fi _ _).1 sem.1, (fi _ _).1 sem.2, rfl⟩
+    · exact .inr (.inl ⟨_, _, _, (fi _ _).1 sem.1, (fi _ _).1 sem.2, rfl⟩)
+    · exact .inr (.inr (.inl ⟨_, _, (fi _ _).1 sem, rfl⟩))
+    · have hn := Bool.and_eq_true_iff.1 sem.1
+      exact .inr (.inr (.inr (.inl ⟨_, _, _, _, (fi _ _).1 hn.1, (fi _ _).1 hn.2, (fi _ _).1 sem.2, rfl⟩)))
+    · exact .inr (.inr (.inr (.inr ⟨_, _, _, (fi _ _).1 sem.1, (fi _ _).1 sem.2, rfl⟩)))
+  · refine hal_asghar (fun _ hx => .asl hx) (fun r hr hm => .qanun r ((mem_qawaninSh sh' r).2 ?_) hm) p
+    have q1 : ∀ x ∈ sh.qabiliyyat, x ∈ sh'.qabiliyyat := fun x hx => (fi _ _).1 (h (.qabiliyya x.1 x.2) ((fi _ _).2 hx))
+    have q2 : ∀ x ∈ sh.mafooliyyat, x ∈ sh'.mafooliyyat := fun x hx => (fi _ _).1 (h (.mafooliyya x.1 x.2) ((fi _ _).2 hx))
+    have q3 : ∀ x ∈ sh.sababiyyat, x ∈ sh'.sababiyyat := fun x hx => (fi _ _).1 (h (.sababiyya x.1 x.2) ((fi _ _).2 hx))
+    have q4 : ∀ x ∈ sh.tasmiyat, x ∈ sh'.tasmiyat := fun x hx => (fi _ _).1 (h (.tasmiya x.1 x.2) ((fi _ _).2 hx))
+    have q5 : ∀ x ∈ sh.qawaninMujam, x ∈ sh'.qawaninMujam := fun x hx => (fi _ _).1 (h (.qanunMujam x.1 x.2) ((fi _ _).2 hx))
+    rcases (mem_qawaninSh sh r).1 hr with ⟨j, f, m, a, b, e⟩ | ⟨f, m, x, a, b, e⟩ | ⟨x, f, a, e⟩ | ⟨j, f, m, b, a, c, d, e⟩ | ⟨g, f, x, a, b, e⟩
+    · exact .inl ⟨_, _, _, q1 _ a, q2 _ b, e⟩
+    · exact .inr (.inl ⟨_, _, _, q2 _ a, q4 _ b, e⟩)
+    · exact .inr (.inr (.inl ⟨_, _, q4 _ a, e⟩))
+    · exact .inr (.inr (.inr (.inl ⟨_, _, _, _, q1 _ a, q2 _ c, q3 _ d, e⟩)))
+    · exact .inr (.inr (.inr (.inr ⟨_, _, _, q5 _ a, q4 _ b, e⟩)))
+
+open Madlul.Shabaka in
+/-- **فكلُّ إيداعِ صفوفٍ واقعة:** تغييرُها على القاعدة بعد الإيداع هو ما ترخّصه الشبكةُ بعده ولم ترخّصه قبله، كلٌّ بقاعدتها. -/
+theorem shabaka_idaa {sh sh' : Shabaka} (h : ∀ p, sh.aslB p = true → sh'.aslB p = true) (p : Madlul.Shabaka.Qawl) :
+    taghyir (qaidaOf sh') (fun y => sh.aslB y = true) (fun y => sh'.aslB y = true) p ↔
+      Murakhkhas (qaidaOf sh') (fun y => sh'.aslB y = true) p ∧ ¬ Murakhkhas (qaidaOf sh) (fun y => sh.aslB y = true) p := by
+  rw [taghyir_ziyada _ h, shabaka_qaida_sawa h]
+
+open Madlul.Shabaka in
+/-- تغييرُ الشبكة بالإيداع قائمةً. -/
+def taghyirSh (sh sh' : Shabaka) : List Madlul.Shabaka.Qawl := taghyirL (qaidaOf sh') (usulSh sh) (usulSh sh')
+
+open Madlul.Shabaka in
+theorem mem_taghyirSh {sh sh' : Shabaka} (h : ∀ p, sh.aslB p = true → sh'.aslB p = true) (p : Madlul.Shabaka.Qawl) :
+    p ∈ taghyirSh sh sh' ↔
+      Murakhkhas (qaidaOf sh') (fun y => sh'.aslB y = true) p ∧ ¬ Murakhkhas (qaidaOf sh) (fun y => sh.aslB y = true) p := by
+  have e : ∀ sh, (· ∈ usulSh sh) = fun y => sh.aslB y = true := fun sh => funext fun y => propext (mem_usulSh sh y)
+  unfold taghyirSh
+  rw [mem_taghyirL, e, e, shabaka_idaa h]
+
+open Madlul.Shabaka in
+/-- **على شبكة المالك المودَعة أمثلتُها:** إيداعُ قانون اللسان (س16599) يزيد نفسَه و«السائل شراب» وحدهما؛ وسحبُه من القاعدة نفسِها يُسقطهما وحدهما؛ وسحبُ «الماء مفعولُ الشرب» يُسقط معه خمسًا. -/
 theorem shabaka_waqia :
-    taghyirL qaida' (usulSh shabaka) [.qanunMujam "سائل" "شرب"] = [.qanunMujam "سائل" "شرب", .jinsSifa "سائل" "شراب"] ∧
+    taghyirSh shabaka shabaka' = [.qanunMujam "سائل" "شرب", .jinsSifa "سائل" "شراب"] ∧
     saqitL qaida' (usulSh shabaka') [.qanunMujam "سائل" "شرب"] = [.qanunMujam "سائل" "شرب", .jinsSifa "سائل" "شراب"] ∧
     saqitL qaida' (usulSh shabaka') [.mafooliyya "شرب" "الماء"] =
       [.mafooliyya "شرب" "الماء", .nisba "الحيوان" "شرب" "الماء", .nisba "الإنسان" "شرب" "الماء", .sifa "الماء" "شراب",
         .natija "الحيوان" "الريّ", .natija "الإنسان" "الريّ"] := by decide +kernel
+
+/-! ## ٤. العقدُ الناظم -/
+
+section Aqd
+variable {P : Type} [DecidableEq P]
+
+/-- **والعقدُ يحكم «مرخَّص» لسلسلةٍ ما إذا وفقط إذا رخّصت قاعدتُه القولَ على أصوله.** -/
+theorem nizam_tamm (n : NizamMarifi.NizamMarifi P) (p : P) :
+    (∃ ks, n.hukm ⟨p, ks⟩ = .P) ↔ Murakhkhas n.qaida (fun x => n.aslB x = true) p := by
+  rw [fahis_tamm]
+  exact ⟨fun ⟨ks, h⟩ => ⟨ks, (n.hukm_P_iff _).1 h⟩, fun ⟨ks, h⟩ => ⟨ks, (n.hukm_P_iff _).2 h⟩⟩
+
+/-- نظامٌ زيد في سجلّه. -/
+def ziyadatSijill (n : NizamMarifi.NizamMarifi P) (z : List (String × Idaa.Naw)) : NizamMarifi.NizamMarifi P :=
+  { n with sijill := n.sijill ++ z }
+
+/-- **والواقعةُ فيه زيادةٌ في السجلّ:** تغييرُها ما يحكم العقدُ بعدها «مرخَّص» لسلسلةٍ له، ولم يكن يحكم به لسلسلةٍ قبلها. -/
+theorem nizam_idaa (n : NizamMarifi.NizamMarifi P) (z : List (String × Idaa.Naw)) (p : P) :
+    taghyir n.qaida (fun x => n.aslB x = true) (fun x => (ziyadatSijill n z).aslB x = true) p ↔
+      (∃ ks, (ziyadatSijill n z).hukm ⟨p, ks⟩ = .P) ∧ ¬ ∃ ks, n.hukm ⟨p, ks⟩ = .P := by
+  rw [taghyir_ziyada, nizam_tamm, nizam_tamm]
+  · exact Iff.rfl
+  · intro x hx
+    unfold NizamMarifi.NizamMarifi.aslB at hx ⊢
+    rw [Bool.and_eq_true] at hx ⊢
+    refine ⟨hx.1, ?_⟩
+    have hb := hx.2
+    unfold Idaa.aslMusajjal at hb ⊢
+    show (match n.sanad? x with
+      | some s => ((n.sijill ++ z).map Prod.fst).any fun b => !b.isEmpty && s.startsWith b
+      | none => false) = true
+    split at hb
+    · rename_i e
+      rw [e]
+      simp only [List.map_append, List.any_append, hb, Bool.true_or]
+    · exact absurd hb Bool.false_ne_true
+
+end Aqd
 
 end Nizam.AtharTaghyir

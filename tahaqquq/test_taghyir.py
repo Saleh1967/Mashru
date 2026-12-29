@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
 """التغييرُ المعرفيّ (Nizam/TaghyirMarifi.lean، Nizam/AtharTaghyir.lean، والأداة `taghyir` = Qari/Taghyir.lean).
 
-١. أمثلةٌ باليد على ملفّ قاعدة: الواقعةُ بشهاداتها المختصرة، والتكرارُ، والسحبُ، والترتيب، ومثالُ المرفق على قواعده؛ والثنائيُّ واقعةً: المقبولُ بما وُضع له،
-   والناقصُ والمردودُ لا يزيدان، وكلُّ ثنائيٍّ من خانةٍ إلى سبعٍ واقعة، والمقبولُ منها بصياغةٍ كُتبت هنا (خليّةٌ دون 116 متحرّكةٌ حاملُها ليس الألف).
-٢. عرّافٌ مستقلٌّ كُتب هنا (إغلاقٌ على مجموعاتٍ بلا سلسلة، لا نقلَ لدوالّ Lean): قواعدُ عشوائيّةٌ ببذرةٍ ثابتة، والتغييرُ والساقطُ مجموعتاه، وكلُّ شهادةٍ
-   يُعاد فحصُها هنا خطوةً خطوة: كلُّ قولٍ فيها أصلٌ أو شاهدٌ أو نتيجةُ قانونٍ في الملفّ سبقته مقدّماتُه، وآخرُها القولُ نفسُه.
+١. أمثلةٌ باليد على ملفّ قاعدة: الواقعةُ بشهاداتها المختصرة، والتكرارُ، والسحبُ باسمها وقد أُودع بعدها، وطرحُ القول من كلّ إيداع، والترتيب، ومثالُ المرفق على قواعده؛ والثنائيُّ واقعةً:
+   المقبولُ بما وُضع له، والناقصُ والمردودُ لا يزيدان، وكلُّ ثنائيٍّ من خانةٍ إلى سبعٍ واقعة، والمقبولُ منها بصياغةٍ كُتبت هنا (خليّةٌ دون 116 متحرّكةٌ حاملُها ليس الألف).
+٢. عرّافٌ مستقلٌّ كُتب هنا (إغلاقٌ على مجموعاتٍ بلا سلسلة، لا نقلَ لدوالّ Lean): قواعدُ عشوائيّةٌ ببذرةٍ ثابتة، والسجلُّ بأسمائه، والتغييرُ والساقطُ مجموعتاه، وكلُّ شهادةٍ
+   يُعاد فحصُها هنا خطوةً خطوة: كلُّ قولٍ فيها أصلٌ أو شاهدٌ أو نتيجةُ قانونٍ في الملفّ سبقته مقدّماتُه، وآخرُها القولُ نفسُه. ثمّ سحبُ واقعةٍ باسمها في آخر الأعمال: حالُه حالُ الأعمال
+   نفسِها بلا تلك الواقعة أصلًا، على الأداة في الحالين.
 ٣. جدولُ المبرهنات: عددُ الساقط بسحب كلّ مبرهنةٍ هو عددُ ما يبلغها في الصلات معكوسةً (بحثٌ على الرسم، لا مسحة)، على `jadawil/mubarhanat.tsv` كلِّه وعلى جدولٍ
    باليد؛ والأسماءُ بـ`--ism`؛ وأثرُ الوحدات خارجها.
 ٤. المدخلُ المعيب: خروجُ 2 بلا مخرج، وأوّلُ سطر الخطأ سببُه.
 ٥. الاقتباساتُ من الكتب المختومة في `hawkama/المعرفة_المحسوبة_المرخصة.md` بأسطرها، إن حضر المودَع.
 والعرّافُ وصياغةُ المقبول كتبهما البنّاءُ نفسُه، فاتّفاقُهما مع الأداة يكشف خطأَ نقلٍ لا خطأَ فهمٍ مشترك.
-الطفرات P2099–P2116 (قُتلت 18 من 18 بـ`tafrat_juz.py` على 19e697d بلا مودَع، 2026-12-29؛ وما تغيّر بعده وثائقُ وهذا الرأس لا شفرة):
-- يقتلها البناء: P2099–P2103 في `Nizam/TaghyirMarifi.lean`، وP2104–P2106 في `Nizam/TaghyirBurhan.lean`، وP2107–P2109 في `Nizam/AtharTaghyir.lean`.
-- ويقتلها هذا الاختبار، والفحصُ القاتل من تشغيله على نسخةٍ لكلّ طفرة: P2110 وP2111 بـ١ و٢ معًا، وP2112 وP2115 بـ٣، وP2113 وP2116 بـ٤، وP2114 بـ١. ولا طفرةَ
-  تعزل ٢ ولا ٥.
+الطفرات P2099–P2125: QATALA
 التشغيل: python3 -I tahaqquq/test_taghyir.py
 """
 import os, random, re, subprocess, sys, tempfile
@@ -56,10 +54,13 @@ qanun\tمرّة\tمتكرّر\tحدث\tنمط المرّة
 waqia\tضربًا شديدًا\tحدث\tفاعل\tمفعول\tنمط المطلق\tشديد
 waqia\tهي ثانيةً\tحدث\tفاعل\tمفعول\tنمط المطلق\tشديد
 waqia\tضربةً\tنمط المرّة
-sahb\tالفاعل\tفاعل
+tarh\tالفاعل\tفاعل
+sahb\tهي ثانيةً
+sahb\tضربًا شديدًا
 """
 c, o, e = milaf(MURFAQ)
 chk(c == 0 and e == "", f"١ خروج {c}: {e}")
+# الساقطُ بسحب الواقعة الأولى فيه «متكرّر»، ولم تزده هي: زادته الثالثةُ بعدها، وسقط لأنّ «حدث» لا سندَ له غيرُها بعد سحب الثانية
 chk(o.splitlines() == [
     "usul\t0\tqawanin\t4\thal\t0",
     "waqia\tضربًا شديدًا\t8",
@@ -71,29 +72,34 @@ chk(o.splitlines() == [
     "waqia\tضربةً\t2",
     "+\tنمط المرّة\tنمط المرّة",
     "+\tمتكرّر\tحدث؛ نمط المرّة؛ متكرّر ⟸ مرّة(حدث، نمط المرّة)",
-    "sahb\tالفاعل\t2", "-\tفاعل", "-\tضارب"], "١ مثالُ المرفق:\n" + o)
+    "tarh\tالفاعل\t2", "-\tفاعل", "-\tضارب",
+    "sahb\tهي ثانيةً\t0",
+    "sahb\tضربًا شديدًا\t7", "-\tحدث", "-\tمفعول", "-\tنمط المطلق", "-\tشديد", "-\tمضروب", "-\tقوّة", "-\tمتكرّر"], "١ مثالُ المرفق:\n" + o)
 
-# سلسلةٌ من خطوتين، وقانونٌ مكتوبٌ قبل ما يحتاج إليه، وطريقان إلى نتيجةٍ فلا يُسقطها سحبُ أحدهما
+# سلسلةٌ من خطوتين، وقانونٌ مكتوبٌ قبل ما يحتاج إليه، وطريقان إلى نتيجةٍ فلا يُسقطها سحبُ أحدهما؛ والاسمُ بعد سحبه يُودَع به ثانيةً
 SILSILA = """asl\tأ
 qanun\tق٢\tج\tب
 qanun\tق١\tب\tأ\tو
 qanun\tق٣\tج\tز
 waqia\tو١\tو
 waqia\tو٢\tز
-sahb\tس١\tو
-sahb\tس٢\tز
+sahb\tو١
+sahb\tو٢
+waqia\tو١\tز
 """
 c, o, e = milaf(SILSILA)
 chk(o.splitlines() == [
     "usul\t1\tqawanin\t3\thal\t1",
     "waqia\tو١\t3", "+\tو\tو", "+\tب\tأ؛ و؛ ب ⟸ ق١(أ، و)", "+\tج\tأ؛ و؛ ب ⟸ ق١(أ، و)؛ ج ⟸ ق٢(ب)",
     "waqia\tو٢\t1", "+\tز\tز",
-    "sahb\tس١\t2", "-\tو", "-\tب",
-    "sahb\tس٢\t2", "-\tز", "-\tج"], "١ السلسلة والطريقان:\n" + o)
+    "sahb\tو١\t2", "-\tو", "-\tب",
+    "sahb\tو٢\t2", "-\tز", "-\tج",
+    "waqia\tو١\t2", "+\tز\tز", "+\tج\tز؛ ج ⟸ ق٣(ز)"], "١ السلسلة والطريقان:\n" + o)
 
-# والسحبُ من الأصول نفسِها، والحالُ بعده تبقى لما بعده
-c, o, e = milaf("asl\tأ\nqanun\tق\tب\tأ\nsahb\tس\tأ\nwaqia\tو\tأ\n")
-chk(o.splitlines() == ["usul\t1\tqawanin\t1\thal\t2", "sahb\tس\t2", "-\tأ", "-\tب", "waqia\tو\t2", "+\tأ\tأ", "+\tب\tأ؛ ب ⟸ ق(أ)"], "١ سحبٌ ثمّ ردّ:\n" + o)
+# والقولُ نفسُه أصلٌ وفي واقعتين: سحبُ الاسمين لا يُسقطه، وطرحُ القول يُسقطه من الثلاثة، والحالُ بعده تبقى لما بعده
+c, o, e = milaf("asl\tأ\nqanun\tق\tب\tأ\nwaqia\tو\tأ\nwaqia\tز\tأ\nsahb\tو\ntarh\tط\tأ\nsahb\tز\nwaqia\tح\tأ\n")
+chk(o.splitlines() == ["usul\t1\tqawanin\t1\thal\t2", "waqia\tو\t0", "waqia\tز\t0", "sahb\tو\t0", "tarh\tط\t2", "-\tأ", "-\tب", "sahb\tز\t0",
+                       "waqia\tح\t2", "+\tأ\tأ", "+\tب\tأ؛ ب ⟸ ق(أ)"], "١ سحبٌ وطرحٌ ثمّ ردّ:\n" + o)
 
 # والثنائيُّ واقعةً: «كَتَبَ» 32 ثمّ 72 ثمّ 104، كلٌّ في سبع خاناتٍ أعلاها أوّلًا
 KTB = "".join(format(x, "07b") for x in (32, 72, 104))
@@ -116,12 +122,12 @@ chk(len(KULL) == 254 and len(MAQBUL) == 84, "١ عددُ الثنائيّات")
 for badhra in (1, 2):
     saff = KULL * 2
     random.Random(badhra).shuffle(saff)
-    c, o, e = milaf("".join(f"wadaa\t{b}\tق{b}\n" for b in sorted(MAQBUL)) + "".join(f"thunai\tو\t{b}\n" for b in saff))
+    c, o, e = milaf("".join(f"wadaa\t{b}\tق{b}\n" for b in sorted(MAQBUL)) + "".join(f"thunai\tو{i}\t{b}\n" for i, b in enumerate(saff)))
     ruia, muntazar = set(), []
-    for b in saff:
+    for i, b in enumerate(saff):
         jadid = b in MAQBUL and b not in ruia
         hukm = "maqbul" if b in MAQBUL else "naqis" if len(b) < 7 and any(m.startswith(b) for m in MAQBUL) else "mardud"
-        muntazar.append(f"thunai\tو\t{hukm}\t{int(jadid)}")
+        muntazar.append(f"thunai\tو{i}\t{hukm}\t{int(jadid)}")
         if jadid:
             muntazar.append(f"+\tق{b}\tق{b}")
         ruia.add(b)
@@ -157,7 +163,7 @@ def fahs_shahada(qaw, mashhud, qawl, nass):
 
 
 rng = random.Random(20261229)
-adad_waqai = adad_zaid = adad_saqit = 0
+adad_waqai = adad_zaid = adad_saqit = adad_ism = adad_kaan = 0
 for hala in range(120):
     n = rng.randint(3, 14)
     P = [f"ق{i}" for i in range(n)]
@@ -166,20 +172,36 @@ for hala in range(120):
         qaw.append((f"ن{i}", rng.choice(P), tuple(rng.sample(P, rng.randint(0 if rng.random() < 0.05 else 1, min(3, n))))))
     usul = rng.sample(P, rng.randint(0, n // 3))
     satr = [f"asl\t{x}" for x in usul] + ["\t".join(("qanun", a, b, *m)) for a, b, m in qaw]
-    ahdath = []
-    for j in range(rng.randint(1, 5)):
-        naw = "sahb" if rng.random() < 0.4 else "waqia"
-        ahdath.append((naw, f"و{j}", rng.sample(P, rng.randint(1, min(3, n)))))
+    # السجلُّ هنا: لكلّ اسمٍ مودَعٍ مجموعتُه؛ والأصولُ وحدها
+    ahdath, hayy = [], []
+    for j in range(rng.randint(1, 8)):
+        x = rng.random()
+        if x < 0.25 and hayy:
+            ism = rng.choice(hayy)
+            hayy.remove(ism)
+            ahdath.append(("sahb", ism, []))
+        elif x < 0.4:
+            ahdath.append(("tarh", f"ط{j}", rng.sample(P, rng.randint(1, min(3, n)))))
+        else:
+            hayy.append(f"و{j}")
+            ahdath.append(("waqia", f"و{j}", rng.sample(P, rng.randint(1, min(3, n)))))
     rng.shuffle(satr)
     c, o, e = milaf("\n".join(satr + ["\t".join((a, b, *w)) for a, b, w in ahdath]) + "\n")
     chk(c == 0, f"٢ خروج {c}: {e}")
     asatir = o.splitlines()
-    A = set(usul)
+    A, D = set(usul), {}
     chk(asatir[0] == f"usul\t{len(usul)}\tqawanin\t{len(qaw)}\thal\t{len(ighlaq(qaw, A))}", "٢ سطرُ الحال " + asatir[0])
     i = 1
     for naw, ism, w in ahdath:
-        qabl = ighlaq(qaw, A)
-        B = A | set(w) if naw == "waqia" else A - set(w)
+        qabl = ighlaq(qaw, A.union(*D.values()))
+        if naw == "waqia":
+            D[ism] = set(w)
+        elif naw == "sahb":
+            del D[ism]
+        else:
+            A = A - set(w)
+            D = {k: v - set(w) for k, v in D.items()}
+        B = A.union(*D.values())
         baad = ighlaq(qaw, B)
         farq = baad - qabl if naw == "waqia" else qabl - baad
         chk(asatir[i] == f"{naw}\t{ism}\t{len(farq)}", f"٢ {hala} {asatir[i]} ≠ {naw} {ism} {len(farq)}")
@@ -192,10 +214,22 @@ for hala in range(120):
         else:
             chk(all(x[0] == "-" for x in satrs), f"٢ علامةُ السحب {satrs}")
             adad_saqit += len(farq)
+            adad_ism += naw == "sahb"
         i += 1 + len(farq)
-        A = B
     chk(i == len(asatir), "٢ أسطرٌ زائدة")
-chk(adad_waqai > 100 and adad_zaid > 200 and adad_saqit > 50, f"٢ العيّنةُ ضعيفة: {adad_waqai} {adad_zaid} {adad_saqit}")
+    # كأنّها لم تقع: الأعمالُ ثمّ سحبُ واقعةٍ باسمها، والأعمالُ نفسُها بلا تلك الواقعة؛ والحالُ يُقرأ بطرح الأقوال كلِّها في آخر الاثنين
+    if hayy:
+        ism = rng.choice(hayy)
+        kull = ("tarh", "الكلّ", P)
+        hal = []
+        for amal in (ahdath + [("sahb", ism, []), kull], [x for x in ahdath if x[:2] != ("waqia", ism)] + [kull]):
+            c, o, e = milaf("\n".join(satr + ["\t".join((a, b, *w)) for a, b, w in amal]) + "\n")
+            z = o[o.rindex("tarh\tالكلّ\t"):].splitlines() if c == 0 else [e]
+            hal.append(set(z[1:]))
+        chk(hal[0] == hal[1], f"٢ كأنّها لم تقع {hala} {ism}: {hal}")
+        adad_kaan += hal[0] != set()
+chk(adad_waqai > 200 and adad_zaid > 300 and adad_saqit > 100 and adad_ism > 50 and adad_kaan > 50,
+    f"٢ العيّنةُ ضعيفة: {adad_waqai} {adad_zaid} {adad_saqit} {adad_ism} {adad_kaan}")
 
 # ٣ ------------------------------------------------------------------ جدولُ المبرهنات
 RAS = "raqm\trutba\tism\twahda\tfurud\tmuqaddimat"
@@ -281,7 +315,13 @@ for nass, sabab in [
     ("thunai\tو\t01\t1\n", "سطرٌ لا يُعرف (سطر 1)"),
     ("wadaa\t01\tق\n", "وضعٌ لثنائيٍّ غيرِ مقبول (سطر 1)"),
     (f"wadaa\t{KTB}\tق\nwadaa\t{KTB}\tك\n", "وضعٌ مكرَّر (سطر 2)"),
-    ("asl\tأ\n\n# شرح\nsahb\tس\n", "سحبٌ بلا قول (سطر 4)"),
+    ("asl\tأ\n\n# شرح\ntarh\tس\n", "طرحٌ بلا قول (سطر 4)"),
+    ("waqia\tو\tأ\nsahb\tس\n", "سحبُ اسمٍ غيرِ مودَع (سطر 2)"),
+    ("waqia\tو\tأ\nsahb\tو\nsahb\tو\n", "سحبُ اسمٍ غيرِ مودَع (سطر 3)"),
+    ("waqia\tو\tأ\nsahb\tو\tأ\n", "سطرٌ لا يُعرف (سطر 2)"),
+    ("waqia\tو\tأ\nwaqia\tو\tب\n", "اسمٌ مودَعٌ لم يُسحب (سطر 2)"),
+    ("waqia\tو\tأ\nthunai\tو\t0\n", "اسمٌ مودَعٌ لم يُسحب (سطر 2)"),
+    ("thunai\tو\t0\nwaqia\tو\tأ\n", "اسمٌ مودَعٌ لم يُسحب (سطر 2)"),
 ]:
     c, o, e = milaf(nass)
     chk((c, o) == (2, "") and e.startswith("taghyir: " + sabab), f"٤ «{sabab}»: {c} {o[:80]} {e[:200]}")
@@ -293,6 +333,7 @@ for a in [(), ("--qaida",), ("--jadwal",), ("--qaida", "/la/yujad")]:
 MUDAA = os.environ.get("MUDAA_DIR") or os.path.join(R, ".mudaa")
 WATHIQA = open(os.path.join(R, "hawkama/المعرفة_المحسوبة_المرخصة.md"), encoding="utf-8").read()
 IQTIBAS = re.findall(r"«([^«»]+)» \(`([a-z0-9]+\.txt)` س(\d+)\)", WATHIQA)
+chk(len(IQTIBAS) >= 7, f"٥ اقتباساتُ الوثيقة بأسطرها {len(IQTIBAS)}")
 fuhis = 0
 for nass, kitab, satr in IQTIBAS:
     p = os.path.join(MUDAA, kitab)

@@ -6,9 +6,10 @@ import Nizam.TaghyirBurhan
 # أداةُ التغيير المعرفيّ (`taghyir`)
 
 تشغّل دوالَّ `Nizam/TaghyirMarifi.lean` و`Nizam/TaghyirBurhan.lean` و`Nizam/AtharTaghyir.lean` نفسَها:
-- `taghyir --qaida <ملفّ>`: قاعدةٌ وأصولٌ ووقائعُ في ملفٍّ واحد، سطرٌ لكلّ شيءٍ مجدولٌ: `asl⇥قول`، `qanun⇥اسم⇥نتيجة⇥مقدّمة⇥…`، `waqia⇥اسم⇥قول⇥…`،
-  `sahb⇥اسم⇥قول⇥…`؛ وما أوّلُه `#` والسطرُ الفارغ يُتجاوزان. والوقائعُ تُقرأ بترتيبها. فلكلّ واقعةٍ سطرُ عددٍ ثمّ أسطرُ تغييرها (`taghyirL`) بشهادةٍ يقبلها الفاحص
-  (`shahada`)، ولكلّ سحبٍ ما يسقط به (`saqitL`).
+- `taghyir --qaida <ملفّ>`: قاعدةٌ وأصولٌ وأعمالٌ في ملفٍّ واحد، سطرٌ لكلّ شيءٍ مجدولٌ: `asl⇥قول`، `qanun⇥اسم⇥نتيجة⇥مقدّمة⇥…`، `waqia⇥اسم⇥قول⇥…` إيداعٌ باسم،
+  و`sahb⇥اسم` سحبُ ذلك الإيداع باسمه، و`tarh⇥عنوان⇥قول⇥…` سحبُ أقوالٍ من كلّ إيداعٍ ومن الأصول؛ وما أوّلُه `#` والسطرُ الفارغ يُتجاوزان. والأعمالُ تُقرأ بترتيبها على سجلٍّ بأسمائه
+  (`TaghyirMarifi.daftar`). فلكلّ واقعةٍ سطرُ عددٍ ثمّ أسطرُ تغييرها (`taghyirL`) بشهادةٍ يقبلها الفاحص (`shahada`، والسلسلةُ تُحسب مرّةً لكلّ واقعة)، ولكلّ سحبٍ ما يسقط به (`saqitIsm`، `saqitL`).
+  والاسمُ لا يُودَع به ثانيةً حتى يُسحب، ولا يُسحب ما لم يُودَع: يُردّان بأسمائهما.
   والثنائيُّ واقعةً (`TaghyirBurhan.waqia`): `wadaa⇥ثنائيّ⇥قول⇥…` ما تودِعه جملتُه (وهو مقبول)، و`thunai⇥اسم⇥ثنائيّ` يُقرأ: فسطرُه حكمُه (maqbul أو naqis أو mardud) وعددُ ما زاد.
 - `taghyir --jadwal <mubarhanat.tsv>`: أثرُ سحب برهان كلّ مبرهنةٍ في جدول المبرهنات، وأثرُ سحب براهين كلّ وحدة (`saqitun`)؛ وبـ`--adad` عددُ الساقط لكلّ رقم؛ وبـ`--ism <اسم>`
   أسماءُ ما يسقط بسحبها.
@@ -26,7 +27,8 @@ def khata (s : String) : IO UInt32 := do
 
 inductive Hadath where
   | waqia (ism : String) (w : List String)
-  | sahb (ism : String) (w : List String)
+  | sahb (ism : String)
+  | tarh (ism : String) (w : List String)
   | thunai (ism : String) (bs : List Bool)
 
 structure Milaf where
@@ -34,6 +36,11 @@ structure Milaf where
   qawanin : List (Qanun String) := []
   wadaa : List (List Bool × List String) := []
   ahdath : List Hadath := []
+  mudaa : List String := []
+
+/-- إيداعٌ باسم: يُردّ إن كان الاسمُ مودَعًا لم يُسحب. -/
+def Milaf.audi (m : Milaf) (ism : String) (h : Hadath) : Except String Milaf :=
+  if m.mudaa.contains ism then .error "اسمٌ مودَعٌ لم يُسحب" else .ok { m with ahdath := m.ahdath ++ [h], mudaa := ism :: m.mudaa }
 
 def qiraThunai (s : String) : Except String (List Bool) :=
   if s.toList.all fun c => c == '0' || c == '1' then .ok (s.toList.map (· == '1')) else .error "ليس ثنائيًّا"
@@ -47,9 +54,12 @@ def qiraSatr (m : Milaf) (s : String) : Except String Milaf :=
     else match f with
       | ["asl", p] => .ok { m with usul := m.usul ++ [p] }
       | "qanun" :: ism :: natija :: muq => .ok { m with qawanin := m.qawanin ++ [⟨ism, muq, natija⟩] }
-      | "waqia" :: ism :: w => if w.isEmpty then .error "واقعةٌ بلا قول" else .ok { m with ahdath := m.ahdath ++ [.waqia ism w] }
-      | "sahb" :: ism :: w => if w.isEmpty then .error "سحبٌ بلا قول" else .ok { m with ahdath := m.ahdath ++ [.sahb ism w] }
-      | ["thunai", ism, t] => (qiraThunai t).map fun bs => { m with ahdath := m.ahdath ++ [.thunai ism bs] }
+      | "waqia" :: ism :: w => if w.isEmpty then .error "واقعةٌ بلا قول" else m.audi ism (.waqia ism w)
+      | ["sahb", ism] =>
+        if m.mudaa.contains ism then .ok { m with ahdath := m.ahdath ++ [.sahb ism], mudaa := m.mudaa.filter (· != ism) }
+        else .error "سحبُ اسمٍ غيرِ مودَع"
+      | "tarh" :: ism :: w => if w.isEmpty then .error "طرحٌ بلا قول" else .ok { m with ahdath := m.ahdath ++ [.tarh ism w] }
+      | ["thunai", ism, t] => (qiraThunai t).bind fun bs => m.audi ism (.thunai ism bs)
       | "wadaa" :: t :: p :: w => (qiraThunai t).bind fun bs =>
         match fassir bs with
         | .maqbul _ => if m.wadaa.any (·.1 == bs) then .error "وضعٌ مكرَّر" else .ok { m with wadaa := m.wadaa ++ [(bs, p :: w)] }
@@ -79,31 +89,39 @@ def hukmIsm (bs : List Bool) : String :=
 /-- الواقعةُ: سطرُها وعددُ ما زادت، ثمّ كلُّ زيادةٍ بشهادتها بعد أن يقبلها الفاحص. -/
 def tashghilWaqia (q : Qaida String) (l : List String) (ras : String) (w : List String) : IO (Option String) := do
   let D := (taghyirL q l w).eraseDups
+  let ks := (hisab q (l ++ w)).2
   IO.println s!"{ras}\t{D.length}"
   for p in D do
-    let c := shahada q (l ++ w) p
+    let c := shahadaMin q (l ++ w) ks p
     if maqbul q (fun x => decide (x ∈ l ++ w)) ⟨p, c⟩ then IO.println s!"+\t{p}\t{kitabatShahada q c}"
     else return some p
   return none
 
+/-- ما سقط: سطرُ عدده ثمّ أسماؤه. -/
+def kitabatSaqit (ras : String) (D : List String) : IO Unit := do
+  IO.println s!"{ras}\t{D.length}"
+  for p in D do IO.println s!"-\t{p}"
+
+/-- الأعمالُ بترتيبها على السجلّ: الأصولُ فيه إيداعٌ بلا اسم. -/
 def tashghilQaida (m : Milaf) : IO UInt32 := do
   let q : Qaida String := ⟨"milaf", m.qawanin⟩
-  let mut l := m.usul
-  IO.println s!"usul\t{l.length}\tqawanin\t{m.qawanin.length}\thal\t{(hisab q l).1.eraseDups.length}"
+  let mut s : List (Option String × List String) := [(none, m.usul)]
+  IO.println s!"usul\t{m.usul.length}\tqawanin\t{m.qawanin.length}\thal\t{(hisab q m.usul).1.eraseDups.length}"
   for h in m.ahdath do
     match h with
     | .waqia ism w =>
-      if let some p ← tashghilWaqia q l s!"waqia\t{ism}" w then return ← khata s!"شهادةٌ ردّها الفاحص: {p}"
-      l := l ++ w
+      if let some p ← tashghilWaqia q (usulS s) s!"waqia\t{ism}" w then return ← khata s!"شهادةٌ ردّها الفاحص: {p}"
+      s := s ++ [(some ism, w)]
     | .thunai ism bs =>
       let w := Nizam.TaghyirBurhan.waqia (wadaaMin m) bs
-      if let some p ← tashghilWaqia q l s!"thunai\t{ism}\t{hukmIsm bs}" w then return ← khata s!"شهادةٌ ردّها الفاحص: {p}"
-      l := l ++ w
-    | .sahb ism w =>
-      let D := (saqitL q l w).eraseDups
-      IO.println s!"sahb\t{ism}\t{D.length}"
-      for p in D do IO.println s!"-\t{p}"
-      l := l.filter fun x => decide (x ∉ w)
+      if let some p ← tashghilWaqia q (usulS s) s!"thunai\t{ism}\t{hukmIsm bs}" w then return ← khata s!"شهادةٌ ردّها الفاحص: {p}"
+      s := s ++ [(some ism, w)]
+    | .sahb ism =>
+      kitabatSaqit s!"sahb\t{ism}" (saqitIsm q s (some ism)).eraseDups
+      s := raddS s (some ism)
+    | .tarh ism w =>
+      kitabatSaqit s!"tarh\t{ism}" (saqitL q (usulS s) w).eraseDups
+      s := tarhS s w
   return 0
 
 /-! ## جدولُ المبرهنات -/
