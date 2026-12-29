@@ -1,0 +1,54 @@
+namespace Yad.Kifaya
+open Nizam.Jada Nizam.Kifaya
+
+theorem tj : Taadad ([((false, false, false) : Nizam.Kifaya.Hala), (true, true, true)].map (Nizam.Jada.Min.mk jamid)) :=
+  taadad_bil_miftah (N := jamid) rukhsa (fun s t => mutakafi_jamid s t) (reps := [(false, false, false), (true, true, true)]) taadad_bool
+theorem ts : Taadad (mumaththilSahb.map (Nizam.Jada.Min.mk sahbFaqat)) :=
+  taadad_bil_miftah (N := sahbFaqat) miftahSahb (fun s t => mutakafi_sahbFaqat s t) (reps := mumaththilSahb) (mumaththilSahb_miftah ▸ taadad_arbaa)
+theorem tk : Taadad (thamaniya.map (Nizam.Jada.Min.mk kamil)) :=
+  taadad_bil_miftah (N := kamil) id (fun s t => mutakafi_kamil s t) (reps := thamaniya) ((List.map_id thamaniya).symm ▸ taadad_thamaniya)
+
+shahid adad_bil_miftah (N := jamid) rukhsa (fun s t => mutakafi_jamid s t) (reps := [(false, false, false), (true, true, true)]) taadad_bool tj
+shahid adad_fiqaA (N := kamil) (fun k : Miftah => (k, false)) ts.1 tk.2
+shahid adad_fiqaQ (N := kamil) (fun _ : Unit => ()) (es := [Nizam.Jada.Min.mk _ (false, false, false)]) (by simp) tk.2
+shahid adad_hadd (kafi_min kamil) (es := thamaniya.map (Nizam.Jada.Min.mk kamil)) tk.1 tk.2
+shahid adad_jamid tj
+shahid adad_kamil tk
+shahid adad_sahbFaqat ts
+shahid hadd_adna (kafi_min kamil) (s := (false, false, false)) (t := (true, true, true)) (fun h => absurd ((mutakafi_kamil _ _).1 h) (by decide))
+shahid nihaya_fatah tk ts tj
+shahid taadad_bil_miftah (N := jamid) rukhsa (fun s t => mutakafi_jamid s t) (reps := [(false, false, false), (true, true, true)]) taadad_bool
+end Yad.Kifaya
+
+namespace Yad.Rabt
+open Nizam.Rabt Jisr.Tahlil
+
+/-- «ذَهَبَ الْوَلَدُ»، و«ذَهَبَ الْوَلَدُ إِلَى الدَّارِ» بقراءتهما المرخَّصة الأولى. -/
+def m : Murashshah := ((maqbulaT [dhahabaW, alwaladuW])[0]'(by decide +kernel)).1
+def ilaW : Dal.Kalima := ⟨[2, 52, 11], false, false⟩
+def addariW : Dal.Kalima := ⟨[71, 68, 11, 62], true, true⟩
+def mg : Murashshah := ((maqbulaT [dhahabaW, alwaladuW, ilaW, addariW])[0]'(by decide +kernel)).1
+def p : Wahda × Jisr.Tahlil.Dawr := (m.adwar)[1]'(by decide +kernel)
+def e : Nizam.Rabt.Irab := (irab m)[1]'(by decide +kernel)
+def f : Wahda := (wahdaFi m .fil).get (by decide +kernel)
+def T : List JadwalLuzum.Saff := [(JadwalLuzum.jadwal.filter (·.a == "كتب"))[0]'(by decide)]
+
+shahid amilOf_fil m none p 0 (by decide +kernel)
+shahid amil_fil_fi_jumla m (e := e) (List.getElem_mem _) (k := 0) (by decide +kernel)
+shahid hala_matluba m p.1 (h := 1) (.inl (by decide +kernel))
+shahid hamlJins_murakhkhas jinsMurashshah mithalMurashshah m (k := "ولد") (q := .insan) (k' := "ذهب") (c := .sayr) (by decide +kernel)
+shahid isnad_fil m f (Option.some_get _).symm (i := (isnadOf m).get (by decide +kernel)) (Option.some_get _).symm
+shahid mafahim_makhtuma m (by decide +kernel)
+shahid mafhum_wahda mg (wadaMurashshaha mg) (f := (mafahim mg (wadaMurashshaha mg))[0]'(by decide +kernel)) (k := .ghaya) (List.getElem_mem _) (by decide +kernel)
+shahid mem_irabAux m (prev := none) (l := m.adwar) (e := e) (List.getElem_mem _)
+shahid siyaq_shahid 0 2 [m] (q := (siyaqJumla 0 2 [m])[0]'(by decide +kernel)) (List.getElem_mem _)
+shahid dalala_sadiqa (L := Unit) (α := Unit) ⟨fun _ _ => True, fun _ => ["س"]⟩ (fun _ _ => True) (fun _ => ()) (fun _ _ => True) (fun _ _ => True) (fun _ _ => True) T (T[0]'(by decide)) (List.getElem_mem _)
+  (fun a h => by
+    have : a = .wad 0 2 ∨ a ≠ .wad 0 2 := Decidable.em _
+    simp only [JadwalLuzum.aslB, decide_eq_true_eq] at h
+    have hT : T.flatMap (JadwalLuzum.aslOf T) = [(T.flatMap (JadwalLuzum.aslOf T))[0]'(by decide)] := by decide
+    rw [hT, List.mem_singleton] at h
+    subst h
+    exact ⟨by simp, fun _ => Iff.rfl⟩)
+  (fun _ _ _ _ _ => trivial)
+end Yad.Rabt

@@ -1,0 +1,80 @@
+namespace Yad.Bahth
+open Nabt Nabt.RationalInquiry
+def s : RationalInquiry.Source := ⟨"م", "١", "ن"⟩
+def s' : RationalInquiry.Source := ⟨"م٢", "١", "ن"⟩
+def cl : RationalInquiry.Claim := ⟨"د", "ق", ["ا"]⟩
+def su : Support := ⟨cl, s, ["ا", "ب"], true, 1⟩
+def cx : RationalInquiry.Context := ⟨[s, s'], [su]⟩
+def ch : Checks := ⟨true, true, true, true, true, false, true, true, false, 1, 1⟩
+shahid accepted_exact_claim cx cl su (by decide)
+shahid accepted_scope_covered cx cl su (by decide)
+shahid accepted_source_active cx cl su (by decide)
+shahid independent_support_survives cx cl su s' (by decide) (by decide)
+shahid independently_supported_claim_survives cx cl s' su (by decide) (by decide) rfl
+shahid licensed_world_requires_bridge ch (by decide) rfl
+shahid withdrawal_creates_no_polarity cx cl s' true (by decide)
+end Yad.Bahth
+
+namespace Yad.Istidlal
+open Nabt Nabt.QualifiedInference
+
+abbrev At := SemanticInference.Atom Nat
+def a (n : Nat) (p : Bool := true) : At := ⟨n, p, "ن"⟩
+def s : SemanticInference.Source := ⟨"م", "ب", "ن"⟩
+def rq : List (Requirement Nat) := [⟨.originRuling, a 0⟩, ⟨.sharedCause, a 1⟩, ⟨.transferBridge, a 2⟩]
+def rb : List (Requirement Nat) := [⟨.necessaryBridge, a 0⟩]
+def ru : QualifiedRule Nat := ⟨s, "ق", .direct, [⟨.premise, a 0⟩], a 1⟩
+def pr : SemanticInference.Program Nat := ⟨[s], [⟨s, a 0⟩], [ru.lower]⟩
+theorem hr : SemanticInference.RuleAdmitted pr ru.lower := by decide
+theorem hk : ∀ x ∈ [a 0], SemanticInference.Derivable pr x := fun x hx => by
+  obtain rfl := List.mem_singleton.1 hx
+  exact .fact ⟨s, a 0⟩ (by decide)
+shahid analogy_requires_transfer_obligations rq [a 0, a 1, a 2] (by decide) .sharedCause (by decide)
+shahid opposition_requires_bridge rb [a 0] (by decide)
+shahid checked_opposition_meaning (fun n _ => n = 5) (a 0) (a 1) (a 1 false) (a 0 false) (by decide) (fun h => absurd h (by decide)) (by show ¬ (1 = 5); decide)
+shahid supported_replays_existing_rule pr ru [a 0] hr (by decide)
+shahid supported_rule_derivable pr ru [a 0] hk hr (by decide)
+end Yad.Istidlal
+
+namespace Yad.Haqiqa
+open Nabt Nabt.LinguisticTruth
+
+def ci : LexicalDenotation.Citation := ⟨"ك", "١", "ب", 0, 1, "ن"⟩
+def oc : LexicalDenotation.Occurrence := ⟨"م", "١", "ل", 0, 1, "ر", "ز", "س"⟩
+def f : LinguisticTruth.Frame := ⟨oc, "أسد", "لغة"⟩
+def d : Designation := ⟨"١", "أسد", "حيوان", "لغة", .original, ci⟩
+def r : LinguisticTruth.Relation := ⟨d, "شجاع", "مشابهة", ci⟩
+def c : LinguisticTruth.Candidate := .figurative r
+def kn : List (SemanticInference.Atom Judgment) := (requirements f c).map (·.atom)
+shahid LinguisticTruth.enumeration_sound f [d] [r] c (by decide)
+shahid exhaustion_has_no_candidates 1 f [d] [r] (by decide)
+shahid figurative_requires_exclusion f c r kn rfl (by decide)
+shahid figurative_requires_relation f c r kn rfl (by decide)
+shahid omitted_candidate_rejected f [d] [r] [] (.literal d) (.inl ⟨d, by decide, by decide, rfl⟩) (by decide)
+shahid used_sense_required f c kn (by decide)
+end Yad.Haqiqa
+
+namespace Yad.Tadad
+open Nabt Nabt.ReadingEnumeration Nabt.SourceSemantics
+
+def x : Formula := .atom "ا" [.name "ب"]
+def b : SourceSemantics.Binding := ⟨[1], "ق", "ن", [], []⟩
+def b' : SourceSemantics.Binding := ⟨[2], "ق", "ن", [], []⟩
+def al : ReadingEnumeration.Alternative := ⟨"١", b, some [x]⟩
+def al' : ReadingEnumeration.Alternative := ⟨"٢", b', some [x]⟩
+def al0 : ReadingEnumeration.Alternative := ⟨"٣", b, none⟩
+def pf : List MantuqMafhum.Proof := [.premise 0]
+theorem hc : ReadingEnumeration.check b [[al]] x pf = true := by decide
+theorem sl (z : ReadingEnumeration.Alternative) : Selects [[z]] [z] := .cons List.mem_cons_self .nil
+shahid changed_binding_blocks b [[al']] x pf [al'] (sl al') al' (by decide) (by decide)
+shahid checked_certificate_count b [[al]] x pf hc
+shahid checked_selection b [[al]] x pf hc [al] (sl al)
+shahid every_selection_entails b [[al]] x pf hc [al] (sl al) (fun _ _ => True) (fun _ => "") (fun z hz ps hp => by
+  obtain rfl := List.mem_singleton.1 hz
+  obtain rfl := Option.some.inj hp
+  intro y hy
+  obtain rfl := List.mem_singleton.1 hy
+  trivial)
+shahid incomplete_selection_blocks b [[al0]] x pf [al0] (sl al0) al0 (by decide) rfl
+shahid verified_rows_each b x [[al]] pf (by decide) [al] (by decide)
+end Yad.Tadad

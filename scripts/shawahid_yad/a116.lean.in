@@ -1,0 +1,106 @@
+namespace Yad.Hadd2
+open A116 A116.Hadd A116.Ladder
+shahid strict_cvvc_is_geminate (w := hajjaCells) (by decide +kernel) (by decide +kernel) (p := [(.cv, atom 'ح' .fatha)]) (q := []) (a := atom 'ا' .sukun) (x := atom 'ج' .sukun) (y := atom 'ج' .fatha) (k := .cv) (by decide +kernel)
+shahid strict_pause_interior_geminate (w := hajjaCells) (by decide +kernel) (by decide +kernel) (p := [(.cv, atom 'ح' .fatha)]) (q := []) (a := atom 'ا' .sukun) (x := atom 'ج' .sukun) (y := atom 'ج' .fatha) (k := .cv) (by decide +kernel)
+shahid A116.Sawt.lazim_mudgham (w := hajjaCells) (by decide +kernel) (by decide +kernel) (p := [(.cv, atom 'ح' .fatha)]) (q := []) (a := atom 'ا' .sukun) (x := atom 'ج' .sukun) (y := atom 'ج' .fatha) (k := .cv) (by decide +kernel)
+shahid HarfBridge.isFarq_shape (w := alaana) (by decide)
+end Yad.Hadd2
+
+namespace Yad.JisrW
+open A116.JisrWazaif
+def J1 : A116.JisrWazaif.Murakhkhas {c : Nat // c < 0x110000} {c : Nat // c < 0x110000} := ⟨id, some, fun _ => rfl, fun _ => True, fun _ => True, fun _ _ => trivial⟩
+shahid comp_tamm J1 tarmiz (fun _ _ => trivial) (fun _ _ => trivial) (fun _ _ => trivial) (fun _ _ => trivial)
+end Yad.JisrW
+
+namespace Yad.Lazim2
+open A116.Lazim
+def J : List A116.Lazim.Saff := [⟨"كتب", .wahid, .taalil, ["خرز"]⟩]
+shahid lazim_muayyan J (fun _ => "أصلٌ واحد") "كتب" "خرز" ("أصلٌ واحد", 1) (by decide +kernel)
+end Yad.Lazim2
+
+namespace Yad.Manhaj2
+open A116 A116.Qarar A116.Manhaj
+shahid Pw.lookup (l' := [(1, .zanni)]) (l := [(1, .qati)]) (.cons ⟨fun _ => rfl, fun _ => rfl⟩ .nil) 1 .zanni rfl
+shahid judgeT_qati_premises [(41, .qati)] (d 42 true true false [41]) (by decide) 41 (by decide)
+shahid judgeT_sawab_premises [(45, .zanni)] (d 46 true false false [45]) (by decide) 45 (by decide)
+shahid sawab_needs_sawab_premises [(3, .zanni)] (d 29 false true false [3]) (by decide) 3 (by decide)
+end Yad.Manhaj2
+
+namespace Yad.Model2
+open A116
+shahid Sstar_closed State.awaiting awaiting_mem_Sstar (Ladder.atom 'ء' .fatha)
+shahid Sstar_closed_on_cells State.awaiting awaiting_mem_Sstar (Ladder.atom 'ء' .fatha) (mem_cells _)
+end Yad.Model2
+
+namespace Yad.Naql2
+open A116 A116.Naql
+def t3 : List Shahada → Bool := fun l => decide (3 ≤ l.length)
+shahid qati_bi_tawatur t3 kitab (kitab[0]'(by decide)) (kitab.drop 1) (by decide +kernel)
+end Yad.Naql2
+
+namespace Yad.Qarina2
+open A116 A116.Qarina
+def F : Nat → List Nat := fun m => [m]
+theorem mub (ms : List Nat) (m : Nat) (h : m ∈ ms) : Mub ms F m m := ⟨h, List.mem_singleton.2 rfl, fun _ _ e => (List.mem_singleton.1 e).symm⟩
+theorem wahid (ms : List Nat) (m : Nat) (hm : ∃ q ∈ [0], Mub ms F q m) : m = 0 := by
+  obtain ⟨q, hq, _, hf, _⟩ := hm
+  exact (List.mem_singleton.1 hf).symm.trans (List.mem_singleton.1 hq)
+shahid choose_complete (ms := [0, 1]) (F := F) (C := [0]) (m := 0) ⟨0, by decide, mub _ _ (by decide)⟩ (wahid _)
+shahid choose_conflict (ms := [0, 1]) (F := F) (C := [0, 1]) (m₁ := 0) (m₂ := 1) ⟨0, by decide, mub _ _ (by decide)⟩ ⟨1, by decide, mub _ _ (by decide)⟩ (by decide)
+def w : Wad.Rel String Nat := [("عين", 0), ("عين", 1)]
+shahid wadTayy_law w F ("عين", 0) ⟨0, mub _ _ (by decide +kernel)⟩
+end Yad.Qarina2
+
+namespace Yad.Qiraa2
+open A116 A116.QiraaMadlul
+shahid qarina_la_tazid mujamShahid ⟨"كلُّ مرشَّح", fun _ => true⟩ (Itar.k "لْءِنْسَاْنُ") "الإنسان" (by decide +kernel)
+shahid sigha_wad qawalib mujamShahid.judhur (Itar.k "نَطَقَ") "نطق" .filMaloom (by decide +kernel)
+end Yad.Qiraa2
+
+namespace Yad.Sidq2
+open A116 A116.SidqSirafi
+shahid kadhib_malumat_bi_shahid [⟨"الإنسان", "حمل", "الجبل", false, 5064⟩] [.fil .madi, .ism] ⟨"الإنسان", "حمل", "الجبل", true⟩ none (by decide +kernel)
+end Yad.Sidq2
+
+namespace Yad.Tasrif2
+open A116 A116.Tasrif
+shahid madd_drop_forced (r3 'ق' 'و' 'ل') (by unfold NoAlif; decide +kernel) (by decide +kernel) .mujarrad (by decide) .damma (by decide) 'ي' (by decide)
+end Yad.Tasrif2
+
+namespace Yad.Silsila2
+open A116 A116.SilsilaQurra
+shahid A116.SilsilaFuru.muhtamal_la_yukhtar (fun _ => false) SilsilaFuru.maaniMithal "و" "مبدلة عن باء الإلصاق" "لمطـلق الجـمـع لا تفيد ترتيباً ولا معية" [] (by decide +kernel)
+shahid hamlOf_la_yazid Haqaiq.naql wadMithal "كلب" "كَ لْ ب" ["كلب"] ["كلب", "شمس"] (by decide) ("كلب", .lughawiyya) (by decide +kernel)
+shahid naql_mawda Haqaiq.naql wadMithal "الصلاة" "صَ لَ اْ ت" ["صلو"] ("صلو", .shariyya) (by decide +kernel) (by decide)
+end Yad.Silsila2
+
+namespace Yad.Tadwir2
+open A116 A116.Tadwir
+theorem I : Inv [7, 7] ([7], [0, 0]) := ⟨by decide, by decide, by decide⟩
+shahid Inv.lt I 0 (by decide)
+shahid Inv.sub I 7 (by decide)
+end Yad.Tadwir2
+
+namespace Yad.Tanith2
+open A116 A116.Tanith
+shahid no_shape_function (fun _ => none)
+end Yad.Tanith2
+
+namespace Yad.Tashkil2
+open A116 A116.Tashkil
+shahid qayd_la_yazid [("كتب", ["كَتَبَ", "كُتِبَ"])] [] (qaydAwwal 'ك' 'َ') "كتب" "كَتَبَ" (by decide +kernel)
+end Yad.Tashkil2
+
+namespace Yad.Tawrith2
+open A116 A116.Tawrith
+shahid siyaq_fasl hajah [.cv] [] [.c] (by decide)
+end Yad.Tawrith2
+
+namespace Yad.Sijill2
+open A116 A116.SijillData A116.Exhaust A116.Sijill
+def es : List Row := Wazifa.all.map fun w => ⟨0, 1, some w, none⟩
+theorem mu : Mustawfa (Sijill.L es 1) := fun w => by cases w <;> decide
+shahid ledger_gate es 1 ⟨trivial, mu⟩ 0 (by decide) .tarmiz
+shahid mustawfa_needs_seven es 0 mu
+shahid qaim_only_in_zur ⟨6, 8, some .tarmiz, some 977⟩ (by decide +kernel) (by decide)
+end Yad.Sijill2

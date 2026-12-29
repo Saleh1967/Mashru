@@ -177,8 +177,10 @@
   ٥ت٣١. القارئُ على الجداول المختومة وجدولُ الأدوات (tahaqquq/test_qari_jami.py؛ الأداة jami، Jisr/Adawat.lean، Jisr/IstirjaIlal.lean): جذورُ كلماتٍ
       وخلايا أدواتٍ باليد، والجداولُ بالختم وحده (المغيَّرُ والغائبُ متروكان باسمهما، ولا صفَّ من المرجع المحجوب)، والتوليد، والردّ والاستعمالُ الخاطئ، دائمًا؛ والمولَّدان بايتًا
       والجداولُ السبعةُ وأعدادُ hawkama/قياس_الأوزان.md §٥ إن حضرت المودَعات.
-  ٥ت٣٢. ترتيبُ المبرهنات واحدةً واحدة وشواهدُها (tahaqquq/test_tartib_mubarhanat.py؛ Nizam/TartibMubarhanat.lean): الجدولُ = البيئةُ المبنيّة،
-      والرتبُ من المقدّمات، ولكلّ مبرهنةٍ سطرُ شاهدٍ أو «بلا شاهد» بعددٍ معلَن، والبحثُ معادًا على عيّنة، دائمًا.
+  ٥ت٣٢. ترتيبُ المبرهنات واحدةً واحدة (tahaqquq/test_tartib_mubarhanat.py؛ Nizam/TartibMubarhanat.lean): الجدولُ = البيئةُ المبنيّة،
+      والرتبُ من المقدّمات، دائمًا.
+  ٥ت٣٧. شواهدُ المبرهنات (tahaqquq/test_shawahid_mubarhanat.py؛ jadawil/shawahid_burhan.tsv وscripts/fahs_shawahid.py): برهانُ كلّ شاهدٍ مودَعٍ
+      معروضًا على نواة Lean بعد تجربتها على كاذبٍ وعلى ما يجاوز حدَّه، ولكلّ مبرهنةٍ شاهدٌ أو اسمُها في الاختبار، والمعطوبُ مردودٌ بسببه، دائمًا.
   ٥ت٣٥. مستخرِجُ تشغيل C2 (tahaqquq/test_c2.py؛ scripts/istikhraj_c2.py): مُثُلٌ مصنوعةٌ بمواصفةٍ مبدَّلة بـ--mawasafa (48 سجلًّا) — سليمٌ وأربعةُ
       أعطابٍ كلٌّ باسمه (هدفٌ يخالف المرجع، خطوةٌ مجموعُها ≠ lm + aux، failed_field ليس أوّلَ المختلف، بوّابةٌ ناجحة بتقييمٍ جزئيّ)، ومفتاحٌ
       مجهولٌ يُردّ، والثوابتُ الحقيقيّة بلا --mawasafa؛ والمرجعُ المستقلّ على الذرّة 32 حالةً باليد؛ وبالمودَع (JAIS_SLGE3_C0.ipynb في MUDAA_DIR)
@@ -403,7 +405,7 @@ IKHTIBARAT_TAFRAT = (
     # القائمةُ (SLGE/Law) يقتلها البناءُ قبله، وطفراتُ المرآة يقتلها test_hankel.py قبله كما كان.
     "tahaqquq/test_marifa.py",
     # تسعةٌ هي الأثقلُ زمنًا بأقلّ تشغيلين في الجلسة 2026-12-28 (آلةٌ بنواتين وبالمودَعات: من 9.4 ث إلى 75.7) بعد استثناء test_sura.py (12.6)،
-    # جُعلت قبل الثلاثة الأخيرة، فلا يجري منها على طفرةٍ إلّا ما يذكرها أو يسمّي ملفَّها (tartib_ikhtibarat)، أو ما نجت ممّا قبله.
+    # جُعلت قبل الأربعة الأخيرة، فلا يجري منها على طفرةٍ إلّا ما يذكرها أو يسمّي ملفَّها (tartib_ikhtibarat)، أو ما نجت ممّا قبله.
     # وtest_athar_dabit.py بقي في موضعه: 45.6 ث في التشغيل الأوّل، و1.4 في الثاني.
     "tahaqquq/test_sabq_tajmid.py",
     "tahaqquq/test_rabt_mufradat.py",
@@ -414,11 +416,13 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_a116.py",
     "tahaqquq/test_intrubiya.py",
     "tahaqquq/test_luzum.py",
-    # قبل الأخيرَين: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات (`lakefile.toml`)، فلا يجري إلّا على طفرةٍ يذكرها أو يسمّي ملفَّها
+    # وهو والذي بعده: يستورد وحدات المشروع كلَّها في Lean إلّا جذورَ التنفيذيّات (`lakefile.toml`)، فلا يجري إلّا على طفرةٍ يذكرها أو يسمّي ملفَّها
     # (tartib_ikhtibarat)، أو نجت ممّا قبله.
     "tahaqquq/test_wiratha.py",
-    # قبل الأخير: يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على طفرةٍ يذكرها أو يسمّي ملفَّها، أو نجت ممّا قبله.
+    # يستورد وحدات المشروع كلَّها في Lean، فلا يجري إلّا على طفرةٍ يذكرها أو يسمّي ملفَّها، أو نجت ممّا قبله.
     "tahaqquq/test_hisab.py",
+    # قبل الأخير: يعرض شواهدَ المبرهنات كلَّها على النواة (79 ثانيةً في بيئة البنّاء)، فلا يجري إلّا على طفرةٍ يذكرها أو يسمّي ملفَّها، أو نجت ممّا قبله.
+    "tahaqquq/test_shawahid_mubarhanat.py",
     # آخرُها عمدًا: نموُّ الزمن (س1) لا يقتل إلّا طفرةً لا تغيّر الدلالة (P466، P467)، فلا يجري إلّا على ما نجا ممّا قبله.
     "tahaqquq/test_sura.py",
 )
@@ -478,9 +482,9 @@ def run(cmd, cwd=ROOT, timeout=1800):
 # البندُ ٥ متوازٍ (2026-12-29): جاوزت البنودُ ٠–٥ على CI مهلةَ الخطّاف في الطلب #167، فردّها test_khattaf.py.
 MUHLAT_KHATTAF = 560   # ثانيةً: مهلةُ البوّابة في .claude/hooks/qabl_tamm.sh؛ ومقابلتُهما في test_bawwaba.py
 WAHDAHU = ("tahaqquq/test_sura.py",)   # يقيس زمنًا، فيُشغَّل وحده في موضعه الأخير
-# أطولُها أوّلًا فلا يبقى الطويلُ وحده آخرًا (على 63007cb في بيئة البنّاء: 182 و68 و53 و45 و35 و27 و26 ثانية).
-ATWAL = ("tahaqquq/test_qari_jami.py", "tahaqquq/test_luzum.py", "tahaqquq/test_intrubiya.py", "tahaqquq/test_a116.py",
-         "tahaqquq/test_tartib_mubarhanat.py", "tahaqquq/test_mudir.py", "tahaqquq/test_muhakat.py")
+# أطولُها أوّلًا فلا يبقى الطويلُ وحده آخرًا (في بيئة البنّاء، على 63007cb: 182 و68 و53 و45 و27 و26 ثانية؛ والثاني 79 يومَ أُضيف).
+ATWAL = ("tahaqquq/test_qari_jami.py", "tahaqquq/test_shawahid_mubarhanat.py", "tahaqquq/test_luzum.py", "tahaqquq/test_intrubiya.py",
+         "tahaqquq/test_a116.py", "tahaqquq/test_mudir.py", "tahaqquq/test_muhakat.py")
 
 
 def khuyut():
@@ -1613,9 +1617,13 @@ def band_5(report, fails, run):
     if code != 0:
         fails.append("اختبار القارئُ على الجداول فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_tartib_mubarhanat.py"])
-    report.append(f"٥ت٣٢ {out.strip().splitlines()[-1] if out.strip() else 'ترتيبُ المبرهنات وشواهدُها: ?'}")
+    report.append(f"٥ت٣٢ {out.strip().splitlines()[-1] if out.strip() else 'ترتيبُ المبرهنات: ?'}")
     if code != 0:
-        fails.append("اختبار ترتيبُ المبرهنات وشواهدُها فشل:\n" + out[-800:])
+        fails.append("اختبار ترتيب المبرهنات فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_shawahid_mubarhanat.py"])
+    report.append(f"٥ت٣٧ {out.strip().splitlines()[-1] if out.strip() else 'شواهدُ المبرهنات: ?'}")
+    if code != 0:
+        fails.append("اختبار شواهد المبرهنات فشل:\n" + out[-1600:])
 
     code, out = run([sys.executable, "-I", "tahaqquq/test_c2.py"])
     report.append(f"٥ت٣٥ {out.strip().splitlines()[-1] if out.strip() else 'مستخرج C2: ?'}")

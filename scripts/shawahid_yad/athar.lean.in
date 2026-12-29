@@ -1,0 +1,64 @@
+namespace Yad.Silsila
+open Nizam.Shahada Nizam.Silsila
+
+/-- عقدةٌ بابنٍ مرخَّصٍ وشرطٍ مشهود. -/
+def a : List (String × Natija) := [("ك", .murakhkhas)]
+def b : List Muqaddima := [⟨"ش", .shart, .mashhud, "س"⟩]
+def n : Naqla Unit Unit := ⟨masdarShahid, mawdiShahid, (), (), ⟨"ق", 1⟩, rafaKull a ++ b, [], ""⟩
+theorem sa : ∀ c ∈ a, c.2 = .murakhkhas := by decide
+/-- إطارُ «ذَهَبَ الْوَلَدُ» من مبرهنات الطبقة الثالثة. -/
+def u : Jisr.Utur.Itar3 := Jisr.Utur.dhahabaAlWalad
+def f : List (String × Natija) := [("ط", .murakhkhas)]
+
+shahid abna_murakhkhas n a b rfl (by decide) ("ك", .murakhkhas) (by decide)
+shahid hukm_madkhal_salim (naqlaShahid .manfi) rfl ⟨_, List.mem_cons_self, rfl⟩ (by decide)
+shahid itar_ahwal masdarShahid mawdiShahid "م" "د" a u rfl (by decide) sa
+shahid itar_laHukm masdarShahid mawdiShahid "م" "د" a u rfl (by decide) sa
+shahid itar_mumtani masdarShahid mawdiShahid "م" "د" a u rfl (by decide) sa
+shahid itar_murakhkhas masdarShahid mawdiShahid "م" "د" a u rfl (by decide) sa
+shahid jumla_jamaa masdarShahid mawdiShahid "م" a f [()] (fun _ => .murakhkhas) (fun _ => .murakhkhas) rfl (by decide) (by decide) rfl (by decide) sa
+shahid jumla_natija masdarShahid mawdiShahid "م" a f rfl (by decide) sa
+shahid laHukm_min_ithnayn (naqlaShahid .manfi) .murakhkhas ⟨none, none, [], by decide⟩ (by decide)
+  ⟨fun ⟨_, h⟩ => (nomatch (show hukm (naqlaShahid .manfi) = .murakhkhas by decide).symm.trans h), fun h => (nomatch h)⟩
+shahid rafaKull_mashhud sa ⟨"ك", .madkhal, .mashhud, sanadRafa⟩ (by decide)
+shahid uqda_madkhal n a b rfl rfl (by decide) sa (by decide)
+end Yad.Silsila
+
+namespace Yad.Athar
+open Nizam.Shahada Nizam.Silsila Nizam.Athar
+
+def t : List Char := "إِلَى الدَّارِ".toList
+def tm : List Char := "إِلَى الدَّارُ".toList
+def th : List Char := "هَلْ ذَهَبَ الْوَلَدُ".toList
+theorem sirr {x : Natija} (h : mumtaniB x = true) : ∃ y, x = .mumtani y := by
+  cases x <;> simp_all [mumtaniB]
+theorem ab : ∀ c ∈ abnaJumla t, c.2 = .murakhkhas := by decide +kernel
+theorem abm : ∀ c ∈ abnaJumla tm, c.2 = .murakhkhas := by decide +kernel
+theorem abh : ∀ c ∈ abnaJumla th, c.2 = .murakhkhas := by decide +kernel
+def x : List Jisr.NassItar.Dawr × Jisr.Utur.Itar3 := (utur t)[0]'(by decide +kernel)
+def xm : List Jisr.NassItar.Dawr × Jisr.Utur.Itar3 := (utur tm)[0]'(by decide +kernel)
+def xh : List Jisr.NassItar.Dawr × Jisr.Utur.Itar3 := (utur th)[0]'(by decide +kernel)
+def kw : KalimaM := (kalimatM t)[0]'(by decide +kernel)
+def p : Jisr.MantuqMafhum.Qayd × KalimaM := (qaydJumla t).get (by decide +kernel)
+theorem hp : qaydJumla t = some p := (Option.some_get _).symm
+
+shahid abna_min_hukm masdarShahid mawdiShahid "م" [("ك", .murakhkhas)] [("ط", .murakhkhas)] (.inl (by decide))
+shahid adatQayd_anwa 70 .shart (by decide +kernel)
+shahid adawatItar_hal t [.harfJarr, .majrur] ((adawatItar t [.harfJarr, .majrur])[0]'(by decide +kernel)) (List.getElem_mem _)
+shahid adwarKalimat_itar t (p := (adwarKalimat t)[0]'(by decide +kernel)) (List.getElem_mem _)
+shahid insha_la_dawa th athar_quwwa.1
+shahid itarM_muallaq th xh (by decide +kernel) abh ((adawatItar th xh.1)[0]'(by decide +kernel)) (List.getElem_mem _) (by decide +kernel)
+shahid itarM_mumtani_imp tm xm (by decide +kernel) (by decide +kernel) abm (sirr (by decide +kernel))
+shahid itarM_murakhkhas_imp t x (by decide +kernel) (by decide +kernel)
+shahid itarMurakhkhas_spec t (x := (itarMurakhkhas t).get (by decide +kernel)) (Option.some_get _).symm
+shahid jumlaM_mumtani tm (by decide +kernel) (sirr (by decide +kernel))
+shahid la_shart_fi_majal t ((bunya t)[0]'(by decide +kernel)) (List.getElem_mem _)
+shahid mafhum_kalima t wadaKhali (f := (mafahim t wadaKhali)[0]'(by decide +kernel)) (k := .ghaya) (List.getElem_mem _) (by decide +kernel)
+shahid mashud_qaydJumla t hp
+shahid muqDawr_hal kw .harfJarr ((muqDawr kw .harfJarr)[0]'(by decide +kernel)) (List.getElem_mem _)
+shahid qaydJumla_anwa t hp
+shahid qaydJumla_dawr t hp
+shahid qaydJumla_mem t hp
+shahid qaydJumla_sinf t hp (by decide +kernel)
+shahid unsurDawr_qayd kw .harfJarr ((unsurDawr kw .harfJarr)[0]'(by decide +kernel)) (List.getElem_mem _) .ghaya (by decide +kernel)
+end Yad.Athar

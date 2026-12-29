@@ -1,0 +1,86 @@
+namespace Yad.Jumla4
+open SLGE SLGE.Law Nizam Nizam.JabrTadriji
+def l : List Nat := [92, 4, 104]
+theorem hq : (Dal.qatta l).isSome = true := by decide +kernel
+def w : List Syl := (Dal.qatta l).get hq
+theorem hw : Dal.qatta l = some w := (Option.some_get hq).symm
+theorem cw : wordChain w = l := (Dal.qatta_sahih l w hw).1
+theorem vw : ∀ x ∈ w, Valid x := fun x hx => ((Dal.qatta_sahih l w hw).2 x hx).1
+theorem vS : ValidS [w] := fun a ha => by
+  have h : a = w := List.mem_singleton.mp ha
+  subst h; exact ⟨by decide +kernel, (Dal.qatta_sahih l w hw).2⟩
+theorem rS : rukhsa slge 4 [w] = Phi.K3.P := by decide +kernel
+theorem r3 : rukhsa slge 3 w = Phi.K3.P := by decide +kernel
+shahid Dal.qatta_wahid l w w hw vw cw
+shahid Dal.qattaKull_tamm [w] vS
+shahid Dal.qattaJumla_tamm [w] vS (by simp)
+shahid SLGE.Law.map_inj_valid [w] [w] vS vS rfl
+shahid SLGE.Law.sentChain_inj [w] [w] vS vS (by simp) (by simp) rfl
+shahid Nizam.JabrTadriji.muqtarah_huwa_qatta l w w hw r3 cw
+shahid Nizam.JabrTadriji.qatta_rukhsa l w hw
+shahid Nizam.JabrTadriji.jumla_salima [w] rS
+shahid Nizam.JabrTadriji.muqtarah_jumla [w] [w] rS rS rfl
+shahid Nizam.MarifaMahsuba.katabaJ_injective (S := [w]) (S' := [w]) rS rS rfl
+shahid SLGE.Law.nec_position_all 3 (.inl rfl) [25, 3, 13] (by unfold SoundR; decide) ⟨by decide, by decide, trivial⟩ (by decide)
+shahid Jisr.Awamil.majzum_qabl_hamzat_wasl [0] 0 26 10 80 [] (by decide) (by decide +kernel) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+end Yad.Jumla4
+
+namespace Yad.Marifa4
+open Nizam Nizam.MarifaMahsuba
+def bs : List Bool := List.replicate 14 true
+theorem hs : AlaBitat.sinf bs = AlaBitatJadwal.mayyit := by decide +kernel
+shahid Nizam.MarifaMahsuba.asbabRadd_tamm (bs := bs) hs
+shahid Nizam.MarifaMahsuba.fassir_mardud bs (saqtaF 0 bs) (asbabRadd bs (saqtaF 0 bs)) (by decide +kernel)
+end Yad.Marifa4
+
+namespace Yad.Hankel4
+open Nizam Nizam.Hankel
+theorem k0 : jadwalJ.kalimat[0]?.isSome = true := by decide +kernel
+theorem k1 : jadwalJ.kalimat[1]?.isSome = true := by decide +kernel
+shahid Nizam.Hankel.Jadwal.fasl sahih_jumla (q := 0) (q' := 0) (by decide) (by decide) (fun _ => rfl)
+shahid Nizam.Hankel.Jadwal.kalimat_mutamayiza sahih_jumla (i := 0) (j := 1) (Option.some_get k0).symm (Option.some_get k1).symm (by decide)
+shahid Nizam.Hankel.damj_naqis_khilaf sahih_jumla (fun _ => false) (u := []) (u' := [0]) (by decide +kernel) rfl
+end Yad.Hankel4
+
+namespace Yad.Athar4
+open Nizam.Shahada Nizam.Silsila Nizam.Athar
+def t : List Char := "إِلَى الدَّارِ".toList
+shahid Nizam.Athar.jumlaM_itar t (by decide +kernel) (by decide +kernel)
+shahid Nizam.Athar.jumlaM_murakhkhas t (by decide +kernel) (by decide +kernel)
+shahid Nizam.Jami.jamia t (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end Yad.Athar4
+
+namespace Yad.Phi4
+open Nizam
+def A : Aqd.Aqd := { qanun := fun _ => true, qanunB := fun _ => true, qanun_sawa := fun _ => rfl, jidhr := fun _ => some 0, jidhrB := fun _ => some 0, jidhr_sawa := fun _ => rfl, haal := fun _ => none, haalB := fun _ => none, haal_sawa := fun _ => rfl, sigha := fun _ => [], sighaB := fun _ => 0, sigha_sawa := fun _ _ => by simp, shawahid := [], quyud := fun _ => [], mani := fun _ => 0 }
+shahid Nizam.Phi.aqd_phi A [] 0 [0] (fun r h => by simp [A] at h; simp [h]) (by simp)
+end Yad.Phi4
+
+namespace Yad.Sitta4
+shahid Jisr.QawaidSitta.dhu_la_rukhsa true [0] ⟨Jisr.QawaidSitta.suwarSahib[0]'(by decide +kernel), false, false⟩ true (by decide +kernel)
+end Yad.Sitta4
+
+namespace Yad.Tayy4
+open Madlul.TashfirSullam
+theorem s0 : Sahih 0 ((0, 0) : Nat × Nat) := ⟨by decide, by decide⟩
+shahid Madlul.TashfirSullam.fakkOf_tawiOf 0 ⟨(0, 0), s0⟩
+end Yad.Tayy4
+
+namespace Yad.Awa4
+open A116 A116.ExhaustPause
+def w : List Cell := [⟨Ladder.carrierOf 'ك', .fatha⟩, ⟨Ladder.carrierOf 'ت', .fatha⟩, ⟨Ladder.carrierOf 'ب', .fatha⟩]
+def wp : List Cell := [⟨Ladder.carrierOf 'ك', .fatha⟩, ⟨Ladder.carrierOf 'ت', .fatha⟩, ⟨Ladder.carrierOf 'ب', .sukun⟩]
+shahid A116.ExhaustPause.awa_chain (w := w) (by decide +kernel)
+shahid A116.ExhaustPause.awa_waqf_ibtida (w := w) (by decide +kernel)
+shahid A116.ExhaustPause.awa_wasl_waqf (w := w) (by decide +kernel)
+shahid A116.Itar.dal_waqf_ibtida (ws := [w]) (by decide +kernel)
+shahid A116.Itar.dal_silsila (ws := [w]) (by decide +kernel)
+shahid A116.Itar.dal_wasl_waqf (ws := [w]) (by decide +kernel)
+shahid A116.Hajah.need_of_awa_waqf w (by decide +kernel)
+shahid A116.Hajah.need_of_awa_wasl w (by decide +kernel)
+def mm : Itar.Madlul := ⟨"الإنسان", Khawass.sighaLink .filMaloom .faail, HukmMuwahhad.tashbih⟩
+shahid A116.Itar.hukm3_silsila AjnasMukhassas.abb 1 AjnasMukhassas.qKitab ⟨[⟨w, .fil⟩], mm⟩ (by decide +kernel)
+theorem ne : ∀ x ∈ [w, w], x ≠ [] := by decide +kernel
+shahid A116.NizamLine.strictLineB_is_nizam [w, w] ne (by decide +kernel) (by decide +kernel)
+shahid A116.NizamTree.tree_is_nizam (.node (.cons (.leaf w) .nil)) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end Yad.Awa4

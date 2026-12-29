@@ -1,0 +1,133 @@
+namespace Yad.Nizamiyya
+open Nizam
+
+def qk : QaidaKulliya Nat := ⟨fun x => decide (x < 5), fun x => x % 2 == 0, [3]⟩
+shahid mukhalifat_mukhalif qk [1, 2, 3] 1 (by decide)
+shahid mukhalifat_dunya qk [2, 3] [3] (by decide) 3 (by decide)
+end Yad.Nizamiyya
+
+namespace Yad.Asbab
+open Nizam Nizam.AsbabRadd Nizam.AlaBitat Nizam.MarifaMahsuba Nizam.Hankel
+
+shahid mana_lazima (fun _ => true) (fun l hl => (mana_tamm l 0 (by decide) hl)) .tajawur
+shahid la_suqut_bila_sabab (q := 0) (m := 30) ⟨Dal.Thulathiyya.mablugh_ibtida, by decide, by decide⟩ (by decide +kernel) true (by decide +kernel)
+shahid Nizam.AlaBitat.la_aqall naql qabulC 0 ala_tahsub (List.range AlaBitatJadwal.adadAsnaf) (fun bs => List.mem_range.2 (sinf_lt bs))
+
+theorem kb (l : List Nat) (h : ∀ a ∈ l, a < 117) : qabulC (runA naql 0 (l.flatMap (Bitat.bitat 7))) = true ↔ ∃ S, Rukhsa S ∧ SLGE.Law.sentChain S = l := by
+  have h1 := maqbul_jumla (AlaBitat.kataba l)
+  refine h1.trans ⟨fun ⟨S, hS, e⟩ => ⟨S, hS, ?_⟩, fun ⟨S, hS, e⟩ => ⟨S, hS, by unfold katabaJ; rw [e]⟩⟩
+  exact kataba_injective (fun a ha => Nat.lt_trans (f_abjad (rukhsa_f hS) a ha) (by decide)) (fun a ha => Nat.lt_trans (h a ha) (by decide)) e
+theorem dun (bs : List Bool) : runA naql 0 bs ∈ List.range 574 := List.mem_range.2 (show sinf bs < 574 from sinf_lt bs)
+theorem hkm (bs : List Bool) : qabulC (runA naql 0 bs) = true ↔ ∃ S, Rukhsa S ∧ katabaJ S = bs := maqbul_jumla bs
+theorem fard : ∀ bs, qabulC (runA naql (nat_lit 0) bs) = true ↔ ∃ S, Rukhsa S ∧ katabaJ S = bs := hkm
+shahid @Nizam.MarifaMahsuba.Burhan.adna_halat burhan_marifa Nat naql qabulC (nat_lit 0) fard (List.range 574) dun
+theorem hq' {bs : List Bool} {S : Jumla} (h : Rukhsa S ∧ katabaJ S = bs) : S ∈ marifa.qiraat bs := (qiraatJ_iff bs S).mpr h
+theorem hq (a : List Bool) : tawlid a ∈ marifa.qiraat (wallid a) := hq' (bs := wallid a) (S := tawlid a) (tawlid_murakhkhas a)
+shahid qiraa_wahida (S := tawlid []) (S' := tawlid []) (bs := wallid []) (hq []) (hq [])
+theorem h83 : ∃ t : (Nat → Nat → Nat) × (Nat → Bool) × Nat, ∀ l, runA t.1 t.2.2 l < 83 ∧ (t.2.1 (runA t.1 t.2.2 l) = true ↔ ∃ S, Rukhsa S ∧ SLGE.Law.sentChain S = l) := by
+  obtain ⟨d, f, q, h⟩ := burhan_marifa.adna_tarmiz.1
+  exact ⟨(d, f, q), h⟩
+noncomputable def t83 := Classical.choose h83
+theorem s83 (l : List Nat) : runA t83.1 t83.2.2 l < 83 ∧ (t83.2.1 (runA t83.1 t83.2.2 l) = true ↔ ∃ S, Rukhsa S ∧ SLGE.Law.sentChain S = l) := Classical.choose_spec h83 l
+shahid ramz_83 t83.1 t83.2.1 t83.2.2 (fun l _ => (s83 l).2) (List.range 83) (fun l _ => List.mem_range.2 (s83 l).1)
+shahid tarmiz_83 (Bitat.bitat 7) naql qabulC 0 kb (List.range 574) (fun _ _ => dun _)
+theorem h10 : ∃ t : (List Bool → Bool → List Bool) × (List Bool → Bool) × List Bool, ∀ bs, (runA t.1 t.2.2 bs).length = 10 ∧ (t.2.1 (runA t.1 t.2.2 bs) = true ↔ ∃ S, Rukhsa S ∧ katabaJ S = bs) := by
+  obtain ⟨d, f, q, h⟩ := (burhan_marifa.adna_dhakira 10).2 (Nat.le_refl 10)
+  exact ⟨(d, f, q), h⟩
+noncomputable def t10 := Classical.choose h10
+theorem s10 (bs : List Bool) : (runA t10.1 t10.2.2 bs).length = 10 ∧ (t10.2.1 (runA t10.1 t10.2.2 bs) = true ↔ ∃ S, Rukhsa S ∧ katabaJ S = bs) := Classical.choose_spec h10 bs
+shahid dhakira_tarmiz (Bitat.bitat 7) 10 t10.1 t10.2.1 t10.2.2 (fun l h => ⟨(s10 _).1, (s10 _).2.trans ((hkm _).symm.trans (kb l h))⟩)
+shahid Nizam.TarqimThunai.la_awfar (β := List Bool) id (fun _ _ h => h) 1
+shahid Nizam.TarqimThunai.raqm_tartib mutadarrij (bs := AlaBitat.kataba [0]) (bs' := AlaBitat.kataba [0, 0]) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end Yad.Asbab
+
+namespace Yad.Hankel
+open Nizam Nizam.Hankel
+def f : List Bool → Bool := fun l => l.getLast? == some true
+def g : List Bool → Bool := fun _ => false
+shahid damj_shahid (f := g) (g := f) (u := [true]) (u' := [false]) (v := []) (by decide) (by decide)
+shahid khilaf_shahid (f := f) (g := g) (u := [true]) (u' := [false]) (v := []) (by decide) (by decide)
+shahid yufarriq_saff (f := f) (S := [[]]) (u := [true]) (u' := [false]) (by decide)
+shahid farq_shahid (f := f) (g := g) (S := [[]]) (u := [true]) (u' := [false]) (by decide)
+shahid hala_mukhtalifa (fun (_ : Bool) (a : Bool) => a) id false (u := [true]) (u' := [false]) (fun h => absurd (congrFun h []) (by decide))
+shahid fasl_zaid_khilaf sahih_jumla (fun l => l.head? == some 0) (u := [0]) (u' := [4]) (v := []) (by decide +kernel) (by decide)
+end Yad.Hankel
+
+namespace Yad.Damj
+open Nizam Nizam.Damj
+def o : Nuskha Nat String := ⟨[(1, "س"), (2, "ص")], []⟩
+def h : Nuskha Nat String := ⟨[(2, "ص")], [⟨1, "س", "سبب", "إذن"⟩]⟩
+def r : Nuskha Nat String := ⟨[(1, "ع"), (2, "ص")], []⟩
+def r' : Nuskha Nat String := ⟨[(1, "غ"), (2, "ص")], []⟩
+def m1 : Nuskha Nat String := (damj id o h o).get (by decide +kernel)
+def m2 : Nuskha Nat String := (damj id o o h).get (by decide +kernel)
+theorem hm1 : damj id o h o = some m1 := (Option.some_get _).symm
+theorem hm2 : damj id o o h = some m2 := (Option.some_get _).symm
+shahid la_faqd id o h o m1 hm1 1 "س" (by decide +kernel) (by decide +kernel)
+shahid la_faqd_janib id o o h m2 hm2 1 "س" (by decide +kernel) (by decide +kernel)
+shahid la_faqd_janib_b id o h o m1 hm1 1 "س" (by decide +kernel) (by decide +kernel)
+shahid shahid_hadhf_mahmul id o h o m1 hm1 1 "س" (by decide +kernel) (by decide +kernel)
+shahid taarud_yamna id o r r' 1 (by decide +kernel)
+shahid jam_mafatih (fun k : Nat => Nizam.Damj.Natija.qima (some k)) [1, 2] [(1, 1), (2, 2)] rfl 1 (by decide)
+end Yad.Damj
+
+namespace Yad.Jada
+open Nizam Nizam.Jada
+theorem ty : Taadad (arbaa.map (Nizam.Jada.Min.mk badilYamin)) :=
+  Kifaya.taadad_bil_miftah (N := badilYamin) id (fun s t => mutakafi_badilYamin s t) (reps := arbaa) ((List.map_id arbaa).symm ▸ taadad_arbaa)
+theorem ts : Taadad (arbaa.map (Nizam.Jada.Min.mk badilYasar)) :=
+  Kifaya.taadad_bil_miftah (N := badilYasar) id (fun s t => mutakafi_badilYasar s t) (reps := arbaa) ((List.map_id arbaa).symm ▸ taadad_arbaa)
+theorem tm : Taadad (arbaa.map (Nizam.Jada.Min.mk badilMaan)) :=
+  Kifaya.taadad_bil_miftah (N := badilMaan) id (fun s t => mutakafi_badilMaan s t) (reps := arbaa) ((List.map_id arbaa).symm ▸ taadad_arbaa)
+shahid ila_min (L := badilYamin) (R := badilYasar) (Nizam.Jada.Min.mk _ (true, false), Nizam.Jada.Min.mk _ (true, false))
+shahid adad_arbaa (Q := Unit) (f := fun _ p => p.1) mutakafi_badilYamin ty
+shahid badil_adad_maan tm
+shahid badil_adad_yamin ty
+shahid badil_adad_yasar ts
+shahid taadad_jada ty ts
+shahid adad_jada ty ts (taadad_jada ty ts).1
+end Yad.Jada
+
+namespace Yad.Sullam
+open Nizam Nizam.JabrTadriji
+def S : Sullam (fun _ => Unit) := ⟨fun n _ => if n = 0 then .U else .P, fun _ _ => [()]⟩
+shahid JisrTawrith.inqita_la_yurakhkhas S 0 () ⟨(), by decide, by decide⟩
+shahid JisrTawrith.inqita_yasad S 0 () (by decide) (by decide) ⟨(), by decide, by decide⟩
+end Yad.Sullam
+
+namespace Yad.Mutafarriqa
+open Nizam
+
+shahid TartibMubarhanat.qabl_natija [[[]], [[0]]] (by decide) 1 0 (by decide)
+shahid TartibMubarhanat.kull_murakhkhas [[[]], [[0]]] (by decide) 1 (by decide)
+shahid Phi.awraq_la_yataallaq (V := Nat) (D := Nat) [0] (.waraqa fun _ => .P) (fun F hF => by
+  have h : F = fun _ => Phi.K3.P := by simpa [Phi.awraq] using hF
+  subst h; intro _ _ _ _; rfl)
+shahid Taghtiya.badil_yamna (γ := Nat) (δ := Nat) (C := [1, 3]) (dawr := (· % 2)) (c := 1) (c' := 3) (by decide) (by decide) (by decide) (by decide)
+shahid AqdTamthil.taghtiya_kharijiyya (H := Unit) (S := Nat) (S' := Nat) id (fun _ P => P = .takhatti) id (fun P => by
+  show AqdTamthil.Mutabiq id P P
+  induction P with
+  | awwali i f => exact .awwali i (fun a => by simp)
+  | tatabu p q hp hq => exact .tatabu hp hq
+  | far g p q hp hq => exact .far (fun _ => rfl) hp hq
+  | takhatti => exact .takhatti
+  | fajwa i => exact .fajwa i) (fun _ => ⟨.takhatti, rfl⟩) ()
+shahid Bitat.sitta_la_takfi (fun _ => List.replicate 6 false) (fun _ => rfl)
+end Yad.Mutafarriqa
+
+namespace Yad.Shahada
+open Nizam Nizam.Shahada
+def nf : Naqla (List Char) (List Nat) := { naqlaShahid .manfi with muqaddimat := [⟨"مدخل", .madkhal, .manfi, "s"⟩] }
+def ng : Naqla (List Char) (List Nat) := { naqlaShahid .manfi with muqaddimat := [⟨"مدخل", .madkhal, .ghayrMafhus, "s"⟩] }
+def q : Nizam.Shahada.Qaida (List Char) (List Nat) :=
+  ⟨⟨"mithal", 1⟩, [("مدخل", .madkhal), ("شرط", .shart), ("مانع", .mani)], fun _ => [32], fun _ _ _ => True, fun p _ => p ≠ "مانع", fun _ _ _ _ => True, fun _ _ _ _ _ _ => trivial⟩
+shahid madkhal_awwalan nf (by decide) "مدخل" (by decide)
+shahid madkhal_ghayrMafhus_yuallaq ng (by decide) (by decide) ⟨"مدخل", .madkhal, .ghayrMafhus, "s"⟩ (by decide) rfl (by decide)
+shahid shahada_salima q (naqlaShahid .manfi) ⟨rfl, rfl, rfl⟩ (fun m hm => by
+  have h : m = ⟨"مدخل", .madkhal, .mashhud, "s"⟩ ∨ m = ⟨"شرط", .shart, .mashhud, "s"⟩ ∨ m = ⟨"مانع", .mani, .manfi, "s"⟩ := by
+    simpa [naqlaShahid] using hm
+  rcases h with rfl | rfl | rfl
+  · exact ⟨fun _ => (by decide : "مدخل" ≠ "مانع"), fun h => absurd h (by decide)⟩
+  · exact ⟨fun _ => (by decide : "شرط" ≠ "مانع"), fun h => absurd h (by decide)⟩
+  · exact ⟨fun h => absurd h (by decide), fun _ h => h rfl⟩) trivial (by decide)
+end Yad.Shahada
