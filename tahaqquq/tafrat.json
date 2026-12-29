@@ -11850,6 +11850,186 @@
   "ila": "for m in [d]:"
  },
  {
+  "ism": "P2099_taghyir_bila_hal",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "def taghyir (q : Qaida P) (A W : P → Prop) (p : P) : Prop := Murakhkhas q (jam A W) p ∧ ¬ Murakhkhas q A p",
+  "ila": "def taghyir (q : Qaida P) (A W : P → Prop) (p : P) : Prop := Murakhkhas q (jam A W) p ∧ ¬ Murakhkhas q khali p"
+ },
+ {
+  "ism": "P2100_tarh_la_yatrah",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "def tarh (A W : P → Prop) (p : P) : Prop := A p ∧ ¬ W p",
+  "ila": "def tarh (A W : P → Prop) (p : P) : Prop := A p ∧ (W p → W p)"
+ },
+ {
+  "ism": "P2101_jawlat_jawla_wahida",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "then s else jawlat q n (jawla q s)",
+  "ila": "then s else jawla q s"
+ },
+ {
+  "ism": "P2102_yantabiq_bila_muqaddimat",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "decide (r.natija ∉ t) && r.muqaddimat.all fun m => decide (m ∈ t)",
+  "ila": "decide (r.natija ∉ t) && r.muqaddimat.all fun m => decide (m ∈ t ∨ m ∉ t)"
+ },
+ {
+  "ism": "P2103_mufattah_bila_miftah",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "⟨r.1.ism, .inr r.2 :: r.1.muqaddimat.map .inl, .inl r.1.natija⟩",
+  "ila": "⟨r.1.ism, r.1.muqaddimat.map .inl, .inl r.1.natija⟩"
+ },
+ {
+  "ism": "P2104_luzum_aradi_yahfaz_alwajh",
+  "milaf": "Nizam/TaghyirBurhan.lean",
+  "min": "⟨s, [.lahu w t k₁, .luzum .aradi k₁ k₂, .siyaq t], .lahu .aradi t k₂⟩",
+  "ila": "⟨s, [.lahu w t k₁, .luzum .aradi k₁ k₂, .siyaq t], .lahu .jawhari t k₂⟩"
+ },
+ {
+  "ism": "P2105_naqis_yudi",
+  "milaf": "Nizam/TaghyirBurhan.lean",
+  "min": "  | .maqbul S => wadaa S\n  | _ => []",
+  "ila": "  | .maqbul S => wadaa S\n  | _ => wadaa []"
+ },
+ {
+  "ism": "P2106_mithal_takrar_bil_mutlaq",
+  "milaf": "Nizam/TaghyirBurhan.lean",
+  "min": "⟨\"takrar\", [.hadath, .marra], .mutakarrir⟩",
+  "ila": "⟨\"takrar\", [.hadath, .mutlaq], .mutakarrir⟩"
+ },
+ {
+  "ism": "P2107_masha_bila_sahb",
+  "milaf": "Nizam/AtharTaghyir.lean",
+  "min": "acc.push (!s acc.size && r.all fun m => acc.getD m false)",
+  "ila": "acc.push (r.all fun m => acc.getD m false)"
+ },
+ {
+  "ism": "P2108_riwayatan_min_masdar",
+  "milaf": "Nizam/AtharTaghyir.lean",
+  "min": "a.wajh == .riwaya && b.wajh == .riwaya && a.masdar != b.masdar &&",
+  "ila": "a.wajh == .riwaya && b.wajh == .riwaya &&"
+ },
+ {
+  "ism": "P2109_usulSh_bila_mujam",
+  "milaf": "Nizam/AtharTaghyir.lean",
+  "min": "sh.tasmiyat.map (fun x => .tasmiya x.1 x.2) ++ sh.qawaninMujam.map (fun x => .qanunMujam x.1 x.2)",
+  "ila": "sh.tasmiyat.map (fun x => .tasmiya x.1 x.2)"
+ },
+ {
+  "ism": "P2110_qassir_yusqit_muqaddimat",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "(s.1.filter (· ≠ r.natija) ++ r.muqaddimat, k :: s.2)",
+  "ila": "(s.1.filter (· ≠ r.natija), k :: s.2)"
+ },
+ {
+  "ism": "P2111_adat_sahb_la_yabqa",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "      s := raddS s (some ism)\n",
+  "ila": "      s := s\n"
+ },
+ {
+  "ism": "P2112_adat_adad_albaqi",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "foldl (fun n b => if b then n else n + 1) 0",
+  "ila": "foldl (fun n b => if b then n + 1 else n) 0"
+ },
+ {
+  "ism": "P2113_adat_muqaddima_nafsuh",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "if l.all (· < i) then",
+  "ila": "if l.all (· ≤ i) then"
+ },
+ {
+  "ism": "P2114_adat_wadaa_awwal",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "((m.wadaa.find? (·.1 == katabaJ S)).map (·.2)).getD []",
+  "ila": "((m.wadaa.find? (·.1 != katabaJ S)).map (·.2)).getD []"
+ },
+ {
+  "ism": "P2115_adat_wahda_maa_nafsiha",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "wahda == w) - k, w, k)",
+  "ila": "wahda == w), w, k)"
+ },
+ {
+  "ism": "P2116_adat_wad_ghayr_maqbul",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "| _ => .error \"وضعٌ لثنائيٍّ غيرِ مقبول\"",
+  "ila": "| _ => .ok m"
+ },
+ {
+  "ism": "P2117_radd_la_yashab",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "fun h p => D h p ∧ ¬ S h",
+  "ila": "fun h p => D h p ∧ (S h → S h)"
+ },
+ {
+  "ism": "P2118_idaa_bikull_ism",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "fun h p => D h p ∨ (h = h₀ ∧ W p)",
+  "ila": "fun h p => D h p ∨ (h = h ∧ W p)"
+ },
+ {
+  "ism": "P2119_saqit_albaqi",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "def saqit (q : Qaida P) (A W : P → Prop) (p : P) : Prop := Murakhkhas q A p ∧ ¬ Murakhkhas q (tarh A W) p",
+  "ila": "def saqit (q : Qaida P) (A W : P → Prop) (p : P) : Prop := Murakhkhas q A p ∧ Murakhkhas q (tarh A W) p"
+ },
+ {
+  "ism": "P2120_saqitIsm_bila_sahb",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "farq (hisab q (usulS s)).1 (hisab q (usulS (raddS s h))).1",
+  "ila": "farq (hisab q (usulS s)).1 (hisab q (usulS s)).1"
+ },
+ {
+  "ism": "P2121_shabaka_bil_qaida_alqadima",
+  "milaf": "Nizam/AtharTaghyir.lean",
+  "min": "taghyirL (qaidaOf sh') (usulSh sh) (usulSh sh')",
+  "ila": "taghyirL (qaidaOf sh) (usulSh sh) (usulSh sh')"
+ },
+ {
+  "ism": "P2122_nizam_ziyada_bila_sijill",
+  "milaf": "Nizam/AtharTaghyir.lean",
+  "min": "{ n with sijill := n.sijill ++ z }",
+  "ila": "{ n with sijill := n.sijill }"
+ },
+ {
+  "ism": "P2123_adat_ism_mukarrar_yuqbal",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "if m.mudaa.contains ism then .error \"اسمٌ مودَعٌ لم يُسحب\" else",
+  "ila": "if false then .error \"اسمٌ مودَعٌ لم يُسحب\" else"
+ },
+ {
+  "ism": "P2124_adat_sahb_ghayr_mudaa",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "if m.mudaa.contains ism then .ok { m with",
+  "ila": "if true then .ok { m with"
+ },
+ {
+  "ism": "P2125_adat_tarh_la_yabqa",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "      s := tarhS s w\n",
+  "ila": "      s := s\n"
+ },
+ {
+  "ism": "P2126_adat_ism_baad_sahbih",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "mudaa := m.mudaa.filter (· != ism)",
+  "ila": "mudaa := m.mudaa"
+ },
+ {
+  "ism": "P2127_tarhD_la_yatrah",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "def tarhD {H : Type} (D : H → P → Prop) (V : P → Prop) : H → P → Prop := fun h => tarh (D h) V",
+  "ila": "def tarhD {H : Type} (D : H → P → Prop) (_ : P → Prop) : H → P → Prop := fun h => D h"
+ },
+ {
+  "ism": "P2128_numuwKull_bila_tarh",
+  "milaf": "Nizam/TaghyirMarifi.lean",
+  "min": "    | .inr V, D => tarhD D V\n",
+  "ila": "    | .inr _, D => D\n"
+ },
+ {
   "ism": "P2087_shahid_burhan_mubaddal",
   "milaf": "jadawil/shawahid_burhan.tsv",
   "min": "\nDal.fakk_n\tتطبيق\tcDal.fakk_n| cJisr.IbdalAlfiyya.alifSakina|",
@@ -11974,5 +12154,35 @@
   "milaf": "scripts/fahs_shawahid.py",
   "min": "    return 1 if rudd or naqis or not rows else 0\n",
   "ila": "    return 1 if rudd or not rows else 0\n"
+ },
+ {
+  "ism": "P2138_adat_masdar_yadi",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": "            if bi == \"-\":\n                if (x[1]",
+  "ila": "            if True:\n                if (x[1]"
+ },
+ {
+  "ism": "P2139_adat_jaddid_la_yuid_masdar",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": " | set(dafaat_mukhtalifa(masdar))",
+  "ila": ""
+ },
+ {
+  "ism": "P2140_adat_jaddid_yabhath_an_alyad",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": "    n = [x for x in n if x not in wujida]\n",
+  "ila": ""
+ },
+ {
+  "ism": "P2141_adat_yad_baad_ma_la_masdar_lah",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": "                m.insert(sum(y[1] != \"-\" for y in m), (x[1], bi, x[2]))\n",
+  "ila": "                m.append((x[1], bi, x[2]))\n"
+ },
+ {
+  "ism": "P2142_adat_mukarrar_yuktab_marratayn",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": "                m[:] = [y for y in m if (y[0], y[2]) != (x[1], x[2])]\n",
+  "ila": ""
  }
 ]

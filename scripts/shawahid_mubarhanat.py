@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """شواهدُ مبرهنات المشروع: لكلّ مبرهنةٍ عامّةٍ تطبيقٌ مغلقٌ على معطياتٍ تستوفي فروضَها، يُودَع برهانُه نصًّا، وتقبله نواةُ Lean كلَّما فُحص (scripts/fahs_shawahid.py)،
-أو تُسمّى بلا شاهد. وهذه الأداةُ للإيجاد وكتابةِ الجدولين، ولا يُعتمد عليها في شيء: ما تُخرجه مرشَّحٌ حتى يقبله الفاحص.
+أو تُسمّى بلا شاهد. وهذه الأداةُ للإيجاد وكتابةِ الجدولين، ولا يُعتمد عليها في قبول برهان: ما تُخرجه مرشَّحٌ حتى يقبله الفاحص؛ وما تكتبه من مصادرَ يفحصه البابُ ١ من tahaqquq/test_shawahid_mubarhanat.py.
 
 الجدولان (بترتيب jadawil/mubarhanat.tsv):
 - jadawil/shawahid_burhan.tsv: الاسم، والنوع، والبرهان — المودَعُ الذي يقرؤه الفاحص.
 - jadawil/shawahid_mubarhanat.tsv: الاسم، والنوع، والمصدر («يد/<دفعة>» أو «-» للبحث)، والعبارةُ على المعطيات كما يطبعها الفاحص (تُقطع بعد 400 محرف) — للقراءة.
 
-python3 -I scripts/shawahid_mubarhanat.py --jaddid <مجلّد>             ما بعده بترتيبٍ واحد، على ما لا شاهدَ له مقبولًا وحده: --baqi ثمّ --yad ثمّ --bahth ثمّ --jama
+python3 -I scripts/shawahid_mubarhanat.py --jaddid <مجلّد>             ما بعده بترتيبٍ واحد: --baqi ثمّ --yad ثمّ --bahth ثمّ --jama، على ما لا شاهدَ له مقبولًا، وعلى كلّ دفعةٍ باليد يخالف ما كُتب فيها ما نُسب إليها
 python3 -I scripts/shawahid_mubarhanat.py --baqi <ملفّ>               أسماءُ ما لا شاهدَ له أو رُدّ برهانُه المودَع
 python3 -I scripts/shawahid_mubarhanat.py --bahth <أسماء> <مجلّد>      يبحث عن معطياتٍ وبراهينِ فروض (ساعاتٌ على الجدول كلِّه): scripts/shawahid_mubarhanat.lean.in
 python3 -I scripts/shawahid_mubarhanat.py --yad <مجلّد> [<دفعة>...]    يصوغ ما كُتب باليد: scripts/shawahid_yad/<دفعة>.lean.in بعد ras.lean.in
 python3 -I scripts/shawahid_mubarhanat.py --jama [<مخرج.burhan>...]    يفحص المودَعَ وما في المخارج معًا، ويكتب الجدولين بأوّل ما قُبل لكلّ مبرهنة، ويسمّي ما رُدّ. وكلُّ ملفٍّ بصيغة المودَع مخرج: سطرٌ سقط من الجدول
-                                                                     (بدمجٍ مثلًا) يعود من اللقطة المختومة shawahid_burhan_20261229.tsv، وما كُتب باليد من دفعته (--jaddid)
+                                                                     (بدمجٍ مثلًا) يعود من اللقطة المختومة shawahid_burhan_20261229.tsv، إن كان فيها، بلا مصدره؛ ثمّ --jaddid يعيد دفعتَه إن كان مكتوبًا باليد، فيعود مصدرُه إن قُبل برهانُها
 والبحثُ بإشراف: يُقتل ما جاوز الذاكرةَ (`SHAHID_DHAKIRA` م.ب) أو طال على اسمٍ (`SHAHID_THAWANI`)، ويُستأنف بما بعده، ويُسجَّل اسمُه في maqtul.txt.
 
 بعد كلّ مبرهنةٍ جديدةٍ أو عبارةٍ مغيَّرة، وكلّ ملفٍّ أو ختمٍ جديد (في البراهين ما يُحسب على جدول الملفّات وجدول المبرهنات والسجلّ المختوم): scripts/tartib_mubarhanat.py والبناء، ثمّ --jaddid؛
@@ -180,6 +180,20 @@ def ikhtiyar(asma_, ard, fahis):
     return mukhtar, rudd
 
 
+def damm(ard, bi, rows):
+    """يضمّ إلى مرشَّحي كلّ اسمٍ ما في مخرجٍ مصدرُه bi. والمكتوبُ باليد يسبق ما لا مصدرَ له، فما عاد من لقطةٍ بلا مصدرٍ يعود إليه مصدرُه إن قُبل برهانُ دفعته، ولو كان غيرَ برهان اللقطة.
+    والبرهانُ المكرَّر لا يُكتب مرّتين: مصدرُه الدفعةُ إن كان مكتوبًا فيها، وإن حملته دفعتان فآخرُهما، فلا يُمرَّر مخرجُ دفعةٍ قديمٌ نُقل سطرُه إلى غيرها (يكشفه البابُ ١ من الاختبار)."""
+    for x in rows:
+        if len(x) == 3 and x[0] in ard and x[1] in BI_BURHAN:
+            m = ard[x[0]]
+            if bi == "-":
+                if (x[1], x[2]) not in [(y[0], y[2]) for y in m]:
+                    m.append((x[1], bi, x[2]))
+            else:
+                m[:] = [y for y in m if (y[0], y[2]) != (x[1], x[2])]
+                m.insert(sum(y[1] != "-" for y in m), (x[1], bi, x[2]))
+
+
 def jama(makharij):
     q = asma()
     ard = {n: [] for n in q}
@@ -189,10 +203,7 @@ def jama(makharij):
             ard[n].append((naw, masdar.get(n, "-"), b))
     for p in makharij:
         ism = os.path.basename(p)
-        bi = "يد/" + ism[4:].split(".")[0] if ism.startswith("yad_") else "-"
-        for x in satr(p):
-            if len(x) == 3 and x[0] in ard and x[1] in BI_BURHAN and not any(y[2] == x[2] and y[0] == x[1] for y in ard[x[0]]):
-                ard[x[0]].append((x[1], bi, x[2]))
+        damm(ard, "يد/" + ism[4:].split(".")[0] if ism.startswith("yad_") else "-", satr(p))
     mukhtar, rudd = ikhtiyar(q, ard, fahs)
     rows, burhan, adad = [], [], {}
     for n in q:
@@ -232,11 +243,22 @@ def dafaat_li(asma_, masdar):
     return sorted(out)
 
 
+def dafaat_mukhtalifa(masdar):
+    """دفعاتُ اليد التي أواخرُ الأسماء المكتوبة فيها غيرُ أواخر أسماء ما نُسب إليها: كدفعةٍ عاد سطرٌ منها من لقطةٍ لا تحمل المصدر."""
+    out = []
+    for f in sorted(os.listdir(YAD)):
+        q = f[:-len(".lean.in")]
+        maktub = sorted(l.split()[1].split(".")[-1] for l in nass(os.path.join(YAD, f)).split("\n") if l.startswith(("shahid ", "farigha ")))
+        if maktub != sorted(n.split(".")[-1] for n, m in masdar.items() if m == "يد/" + q):
+            out.append(q)
+    return out
+
+
 def jaddid(mujallad):
     n = baqi()
     print(f"بلا شاهدٍ مقبول {len(n)}: {'، '.join(n[:30])}", flush=True)
     masdar = {x[0]: x[2] for x in satr(SHUHUD)[1:]}
-    dafaat = dafaat_li(n, masdar)
+    dafaat = sorted(set(dafaat_li(n, masdar)) | set(dafaat_mukhtalifa(masdar)))
     if dafaat:
         yad(mujallad, dafaat)
     makharij = [p for p in (os.path.join(mujallad, f"yad_{q}.burhan") for q in dafaat) if os.path.exists(p)]
