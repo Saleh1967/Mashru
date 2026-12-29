@@ -243,6 +243,9 @@ import Nizam.AlaBitat
 import Nizam.AsbabRadd
 import Nizam.TarqimThunai
 import Nizam.MarifaMahsuba
+import Nizam.TaghyirMarifi
+import Nizam.TaghyirBurhan
+import Nizam.AtharTaghyir
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7358,3 +7361,83 @@ import Nizam.MarifaMahsuba
 #print axioms Nizam.MarifaMahsuba.dhakira_tarmiz
 #print axioms Nizam.MarifaMahsuba.khanat_mutaghayyira
 #print axioms Nizam.MarifaMahsuba.burhan_marifa
+
+-- التغييرُ المعرفيُّ المرخَّص المحسوب (Nizam/TaghyirMarifi.lean، Nizam/TaghyirBurhan.lean، Nizam/AtharTaghyir.lean؛ طلبُ المالك 2026-12-29، 08:09)
+#print axioms Nizam.TaghyirMarifi.hal_ratib
+#print axioms Nizam.TaghyirMarifi.hal_mughlaq
+#print axioms Nizam.TaghyirMarifi.hal_asghar
+#print axioms Nizam.TaghyirMarifi.hal_mustaqirr
+#print axioms Nizam.TaghyirMarifi.hal_takfi
+#print axioms Nizam.TaghyirMarifi.sanad_muntahi
+#print axioms Nizam.TaghyirMarifi.khali_la_yurakhkhis
+#print axioms Nizam.TaghyirMarifi.baad_iff
+#print axioms Nizam.TaghyirMarifi.shahid_jadid
+#print axioms Nizam.TaghyirMarifi.la_taghyir_iff
+#print axioms Nizam.TaghyirMarifi.shahadat_idafa
+#print axioms Nizam.TaghyirMarifi.sadd_alnaqs
+#print axioms Nizam.TaghyirMarifi.bawwaba_lazima
+#print axioms Nizam.TaghyirMarifi.tikrar
+#print axioms Nizam.TaghyirMarifi.la_dalla_min_alwaqia
+#print axioms Nizam.TaghyirMarifi.taghyir_min_alhal
+#print axioms Nizam.TaghyirMarifi.taaqub
+#print axioms Nizam.TaghyirMarifi.taaqub_munfasil
+#print axioms Nizam.TaghyirMarifi.tartib_sawa
+#print axioms Nizam.TaghyirMarifi.adna_mukammil
+#print axioms Nizam.TaghyirMarifi.sahb_la_yuhdith
+#print axioms Nizam.TaghyirMarifi.baqi_iff
+#print axioms Nizam.TaghyirMarifi.saqit_iff
+#print axioms Nizam.TaghyirMarifi.irtijaa
+#print axioms Nizam.TaghyirMarifi.irtijaa_shart
+#print axioms Nizam.TaghyirMarifi.irtijaa_bihuwiyya
+#print axioms Nizam.TaghyirMarifi.mutakafi_numuw
+#print axioms Nizam.TaghyirMarifi.mutakafi_numuwSahb
+#print axioms Nizam.TaghyirMarifi.mutakafi_shart
+#print axioms Nizam.TaghyirMarifi.dhakira_sahb
+#print axioms Nizam.TaghyirMarifi.dhakira_numuw
+#print axioms Nizam.TaghyirMarifi.khutwa_halat
+#print axioms Nizam.TaghyirMarifi.fahs_akhir
+#print axioms Nizam.TaghyirMarifi.fahs_usul
+#print axioms Nizam.TaghyirMarifi.jawla_sahiha
+#print axioms Nizam.TaghyirMarifi.ghaib_yanqus
+#print axioms Nizam.TaghyirMarifi.jawlat_sahiha
+#print axioms Nizam.TaghyirMarifi.hisab_shahada
+#print axioms Nizam.TaghyirMarifi.hisab_maqbul
+#print axioms Nizam.TaghyirMarifi.mem_hisab
+#print axioms Nizam.TaghyirMarifi.fahis_tamm
+#print axioms Nizam.TaghyirMarifi.mem_taghyirL
+#print axioms Nizam.TaghyirMarifi.mem_saqitL
+#print axioms Nizam.TaghyirMarifi.taghyirL_shahada
+#print axioms Nizam.TaghyirMarifi.shahada_maqbula
+#print axioms Nizam.TaghyirMarifi.qanun_waqia
+#print axioms Nizam.TaghyirBurhan.la_tasarrub
+#print axioms Nizam.TaghyirBurhan.la_jawhari_bila_asl
+#print axioms Nizam.TaghyirBurhan.aradi_la_yataadda
+#print axioms Nizam.TaghyirBurhan.wiratha_silala
+#print axioms Nizam.TaghyirBurhan.tarqiya_bi_shahid
+#print axioms Nizam.TaghyirBurhan.mushtaqq_yatasarrab
+#print axioms Nizam.TaghyirBurhan.intiqal_la_yamna_dawr
+#print axioms Nizam.TaghyirBurhan.silala_bila_dawr
+#print axioms Nizam.TaghyirBurhan.shart_la_yamna
+#print axioms Nizam.TaghyirBurhan.mustaqill_yamna_ishtiqaq
+#print axioms Nizam.TaghyirBurhan.bawwaba_min_masdar
+#print axioms Nizam.TaghyirBurhan.mithal_murfaq
+#print axioms Nizam.TaghyirBurhan.waqia_kataba
+#print axioms Nizam.TaghyirBurhan.waqia_tawlid
+#print axioms Nizam.TaghyirBurhan.waqia_ghayr
+#print axioms Nizam.TaghyirBurhan.qiraa_iff
+#print axioms Nizam.TaghyirBurhan.qiraa_tartib
+#print axioms Nizam.TaghyirBurhan.burhan_taghyir
+#print axioms Nizam.AtharTaghyir.masha_min
+#print axioms Nizam.AtharTaghyir.masha_size
+#print axioms Nizam.AtharTaghyir.masha_sawa
+#print axioms Nizam.AtharTaghyir.masha_iff
+#print axioms Nizam.AtharTaghyir.kull_mubarhan
+#print axioms Nizam.AtharTaghyir.mem_saqitun
+#print axioms Nizam.AtharTaghyir.hukm_mafhum_iff
+#print axioms Nizam.AtharTaghyir.waqi_jisr
+#print axioms Nizam.AtharTaghyir.usulW_ziyada
+#print axioms Nizam.AtharTaghyir.khatm_waqia
+#print axioms Nizam.AtharTaghyir.khatm_dafa_1
+#print axioms Nizam.AtharTaghyir.mem_usulSh
+#print axioms Nizam.AtharTaghyir.shabaka_hisab
+#print axioms Nizam.AtharTaghyir.shabaka_waqia
