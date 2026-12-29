@@ -11782,5 +11782,35 @@
   "milaf": "tahaqquq/bawwaba.py",
   "min": "            for x in tartib_ikhtibarat(t, nusus):\n",
   "ila": "            for x in IKHTIBARAT_TAFRAT:\n"
+ },
+ {
+  "ism": "P2076_bawwaba_tatabu",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "    if n < 2:\n        return run\n",
+  "ila": "    if n < 99:\n        return run\n"
+ },
+ {
+  "ism": "P2077_bawwaba_makhraj_ghayrih",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "        f = baqi.pop(tuple(cmd), None)\n",
+  "ila": "        f = baqi.popitem()[1] if tuple(cmd) in baqi else None\n"
+ },
+ {
+  "ism": "P2078_bawwaba_sura_maa_ghayriha",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "for x in saff if x not in WAHDAHU}",
+  "ila": "for x in saff}"
+ },
+ {
+  "ism": "P2079_bawwaba_khuyut_bila_hadd",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "and int(x) > 0 else min(4, os.cpu_count() or 1)",
+  "ila": "and int(x) > 0 else (os.cpu_count() or 1)"
+ },
+ {
+  "ism": "P2080_bawwaba_muhla_ghayr_alkhattaf",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "MUHLAT_KHATTAF = 560 ",
+  "ila": "MUHLAT_KHATTAF = 600 "
  }
 ]

@@ -8,10 +8,12 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 
@@ -236,7 +238,9 @@ class BaselineTests(unittest.TestCase):
     def test_valid_baseline(self):
         self.write('{"mubarhanat": 2, "sabab": "شاهد"}\n \t'.encode())
         self.assertEqual(bawwaba.load_baseline(self.path), 2)
-        self.assertEqual(self.gate()[0], 0)
+        code, out, _ = self.gate()
+        self.assertEqual(code, 0)
+        self.assertRegex(out, r"(?m)^١–٥ الزمن: \d+ ث \(مهلةُ الخطّاف 560 ث\)$")
 
     def test_corrupt_baseline_fails_closed(self):
         for data in (b'{"mubarhanat": 2}\n{"mubarhanat": 0}',
@@ -1496,6 +1500,68 @@ class MahzuratTests(unittest.TestCase):
                 except Exception:
                     pass
             self.assertIn("٢ المحظورات: 2", report)
+
+
+class MutawaziTests(unittest.TestCase):
+    """البندُ ٥ متوازيًا (`mutawazi`): يبدأ اختباران معًا، والتقريرُ والأسبابُ كما في التتابع، وtest_sura.py وحده بعد سائرها، والخيطُ الواحد هو `run` نفسُها.
+
+    الطفرات (شُغّلت معزولةً بلا مودَع 2026-12-29، 00:47 UTC): P2076 وP2077 يقتلهما test_two_start_together_and_report_keeps_its_order
+    وtest_timing_test_runs_alone_after_the_rest معًا، وP2078 الثاني وحده، وP2079 test_thread_count، وP2080 test_hook_limit_is_the_hooks_own
+    وtest_valid_baseline معًا."""
+
+    def band(self, n, run):
+        report, fails = [], []
+        with patch.dict(os.environ, {"MUDAA_MUKHASSAS": "", "MUDAA_DIR": ""}), patch.object(bawwaba, "run", side_effect=run):
+            bawwaba.band_5(report, fails, bawwaba.mutawazi(n))
+        return report, fails
+
+    def test_two_start_together_and_report_keeps_its_order(self):
+        # كلُّ اختبارٍ يطبع اسمَه، وواحدٌ منها يفشل؛ والأوّلان ينتظر كلٌّ منهما صاحبَه، فلا يمضيان إلّا إن جريا معًا
+        def natija(cmd):
+            return (1 if cmd[-1] == "tahaqquq/test_nafy.py" else 0, "مخرج " + cmd[-1] + "\n")
+
+        maan = threading.Barrier(2, timeout=60)
+
+        def maa_intizar(cmd):
+            if cmd[-1] in bawwaba.ATWAL[:2]:
+                maan.wait()
+            return natija(cmd)
+
+        report, fails = self.band(3, maa_intizar)
+        self.assertEqual((report, fails), self.band(1, natija))
+        self.assertIn("٥ص٢ مخرج tahaqquq/test_nafy.py", report)
+        self.assertEqual(len(fails), 1)
+        self.assertIn("مخرج tahaqquq/test_nafy.py", fails[0])
+
+    def test_timing_test_runs_alone_after_the_rest(self):
+        qufl, jarin, sijill = threading.Lock(), [], []
+
+        def run(cmd):
+            with qufl:
+                sijill.append((cmd[-1], list(jarin), threading.current_thread() is threading.main_thread()))
+                jarin.append(cmd[-1])
+            with qufl:
+                jarin.remove(cmd[-1])
+            return 0, ""
+
+        self.band(4, run)
+        self.assertEqual(sorted(x for x, _, _ in sijill), sorted(bawwaba.IKHTIBARAT_TAFRAT))
+        self.assertEqual(sijill[-1], ("tahaqquq/test_sura.py", [], True))
+        self.assertEqual([x for x, _, asl in sijill if asl], ["tahaqquq/test_sura.py"])
+
+    def test_hook_limit_is_the_hooks_own(self):
+        with open(os.path.join(bawwaba.ROOT, ".claude", "hooks", "qabl_tamm.sh"), encoding="utf-8") as f:
+            self.assertEqual(re.findall(r"timeout (\d+) python3 -I tahaqquq/bawwaba\.py --bila-tafrat", f.read()), [str(bawwaba.MUHLAT_KHATTAF)])
+
+    def test_thread_count(self):
+        with patch.object(bawwaba, "run", return_value=(0, "")) as r:
+            self.assertIs(bawwaba.mutawazi(1), r)
+        for x, n in (("1", 1), ("3", 3)):
+            with patch.dict(os.environ, {"BAWWABA_KHUYUT": x}):
+                self.assertEqual(bawwaba.khuyut(), n)
+        for x in ("", "0", "س"):
+            with patch.dict(os.environ, {"BAWWABA_KHUYUT": x}), patch.object(os, "cpu_count", return_value=16):
+                self.assertEqual(bawwaba.khuyut(), 4)
 
 
 if __name__ == "__main__":

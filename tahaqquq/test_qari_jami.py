@@ -11,6 +11,7 @@
 الطفرات (شُغّلت معزولةً على نسخةٍ بلا مودَع 2026-12-28): هذا الاختبارُ يقتل P2000–P2006.
 """
 import hashlib, json, os, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.path.join(R, ".lake/build/bin/jami")
 D = os.environ.get("MUDAA_DIR", "")
@@ -107,9 +108,11 @@ with tempfile.TemporaryDirectory() as TMP:
             c, o = run(D, "كَتَبَ")
             chk(not any("quranic" in y or "MASAQ" in y for x in o for y in x), "٦ صفٌّ من المرجع المحجوب")
         if os.path.exists(os.path.join(D, "quranic-corpus-morphology-0.4.txt")):
-            for s, a, q in (("أ", [], [2704, 2718, 2740, 269, 271, 303, 257, 406, 413, 645, 1536, 1828]), ("ب", [], [2637, 2654, 2674, 274, 275, 307, 273, 418, 422, 660, 1504, 1821]),
-                            ("أ", ["--rasm"], [2701, 2715, 2736, 268, 270, 302, 257, 406, 413, 677, 1690, 1775]), ("ب", ["--rasm"], [2634, 2651, 2669, 273, 274, 306, 273, 418, 422, 688, 1668, 1767])):
-                r = subprocess.run([sys.executable, "-I", os.path.join(R, "scripts/qiyas_ilal.py"), D, s, *a], capture_output=True, text=True)
+            Q4 = (("أ", [], [2704, 2718, 2740, 269, 271, 303, 257, 406, 413, 645, 1536, 1828]), ("ب", [], [2637, 2654, 2674, 274, 275, 307, 273, 418, 422, 660, 1504, 1821]),
+                  ("أ", ["--rasm"], [2701, 2715, 2736, 268, 270, 302, 257, 406, 413, 677, 1690, 1775]), ("ب", ["--rasm"], [2634, 2651, 2669, 273, 274, 306, 273, 418, 422, 688, 1668, 1767]))
+            with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as majma:   # معًا: هي أكثرُ زمن هذا الاختبار
+                N4 = list(majma.map(lambda x: subprocess.run([sys.executable, "-I", os.path.join(R, "scripts/qiyas_ilal.py"), D, x[0], *x[1]], capture_output=True, text=True), Q4))
+            for (s, a, q), r in zip(Q4, N4):
                 g = [int(x) for t in re.findall(r"قبلُ (\d+) وبعدُ (\d+) من (\d+)", r.stdout) for x in t]
                 chk(g == q, f"٦ القياسُ على «{s}»: {g}")
         z = "؛ وعلى المودَعات"
