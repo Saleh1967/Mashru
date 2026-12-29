@@ -4,7 +4,7 @@
   "wahdat": 541,
   "muwazzafa": 367,
   "ghayr_muwazzafa": 174,
-  "mudaat": 66,
+  "mudaat": 67,
   "mudaat_ghayr_mustamala": 14,
   "mudaat_la_tujlab": 38,
   "tanfidhiyyat": {
@@ -3439,6 +3439,17 @@
     "mudaat/test_idaa.py",
     "scripts/bina_adawat.py",
     "tahaqquq/test_qari_jami.py"
+   ]
+  },
+  "shawahid_burhan_20261229.tsv": {
+   "ism": "شواهد مبرهنات المشروع ببراهينها — لقطة 2026-12-29",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": true,
+   "mustamil": [
+    "mudaat/test_idaa.py",
+    "scripts/fahs_shawahid.py",
+    "scripts/shawahid_mubarhanat.py"
    ]
   }
  }
