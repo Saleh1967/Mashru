@@ -1,0 +1,275 @@
+namespace Yad.Nabt7
+open Nabt
+def cl : DiscourseEvidence.QualifiedClaim := ⟨"ذهب", ["زيد"], .positive, none, none, none, none⟩
+def aw : DiscourseEvidence.AssertionWitness := ⟨true, true, true, true, true, true⟩
+shahid Nabt.DiscourseEvidence.projected_claim_exact .assertive aw cl cl (by decide)
+shahid Nabt.DiscourseEvidence.projected_claim_requires_gate .assertive aw cl cl (by decide)
+shahid Nabt.DiscourseEvidence.projected_claim_keeps_qualifiers .assertive aw cl cl (by decide)
+def k : EpistemicMeasurement.Key := ⟨.reportedMotive, "ك", "م", "ق", "و", "س", 0, "ن"⟩
+def q : EpistemicMeasurement.Query := ⟨k, true, "أ"⟩
+def sr : EpistemicMeasurement.Source := ⟨"م", "١", "ن"⟩
+def e : EpistemicMeasurement.Evidence := ⟨"د", sr, k, true, .selfReport, "ب", ["ب"]⟩
+def c : EpistemicMeasurement.Context := ⟨[sr], [⟨"أ", []⟩, ⟨"ب", []⟩], [e]⟩
+shahid Nabt.EpistemicMeasurement.complete_certificate_enumerates_all_admissible_ids c q 1 (EpistemicMeasurement.receipt c q 1) (by decide) (by decide +kernel) "د"
+def g : Governors.Assignment := fun _ => some .jarr
+def al : Governors.Alternative := (Governors.completeAlternatives .preposition g)[0]'(by decide +kernel)
+shahid Nabt.Governors.completeAlternatives_retained .preposition g al (List.getElem_mem _)
+shahid Nabt.Governors.completeAlternatives_sound .preposition g al (List.getElem_mem _)
+def p : VerifiedReading.GroundProgram := ⟨[], [], []⟩
+shahid Nabt.LexicalGraph.finished_scan_closed p 0 [] [] (fun _ h => nomatch h) (fun _ h => nomatch h.1) (by decide +kernel)
+end Yad.Nabt7
+
+namespace Yad.Istidlal7
+open Nabt Nabt.SemanticInference
+def P : Program Nat := ⟨[conflictSource], [⟨conflictSource, unrelatedAtom⟩], []⟩
+def f : Fact Nat := ⟨conflictSource, unrelatedAtom⟩
+shahid Nabt.SemanticInference.replay_sound P [.fact f] [] [unrelatedAtom] (fun _ h => nomatch h) (by decide) unrelatedAtom (by decide)
+end Yad.Istidlal7
+
+namespace Yad.Masdar7
+open Nabt Nabt.UnitDiscovery
+def m : Source Char := ⟨1, 0, 0, 0, ['ك', 'ت', 'ب']⟩
+def s3 : Span := ⟨1, 0, 0, 0, 0, 3⟩
+def s1 : Span := ⟨1, 0, 0, 0, 0, 1⟩
+def h : Hypothesis Char Nat := ⟨m, [['ك'], ['ت', 'ب']], 0, s3, ⟨0⟩, 7, 0, 0, 0, []⟩
+def r : Receipt Char Nat := ⟨h, 0, true, 1, [⟨m, s1⟩]⟩
+shahid Nabt.UnitDiscovery.licensed_requires_source [] [r] (by decide)
+open Nabt.LicensedDerivation
+def w : Tag := ⟨1, 0, 5, []⟩
+def ab : Tree Char := .join w (.atom m [] 'ك' ['ت', 'ب']) (.atom m ['ك'] 'ت' ['ب'])
+shahid Nabt.LicensedDerivation.no_offered_composite_license ⟨[m], [], []⟩ ab rfl (by decide) (by decide)
+end Yad.Masdar7
+
+namespace Yad.Jada7
+open Nizam.Jada Nizam.Kifaya
+shahid Nizam.Jada.mutakafi_tahdith (N := kamil) (s := (true, true, false)) (t := (true, true, false)) (fun _ _ => rfl) (Miftah.marjaA, true)
+shahid Nizam.Kifaya.akhshan (N := kamil) (kafi_min kamil) (s := (true, true, false)) (t := (true, true, false)) rfl
+end Yad.Jada7
+
+namespace Yad.Wiratha7
+open Nizam.Wiratha
+/-- رقمُ الملفّ باسمه في الجدول، لا رقمًا مكتوبًا: كلُّ ملفٍّ جديدٍ يغيّر الأرقام. -/
+def j : Nat := Nizam.WahdatJadwal.wahdat.findIdx (·.1 == "SLGE.Root")
+def g : Jin := (jinat 0 j)[0]'(by decide +kernel)
+theorem hg : g ∈ jinat 0 j := List.getElem_mem _
+shahid Nizam.Wiratha.jinat_ratib 0 j g hg
+shahid Nizam.Wiratha.jinat_ratib_le j (k := 0) (k' := 1) (by decide) g hg
+end Yad.Wiratha7
+
+namespace Yad.Intrubiya7
+open Jisr.Intrubiya
+shahid Jisr.Intrubiya.hadd_adna false fU 4 1057242 10000 1 (fun q hq => shahadaU_T ⟨q, hq⟩) (fun q hq => (lawVec_eq false 4 q hq) ▸ shahadaU_qaida ⟨q, hq⟩) 0 0 (by decide)
+end Yad.Intrubiya7
+
+namespace Yad.Phi7
+open Nizam
+def A : Aqd.Aqd := { qanun := fun _ => true, qanunB := fun _ => true, qanun_sawa := fun _ => rfl, jidhr := fun _ => some 0, jidhrB := fun _ => some 0, jidhr_sawa := fun _ => rfl, haal := fun _ => none, haalB := fun _ => none, haal_sawa := fun _ => rfl, sigha := fun _ => [], sighaB := fun _ => 0, sigha_sawa := fun _ _ => by simp, shawahid := [], quyud := fun _ => [], mani := fun _ => 0 }
+shahid Nizam.Phi.phiAqd_N A [] 0 [0] (by simp)
+open Nizam.Shahada
+def n : Naqla (List Char) (List Nat) := { naqlaShahid .manfi with muqaddimat := [] }
+shahid Nizam.Shahada.bila_madkhal_yuallaq n (by decide) (fun _ h => nomatch h)
+shahid Nizam.Shahada.madkhal_mashhud (naqlaShahid .manfi) (by decide) (by decide)
+end Yad.Phi7
+
+namespace Yad.Hisab7
+open SLGE SLGE.Law
+shahid SLGE.Law.HisabKalima.potK HisabKalima.FW 0 (by decide) (((HisabKalima.QK HisabKalima.FW).saff 0)[0]'(by decide +kernel)) (List.getElem_mem _) (by decide +kernel)
+shahid SLGE.Law.HisabMaqta.potM HisabMaqta.FWm 0 (by decide) (((HisabMaqta.QM HisabMaqta.FWm).saff 0)[0]'(by decide +kernel)) (List.getElem_mem _) (by decide +kernel)
+end Yad.Hisab7
+
+namespace Yad.A7
+open A116
+def ck (c : Char) (h : Haraka) : Cell := ⟨Ladder.carrierOf c, h⟩
+def ws : List (List Cell) := [[ck 'ك' .fatha, ck 'ت' .fatha]]
+shahid A116.NizamLine.chunks_ne ws (by decide) ((NizamLine.chunks ws)[0]'(by decide +kernel)) (List.getElem_mem _)
+shahid A116.Stages.flatMap_of_syls [.cv] [.CV] (by decide +kernel)
+def r3 : Wazn.Root 3 := fun i => match i with | 0 => Ladder.carrierOf 'ك' | 1 => Ladder.carrierOf 'ت' | 2 => Ladder.carrierOf 'ب'
+def W : Wazn.WaznC 3 := (Wazn.thulathi)[0]'(by decide +kernel)
+shahid A116.Wazn.kindOf_realize_invariant W (r := r3) (r' := r3) (fun _ => rfl) (fun _ => Iff.rfl) .start .continue .fatha
+def l : List Cell := [ck 'ق' .damma, ck 'ل' .sukun]
+def r : List Cell := [ck 'ل' .sukun, ck 'ح' .fatha]
+theorem h : (Iltiqa.repair l r).2.isSome = true := by decide +kernel
+def t : Iltiqa.Repair := (Iltiqa.repair l r).2.get h
+theorem ht : (Iltiqa.repair l r).2 = some t := (Option.some_get h).symm
+shahid A116.Iltiqa.repaired_endsVowel l r t ht
+shahid A116.Iltiqa.repaired_ends_vowel l r t ht
+shahid A116.Iltiqa.straddles_repaired_false l r t ht
+shahid A116.Iltiqa.repair_fixed l r t ht
+shahid A116.Marakib.map_index_lt .khanat [ck 'ق' .damma] (Marakib.index .khanat (ck 'ق' .damma)) (by simp)
+shahid A116.Stages.flat_parse (k := [.cv]) (l := .none) (ss := [.CV]) (by decide +kernel)
+shahid A116.TawafiqMasfufa.row_sum (α := Bool) (S := Bool) [true, false] (by decide) [true, false] (fun s x => s && x) (by decide) true
+shahid A116.TawafiqMasfufa.cnt_pow (α := Bool) (S := Bool) [true, false] (by decide) [true, false] (fun s x => s && x) id (by decide) 1
+def T : Tawrith.Tawrith Bool Bool := ⟨false, fun s x => some (s && x), fun _ => true⟩
+shahid A116.Tawrith.tawrith_la_tafsil T [[true], [false]] [true] [false] ((Fasl.mem_mani ⟨Tawrith.run T T.bad, [[true], [false]]⟩ _ _).2 ⟨by decide, by decide, by decide, by decide⟩) []
+shahid A116.Ternary.parse_eq_of_flat (k := [.cv]) (ss := [.CV]) (by decide +kernel) (l := .none) (ss' := [.CV]) (by decide +kernel)
+shahid A116.Exhaust.parse_ne_nil_of_ne (k := [.cv]) (ss := [.CV]) (by decide) (by decide +kernel)
+def u : List Cell := [ck 'ق' .damma, ck 'ل' .sukun]
+shahid A116.NizamHadd.strictB_is_nizam u (by decide +kernel) (by decide)
+shahid A116.TawrithSitta.strictB_is_tawrith u (by decide +kernel) (by decide)
+theorem hr3 : Tasrif.NoAlif r3 := by unfold Tasrif.NoAlif; decide +kernel
+shahid A116.Tasrif.amr_exhausted r3 hr3 (Tasrif.babs[0]'(by decide)) (List.getElem_mem _) .fatha (by decide)
+shahid A116.Tasrif.madi_exhausted r3 hr3 .fatha (by decide)
+shahid A116.Tasrif.mudari_exhausted r3 hr3 (Tasrif.babs[0]'(by decide)) (List.getElem_mem _) .fatha (by decide) (Tasrif.prefixes[0]'(by decide)) (List.getElem_mem _) (Tasrif.moods[0]'(by decide)) (List.getElem_mem _)
+def r4 : Wazn.Root 4 := fun i => match i with | 0 => Ladder.carrierOf 'د' | 1 => Ladder.carrierOf 'ح' | 2 => Ladder.carrierOf 'ر' | 3 => Ladder.carrierOf 'ج'
+shahid A116.Rubai.rubai_licensed r4 (by unfold Tasrif.NoAlif; decide +kernel) (Rubai.abniya[0]'(by decide)) (List.getElem_mem _)
+open TawafiqMasfufa in
+theorem hb : iterL MW aW 7 = lin3 84 2436 84 (iterL MW aW 6) (iterL MW aW 5) (iterL MW aW 4) := by rw [MW_eq, aW_eq]; decide +kernel
+shahid A116.TawafiqMasfufa.base_of TawafiqMasfufa.fW Harf.qabilWasl 4 hb (Harf.Hal.all[0]'(by decide))
+end Yad.A7
+
+namespace Yad.Satr7
+open A116 A116.Stages A116.Ternary A116.Hadd A116.Ladder HarfBridge
+def ws : List (List Harf.Khana) := [[Harf.Khana.all[0]'(by decide +kernel)]]
+shahid HarfBridge.line_rel false Harf.wasl δC endW Harf.qabilWasl (fun a ha o ho x hx => rel_wasl_cell a ha o ho x hx) (fun a ha hb o ho x hx => rel_wasl_hadd a ha hb o ho x hx) (fun a ha o ho => rel_wasl_acc a ha o ho) (fun a x => (not_bad' a (Harf.Hal.mem_all a) x (Harf.Khana.mem_all x)).1) ws (by simp [ws])
+shahid HarfBridge.mode_flat δC endW Hadd.strictB strictB_runF (by decide) (by decide) (by rw [strictB_runF]; rfl) []
+end Yad.Satr7
+
+namespace Yad.Qaida7
+open Qaida
+def r : Qanun Nat := ⟨"ق", [0], 1⟩
+def s : Qanun Nat := ⟨"ك", [1], 2⟩
+def q : Qaida Nat := ⟨"١", [r]⟩
+def q' : Qaida Nat := ⟨"٢", [s, r]⟩
+shahid Qaida.maqbulM_ihtiwa q q' (fun n => n == 0) (by decide) ⟨1, [.asl 0, .qanun r]⟩ (by decide)
+end Yad.Qaida7
+
+namespace Yad.Muharrik7
+open Aql.TafkirMuharrik
+def f : Mafhum := { id := "م", aba := [], tarif := "ت", fusul := ["ف"], shawahid := ["١"] }
+def h : Hala := ⟨[⟨"١", true⟩], [], [f], [], [], []⟩
+shahid Aql.TafkirMuharrik.sahb_yuqif_mafhum h "١" 0 [] "م" f (by decide +kernel) (by simp [f])
+end Yad.Muharrik7
+
+namespace Yad.Tarkib7
+shahid AwzanTarkib.sadr_jaiz (.lafzi .nasbRaf) (.harf, none) (by decide)
+end Yad.Tarkib7
+
+namespace Yad.QiraaT7
+open Dal Dal.QiraaTahsil
+def w : List Char := ['ق', 'َ']
+theorem ho : ∃ q, qiraa w false = .ok q := by
+  have : (match qiraa w false with | .ok _ => true | .error _ => false) = true := by decide +kernel
+  revert this; cases qiraa w false <;> simp
+def q : Qiraa := match qiraa w false with | .ok q => q | .error _ => ⟨[], false, false, []⟩
+theorem hq : qiraa w false = .ok q := by
+  obtain ⟨x, hx⟩ := ho
+  unfold q; rw [hx]
+def x : KhaliyaQ := q.khalaya[0]'(by decide +kernel)
+shahid Dal.QiraaTahsil.qiraa_asl w false q hq x (List.getElem_mem _)
+shahid Dal.QiraaTahsil.qiraa_shahada ⟨1, 0, 0, 0, w⟩ false q hq x (List.getElem_mem _)
+end Yad.QiraaT7
+
+namespace Yad.Lib7
+shahid tahmil_sijill_muhtawa {} ["# م"]
+end Yad.Lib7
+
+namespace Yad.Ala7
+open Nabt
+def M : Machine Bool Bool := ⟨fun q a => q && a, fun _ a => if a then 1 else 0, id⟩
+def P : TransitionPredictor Bool Bool (Bool × Bool) := ⟨Prod.mk, fun p => (M.step p.1 p.2, M.cost p.1 p.2)⟩
+shahid Nabt.TransitionPredictor.weight_eq P M (fun _ _ => rfl) true [true, false]
+shahid Nabt.TransitionPredictor.effect_eq P M (fun _ _ => rfl) [true, false]
+theorem hu : (Count.unrankSpec M [true, false] 3 1 true 0).isSome = true := by decide +kernel
+shahid Nabt.Count.rank_unrankSpec M [true, false] (by decide) 3 1 true 0 ((Count.unrankSpec M [true, false] 3 1 true 0).get hu) (Option.some_get hu).symm
+shahid Nizam.Bitat.khaliya7_minBitat7 (List.replicate 7 false) 0 (by decide +kernel)
+end Yad.Ala7
+
+namespace Yad.Mantuq7
+open Jisr.MantuqMafhum
+shahid Jisr.MantuqMafhum.mafhum_min_mantuq wit (ms := [.uff]) (f := (jisr wit [.uff])[0]'(by decide)) (List.getElem_mem _)
+end Yad.Mantuq7
+
+namespace Yad.Jins7
+open Jisr.QabiliyyaJins Madlul.Tayin
+shahid Jisr.QabiliyyaJins.tarkhis_hadath Jisr.Utur.walad .insan 10 .sayr mithalShahid (by decide) (by decide) (by decide)
+shahid Madlul.Tayin.aql_la_yumayyiz (fusul .jamad) .jamad (.inl rfl) (by decide) .naam
+shahid Madlul.Tayin.qabiliyya_tabi_khassa (fusul .insan) (mutasiq_fusul .insan) .insan (by decide)
+end Yad.Jins7
+
+namespace Yad.Sitta7
+open Jisr.QawaidSitta
+theorem h : (rukhsa true [1] akhuK true) = true := by decide +kernel
+shahid Jisr.QawaidSitta.rukhsa_murakhkhasa true [1] akhuK true h
+end Yad.Sitta7
+
+namespace Yad.Wahida7
+open Nabt Nabt.UnitCarrier
+def o : UnitCarrier.Occurrence := ⟨⟨1, 0, 0, 0, [0, 32]⟩, [0], ⟨[32], by decide⟩, []⟩
+theorem ho : UnitCarrier.Exact o := by unfold UnitCarrier.Exact; decide
+shahid Nabt.UnitCarrier.exact_occurrence_restores o ho
+shahid Nabt.UnitCarrier.occurrence_key_injective_on_exact o o ho ho rfl
+end Yad.Wahida7
+
+namespace Yad.Jumla7
+open SLGE SLGE.Law Nizam Nizam.JabrTadriji Nizam.MarifaMahsuba
+def l : List Nat := [92, 4, 104]
+theorem hq : (Dal.qatta l).isSome = true := by decide +kernel
+def w : List Syl := (Dal.qatta l).get hq
+theorem hw : Dal.qatta l = some w := (Option.some_get hq).symm
+theorem rS : rukhsa slge 4 [w] = Phi.K3.P := by decide +kernel
+theorem hs : ∀ v ∈ [w], v ≠ [] ∧ ∀ x ∈ v, Valid x ∧ AlifOK x := fun v hv => by
+  rw [List.mem_singleton.mp hv]; exact ⟨by decide +kernel, (Dal.qatta_sahih l w hw).2⟩
+shahid Nizam.JabrTadriji.kalimat_min_jumla [w] 0 hs (by decide +kernel) w (by simp)
+shahid Nizam.JabrTadriji.nazil_mani slge 2 1 [((0, 116, 0, 0) : Syl)] ⟨(0, 116, 0, 0), List.mem_flatMap.mpr ⟨(0, 116, 0, 0), List.mem_singleton.mpr rfl, List.mem_singleton.mpr rfl⟩, by decide +kernel⟩
+shahid Nizam.MarifaMahsuba.rukhsa_f (S := [w]) rS
+shahid Nizam.MarifaMahsuba.tawlid_unwanJ (S := [w]) rS
+shahid Nizam.MarifaMahsuba.jumlaRaqm_raqm (bs := jumlaRaqm 0) (jumlaRaqm_maqbul 0).1
+shahid Nizam.MarifaMahsuba.wallid_unwan (bs := jumlaRaqm 0) (jumlaRaqm_maqbul 0).1
+shahid Nizam.TarqimThunai.raqmJ_eq naql_dun (q0 := 0) (d := 7) (by decide) mutadarrij (bs := jumlaRaqm 0) (jumlaRaqm_maqbul 0).1
+end Yad.Jumla7
+
+namespace Yad.Rabt7
+open Nizam.Rabt Jisr.Tahlil
+def m : Murashshah := (murakhkhasa [dhahabaW, alwaladuW])[0]'(by decide +kernel)
+shahid Nizam.Rabt.maqbulaT_tamm [dhahabaW, alwaladuW] m (List.getElem_mem _)
+end Yad.Rabt7
+
+namespace Yad.Tawfiq7
+open AwzanTawfiq
+theorem ha : actQ [32] = mkQ (onset [32]) (tgtQ [32]) := by decide +kernel
+theorem ht : tgtQ [32] < 54 := by decide +kernel
+shahid AwzanMaqati2c.mk_extend [32] [72] (onset [32]) (tgtQ [32]) ht ha
+shahid AwzanTawfiq.tawfiq [32] [32] (onset [32]) (tgtQ [32]) (onset [32]) (tgtQ [32]) ht ha ha
+shahid AwzanMaqati2c.action_extend [32] [72] (by decide) ha
+end Yad.Tawfiq7
+
+namespace Yad.Jami7
+open Nizam.Silsila
+def t : List Char := "إِلَى الدَّارِ".toList
+def k : KalimaM := (kalimatM t)[0]'(by decide +kernel)
+def m : Dal.Tahsil.Maqta := (Dal.Tahsil.tahsil k.w)[0]'(by decide +kernel)
+shahid Nizam.Jami.maqati_mughlaqa t k (List.getElem_mem _) m (List.getElem_mem _)
+end Yad.Jami7
+
+namespace Yad.Wasl7
+open NTP NTP.Wasl
+shahid NTP.Wasl.hukm_yuwarrath shabakaWasl 2 3 nWalad nIns (by decide) (by decide) .insan (by decide) .sayr .isnadiyya
+shahid NTP.Wasl.tarkhis_yuwarrath shabakaWasl 2 3 nWalad nIns (by decide) (by decide) .insan (by decide) .sayr
+end Yad.Wasl7
+
+namespace Yad.Wilada7
+shahid Dal.WiladaKalima.tawlid _ (SLGE.Law.HisabKalima.kalima_khatwa SLGE.Law.HisabKalima.FW rfl) 0
+end Yad.Wilada7
+namespace Yad.Dayn8
+open AwzanDayn
+shahid AwzanDayn.comp_mono (α := Nat) (β := Nat) (fun w => w) [[0]] [[0, 1]] (by simp [sub]) 0 (by decide)
+end Yad.Dayn8
+namespace Yad.Musaid9
+def E : Dal.Tamthil.Tarmiz Nat Nat := ⟨fun n => n, fun n => n, fun _ => rfl⟩
+shahid Nizam.AqdTamthil.tarmiz_yustaradd E (F := fun s => some (s + 1)) (Fh := fun s => some (s + 1)) (fun _ => rfl) 0
+shahid SLGE.Machine.offFrom_ge0 (fun j => j) (fun j => Nat.succ_pos j) 2
+shahid AwzanJins.silsila_nodup (fun n => n - 1) (fun _ h => Nat.sub_lt h Nat.one_pos) 3 3
+/-- قاعدةُ التعدية «إنسان ← حيوان ← حيّ» على قوّةٍ حدُّها واحد. -/
+def q : NTP.Qanun := ⟨"تعدية", [⟨.taht, 1, 2⟩, ⟨.taht, 2, 3⟩], ⟨.taht, 1, 3⟩⟩
+def s : NTP.Haqiqa → Nat := fun h => if h = ⟨.taht, 1, 3⟩ then 0 else 1
+theorem hs : ∀ h, s h ≤ 1 := fun h => by unfold s; split <;> decide
+shahid NTP.ishtiqaq_hadd 1 s hs ⟨.taht, 1, 3⟩ [q]
+shahid NTP.tashghil_hadd 1 [q] s hs 1 ⟨.taht, 1, 3⟩
+end Yad.Musaid9
+
+namespace Yad.Sijill9
+open A116 A116.SijillData A116.Exhaust A116.Sijill
+def es : List Row := Wazifa.all.map fun w => ⟨0, 1, some w, none⟩
+theorem mu : Mustawfa (Sijill.L es 1) := fun w => by cases w <;> decide
+shahid A116.Sijill.gate_of_witnesses es 1 (ledger_gate es 1 ⟨trivial, mu⟩)
+end Yad.Sijill9

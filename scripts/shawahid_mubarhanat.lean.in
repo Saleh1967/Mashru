@@ -2,6 +2,25 @@
 
 abbrev Thawabit := Std.HashMap Name (Array Name)
 
+/-- قبولُ النواة للحدّ برهانًا لعبارته، في موضعه وفي خيطٍ وحدَه، بحدّ الفاحص: `addDecl` في ملفٍّ يشغّله `lean` يعود قبل أن تحكم النواة (`Elab.async`)، ورفضُها رسالةٌ بعده
+لا استثناء؛ وعدّادُ نبضات النواة لكلّ خيطٍ يتراكم، فحدٌّ على خيط البحث يردّ بعد حينٍ كلَّ مرشَّح. -/
+def yaqbal (p t : Expr) : MetaM Bool := do
+  let env ← getEnv
+  let r := Task.spawn (prio := .dedicated) fun _ =>
+    env.addDeclCore 10000000 0 (.thmDecl { name := `ShahidMuaqqat, levelParams := [], type := t, value := p }) none
+  match r.get with
+  | .ok _ => return true
+  | .error _ => return false
+
+/-- ما ولّدته التكتيكاتُ من ثوابتَ في هذا التشغيل يُفكّ إلى حدّه، فلا يبقى في البرهان إلّا ما في الملفّات المبنيّة. -/
+partial def fakkMusaid (env : Environment) (e : Expr) : Expr :=
+  let e' := e.replace fun x => match x with
+    | .const n ls =>
+      if env.constants.map₁.contains n then none
+      else (env.find? n).bind fun c => (c.value? (allowOpaque := true)).map (·.instantiateLevelParams c.levelParams ls)
+    | _ => none
+  if e' == e then e else fakkMusaid env e'
+
 /-- ثوابتُ المشروع القابلةُ للاستعمال معطًى، بنوع رأسها. -/
 def thawabit (env : Environment) : Thawabit := Id.run do
   let mut m : Thawabit := {}
@@ -194,10 +213,10 @@ def tatbiq (T : Thawabit) (M : Mughlaqa) (n : Name) (c : ConstantInfo) (bilM : B
   let ok ← if bilM then bilMughlaqa T M mizan ms 0 else do
     if ← dafKull mizan ms then bahth T M mizan ms false 0 else pure false
   if ok then
-    let r ← instantiateMVars (mkAppN e ms)
+    let r := fakkMusaid (← getEnv) (← instantiateMVars (mkAppN e ms))
     if r.hasMVar || r.hasFVar then return none
     let t ← instantiateMVars (← inferType r)
-    addDecl (.thmDecl { name := `ShahidMuaqqat, levelParams := [], type := t, value := r })
+    unless ← yaqbal r t do return none
     return some (r, t)
   return none
 
@@ -375,10 +394,10 @@ def tatbiqM (T : Thawabit) (M : Mughlaqa) (n : Name) (c : ConstantInfo) (awwal :
   let mizan ← IO.mkRef qadr
   let badhra ← IO.mkRef bidhra
   if ← hall T M mizan badhra awwal (ms.toList.map fun m => (m.mvarId!, umq)) true then
-    let r ← instantiateMVars (mkAppN (mkConst n ls) ms)
+    let r := fakkMusaid (← getEnv) (← instantiateMVars (mkAppN (mkConst n ls) ms))
     if r.hasMVar || r.hasFVar then return none
     let t ← instantiateMVars (← inferType r)
-    addDecl (.thmDecl { name := `ShahidMuaqqat, levelParams := [], type := t, value := r })
+    unless ← yaqbal r t do return none
     return some (r, t)
   return none
 
@@ -386,7 +405,7 @@ def satr1 (e : Expr) : MetaM String := do
   let s := toString (← withOptions (fun o => ((o.set `pp.proofs false).set `format.width (100000 : Nat)).set `pp.maxSteps (3000 : Nat)) (ppExpr e))
   pure ((s.replace "\n" " ").replace "\t" " ")
 
-/-- شاهدٌ لمبرهنة: برهانُه، وعبارتُه، ومصدرُه (`مغلقة`: هي نفسُها؛ `تطبيق`: بالبحث؛ `في برهان <مبرهنة>`: حدٌّ مغلقٌ في برهان مبرهنةٍ أخرى شاهدُها قائم). -/
+/-- شاهدٌ لمبرهنة: برهانُه، وعبارتُه، ونوعُه (`مغلقة`: هي نفسُها؛ `تطبيق`)، والمبرهنةُ التي وُجد تطبيقُه في برهانها على شاهدها (أو «-»: بالبحث). -/
 structure Shahid where
   burhan : Expr
   ibara : Expr
@@ -427,10 +446,6 @@ def jism (env : Environment) (b : Expr) : Option Expr :=
     | _ => none
   | _ => none
 
-/-- قبولُ النواة للحدّ برهانًا لعبارته. -/
-def yaqbal (p t : Expr) : MetaM Bool :=
-  tryCatchRuntimeEx (withoutModifyingEnv do addDecl (.thmDecl { name := `ShahidMuaqqat, levelParams := [], type := t, value := p }); pure true) (fun _ => pure false)
-
 /-- نشرُ الشواهد: من براهين ما له شاهدٌ إلى ما فيها من المبرهنات. -/
 def nashr (matlub0 : Std.HashSet Name) (S0 : Shuhud) : MetaM Shuhud := do
   let env ← getEnv
@@ -446,54 +461,939 @@ def nashr (matlub0 : Std.HashSet Name) (S0 : Shuhud) : MetaM Shuhud := do
           let t ← tryCatchRuntimeEx (some <$> inferType e) (fun _ => pure none)
           if let some t := t then
             if !t.hasLooseBVars && (← yaqbal e t) then
-              S := S.insert m ⟨e, t, "في برهان", n.toString⟩
+              S := S.insert m ⟨e, t, "تطبيق", n.toString⟩
               matlub := matlub.erase m
               saff := saff.push (m, e)
   return S
+
+/-! ### تصديرُ برهان الشاهد نصًّا، واستيرادُه: عقدٌ مرقَّمة، كلٌّ من سابقاتها، وآخرُها الجذر -/
+
+def ramzHarf (c : Char) : Bool :=
+  c.toNat ≤ 32 || "%,|.#".any (· == c) || (c.toNat ≥ 0x7f && c.toNat ≤ 0xa0) || (c.toNat ≥ 0x200b && c.toNat ≤ 0x200f) || (c.toNat ≥ 0x2028 && c.toNat ≤ 0x202e) ||
+  (c.toNat ≥ 0x2060 && c.toNat ≤ 0x206f) || (c.toNat ≥ 0xd800 && c.toNat ≤ 0xffff) || c.toNat ≥ 0xe0000
+
+def ramzNass (s : String) : String :=
+  s.foldl (fun a c => if ramzHarf c then a ++ s!"%{c.toNat};" else a.push c) ""
+
+partial def ramzIsm : Name → String
+  | .anonymous => ""
+  | .str .anonymous s => ramzNass s
+  | .num .anonymous k => s!"#{k}"
+  | .str p s => ramzIsm p ++ "." ++ ramzNass s
+  | .num p k => ramzIsm p ++ s!".#{k}"
+
+partial def adadMustawa (u : Level) : Option Nat :=
+  match u with
+  | .zero => some 0
+  | .succ v => (adadMustawa v).map (· + 1)
+  | .max a b => do return max (← adadMustawa a) (← adadMustawa b)
+  | .imax a b => do let y ← adadMustawa b; if y == 0 then return 0 else return max (← adadMustawa a) y
+  | _ => none
+
+structure Tasdir where
+  uqad : Array String := #[]
+  fahras : Std.HashMap Expr Nat := {}
+
+partial def tasdirE (e : Expr) : StateT Tasdir Option Nat := do
+  if let .mdata _ b := e then return ← tasdirE b
+  if let some k := (← get).fahras[e]? then return k
+  let must (u : Level) : StateT Tasdir Option String := match adadMustawa u with
+    | some k => pure (toString k)
+    | none => failure
+  let t ← match e with
+    | .bvar i => pure s!"b{i}"
+    | .sort u => pure s!"s{← must u}"
+    | .const n ls => pure s!"c{ramzIsm n}|{",".intercalate (← ls.mapM must)}"
+    | .app f a => do let i ← tasdirE f; let j ← tasdirE a; pure s!"a{i},{j}"
+    | .lam _ d b _ => do let i ← tasdirE d; let j ← tasdirE b; pure s!"l{i},{j}"
+    | .forallE _ d b _ => do let i ← tasdirE d; let j ← tasdirE b; pure s!"p{i},{j}"
+    | .letE _ t v b _ => do let i ← tasdirE t; let j ← tasdirE v; let k ← tasdirE b; pure s!"e{i},{j},{k}"
+    | .lit (.natVal k) => pure s!"n{k}"
+    | .lit (.strVal s) => pure s!"t{ramzNass s}"
+    | .proj n i b => do let k ← tasdirE b; pure s!"j{ramzIsm n}|{i},{k}"
+    | _ => failure
+  let s ← get
+  if s.uqad.size > 60000 then failure
+  set ({ uqad := s.uqad.push t, fahras := s.fahras.insert e s.uqad.size } : Tasdir)
+  return s.uqad.size
+
+def tasdir (e : Expr) : Option String :=
+  (tasdirE e |>.run {}).map fun (_, s) => " ".intercalate s.uqad.toList
+
+/-! ### الحصاد: معطياتٌ وحقائقُ مغلقةٌ مأخوذةٌ من تعريفات المشروع وعبارات مبرهناته وبراهينها -/
+
+/-- قيمةٌ (أو برهانٌ) محصودةٌ بنوعها ووحدتها. -/
+structure Mahsud where
+  e : Expr
+  ty : Expr
+  wahda : Name
+  masadir : List Name
+
+abbrev Majma := Std.HashMap Name (Array Mahsud)
+
+def miftah2 (t0 : Expr) : Option (Name × Name) :=
+  let t := t0.consumeMData
+  let ras (e : Expr) : Name := match e.consumeMData.getAppFn with | .const n _ => n | _ => .anonymous
+  match t.getAppFnArgs with
+  | (``Membership.mem, #[_, _, _, L, _]) => some (``Membership.mem, ras L)
+  | (``Ne, #[_, l, _]) => some (``Ne, ras l)
+  | (``Iff, #[l, _]) => some (``Iff, ras l)
+  | (``Not, #[p]) => some (``Not, ras p)
+  | _ => miftah t
+
+partial def rasNatija : Expr → Option Name
+  | .forallE _ _ b _ => rasNatija b
+  | .mdata _ b => rasNatija b
+  | t => match t.getAppFn with | .const n _ => some n | _ => none
+
+partial def adadWasait : Expr → Nat
+  | .forallE _ _ b _ => adadWasait b + 1
+  | .mdata _ b => adadWasait b
+  | _ => 0
+
+/-- رؤوسُ أنواع المعطيات ورؤوسُ الفروض في المبرهنات المطلوبة. -/
+partial def ruus (env : Environment) (t : Expr) (acc : Std.HashSet Name) : Std.HashSet Name :=
+  match t with
+  | .forallE _ d b _ =>
+    let acc := d.foldConsts acc fun n s => match env.find? n with
+      | some (.inductInfo _) => s.insert n
+      | some (.defnInfo x) => if (match x.type.getForallBody with | .sort _ => true | _ => false) then s.insert n else s
+      | _ => s
+    ruus env b acc
+  | .mdata _ b => ruus env b acc
+  | _ => acc
+
+def mamnuRas : List Name := [``Nat, ``String, ``Char, ``Bool, ``Eq, ``And, ``Or, ``Iff, ``Not, ``Exists, ``True, ``False, ``HEq, ``LE, ``LT, ``Fin, ``Decidable, ``Inhabited, ``UInt32, ``UInt8, ``BitVec, ``Nonempty, ``Subtype]
+
+/-- يحصد من كلّ ثابتٍ في المشروع ما أُغلق من الحدود ورأسُ نوعه مطلوب. -/
+def hasad (env : Environment) (matlub0 : Std.HashSet Name) (haddNaw haddWahda haddThabit : Nat) : MetaM Majma := do
+  let mut matlub := matlub0
+  for (n, c) in env.constants.map₁.toList do
+    if let .inductInfo i := c then
+      if minMashru env n && !musaid n && !(match i.type.getForallBody with | .sort .zero => true | _ => false) then matlub := matlub.insert n
+  let mut m : Majma := {}
+  let mut adadNaw : Std.HashMap Expr Nat := {}
+  let mut adadWahda : Std.HashMap (Expr × Name) Nat := {}
+  let mut ruusThabit : Std.HashMap Name (Option (Name × Nat)) := {}
+  let mut ithbat : Std.HashMap Expr (Name × Nat) := {}
+  for (n, c) in env.constants.map₁.toList do
+    unless minMashru env n do continue
+    if musaid n && !(n.toString.splitOn "_proof_").length > 1 then
+      if (match n with | .str _ s => s.startsWith "match_" || s.startsWith "eq_" || s == "sizeOf_spec" || s == "injEq" | _ => false) then continue
+    let wahda := (modOf env n).getD .anonymous
+    let ajsam := match c with
+      | .defnInfo d => [d.value]
+      | .thmInfo d => [d.type, d.value]
+      | _ => []
+    if let .thmInfo d := c then
+      if d.levelParams.isEmpty && !d.type.isForall then
+        if let .const h _ := d.type.getAppFn then
+          if matlub.contains h then
+            ithbat := ithbat.insert (mkConst n) (h, (m.getD h #[]).size)
+            m := m.insert h ((m.getD h #[]).push ⟨mkConst n, d.type, wahda, [n]⟩)
+    let mut hunaNaw : Std.HashMap Expr Nat := {}
+    let mut zur : Std.HashSet Expr := {}
+    let mut saff : Array (Expr × Bool) := (ajsam.map fun x => (x, true)).toArray
+    while !saff.isEmpty do
+      let (e, yudaf) := saff.back!
+      saff := saff.pop
+      if zur.contains e then continue
+      zur := zur.insert e
+      if zur.size > 30000 then break
+      if let .lit (.strVal _) := e then
+        let w := adadWahda.getD (mkConst ``String, wahda) 0
+        if w < haddWahda && !ithbat.contains e then
+          ithbat := ithbat.insert e (``String, (m.getD ``String #[]).size)
+          adadWahda := adadWahda.insert (mkConst ``String, wahda) (w + 1)
+          m := m.insert ``String ((m.getD ``String #[]).push ⟨e, mkConst ``String, wahda, [n]⟩)
+      if yudaf && !e.hasLooseBVars && !e.hasFVar && !e.hasMVar && !e.hasLevelParam then
+        if let .const f _ := e.getAppFn then
+          let r ← match ruusThabit[f]? with
+            | some r => pure r
+            | none =>
+              let r := (env.find? f).bind fun k => (rasNatija k.type).bind fun h => if matlub.contains h then some (h, adadWasait k.type) else none
+              ruusThabit := ruusThabit.insert f r
+              pure r
+          if let some (h, k) := r then
+            if e.getAppNumArgs == k then
+             if let some (h', i) := ithbat[e]? then
+              m := m.modify h' fun a => a.modify i fun q => if q.masadir.length < 12 && !q.masadir.contains n then { q with masadir := n :: q.masadir } else q
+             else
+              let ty? ← (try some <$> inferType e catch _ => pure none)
+              if let some ty := ty? then
+                if !ty.hasLooseBVars && !ty.isForall then
+                  let a := adadNaw.getD ty 0
+                  let b := hunaNaw.getD ty 0
+                  let w := adadWahda.getD (ty, wahda) 0
+                  if a < haddNaw && b < haddThabit && w < haddWahda then
+                    adadWahda := adadWahda.insert (ty, wahda) (w + 1)
+                    ithbat := ithbat.insert e (h, (m.getD h #[]).size)
+                    adadNaw := adadNaw.insert ty (a + 1)
+                    hunaNaw := hunaNaw.insert ty (b + 1)
+                    m := m.insert h ((m.getD h #[]).push ⟨e, ty, wahda, [n]⟩)
+      match e with
+      | .app g a =>
+        -- ذيلُ القائمة لا يُضاف قائمةً
+        if e.isAppOfArity ``List.cons 3 then
+          saff := (saff.push (g, true)).push (a, false)
+        else saff := (saff.push (g, true)).push (a, true)
+      | .lam _ d b _ | .forallE _ d b _ => saff := (saff.push (d, true)).push (b, true)
+      | .letE _ d x b _ => saff := ((saff.push (d, true)).push (x, true)).push (b, true)
+      | .mdata _ b | .proj _ _ b => saff := saff.push (b, true)
+      | _ => pure ()
+  return m
+
+/-- ما في التعريفات التي تبلغها عبارةُ المبرهنة من حدودٍ مغلقة، ومنها الأعدادُ والحروفُ والنصوص. -/
+def mahalli (env : Environment) (t : Expr) (umq hadd : Nat) : MetaM Majma := do
+  let mut m : Majma := {}
+  let mut zar : Std.HashSet Name := {}
+  let mut tabaqa : Array Name := t.getUsedConstants
+  let mut ithbat : Std.HashSet Expr := {}
+  let mut adad := 0
+  let mut awwal := true
+  for _ in [0:umq] do
+    let mut tali : Array Name := #[]
+    for n in (if awwal then #[Name.anonymous] else #[]) ++ tabaqa do
+      if zar.contains n || adad ≥ hadd then continue
+      zar := zar.insert n
+      let v? := if n.isAnonymous then some t else if !minMashru env n then none else match env.find? n with
+        | some (.defnInfo d) => some d.value
+        | _ => none
+      let some v := v? | continue
+      adad := adad + 1
+      let wahda := (modOf env n).getD .anonymous
+      if !n.isAnonymous then tali := tali ++ v.getUsedConstants
+      let mut zur : Std.HashSet Expr := {}
+      let mut saff : Array Expr := #[v]
+      while !saff.isEmpty do
+        let e := saff.back!
+        saff := saff.pop
+        if zur.contains e then continue
+        zur := zur.insert e
+        if zur.size > 4000 then break
+        if !e.hasLooseBVars && !e.hasFVar && !e.hasMVar && !e.hasLevelParam && !e.isSort && !e.isForall && !e.isLambda then
+          let ty? ← amin (try some <$> inferType e catch _ => pure none) none
+          if let some ty := ty? then
+            if let .const h _ := ty.getAppFn then
+              if !ty.hasLooseBVars && (m.getD h #[]).size < 60 then
+                let e' ← if h == ``Nat then
+                    match Kernel.whnf env {} e with
+                    | .ok (.lit (.natVal k)) => pure (if k < 1000000000 then some (mkNatLit k) else none)
+                    | _ => pure none
+                  else pure (some e)
+                if let some e' := e' then
+                  unless ithbat.contains e' do
+                    let q? ← amin (try pure (!(← Meta.isProp ty)) catch _ => pure false) false
+                    if q? then
+                      ithbat := ithbat.insert e'
+                      m := m.insert h ((m.getD h #[]).push ⟨e', ty, wahda, [n]⟩)
+        match e with
+        | .app g a => saff := (saff.push g).push a
+        | .lam _ d b _ | .forallE _ d b _ => saff := (saff.push d).push b
+        | .letE _ d x b _ => saff := ((saff.push d).push x).push b
+        | .mdata _ b | .proj _ _ b => saff := saff.push b
+        | _ => pure ()
+    awwal := false
+    tabaqa := tali
+  return m
+
+/-- إسقاطُ بنيةٍ معلومةِ المنشئ يُحسب، فلا يبقى في الفرض مجهولٌ لا يتعلّق به. -/
+def isqatHasab (e : Expr) : MetaM Expr := do
+  let env ← getEnv
+  let haqlOf (s : Expr) (i : Nat) (baad : Array Expr) : Option Expr := match s.getAppFn with
+    | .const c _ => match env.find? c with
+      | some (.ctorInfo k) => if s.getAppNumArgs == k.numParams + k.numFields && i < k.numFields then some ((s.getArg! (k.numParams + i)).beta baad) else none
+      | _ => none
+    | _ => none
+  Core.transform e (post := fun x => do
+    match x with
+    | .proj _ i s => match haqlOf s i #[] with | some y => return .done y | none => return .done x
+    | _ =>
+      let .const f _ := x.getAppFn | return .done x
+      match env.getProjectionFnInfo? f with
+      | some q =>
+        if x.getAppNumArgs > q.numParams then
+          match haqlOf (x.getArg! q.numParams) q.i (x.getAppArgs.extract (q.numParams + 1) x.getAppNumArgs) with
+          | some y => return .done y
+          | none => return .done x
+        else return .done x
+      | none => return .done x)
+
+/-- مبرهناتُ المشروع برأس نتيجتها. -/
+abbrev Fahras := Std.HashMap (Name × Name) (Array (Name × Name))
+
+partial def natijaOf : Expr → Expr
+  | .forallE _ _ b _ => natijaOf b
+  | .mdata _ b => natijaOf b
+  | t => t
+
+def fahrasMubarhanat (env : Environment) : Fahras := Id.run do
+  let mut m : Fahras := {}
+  for (n, c) in env.constants.map₁.toList do
+    if let .thmInfo d := c then
+      if minMashru env n && !musaid n && d.type.isForall then
+        if let some (a, b) := miftah2 (natijaOf d.type) then
+          if (m.getD (a, b) #[]).size < 400 then m := m.insert (a, b) ((m.getD (a, b) #[]).push (n, (modOf env n).getD .anonymous))
+  return m
+
+/-- الحقائقُ المغلقةُ مفكوكةَ العطف: (البرهانُ، العبارةُ، الوحدة) بمفتاحها، والمفتاحُ على صيغة الرأس. -/
+abbrev Haqaiq := Std.HashMap (Name × Name) (Array (Expr × Expr × Name))
+
+partial def fakkAtf (p t : Expr) (acc : Array (Expr × Expr)) (umq : Nat) : Array (Expr × Expr) :=
+  match umq with
+  | 0 => acc.push (p, t)
+  | k + 1 =>
+    let t := t.consumeMData
+    if t.isAppOfArity ``And 2 then
+      let a := t.getArg! 0
+      let b := t.getArg! 1
+      fakkAtf (mkApp3 (mkConst ``And.right) a b p) b (fakkAtf (mkApp3 (mkConst ``And.left) a b p) a acc k) k
+    else acc.push (p, t)
+
+def haqaiq (env : Environment) : Haqaiq := Id.run do
+  let mut m : Haqaiq := {}
+  for (n, c) in env.constants.map₁.toList do
+    if let .thmInfo d := c then
+      if minMashru env n && !musaid n && d.levelParams.isEmpty && !d.type.isForall then
+        let w := (modOf env n).getD .anonymous
+        for (p, t) in fakkAtf (mkConst n) d.type #[] 40 do
+          if let some k := miftah2 t then
+            if (m.getD k #[]).size < 600 then m := m.insert k ((m.getD k #[]).push (p, t, w))
+  return m
+
+/-- دوالُّ المشروع المعرَّفةُ بلا وسيطٍ نوعيّ، برأس نتيجتها وعدد وسائطها. -/
+abbrev Duwal := Std.HashMap (Name × Nat) (Array (Name × Name))
+
+def duwal (env : Environment) : Duwal := Id.run do
+  let mut m : Duwal := {}
+  for (n, c) in env.constants.map₁.toList do
+    if let .defnInfo d := c then
+      if minMashru env n && !musaid n && d.levelParams.isEmpty && d.type.isForall && !d.type.getForallBody.isSort then
+        if let some h := rasNatija d.type then
+          let k := (h, adadWasait d.type)
+          if (m.getD k #[]).size < 4000 then m := m.insert k ((m.getD k #[]).push (n, (modOf env n).getD .anonymous))
+  return m
+
+/-- قُربُ الوحدة من وحدة المبرهنة: هي نفسُها، ثمّ ما يشاركها البادئة، ثمّ المجلّد، ثمّ غيرُه. -/
+def bud (a b : Name) : Nat :=
+  let x := a.components
+  let y := b.components
+  if a == b then 0 else
+  match x, y with
+  | [_, p], [_, q] => if q.toString.startsWith p.toString || p.toString.startsWith q.toString then 1 else if x.head? == y.head? then 2 else 3
+  | _, _ => if x.head? == y.head? then 2 else 3
+
+/-- حكمُ النواة على قضيّةٍ مغلقة: صادقةٌ ببرهانها، أو كاذبة، أو لها قرارٌ لم تحسمه، أو لا قرارَ لها. -/
+inductive Qarar where
+  | sadiq (p : Expr)
+  | kadhib
+  | muallaq
+  | bila
+
+def qarar (p : Expr) : MetaM Qarar := do
+  try
+    let inst ← synthInstance (mkApp (mkConst ``Decidable) p)
+    let inst ← instantiateMVars inst
+    if inst.hasFVar || inst.hasMVar then return .bila
+    let d := mkApp2 (mkConst ``Decidable.decide) p inst
+    match Kernel.whnf (← getEnv) {} d with
+    | .ok r =>
+      if r.isConstOf ``Bool.true then return .sadiq (mkApp3 (mkConst ``of_decide_eq_true) p inst (mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)))
+      if r.isConstOf ``Bool.false then return .kadhib
+      return .muallaq
+    | _ => return .muallaq
+  catch _ => return .bila
+
+def nawat (e : Expr) : MetaM Expr := do
+  if e.hasFVar then return e
+  if e.hasMVar then return ← amin (whnf e) e
+  match Kernel.whnf (← getEnv) {} e with
+  | .ok r => return r
+  | _ => return e
+
+/-- رأسان منشئان مختلفان (بعد حساب النواة): لا يتساويان. -/
+def tanafi (l r : Expr) : MetaM Bool := do
+  let env ← getEnv
+  match l.getAppFn, r.getAppFn with
+  | .const a _, .const b _ => return a != b && env.isConstructor a && env.isConstructor b
+  | _, _ => return false
+
+/-- توحيدٌ لا يُسقط البحثَ إن بلغ عمقَ العود. -/
+def tawhid (a b : Expr) : MetaM Bool := amin (try isDefEq a b catch _ => pure false) false
+
+/-- الدفعُ على العبارة، ثمّ على فكّ رأسها ثلاثَ درجات. -/
+partial def dafFakk (t : Expr) (k : Nat) : MetaM (Option Expr) := do
+  match ← amin (daf t) none with
+  | some p => return some p
+  | none =>
+    if k == 0 then return none
+    let t' ← amin (do match ← unfoldDefinition? t with | some x => pure (some x) | none => pure none) none
+    match t' with
+    | some x => dafFakk x.headBeta (k - 1)
+    | none => return none
+
+/-- حجمُ الحدّ إلى سقف. -/
+def hajm (e : Expr) (saqf : Nat) : Nat := Id.run do
+  let mut n := 0
+  let mut saff := #[e]
+  while !saff.isEmpty && n < saqf do
+    let x := saff.back!
+    saff := saff.pop
+    n := n + 1
+    match x with
+    | .app f a => saff := (saff.push f).push a
+    | .lam _ d b _ | .forallE _ d b _ => saff := (saff.push d).push b
+    | .letE _ d v b _ => saff := ((saff.push d).push v).push b
+    | .mdata _ b | .proj _ _ b => saff := saff.push b
+    | _ => pure ()
+  return n
+
+/-- `f = some ?x` (أو معكوسًا) و`f` مغلقٌ حاصل: القيمةُ `f.get` بعينها، فلا تُنشر. -/
+def bilHusul (g : MVarId) (l r : Expr) : MetaM Bool := do
+  let env ← getEnv
+  let jarrib (f v : Expr) (maqlub : Bool) : MetaM Bool := do
+    if f.hasExprMVar || f.hasFVar then return false
+    let (``Option.some, #[ty, x]) := v.getAppFnArgs | return false
+    unless x.isMVar do return false
+    if f.isAppOf ``Option.some || f.isAppOf ``Option.none then return false
+    let u ← match ← amin (getLevel ty) Level.zero with
+      | .succ u => pure u
+      | _ => return false
+    let hasil := mkApp2 (mkConst ``Option.isSome [u]) ty f
+    match Kernel.whnf env {} hasil with
+    | .ok b =>
+      unless b.isConstOf ``Bool.true do return false
+      let h := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+      let h ← mkExpectedTypeHint h (mkApp3 (mkConst ``Eq [1]) (mkConst ``Bool) hasil (mkConst ``Bool.true))
+      let q := mkApp3 (mkConst ``Option.get [u]) ty f h
+      match Kernel.whnf env {} q with
+      | .ok w => if hajm w 80 < 80 then return false
+      | _ => pure ()
+      unless ← tawhid x q do return false
+      let p := mkApp3 (mkConst ``Option.some_get [u]) ty f h
+      let p ← if maqlub then pure p else mkEqSymm p
+      g.assign p
+      return true
+    | _ => return false
+  if ← jarrib l r false then return true
+  jarrib r l true
+
+structure Siyaq where
+  T : Thawabit
+  M : Mughlaqa
+  P : Majma
+  Q : Majma
+  F : Fahras
+  H : Haqaiq
+  D : Duwal
+  aqall : IO.Ref (Nat × String)
+  ism : Name
+  wahda : Name
+  mizan : IO.Ref Nat
+  badhra : IO.Ref Nat
+  dafMizan : IO.Ref Nat
+  haddMurashshah : Nat
+  wahid : Bool
+  bilMubarhanat : Bool
+  mushtaqq : Bool
+
+/-- أقربُ ما بلغه البحث: أقلُّ ما بقي من الفروض وأوّلُها. -/
+def Siyaq.sajjil (C : Siyaq) (k : Nat) (g : MVarId) : MetaM Unit := do
+  if k < (← C.aqall.get).1 then
+    let t ← instantiateMVars (← g.getType)
+    let x ← tryCatchRuntimeEx (satr1 t) (fun _ => pure "؟")
+    C.aqall.set (k, x)
+
+def murashshahHasad (C : Siyaq) (mas : List Name) (ty0 : Expr) (hadd : Nat) : MetaM (Array (Expr × List Name)) := do
+  let ty ← instantiateMVars ty0
+  let w ← whnfR ty
+  let .const h _ := w.getAppFn | return #[]
+  let mut out0 := #[]
+  for q in C.Q.getD h #[] do
+    if out0.size ≥ 40 then break
+    if ← (if w.hasExprMVar then pure true else withReducibleAndInstances (tawhid q.ty w)) then out0 := out0.push (q.e, q.masadir)
+  let a := (C.P.getD h #[]).map fun q => (if q.masadir.any mas.contains then 0 else 1 + bud C.wahda q.wahda, q)
+  let mut out := out0
+  -- الخفيفُ أوّلًا: ما رأسُه منشئٌ لا يُحسب، فيُجرَّب قبل ما رأسُه دالّةٌ يثقل حسابُها.
+  let env ← getEnv
+  let khafif := (a.filter fun (_, q) => match q.e.getAppFn with
+    | .const n _ => env.isConstructor n && hajm q.e 60 < 60
+    | .lit _ => true
+    | _ => false).qsort fun x y => x.1 < y.1
+  for (_, q) in khafif do
+    if out.size ≥ out0.size + 14 then break
+    if ← (if w.hasExprMVar then pure true else withReducibleAndInstances (tawhid q.ty w)) then
+      unless out0.any (·.1 == q.e) do out := out.push (q.e, q.masadir)
+  let awwal := out
+  for k in [0:5] do
+    let tabaqa := (a.filter fun x => x.1 == k).map (·.2)
+    for q in ← baathir C.badhra tabaqa do
+      if out.size ≥ hadd then break
+      if ← (if w.hasExprMVar then pure true else withReducibleAndInstances (tawhid q.ty w)) then
+        unless awwal.any (·.1 == q.e) do out := out.push (q.e, q.masadir)
+  return out
+
+/-- قيمٌ مشتقّة: نتيجةُ دالّةٍ من المشروع على معطياتٍ مجهولة، أو عنصرُ قائمتها الأوّل أو الثاني، أو ما في خيارها؛ والشرطُ هدفٌ جديد. وللأعداد ما دون 131. -/
+def mushtaqqat (C : Siyaq) (ty0 : Expr) : MetaM (Array (MetaM (Option Expr))) := do
+  let w ← whnfR (← instantiateMVars ty0)
+  if w.hasExprMVar || w.isSort then return #[]
+  let .const h _ := w.getAppFn | return #[]
+  if h == ``Nat then return (Array.range 131).map fun k => pure (some (mkNatLit k))
+  let .succ u ← getLevel w | return #[]
+  let env ← getEnv
+  let mut out : Array (MetaM (Option Expr)) := #[]
+  for wasait in [1:5] do
+    for (ras, naw) in [(h, 0), (``Option, 1), (``List, 2)] do
+      let q := (((C.D.getD (ras, wasait) #[]).map fun (n, m) => (bud C.wahda m, n)).filter fun x => x.1 ≤ 2).qsort fun x y => x.1 < y.1
+      for (_, n) in q.toList.take 40 do
+        let some c := env.find? n | continue
+        -- النوعُ أوّلًا بلا مجاهيلَ باقية
+        let s ← saveState
+        let ok ← amin (do
+          let (ms, _, res) ← forallMetaTelescope c.type
+          for m in ms do if (← inferType m).isSort then return false
+          match naw, res.getAppFnArgs with
+          | 0, _ => withReducibleAndInstances (tawhid res w)
+          | 1, (``Option, #[t]) => withReducibleAndInstances (tawhid t w)
+          | 2, (``List, #[t]) => withReducibleAndInstances (tawhid t w)
+          | _, _ => return false) false
+        s.restore
+        unless ok do continue
+        for i in (if naw == 2 then [0, 1] else [0]) do
+          out := out.push do
+            let (ms, _, res) ← forallMetaTelescope c.type
+            let e := mkAppN (mkConst n) ms
+            match naw, res.getAppFnArgs with
+            | 1, (``Option, #[t]) =>
+              let hh ← mkFreshExprMVar (mkApp3 (mkConst ``Eq [1]) (mkConst ``Bool) (mkApp2 (mkConst ``Option.isSome [u]) t e) (mkConst ``Bool.true))
+              return some (mkApp3 (mkConst ``Option.get [u]) t e hh)
+            | 2, (``List, #[t]) =>
+              let hh ← mkFreshExprMVar (← mkAppM ``LT.lt #[mkNatLit i, mkApp2 (mkConst ``List.length [u]) t e])
+              return some (← mkAppM ``GetElem.getElem #[e, mkNatLit i, hh])
+            | _, _ => if ← tawhid res w then return some e else return none
+  return out
+
+/-- حقيقةٌ محصودةٌ أو مبرهنةٌ مغلقةٌ تطابق الفرض. -/
+def bilHaqiqa (C : Siyaq) (t : Expr) (hadd : Nat) : MetaM (Array Expr) := do
+  let .const h _ := t.getAppFn | return #[]
+  if mamnuRas.contains h || h == ``Membership.mem then return #[]
+  let a := (C.P.getD h #[]).map fun q => (bud C.wahda q.wahda, q)
+  let a := a.qsort fun x y => x.1 < y.1
+  let mut out := #[]
+  for (_, q) in a do
+    if out.size ≥ hadd then break
+    let s ← saveState
+    if ← withReducibleAndInstances (tawhid t q.ty) then out := out.push q.e
+    s.restore
+  return out
+
+/-- حقيقةٌ من عطف مبرهنةٍ مغلقةٍ تطابق الفرضَ أو تعيّن مجاهيلَه. -/
+def bilHaqaiq (C : Siyaq) (t : Expr) (hadd : Nat) : MetaM (Array Expr) := do
+  let some k := miftah2 t | return #[]
+  let a := (C.H.getD k #[]).map fun (p, te, w) => (bud C.wahda w, p, te)
+  let a := a.qsort fun x y => x.1 < y.1
+  let mut out := #[]
+  for (_, p, te) in a do
+    if out.size ≥ hadd then break
+    let s ← saveState
+    if ← withReducibleAndInstances (tawhid t te) then out := out.push p
+    s.restore
+  return out
+
+/-- مرشَّحو دالّة: إسقاطٌ إلى وسيطٍ من نوع النتيجة، ودوالُّ المشروع بنوعها، وثابتةٌ على قيمةٍ محصودة. -/
+def murashshahDalla (C : Siyaq) (ty0 : Expr) (hadd : Nat) : MetaM (Array Expr) := do
+  let ty ← instantiateMVars ty0
+  if ty.hasExprMVar then return #[]
+  let isqat ← forallTelescopeReducing ty fun xs r => do
+    let mut out := #[]
+    for x in xs.reverse do
+      if ← tawhid (← inferType x) r then out := out.push (← mkLambdaFVars xs x)
+    return out
+  let some h := rasNatija ty | return isqat
+  let a := (C.D.getD (h, adadWasait ty) #[]).map fun (n, w) => (bud C.wahda w, n)
+  let a := a.qsort fun x y => x.1 < y.1
+  let mut out := isqat
+  for (_, n) in a do
+    if out.size ≥ hadd then break
+    let some c := (← getEnv).find? n | continue
+    if ← withReducibleAndInstances (tawhid c.type ty) then out := out.push (mkConst n)
+  let thabit ← forallTelescopeReducing ty fun xs r => do
+    if r.hasFVar then return #[]
+    let .const h _ := r.getAppFn | return #[]
+    let mut o := #[]
+    for q in (C.Q.getD h #[]) ++ (((C.P.getD h #[]).map fun q => (bud C.wahda q.wahda, q)).qsort fun x y => x.1 < y.1).map (·.2) do
+      if o.size ≥ 6 then break
+      if ← withReducibleAndInstances (tawhid q.ty r) then o := o.push (← mkLambdaFVars xs q.e)
+    return o
+  return out ++ thabit
+
+open Elab Term in
+/-- إغلاقٌ بتكتيكٍ أوسع: تفكيكُ حالاتِ ما أُدخل. -/
+def dafHalat (p : Expr) : MetaM (Option Expr) := do
+  let s ← saveState
+  try
+    let (e, _) ← (do
+      let stx ← `(by first
+        | (intro x; cases x <;> first | rfl | decide | (simp_all; done))
+        | (intro x y; cases x <;> cases y <;> first | rfl | decide | (simp_all; done))
+        | (intro x h; cases x <;> first | rfl | decide | (simp_all; done) | (exact absurd h (by decide)))
+        | (intros; first | rfl | decide | (simp_all; done) | omega | (constructor <;> first | rfl | assumption | decide | (simp_all; done))))
+      let e ← elabTermEnsuringType stx p
+      synthesizeSyntheticMVarsNoPostponing
+      instantiateMVars e : TermElabM Expr).run
+    if e.hasMVar || e.hasSyntheticSorry then s.restore; return none
+    return some e
+  catch _ => s.restore; return none
+
+/-- فرضٌ كلّيٌّ مغلق: بمبرهنةٍ في المشروع على نتيجته، وفروضُها من وسائطه أو بالنواة. -/
+def bilKulliyya (C : Siyaq) (t : Expr) (hadd : Nat) : MetaM (Option Expr) := do
+  unless t.isForall do return none
+  let some k := miftah2 (natijaOf t) | return none
+  let a := (C.F.getD k #[]).filter fun (n, _) => n != C.ism
+  let a := a.map fun (n, w) => (bud C.wahda w, n)
+  let a := a.qsort fun x y => x.1 < y.1
+  let env ← getEnv
+  for (_, n) in a.toList.take hadd do
+    let some c := env.find? n | continue
+    let s ← saveState
+    let r ← amin (try
+      forallTelescope t fun xs body => do
+        let ls ← mkFreshLevelMVars c.levelParams.length
+        let (ms, _, res) ← forallMetaTelescope (c.type.instantiateLevelParams c.levelParams ls)
+        unless ← tawhid res body do return none
+        for m in ms.reverse do
+          unless ← m.mvarId!.isAssigned do
+            let mt ← instantiateMVars (← m.mvarId!.getType)
+            let mut tamm := false
+            for x in xs.reverse do
+              if ← tawhid (← inferType x) mt then
+                if ← tawhid m x then tamm := true; break
+            unless tamm do
+              if (← isClass? mt).isSome then
+                m.mvarId!.assign (← synthInstance mt)
+              else if ← Meta.isProp mt then
+                match ← daf mt with
+                | some p => m.mvarId!.assign p
+                | none => return none
+              else return none
+        let e ← instantiateMVars (← mkLambdaFVars xs (mkAppN (mkConst n ls) ms))
+        if e.hasMVar || e.hasFVar then return none else return some e
+      catch _ => pure none) none
+    if let some e := r then return some e
+    s.restore
+  return none
+
+/-- عناصرُ القائمة المغلقة (بحساب النواة) وبرهانُ عضويّة كلٍّ منها. -/
+def udwiyya (C : Siyaq) (t : Expr) (hadd : Nat) : MetaM (Option (Array (MetaM (Option Expr)))) := do
+  let (``Membership.mem, #[_, g, _, L, x]) := t.getAppFnArgs | return none
+  unless g.isAppOf ``List do return none
+  let L ← instantiateMVars L
+  if L.hasExprMVar then return none
+  let mut anasir : Array (Expr × Expr × Expr × Level) := #[]
+  let mut l ← nawat L
+  for _ in [0:200] do
+    if l.isAppOfArity ``List.cons 3 then
+      let u := match l.getAppFn with | .const _ (u :: _) => u | _ => Level.zero
+      anasir := anasir.push (l.getArg! 0, l.getArg! 1, l.getArg! 2, u)
+      l ← nawat (l.getArg! 2)
+    else break
+  if anasir.isEmpty then return (if l.isAppOf ``List.nil then some #[] else none)
+  let mutaghayyir := x.hasExprMVar
+  let mut mawadi : Array Nat := (Array.range anasir.size)
+  if mutaghayyir then mawadi := (mawadi.take 2) ++ (← baathir C.badhra (mawadi.extract 2 mawadi.size))
+  let mut out : Array (MetaM (Option Expr)) := #[]
+  for k in mawadi.take hadd do
+    let (ty, a, tl, u) := anasir[k]!
+    out := out.push do
+      if x.isMVar && hajm a 80 ≥ 80 then
+        match ← qarar (← mkAppM ``LT.lt #[mkNatLit k, ← mkAppM ``List.length #[L]]) with
+        | .sadiq h =>
+          let p ← mkAppOptM ``List.getElem_mem #[none, some L, some (mkNatLit k), some h]
+          let (``Membership.mem, #[_, _, _, _, y]) := (← inferType p).getAppFnArgs | return none
+          if ← tawhid x y then return some p else return none
+        | _ => return none
+      if ← tawhid x a then
+        let mut pr := mkApp3 (mkConst ``List.Mem.head [u]) ty a tl
+        for j in (List.range k).reverse do
+          let (_, b, tl', _) := anasir[j]!
+          pr := mkAppN (mkConst ``List.Mem.tail [u]) #[ty, a, b, tl', pr]
+        return some pr
+      else return none
+  return some out
+
+/-- تطبيقُ مبرهنةٍ في المشروع نتيجتُها على رأس الفرض: فروضُها أهدافٌ جديدة. -/
+def bilMubarhana (C : Siyaq) (t : Expr) (hadd : Nat) : MetaM (Array (MetaM (Option Expr))) := do
+  let some k := miftah2 t | return #[]
+  let a := (C.F.getD k #[]).filter fun (n, _) => n != C.ism
+  let a := a.map fun (n, w) => (bud C.wahda w, n)
+  let a := a.qsort fun x y => x.1 < y.1
+  let env ← getEnv
+  return (a.toList.take hadd).toArray.map fun (_, n) => do
+    let some c := env.find? n | return none
+    let ls ← mkFreshLevelMVars c.levelParams.length
+    let (ms, _, res) ← forallMetaTelescope (c.type.instantiateLevelParams c.levelParams ls)
+    if ← withReducibleAndInstances (tawhid res t) then return some (mkAppN (mkConst n ls) ms) else return none
+
+partial def fatsh (C : Siyaq) (mas : List Name) (ahdaf : List (MVarId × Nat)) : MetaM Bool := do
+  if (← C.mizan.get) == 0 then return false
+  let mut qa : List (MVarId × Nat) := []
+  for (g, u) in ahdaf do
+    unless ← g.isAssigned do
+      unless qa.any (·.1 == g) do qa := qa ++ [(g, u)]
+  -- ١. ما أُغلق
+  let mut baqi := []
+  let mut sab := []
+  for (g, u) in qa do
+    let t ← isqatHasab (← instantiateMVars (← g.getType))
+    if (← isClass? t).isSome then
+      if !t.hasExprMVar then
+        match ← (try some <$> synthInstance t catch _ => pure none) with
+        | some v => g.assign v
+        | none => return false
+      else baqi := baqi ++ [(g, u)]
+    else if !t.hasExprMVar && (← Meta.isProp t) then
+      match ← qarar t with
+      | .sadiq p => g.assign p
+      | .kadhib => return false
+      | .muallaq => sab := sab ++ [(g, u, t, true)]
+      | .bila => sab := sab ++ [(g, u, t, false)]
+    else
+      -- مساواةٌ أحدُ طرفيها مغلق
+      if let (``Eq, #[_, l, r]) := t.getAppFnArgs then
+        let l ← instantiateMVars l; let r ← instantiateMVars r
+        if !l.hasExprMVar || !r.hasExprMVar then
+          if ← bilHusul g l r then continue
+          let l' ← nawat l; let r' ← nawat r
+          if ← tanafi l' r' then return false
+          if l'.isMVar || r'.isMVar || (match l'.getAppFn, r'.getAppFn with | .const a _, .const b _ => a == b | _, _ => false) then
+            if ← tawhid l' r' then
+              if ← tawhid (mkMVar g) (← mkExpectedTypeHint (← mkEqRefl l) (← instantiateMVars t)) then continue
+            else return false
+      baqi := baqi ++ [(g, u)]
+  -- صعبٌ مغلق: حقيقةٌ أو تكتيكٌ أو تفكيك
+  for (g, u, t, muallaq) in sab do
+    let mut tamm := false
+    for e in (← bilHaqiqa C t 1) ++ (← bilHaqaiq C t 1) do
+      if ← tawhid (mkMVar g) e then tamm := true; break
+    if tamm then continue
+    if (← C.dafMizan.get) > 0 then
+      C.dafMizan.modify (· - (if muallaq then 6 else 1))
+      match ← dafFakk t (if muallaq then 0 else 3) with
+      | some p => if ← tawhid (mkMVar g) p then continue
+      | none => pure ()
+      if t.isForall then
+        match ← amin (dafHalat t) none with
+        | some p => if ← tawhid (mkMVar g) p then continue
+        | none => pure ()
+        match ← amin (bilKulliyya C t 12) none with
+        | some p => if ← tawhid (mkMVar g) p then continue
+        | none => pure ()
+    C.sajjil (sab.length + baqi.length) g
+    if u == 0 then return false
+    let s ← saveState
+    let baqiHuna := (sab.filterMap fun (g', u', _, _) => if g' == g then none else some (g', u')) ++ baqi
+    let kull ← match ← amin (udwiyya C t 40) none with
+      | some a => pure a
+      | none => pure ((← amin (badailFard C.M t) #[]) ++ (← bilMubarhana C t 8))
+    for b in kull do
+      if (← C.mizan.get) == 0 then return false
+      C.mizan.modify (· - 1)
+      if let some e ← amin b none then
+        if ← tawhid (mkMVar g) e then
+          let jd := (← getMVars e).toList.map fun m => (m, u - 1)
+          if ← fatsh C mas (jd ++ baqiHuna) then return true
+      s.restore
+    return false
+  if baqi.isEmpty then return true
+  -- هل تعيّن شيءٌ في هذه الدورة؟
+  if ← baqi.anyM fun (g, _) => do let t ← instantiateMVars (← g.getType); pure (!t.hasExprMVar && ((← Meta.isProp t) || (← isClass? t).isSome)) then
+    return ← fatsh C mas baqi
+  -- ٢. عضويّةٌ في قائمةٍ مغلقة، أو حقيقةٌ تعيّن المجاهيل
+  for (g, u) in baqi do
+    let t ← instantiateMVars (← g.getType)
+    if (← Meta.isProp t) && !(← isClass? t).isSome then
+      let mughlaqa := match t.getAppFnArgs with
+        | (``Membership.mem, #[_, _, _, L, _]) => !L.hasExprMVar
+        | (``Exists, _) | (``And, _) | (``Or, _) => true
+        | _ => false
+      if mughlaqa then
+        let s ← saveState
+        let kull ← match ← amin (udwiyya C t 24) none with
+          | some a => pure a
+          | none => amin (badailFard C.M t) #[]
+        for b in kull do
+          if (← C.mizan.get) == 0 then return false
+          C.mizan.modify (· - 1)
+          if let some e ← amin b none then
+            if ← tawhid (mkMVar g) e then
+              let jd := (← getMVars e).toList.map fun m => (m, u - 1)
+              if ← fatsh C mas (jd ++ baqi) then return true
+          s.restore
+        return false
+  for (g, u) in baqi do
+    let t ← instantiateMVars (← g.getType)
+    if (← Meta.isProp t) && !(← isClass? t).isSome then
+      let s ← saveState
+      for e in (← bilHaqaiq C t 24) ++ (← bilHaqiqa C t 24) do
+        if (← C.mizan.get) == 0 then return false
+        C.mizan.modify (· - 1)
+        if ← tawhid (mkMVar g) e then
+          if ← fatsh C mas baqi then return true
+        s.restore
+      if u > 0 && C.bilMubarhanat then
+        for b in ← bilMubarhana C t 5 do
+          if (← C.mizan.get) == 0 then return false
+          C.mizan.modify (· - 1)
+          if let some e ← amin b none then
+            if ← tawhid (mkMVar g) e then
+              let jd := (← getMVars e).toList.map fun m => (m, u - 1)
+              if ← fatsh C mas (jd ++ baqi) then return true
+          s.restore
+  -- ٣. معطًى: الأصنافُ (الأنواع) أخيرًا، وما لا يظهر إلّا طرفًا أيمن أخيرًا
+  let mut muakhkhar : List MVarId := []
+  let mut muta := []
+  for (g, u) in baqi do
+    let t ← instantiateMVars (← g.getType)
+    if ← Meta.isProp t then
+      if let (``Eq, #[_, l, r]) := t.getAppFnArgs then
+        let ml ← getMVars l
+        muakhkhar := muakhkhar ++ (← getMVars r).toList.filter fun m => !ml.contains m
+      for m in ← getMVars t do
+        unless baqi.any (·.1 == m) || muta.any (fun (x : MVarId × Nat × Expr) => x.1 == m) do muta := muta ++ [(m, u, ← instantiateMVars (← m.getType))]
+    else if !(← isClass? t).isSome then muta := muta ++ [(g, u, t)]
+  let anwa := muta.filter fun (_, _, t) => t.isSort
+  let qiyam := muta.filter fun (_, _, t) => !t.isSort
+  let ghayr := qiyam.filter fun (m, _, _) => !muakhkhar.contains m
+  -- ما له محصودٌ يُقدَّم على ما لا محصودَ له إن كان نوعُه مجهولَ الوسيط
+  let lahu := ghayr.filter fun (_, _, t) => match t.getAppFn with | .const h _ => C.P.contains h | _ => false
+  let bilaMajhul := ghayr.filter fun (_, _, t) => !t.hasExprMVar
+  for (g, u, t) in lahu.filter (fun (_, _, t) => t.hasExprMVar) ++ bilaMajhul ++ anwa ++ ghayr ++ qiyam do
+    let mut kull : Array (MetaM (Option Expr) × List Name) := (← murashshahHasad C mas t C.haddMurashshah).map fun (e, x) => (pure (some e), x)
+    if !t.hasExprMVar then
+      if t.isSort && C.wahid then kull := #[(pure (some (mkConst ``Unit)), [])]
+      else
+        let w ← amin (whnf t) t
+        if w.isAppOfArity ``Quot 2 then
+          kull := kull.push (do let a ← mkFreshExprMVar (w.getArg! 0); return some (mkApp3 (mkConst ``Quot.mk w.getAppFn.constLevels!) (w.getArg! 0) (w.getArg! 1) a), [])
+        if C.mushtaqq && u > 0 then
+          let ms ← amin (mushtaqqat C t) #[]
+          kull := kull.extract 0 (min 8 kull.size) ++ ms.map (fun e => (e, [])) ++ kull.extract 8 kull.size
+        let dl ← if w.isForall then amin (murashshahDalla C t 40) #[] else pure #[]
+        kull := kull ++ dl.map fun e => (pure (some e), [])
+        let jd := (← badailMuta C.T true (min u 2) t).map fun b => (b, [])
+        kull := kull ++ jd
+    if kull.isEmpty then continue
+    let s ← saveState
+    for (b, x) in kull do
+      if (← C.mizan.get) == 0 then return false
+      C.mizan.modify (· - 1)
+      if let some e ← amin b none then
+        if ← tawhid (← inferType e) t then
+          if ← tawhid (mkMVar g) e then
+            let jd := (← getMVars e).toList.map fun m => (m, u - 1)
+            let mushtarak := x.filter mas.contains
+            if ← fatsh C (if mushtarak.isEmpty then (x ++ mas).take 24 else mushtarak) (jd ++ baqi) then return true
+      s.restore
+    return false
+  return false
+
+def tatbiqH (mushtaqq : Bool) (T : Thawabit) (M : Mughlaqa) (P Q : Majma) (F : Fahras) (H : Haqaiq) (D : Duwal) (aqall : IO.Ref (Nat × String)) (hadd : Nat) (n : Name) (c : ConstantInfo) (lv : Level) (wahid bilMubarhanat : Bool) (umq qadr bidhra : Nat) : MetaM (Option (Expr × Expr)) := do
+  let ls := c.levelParams.map fun _ => lv
+  let (ms, _, _) ← forallMetaTelescope (c.type.instantiateLevelParams c.levelParams ls)
+  let nafy := (natijaOf c.type).consumeMData.isConstOf ``False && ms.size > 0
+  let akhir := if nafy then ms.back? else none
+  let ms := if nafy then ms.pop else ms
+  if let some a := akhir then unless ← Meta.isProp (← inferType a) do return none
+  let C : Siyaq := { T, M, P, Q, F, H, D, aqall, ism := n, wahda := (modOf (← getEnv) n).getD .anonymous, mizan := ← IO.mkRef qadr, badhra := ← IO.mkRef bidhra, dafMizan := ← IO.mkRef 16, haddMurashshah := hadd, wahid, bilMubarhanat, mushtaqq }
+  if ← fatsh C [] (ms.toList.map fun m => (m.mvarId!, umq)) then
+    let r := fakkMusaid (← getEnv) (← instantiateMVars (mkAppN (mkConst n ls) ms))
+    if r.hasMVar || r.hasFVar then return none
+    let t ← instantiateMVars (← inferType r)
+    unless ← yaqbal r t do return none
+    return some (r, t)
+  return none
 
 set_option maxHeartbeats 0 in
 #eval show MetaM Unit from do
   let env ← getEnv
   let T := thawabit env
   let mut M := mughlaqa env
-  let ma ← IO.getEnv "SHAHID_MATLUB"
+  let raqm (n : String) (d : Nat) : IO Nat := do return ((← IO.getEnv n).bind String.toNat?).getD d
   let sijill := (← IO.getEnv "SHAHID_MAKHRAJ").getD ""
-  -- عددُ دورات البحث (ثلاثٌ افتراضًا)؛ وبصفرٍ يُنشر من البراهين وحدها.
-  let dawrat := ((← IO.getEnv "SHAHID_DAWRAT").bind String.toNat?).getD 3
+  let mizan ← raqm "SHAHID_MIZAN" 20000000
+  let qadr ← raqm "SHAHID_QADR" 400
+  let bidhra ← raqm "SHAHID_BIDHRA" 1
+  let turuq ← raqm "SHAHID_TURUQ" 5
+  let dawrat := (← IO.getEnv "SHAHID_DAWRAT").getD "01234"
+  let fiha (c : Char) : Bool := dawrat.any (· == c)
   let ism (l : String) : Name := l.splitOn "." |>.foldl (fun a s => match s.toNat? with | some k => .num a k | none => .str a s) .anonymous
-  let L := (← IO.FS.lines (ma.getD "")).map ism
-  let mut S : Shuhud := {}
-  for n in L do
-    if let some c := env.find? n then
-      if !c.type.isForall && c.levelParams.isEmpty then S := S.insert n ⟨mkConst n, c.type, "مغلقة", "-"⟩
-  let baqi (S : Shuhud) : Std.HashSet Name := L.foldl (fun h n => if S.contains n then h else h.insert n) {}
-  let h ← IO.FS.Handle.mk (sijill ++ ".sayr") .write
+  let L := ((← IO.FS.lines ((← IO.getEnv "SHAHID_MATLUB").getD "")).filter (· != "")).map ism
+  let h ← IO.FS.Handle.mk (sijill ++ ".sayr") .append
   let sayr (s : String) : MetaM Unit := do h.putStrLn s; h.flush
-  sayr s!"مغلقة {S.size}"
-  S ← nashr (baqi S) S
-  sayr s!"نشر {S.size}"
-  for (dawra, mizan, qadr) in [(1, 4000000, 120), (2, 6000000, 60), (3, 9000000, 90)] do
-    if dawra > dawrat then continue
-    for (_, s) in S.toArray do if s.naw != "مغلقة" then M := M.zid s.burhan s.ibara
+  let o ← IO.FS.Handle.mk sijill .append
+  let ob ← IO.FS.Handle.mk (sijill ++ ".burhan") .append
+  let sajjil (n : Name) (r t : Expr) (naw bi : String) : MetaM Unit := do
+    o.putStrLn s!"{n}\t{naw}\t{bi}\t{(← tryCatchRuntimeEx (satr1 t) (fun _ => pure "؟"))}"
+    o.flush
+    ob.putStrLn s!"{n}\t{naw}\t{(tasdir r).getD "-"}"
+    ob.flush
+  let t0 ← IO.monoMsNow
+  let F := fahrasMubarhanat env
+  let Hq := if fiha '4' then haqaiq env else {}
+  let D := if fiha '4' then duwal env else {}
+  let mut H : Std.HashSet Name := {}
+  for n in L do if let some c := env.find? n then H := ruus env c.type H
+  for x in mamnuRas do H := H.erase x
+  let P ← if fiha '4' then hasad env H 600 200 64 else pure {}
+  sayr s!"حصاد: {P.size} رأسًا، {P.fold (fun a _ v => a + v.size) 0} حدًّا، {(← IO.monoMsNow) - t0} م.ث"
+  let mut tamm : Std.HashSet Name := {}
+  if fiha '0' then
+    let mut S : Shuhud := {}
+    for (n, c) in env.constants.map₁.toList do
+      if let .thmInfo d := c then
+        if minMashru env n && !musaid n && d.levelParams.isEmpty && !d.type.isForall then S := S.insert n ⟨mkConst n, d.type, "مغلقة", "-"⟩
+    let matlub : Std.HashSet Name := L.foldl (fun h n => if S.contains n then h else h.insert n) {}
+    let S' ← nashr matlub S
     for n in L do
-      if S.contains n then continue
-      let some c := env.find? n | continue
-      let jarrib (x : MetaM (Option (Expr × Expr))) : MetaM (Option (Expr × Expr)) :=
-        tryCatchRuntimeEx (withCurrHeartbeats <| withTheReader Core.Context (fun x => { x with maxHeartbeats := mizan, maxRecDepth := 4096 }) <| withoutModifyingEnv x) (fun _ => pure none)
-      if dawra == 1 then
-        for (bilM, lv) in [(false, Level.zero), (true, Level.zero), (true, Level.one)] do
-          if !S.contains n && !(lv == Level.one && c.levelParams.isEmpty) then
-            if let some (a, t) ← jarrib (tatbiq T M n c bilM lv qadr) then S := S.insert n ⟨a, t, "تطبيق", "-"⟩
-      else
-        for i in [0:12] do
-          if !S.contains n then
-            if let some (a, t) ← jarrib (tatbiqM T M n c (i % 2 == 0) Level.zero (2 + i % 3) qadr (i * 7919 + dawra)) then S := S.insert n ⟨a, t, "تطبيق", "-"⟩
-    sayr s!"بحث {dawra}: {S.size}"
-    S ← nashr (baqi S) S
-    sayr s!"نشر {dawra}: {S.size}"
-  let o ← IO.FS.Handle.mk sijill .write
+      if let some x := S'[n]? then
+        if x.naw != "مغلقة" then
+          sajjil n x.burhan x.ibara x.naw x.bi
+          tamm := tamm.insert n
+          sayr s!"تمّ {n} وُجد0 0"
+    sayr s!"نشر: {tamm.size}، {(← IO.monoMsNow) - t0} م.ث"
   for n in L do
-    match S[n]? with
-    | none => o.putStrLn s!"{n}\tبلا شاهد\t-\t"
-    | some s => o.putStrLn s!"{n}\t{s.naw}\t{s.bi}\t{(← tryCatchRuntimeEx (satr1 s.ibara) (fun _ => pure "؟"))}"
+    if tamm.contains n then continue
+    let some c := env.find? n | continue
+    sayr s!"بدء {n}"
+    let t1 ← IO.monoMsNow
+    let jarrib (m : Nat) (x : MetaM (Option (Expr × Expr))) : MetaM (Option (Expr × Expr)) :=
+      tryCatchRuntimeEx (withCurrHeartbeats <| withTheReader Core.Context (fun x => { x with maxHeartbeats := m, maxRecDepth := 4096 }) <| withoutModifyingEnv x) (fun _ => pure none)
+    let mut S : Option (Expr × Expr) := none
+    let mut j := ""
+    let nafy := (natijaOf c.type).consumeMData.isConstOf ``False
+    if fiha '1' && !nafy then
+      for (bilM, lv) in [(false, Level.zero), (true, Level.zero), (true, Level.one)] do
+        if S.isNone && !(lv == Level.one && c.levelParams.isEmpty) then
+          S ← jarrib 4000000 (tatbiq T M n c bilM lv 120)
+          j := "1"
+    for (d, m, q) in [('2', 6000000, 60), ('3', 9000000, 90)] do
+      if fiha d && !nafy then
+        for i in [0:12] do
+          if S.isNone then
+            S ← jarrib m (tatbiqM T M n c (i % 2 == 0) Level.zero (2 + i % 3) q (i * 7919 + (if d == '2' then 2 else 3)))
+            j := d.toString
+    let aqall ← IO.mkRef (1000, "")
+    if fiha '4' && S.isNone then
+      let Q ← amin (mahalli env c.type 4 80) {}
+      for (k, wahid, mub, z) in [(1, false, false, 1), (2, false, true, 1), (3, true, true, 1), (4, false, true, 3), (5, false, false, 3)] do
+        if S.isNone && k ≤ turuq then
+          S ← jarrib mizan (tatbiqH (k ≥ 4) T M P Q F Hq D aqall (120 * z) n c Level.zero wahid mub 3 (qadr * z) (bidhra * 7919 + k - 1))
+          j := s!"4{k}"
+    let z := (← IO.monoMsNow) - t1
+    match S with
+    | none => o.putStrLn s!"{n}\tبلا شاهد\t-\t{(← aqall.get).1} · {(← aqall.get).2}"; o.flush
+    | some (r, t) =>
+      sajjil n r t (if nafy then "نفي" else "تطبيق") "-"
+      if !nafy then M := M.zid r t
+    sayr s!"تمّ {n} {if S.isSome then s!"وُجد{j}" else "-"} {z}"
   sayr "تمّ"

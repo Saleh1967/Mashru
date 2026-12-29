@@ -1,0 +1,98 @@
+namespace Yad.Jumla
+open Nabt Nabt.ProductiveClauseV1
+def t : String := "ضَرَبَ زَيْدٌ بَكْرًا"
+def f : ProductiveClauseV1.Frame := ⟨.zayd, .bakr, .vso⟩
+def r : ProductiveClauseV1.Request := ⟨t, "م", "١", "ن", "wasl", "word_initial"⟩
+def r' : ProductiveClauseV1.Request := ⟨"", "م", "١", "ن", "wasl", "word_initial"⟩
+theorem hp : parse t = some f := by decide +kernel
+shahid ProductiveClauseV1.parser_sound hp
+shahid parser_complete (parser_sound hp)
+shahid parser_source_words hp
+shahid parser_unique hp hp
+shahid evaluated_reading_sound (r := r) (f := f) (by decide +kernel)
+shahid verified_reading_sound (expected := r) (claimed := evaluate r) (f := f) (by decide +kernel) (by decide +kernel)
+shahid changed_binding_rejected (expected := r) (claimed := ⟨r', none⟩) (by decide)
+end Yad.Jumla
+
+namespace Yad.Tahsil1
+open Nabt Nabt.AlignedAcquisition
+def rq : AlignedAcquisition.Request := ⟨"ضَرَبَ", "م", "١", "ن", .wasl⟩
+def rs : AlignedAcquisition.Result := acquire rq
+def e : AlignedAcquisition.Entry := (rs.entries)[0]'(by decide +kernel)
+shahid acquired_no_pending (r := rs) (by decide +kernel) e (List.getElem_mem _)
+shahid checkedHandoff_sound (wasl := true) (es := rs.entries) (by decide +kernel)
+shahid emitted_cells_bounded rs.entries ((emitted rs.entries)[0]'(by decide +kernel)) (List.getElem_mem _)
+end Yad.Tahsil1
+
+namespace Yad.Tahsil2
+open Nabt Nabt.AlignedAcquisitionV2
+def rq : AlignedAcquisitionV2.Request := ⟨⟨"الْحَقُّ", "م", "١", "ن", .wasl⟩, .wordInitial⟩
+def rs : AlignedAcquisitionV2.Result := acquire rq
+def e : AlignedAcquisition.Entry := (rs.entries)[0]'(by decide +kernel)
+def es : List AlignedAcquisition.Entry := ((AlignedAcquisition.acquire rq.base).groups)[0]'(by decide +kernel)
+shahid acquired_no_pending (r := rs) (by decide +kernel) e (List.getElem_mem _)
+shahid checkedHandoff_sound (onset := .wordInitial) (wasl := true) (es := rs.entries) (by decide +kernel)
+shahid licensed_override_has_finite_witness es ((transformGroup .wordInitial es)[0]'(by decide +kernel)) (transformGroup .wordInitial es).tail (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end Yad.Tahsil2
+
+namespace Yad.Tahsil3
+open Nabt Nabt.ConnectedAcquisitionV3
+def rq : ConnectedAcquisitionV3.Request := ⟨⟨"جَاءَ الْحَقُّ", "م", "١", "ن", .wasl⟩, .connected⟩
+def rs : ConnectedAcquisitionV3.Result := acquire rq
+def ws : List (List AlignedAcquisition.Entry) := ConnectedAcquisitionV3.words (citation rq).groups
+def p : List AlignedAcquisition.Entry := ws[0]'(by decide +kernel)
+def q : List AlignedAcquisition.Entry := ws[1]'(by decide +kernel)
+shahid checked_phrase_sound rs (by decide +kernel)
+shahid finite_article_connected_elision p q ((reading q).get (by decide +kernel)) (by decide +kernel) (Option.some_get _).symm (by decide +kernel)
+shahid verified_phrase_sourceful (expected := rq) (claimed := rs) (by decide +kernel) (by decide +kernel)
+end Yad.Tahsil3
+
+namespace Yad.Kitab
+open Nabt Nabt.BookCoverage
+def P : Nat → Prop := (· = 0)
+def F : Nat → Nat → Prop := fun _ a => a = 1
+theorem h1 : InventoryExhaustive P [0] := fun _ h => h ▸ List.mem_cons_self
+theorem h2 : Refines F F [0] := fun _ _ _ => Iff.rfl
+theorem h3 : Enumerates F (fun _ => [1]) [0] := fun _ _ _ => List.mem_singleton
+shahid complete_readings_transfer P F F (fun _ => [1]) [0] h1 h2 h3 0 rfl 1
+shahid false_reading_cannot_be_added P F F (fun _ => [1]) [0] h1 h2 h3 0 rfl 2 (by show ¬ (2 = 1); decide)
+shahid source_reading_cannot_be_omitted P F F (fun _ => [1]) [0] h1 h2 h3 0 rfl 1 rfl
+end Yad.Kitab
+
+namespace Yad.Mutall
+open Nabt Nabt.ClassicalWeak
+/-- «يَوْعِدُ»: الواوُ الساكنة بين ياءٍ مفتوحةٍ وكسرة. -/
+def w : Window := ⟨[], ⟨2, .a⟩, ⟨1, .sukun⟩, some ⟨7, .i⟩, [⟨20, .u⟩]⟩
+def fr : ClassicalWeak.Frame := .initial .waw .sukun .i true
+theorem hm : WindowMatches fr w := by refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
+def k : ClassicalWeak.Certificate := ⟨rawCells w, w, fr, .drop, rfl, hm, ⟨rfl, rfl, rfl, rfl, rfl⟩⟩
+shahid ClassicalWeak.Certificate.controls_match k
+shahid ClassicalWeak.Certificate.lawful k
+shahid ClassicalWeak.Certificate.source_matches k
+shahid bound_initial_cannot_delete_other w .waw .sukun .i true hm ⟨rfl, rfl, rfl, rfl, rfl⟩
+shahid certificate_related k
+shahid exact_source_restoration k
+end Yad.Mutall
+
+namespace Yad.Dalala
+open Nabt Nabt.LexicalDenotation
+def ci : LexicalDenotation.Citation := ⟨"ك", "١", "ب", 0, 1, "ن"⟩
+def s : LexicalDenotation.Sense := ⟨"١", "ك ت ب", ci, ["جمع"]⟩
+def n : Necessity := ⟨s, "قلم", .mental, ci⟩
+def rd : LexicalDenotation.Reading := ⟨⟨"م", "١", "ل", 0, 1, "ر", "ز", "س"⟩, [some s]⟩
+shahid across_each [n] [some s] .entailment ["قلم"] (by decide) s (by decide)
+shahid necessity_preserves_sense [n] s ["قلم"] (by decide)
+shahid verify_preserves_every_binding [n] rd rd .entailment ["قلم"] (by decide)
+end Yad.Dalala
+
+namespace Yad.Shabaka
+open Nabt Nabt.LexicalGraph Nabt.SemanticInference
+def s : SemanticInference.Source := ⟨"م", "ب", "ن"⟩
+def a (n : String) : VerifiedReading.GroundAtom := ⟨(n, []), true, "ن"⟩
+def f : SemanticInference.Fact (String × List String) := ⟨s, a "ا"⟩
+def r : SemanticInference.Rule (String × List String) := ⟨s, "ق", [a "ا"], a "ب"⟩
+def p : VerifiedReading.GroundProgram := ⟨[s], [f], [r]⟩
+shahid admitted_initial_present p f (by decide)
+shahid completed_model_sound p 3 (by decide +kernel) (fun _ => True) (fun _ _ => trivial) (fun _ _ _ => trivial) (a "ب") (by decide +kernel)
+shahid no_enabled_closed p [] [a "ا", a "ب"] (fun x hx => .inr (by obtain rfl := List.mem_singleton.1 hx; decide)) (fun x hx => by obtain rfl := List.mem_singleton.1 hx.1; decide) rfl
+end Yad.Shabaka

@@ -1,0 +1,72 @@
+namespace Yad.Inna
+open Nabt Nabt.ArabicInnaFragment
+
+/-- «زَيْدًا» و«قَائِمٌ»، وثالثٌ «قَائِمٌ» مجهولُ القسم. -/
+def z : LexicalReading := ⟨"١", "ش", "زَيْدًا".toUTF8.toList, .properName, .singular, .triptote, .nasb⟩
+def w : LexicalReading := ⟨"٢", "ش", "قَائِمٌ".toUTF8.toList, .adjective, .singular, .triptote, .raf⟩
+def j : LexicalReading := ⟨"٣", "ش", "قَائِمٌ".toUTF8.toList, .unknown, .singular, .triptote, .raf⟩
+def a : Analysis := ⟨z, w⟩
+def aj : Analysis := ⟨z, j⟩
+def aa : Analysis := ⟨w, w⟩
+def s : Bytes := render a
+theorem hs : status [z, w] s = .completeWithinFragment := by decide +kernel
+theorem hm : a ∈ recognize [z, w] s := by decide +kernel
+theorem hp : aj ∈ pending [z, j] (render aj) := by decide +kernel
+theorem hw : ¬ WrittenNasb w.surface := by rw [← written_nasb_iff]; decide +kernel
+
+shahid completion_has_no_pending [z, w] s hs
+shahid completion_has_reading [z, w] s hs
+shahid missing_written_nasb_blocks_reading [z, w] s aa hw
+shahid pending_blocks_completion [z, j] (render aj) aj hp
+shahid preserves_every_licensed_alternative [z, w] s a a (recognize_sound _ _ _ hm) (recognize_sound _ _ _ hm)
+shahid recognize_complete [z, w] s a (recognize_sound _ _ _ hm)
+shahid recognize_sound [z, w] s a hm
+shahid recognized_restores_whole_source [z, w] s a hm
+shahid recognized_written_case_pair [z, w] s a hm
+end Yad.Inna
+
+namespace Yad.Tarkib
+open Nabt Nabt.ConstructionEvidence
+
+def b0 : TextEvidence.Binding := ⟨1, 1, 1, 0, 0, 2, 0, 0⟩
+def b1 : TextEvidence.Binding := ⟨1, 1, 1, 1, 3, 5, 0, 0⟩
+def k : ConstructionEvidence.Context 2 := ⟨fun i => if i = 0 then b0 else b1, 0, 1, 7, .kana⟩
+def r : ConstructionEvidence.Receipt 2 := ⟨0, 1, b0, b1, 7, true, true, true, true, false, [⟨1, 1, 3, 5⟩]⟩
+def r' : ConstructionEvidence.Receipt 2 := ⟨1, 1, b0, b1, 7, true, true, true, true, false, [⟨1, 1, 3, 5⟩]⟩
+def md : ScopeMetadata := ⟨.zanna, .belief, none, none, none, true, 0, b0⟩
+def q : ScopedClaim Nat := ⟨md, 3⟩
+
+shahid admitted_context_valid k r (by decide)
+shahid admitted_edge_and_readings_exact k r (by decide)
+shahid admitted_source_scope_and_distinct_nodes k r (by decide)
+shahid admitted_support_nonempty k r (by decide)
+shahid every_accepted_edge_has_receipt k [.licensed r] r (by decide)
+shahid foreign_graph_edge_rejected k r' (.inl (by decide))
+shahid scoped_projection_exact true true q q q (by decide)
+shahid scoped_projection_preserves_metadata true true q q q (by decide)
+shahid verbal_article_requires_exception .denied .denied
+end Yad.Tarkib
+
+namespace Yad.Tahmil
+open Nabt Nabt.AttestedLexicalLoading Nabt.ClassicalLanguageEvidence
+
+def m : Source := ⟨"ق", .maqayis, "ط", "١", "سص".toUTF8.toList⟩
+def p : Passage := ⟨m, 0, "س".toUTF8.toList⟩
+def p2 : Passage := ⟨m, 2, "ص".toUTF8.toList⟩
+def h : Headword := ⟨⟨"١", "ج", ⟨"ق", "١", "", 0, 2, "س"⟩, []⟩, some "ل", p⟩
+def h2 : Headword := ⟨⟨"٢", "ج", ⟨"ق", "١", "", 2, 4, "ص"⟩, []⟩, some "ل", p2⟩
+def n : Annotation := ⟨"ن", "ج", "ل", "س", [("ع", "م")], p⟩
+def row : Alignment := ⟨h, n⟩
+def bb : SourceSemantics.Binding := ⟨[1], "ق", "ن", [], []⟩
+theorem hr : row ∈ load [m] [h, h2] [n] := by decide +kernel
+theorem hr2 : (⟨h2, n⟩ : Alignment) ∈ load [m] [h, h2] [n] := by decide +kernel
+
+shahid admitted_definition_citation_bound [m] [h, h2] [n] row hr
+shahid admitted_keeps_both_ledgers [m] [h, h2] [n] row hr
+shahid admitted_keeps_both_passages [m] [h, h2] [n] row hr
+shahid extension_preserves_full_alignment [m] [m] [h, h2] [h] [n] [n] row hr
+shahid missing_morphology_blocks [m] [h, h2] [] row (by decide)
+shahid selected_sense_keeps_contextual_license [m] [h, h2] [n] [⟨row, bb⟩] row bb (by decide +kernel)
+shahid shared_lemma_preserves_distinct_senses [m] [h, h2] [n] h h2 n (of_decide_eq_true (List.mem_filter.1 hr).2) (of_decide_eq_true (List.mem_filter.1 hr2).2) (by decide +kernel)
+shahid unlicensed_feature_change_rejected [m] [h, h2] [n] row [("ع", "خ")] (by decide +kernel)
+end Yad.Tahmil

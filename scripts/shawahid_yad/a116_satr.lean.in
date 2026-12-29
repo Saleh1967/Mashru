@@ -1,0 +1,53 @@
+namespace Yad.Silsila116
+open A116 A116.Silsila
+def ts : List Tabaqa := [shahadaMithal, qismMithal, jinsMithal]
+shahid A116.Silsila.la_hukm_fi_mawdi "كَتَبَ" (.muayyan "كَتَبَ") ts 2 jinsMithal rfl rfl
+shahid A116.Silsila.qam "كَتَبَ" (.muayyan "كَتَبَ") ts 0 ((ahkam "كَتَبَ" (.muayyan "كَتَبَ") ts)[1]'(by decide)) rfl (by decide +kernel)
+end Yad.Silsila116
+
+namespace Yad.SilsilaFuru
+open A116 A116.SilsilaFuru
+def sh : List ShahadaWad := [(("ك", "ج"), ⟨"ر", "ق", .naql, .wad, 1⟩)]
+def t (_ : List Naql.Shahada) : Bool := true
+def x := (hamlWad [] t sh "ك" ["ك"])[0]'(by decide +kernel)
+shahid A116.SilsilaFuru.la_haml_bila_shahada [] t sh "ك" ["ك"] x (List.getElem_mem _)
+shahid A116.SilsilaFuru.rutba_jisr [] t sh "ك" ["ك"] x (List.getElem_mem _)
+def w : List Cell := [kh 'و' .fatha, kh 'ك' .fatha, kh 'ت' .fatha]
+shahid A116.SilsilaFuru.qishr_suffix sabiqa1 w [kh 'ك' .fatha, kh 'ت' .fatha] (by decide +kernel)
+end Yad.SilsilaFuru
+
+namespace Yad.SilsilaQurra
+open A116 A116.SilsilaQurra
+shahid A116.SilsilaQurra.ajnasOf_la_yazid [("ك", "س")] ["ك"] ["ك", "ش"] (by decide) ("ك", "س") (by decide)
+def w : List Cell := [⟨Ladder.carrierOf 'ك', .fatha⟩, ⟨Ladder.carrierOf 'ل', .sukun⟩, ⟨Ladder.carrierOf 'ب', .damma⟩]
+def r := (judhurOf hyMithal w)[0]'(by decide +kernel)
+shahid A116.SilsilaQurra.judhurOf_mudaa hyMithal w r (List.getElem_mem _)
+end Yad.SilsilaQurra
+
+namespace Yad.Istinfad
+open A116 A116.Exhaust
+shahid A116.Exhaust.exhaustion_gate (fun _ _ => .shahid "م" 1) 1 ⟨trivial, fun _ => rfl⟩ 1 (Nat.le_refl 1) (Nat.le_refl 1)
+end Yad.Istinfad
+
+namespace Yad.JisrHarf
+open A116 HarfBridge
+shahid HarfBridge.run_sim Harf.wasl A116.Ternary.δC endW Harf.qabilWasl invW
+  (fun a h x => wasl_comm a (Harf.Hal.mem_all a) h x (Harf.Khana.mem_all x))
+  (fun a h => wasl_acc a (Harf.Hal.mem_all a) h) (.nawah .fath) [] (by decide)
+shahid HarfBridge.main Harf.wasl A116.Ternary.δC endW Harf.qabilWasl invW
+  (fun a h x => wasl_comm a (Harf.Hal.mem_all a) h x (Harf.Khana.mem_all x))
+  (fun a h => wasl_acc a (Harf.Hal.mem_all a) h) head_facts_wasl.2.2.2.2.1.1
+  (fun x hx => head_facts_wasl.1 x (Harf.Khana.mem_all x) hx) head_facts_wasl.2.1
+  (fun y hy => head_facts_wasl.2.2.1 y (Harf.Khana.mem_all y) hy) head_facts_wasl.2.2.2.1 head_facts_wasl.2.2.2.2.1.2
+  (fun z hz => head_facts_wasl.2.2.2.2.2.1 z (Harf.Khana.mem_all z) hz) (fun z hz => head_facts_wasl.2.2.2.2.2.2 z (Harf.Khana.mem_all z) hz) []
+end Yad.JisrHarf
+
+namespace Yad.Hisab
+open SLGE.Law
+shahid SLGE.Law.HisabZaid.awailA HisabZaid.v HisabZaid.zaid_khatwa HisabZaid.bidaya_zaid.1 HisabZaid.bidaya_zaid.2.1 HisabZaid.bidaya_zaid.2.2.1 HisabZaid.bidaya_zaid.2.2.2.1 HisabZaid.bidaya_zaid.2.2.2.2.1 HisabZaid.bidaya_zaid.2.2.2.2.2.1 HisabZaid.bidaya_zaid.2.2.2.2.2.2
+shahid SLGE.Law.HisabMaqta.awailM (HisabMaqta.m HisabMaqta.FWm) (HisabMaqta.maqta_khatwa HisabMaqta.FWm rfl) HisabMaqta.bidaya_waqf.1 HisabMaqta.bidaya_waqf.2.1 HisabMaqta.bidaya_waqf.2.2.1 HisabMaqta.bidaya_waqf.2.2.2.1 HisabMaqta.bidaya_waqf.2.2.2.2.1
+end Yad.Hisab
+
+namespace Yad.Usul
+shahid jadwalUsul_foldl [] ∅ (.fi 0 1)
+end Yad.Usul

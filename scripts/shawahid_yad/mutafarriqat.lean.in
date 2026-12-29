@@ -1,0 +1,76 @@
+namespace Yad.Mutafarriqat
+open Nabt
+
+def M : Nabt.Machine Bool Bool := ⟨fun q a => xor q a, fun _ _ => 1, id⟩
+def P : TransitionPredictor Bool Bool (Bool × Bool) := ⟨fun q a => (q, a), fun x => (M.step x.1 x.2, M.cost x.1 x.2)⟩
+theorem hP : P.Faithful M := fun _ _ => rfl
+shahid TransitionPredictor.acceptance_eq P M hP false [true]
+shahid TransitionPredictor.cost_eq P M hP false true
+shahid TransitionPredictor.licensed_iff P M hP false [true]
+shahid TransitionPredictor.run_eq P M hP false [true]
+shahid TransitionPredictor.step_eq P M hP false true
+
+def s : SemanticInference.Source := ⟨"م", "ب", "ن"⟩
+def a (n : Nat) : SemanticInference.Atom Nat := ⟨n, true, "ن"⟩
+def ru : SemanticInference.Rule Nat := ⟨s, "ق", [a 0], a 1⟩
+def pr : SemanticInference.Program Nat := ⟨[s], [⟨s, a 0⟩], [ru]⟩
+shahid ArabicReading.lowered_derivation_sound s "ق" .assertive (.atom (a 0)) (fun _ => True) (fun _ => trivial) (target := a 0) (.fact ⟨s, a 0⟩ (by decide))
+shahid ArabicReading.projected_rule_sound (fun _ => True) (.conditional [a 0] (a 1)) ([a 0], a 1) (List.mem_cons_self) (fun _ => trivial) (fun _ _ => trivial)
+shahid SemanticInference.clean_rule_premises_unblocked (p := pr) (blocked := fun _ => false) (r := ru) (by decide) (a 0) (by decide)
+shahid SemanticInference.replay_sources_active pr [.fact ⟨s, a 0⟩, .rule ru] [] [a 0, a 1] (by decide) (.rule ru) (by decide)
+shahid SemanticInference.rule_admission_monotone (old := pr) (newer := pr) ⟨fun _ h => h, fun _ h => h, fun _ h => h⟩ (r := ru) (by decide)
+shahid occurrence_distinct_sources (x := ⟨0, 0, 0, 0⟩) (y := ⟨1, 0, 0, 0⟩) (by decide)
+shahid ClassicalGemination.nun_right_identity ⟨"ن", .s⟩ ⟨"ب", .a⟩ .withinWord ⟨"م", .s⟩ ⟨"ب", .a⟩ (by decide)
+shahid RuleLearning.distinguishing_observation_progress (fun (m i : Nat) => m == i) [1, 2] 1 1 2 (by decide) (by decide) (by decide)
+shahid PersonEvidence.candidates_from_inventory ⟨"1S", 1, 2, 0⟩ .plain "أ" (List.mem_filter.2 ⟨List.mem_cons_self, by decide⟩)
+def eb : PropertyEvidence.EvidenceBinding := ⟨"", "", "", "", "", "", "", ""⟩
+def ep : PropertyEvidence.EvidenceProposal := ⟨"س", eb, 1, 0, some true⟩
+shahid PropertyEvidence.ready_admission_binds_record 1 ep ep (by decide)
+shahid QatrReading.changed_binding_rejected ⟨[1], [], [], []⟩ ⟨.noun, .damma, none⟩ ⟨⟨[2], [], [], []⟩, ⟨.noun, .damma, none⟩, []⟩ (by decide)
+shahid AcquiredSyntaxV3.parser_sound (text := "قُمْتُ") (task := .person) (f := .person .qumtu) (by decide +kernel)
+
+def nb : NominalEvidence.Binding := ⟨1, 0, 0, 0, 0, 4, 0, 0⟩
+def nb' : NominalEvidence.Binding := ⟨2, 0, 0, 0, 0, 4, 0, 0⟩
+def nr : NominalEvidence.Receipt := ⟨nb, .masculine, true, false⟩
+shahid NominalEvidence.accepted_constraint_has_receipt nb true [.receipt nr] .masculine (by decide)
+shahid NominalEvidence.foreign_receipt_inert nb' true nr (by decide)
+
+def ps : UnitDiscovery.Source Nabt.Atom := ⟨1, 0, 0, 0, [84]⟩
+def ph : UnitDiscovery.Span := ⟨1, 0, 0, 0, 0, 1⟩
+def rd : ProsodicUnits.Reading := ⟨ps, ph, [⟨[84], [.consonant 21, .vowel 0 .short]⟩], 0, 0⟩
+def rd' : ProsodicUnits.Reading := ⟨ps, ph, [⟨[84], [.consonant 21, .vowel 0 .short]⟩], 0, 1⟩
+def rc : ProsodicUnits.ReadingReceipt := ⟨rd, 0, [⟨ps, ph⟩]⟩
+shahid ProsodicUnits.accepted_quantity_mapping_bound [ps] [rc] rd rc (by decide +kernel)
+shahid ProsodicUnits.foreign_quantity_mapping_not_accepted [ps] [rc] rd' rc (by decide)
+end Yad.Mutafarriqat
+
+namespace Yad.Ikmal
+open Nabt Nabt.LexicalCompletion
+def ci : LexicalDenotation.Citation := ⟨"ك", "١", "ب", 0, 1, "ن"⟩
+def s : LexicalDenotation.Sense := ⟨"١", "ك ت ب", ci, ["جمع"]⟩
+def b : SourceSemantics.Binding := ⟨[1], "ق", "ن", [], []⟩
+def al : ReadingEnumeration.Alternative := ⟨"٣", b, none⟩
+shahid accepted_indication_sound [] s ["جمع"] (fun _ => True) (fun _ _ => trivial) (fun _ h => absurd h (by simp)) (by decide)
+shahid extension_preserves_readings [s] [] "ك ت ب" s (by decide)
+shahid unresolved_selection_blocks [[al]] [al] (.cons List.mem_cons_self .nil) al (by decide) rfl
+end Yad.Ikmal
+
+namespace Yad.Masdar
+open Nabt Nabt.SourceSemantics
+def m : ClassicalLanguageEvidence.Source := ⟨"ق", .qatr, "ط", "١", [1, 2, 3, 4]⟩
+def b1 : SourceSemantics.Binding := ⟨[1], "ق", "ن", [], []⟩
+def b2 : SourceSemantics.Binding := ⟨[2], "ق", "ن", [], []⟩
+def r : SourceSemantics.Candidate Nat := ⟨b2, some 0⟩
+def i : ThinkingRules.Information := ⟨b1, .information, .atom "ا" [], ⟨m, 1, [2, 3]⟩⟩
+shahid bound_rule_keeps_work_and_passage [m] .qatr ⟨m, 1, [2, 3]⟩ (by decide)
+shahid changed_binding_blocks b1 [r] r (by decide) (by decide)
+shahid ThinkingRules.acquired_keeps_source b1 [m] [i] i (by decide)
+end Yad.Masdar
+
+namespace Yad.Kalimat
+open Nabt Nabt.Words
+def an : Words.Analysis := ⟨⟨0, 0, 1⟩, 0, 0, .noun, some .iSahih⟩
+theorem hc : CaseCompatible an .primary .raf .damma := ⟨⟨by show 0 < 1; decide, fun cls h => by obtain rfl := Option.some.inj h; rfl⟩, .iSahih, rfl, rfl, rfl⟩
+shahid compatible_class_is_original an .primary .raf .damma hc
+shahid compatible_kind_matches_role an .primary .raf .damma hc
+end Yad.Kalimat

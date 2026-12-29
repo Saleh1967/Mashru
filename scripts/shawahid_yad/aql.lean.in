@@ -1,0 +1,97 @@
+namespace Yad.Aql
+theorem bada (s : String) : s.startsWith s = true := String.startsWith_string_iff.2 (List.prefix_refl _)
+
+def q : Qaida.Qaida Nat := ⟨"ش", [⟨"ق", [0], 1⟩]⟩
+def asl : Nat → Bool := fun p => p == 0
+def c : Qaida.Iddia Nat := ⟨1, [.asl 0, .qanun 0]⟩
+theorem hc : Qaida.maqbul q asl c = true := by decide
+def j : Qaida.Jawab q asl := ⟨[c], by decide⟩
+shahid Qaida.jawab_sahih j c List.mem_cons_self
+shahid Qaida.fahsM_sahih q asl [.asl 0, .qanun ⟨"ق", [0], 1⟩] [] [0, 1] (fun _ h => absurd h (by simp)) (by decide) 1 (by decide)
+def mz : Mawsua.Makhzan q asl := ⟨[⟨c, "س"⟩], by decide⟩
+shahid Mawsua.istirja_murakhkhas mz (fun _ => true) c (show c ∈ [c] from List.mem_cons_self)
+shahid Mawsua.sual_hukm_istirja mz (fun _ => true) (mz.istirja fun _ => true) (show [c] ≠ [] from List.cons_ne_nil _ _) (dif_neg (show ¬ [c] = [] from List.cons_ne_nil _ _))
+shahid Badiha.badiha_murakhkhas q asl ⟨true, true, true⟩ .qasd c (by decide)
+shahid SababShartMani.la_yumkin_hukm_muayyan_maa_ghiyab SababShartMani.sababFail none rfl ""
+
+def W : Dalala.Wad Nat Nat := ⟨fun _ n => n < 2, fun _ => ["ش"]⟩
+def Z : Dalala.Luzum Nat := fun _ _ => True
+theorem mt : Dalala.Mutabaqa W 0 (fun n => n < 2) := ⟨by decide, fun _ => Iff.rfl⟩
+shahid Dalala.mutabaqa_not_tadammun mt
+shahid Dalala.mutabaqa_not_iltizam (Z := Z) mt
+shahid Jisr.tahaqquq_wahid (W := W) (Z := Z) (l := 0) (p := fun n => n < 2) (k₁ := .mutabaqa) (k₂ := .mutabaqa) mt mt
+shahid QawaninDalala.juz_sawa (p := fun n : Nat => n < 2) (m := fun n => n < 2) (j := fun n => n < 1) (fun _ => Iff.rfl) ⟨⟨0, by decide⟩, fun _ h => Nat.lt_succ_of_lt h, ⟨1, by decide, by decide⟩⟩
+
+open QawaninDalala in
+def qd : Qaida.Qaida Qadiyya := ⟨"د", [qMutabaqa 0 2]⟩
+def mn : Nat → Dalala.Maana Nat := fun m n => n < m
+def L2 : Nat → Nat → Prop := fun _ _ => False
+def aslD : QawaninDalala.Qadiyya → Bool := fun p => p == .wad 0 2
+theorem hq : ∀ r ∈ qd.qawanin, QawaninDalala.shakl r = true := fun r h => by
+  obtain rfl := List.mem_singleton.1 h
+  decide
+theorem hA : ∀ a, aslD a = true → QawaninDalala.tafsir W Z id mn L2 L2 a := fun a h => by
+  obtain rfl := beq_iff_eq.1 h
+  exact ⟨by decide, fun _ => Iff.rfl⟩
+theorem hT : ∀ z c p, L2 z c → L2 c p → L2 z p := fun _ _ _ h _ => h
+def cd : Qaida.Iddia QawaninDalala.Qadiyya := ⟨.mutabaqa 0 2, [.asl (.wad 0 2), .qanun 0]⟩
+theorem hcd : Qaida.maqbul qd aslD cd = true := by decide
+shahid SalamaMaqbul.maqbul_sadiq W Z id mn L2 L2 qd aslD cd hq hA hT hcd
+def jd : Qaida.Jawab qd aslD := ⟨[cd], by decide⟩
+shahid SalamaMaqbul.jawab_sadiq W Z id mn L2 L2 qd aslD jd hq hA hT cd List.mem_cons_self
+shahid QawaninDalala.salama W Z id mn L2 L2 qd hq (fun a => aslD a = true) hA hT (Qaida.maqbul_murakhkhas qd aslD cd hcd)
+end Yad.Aql
+
+namespace Yad.Waqi
+open Yad.Aql Yad.Qisma
+def s0 : Maratib.ShahidWaqi := ⟨"س", 0⟩
+def sij : List (String × Idaa.Naw) := [("س", .waqiMakhtum)]
+theorem h0 : Maratib.shuhudMutabara sij [s0] = [s0] := by
+  unfold Maratib.shuhudMutabara
+  rw [List.filter_cons_of_pos]
+  · rfl
+  · show (!("س" : String).isEmpty && ("س" : String).startsWith "س" && (Idaa.Naw.waqiMakhtum == Idaa.Naw.waqiMakhtum) || false) = true
+    rw [bada]; decide
+shahid Maratib.shuhudMutabara_sanad sij [s0] s0 (h0.symm ▸ List.mem_cons_self)
+def nz : NizamMarifi.NizamMarifi Nat := ⟨"ن", q, id, fun r h => by obtain rfl := List.mem_singleton.1 h; decide, fun _ => some "س", sij⟩
+shahid NizamMarifi.NizamMarifi.mafhum_waqi nz 0 0 [s0] [s0] (List.cons_ne_nil _ _) (by
+  show Maratib.martabatMaana 0 (Maratib.shuhudMutabara sij [s0]) = _
+  rw [h0]; rfl) s0 List.mem_cons_self
+
+theorem mk (b : String) (h : b.isEmpty = false) : Waqi.makhtum [(b, .waqiMakhtum)] b = true := by
+  show (!b.isEmpty && b.startsWith b && (Idaa.Naw.waqiMakhtum == Idaa.Naw.waqiMakhtum) || false) = true
+  rw [bada, h]; decide
+def ra : Waqi.Mushahada := ⟨0, 0, "ح", "ا", "ش", "خ", "ق", .riwaya⟩
+def rb : Waqi.Mushahada := ⟨0, 1, "ح", "ب", "ش", "خ", "ق", .riwaya⟩
+shahid Waqi.riwayatan_mafhum sij (fun _ => "س") [ra, rb] ra rb (by decide) (by decide) rfl rfl (mk "س" (by decide)) (mk "س" (by decide)) rfl rfl rfl (by decide)
+
+theorem raasMin (n : Nat) {l : String} {p : List String} (h : qassim n l "\t" 0 0 0 [] = some p) : raas l = p.headD "" := by
+  unfold raas
+  rw [splitOn_min n (by decide) h]
+shahid qira_shawahid {} 1 "س" (by rw [raasMin 5 (p := ["س"]) (by decide +kernel)]; decide)
+shahid qira_mudaat {} 1 "س" (by rw [raasMin 5 (p := ["س"]) (by decide +kernel)]; decide)
+shahid qira_mudaa_muhtawa {} 1 "mudaa" (Or.inl (by rw [raasMin 9 (p := ["mudaa"]) (by decide +kernel)]; rfl))
+theorem hm : nawSanadMin #[("س", .wad)] "س" = .wad := by
+  have h : mutabiqSanad "س" ("س", Idaa.Naw.wad) = true := by
+    show (!("س" : String).isEmpty && ("س" : String).startsWith "س") = true
+    rw [bada]; decide
+  unfold nawSanadMin mudaaSanad?
+  show ((List.find? (mutabiqSanad "س") [("س", Idaa.Naw.wad)]).map (·.2)).getD _ = _
+  rw [List.find?_cons_of_pos h]; rfl
+shahid nawSanad_sanad #[("س", .wad)] "س" (by rw [hm]; decide)
+
+def J : List (String × Idaa.Naw) := [(Waqi.Jadwal.basma, .waqiMakhtum)]
+def r2 : Waqi.Mushahada := Waqi.Jadwal.jadwal[1]'(by decide +kernel)
+theorem hs : Waqi.shuhud J (fun _ => Waqi.Jadwal.basma) Waqi.Jadwal.jadwal r2.mawdu r2.sifa r2.qima = [⟨Waqi.Jadwal.basma, 2⟩] := by
+  have hk : ∀ l, Waqi.makhtuma J (fun _ => Waqi.Jadwal.basma) l = l := fun l => by
+    unfold Waqi.makhtuma
+    exact List.filter_eq_self.2 fun _ _ => mk _ (by decide +kernel)
+  unfold Waqi.shuhud Waqi.hukm
+  simp only [hk]
+  decide +kernel
+def hb : Hal := { mudaat := J.toArray, shawahid := #[(0, r2.mawdu, r2.sifa, r2.qima)] }
+shahid shuhud_saff hb "د" 0 ⟨Waqi.Jadwal.basma, 2⟩ (by
+  show _ ∈ shuhudBina hb 0
+  have : shuhudBina hb 0 = Waqi.shuhud J (fun _ => Waqi.Jadwal.basma) Waqi.Jadwal.jadwal r2.mawdu r2.sifa r2.qima ++ [] := rfl
+  rw [this, hs]; exact List.mem_cons_self)
+end Yad.Waqi

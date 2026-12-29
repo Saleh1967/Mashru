@@ -303,7 +303,9 @@ def mubarhana (ism : String) : IO UInt32 := do
       let q := L.getD i #[]
       IO.println s!"muqaddima\t{i}\tالرتبة {q.getD 1 ""}\t{q.getD 2 ""}"
   for l in ← IO.FS.lines "jadawil/shawahid_mubarhanat.tsv" do
-    if let [n, naw, bi, ib] := l.splitOn "\t" then if n == ism then IO.println s!"shahid\t{naw}\t{bi}\t{ib}"
+    if let [n, naw, bi, ib] := l.splitOn "\t" then if n == ism then
+      -- «فارغة» برهانُها أنّ فروضَها لا تجتمع، فليست شاهدًا
+      IO.println s!"{if naw == "فارغة" || naw == "بلا شاهد" then "la_shahid" else "shahid"}\t{naw}\t{bi}\t{ib}"
   return 0
 
 def main (args : List String) : IO UInt32 := do

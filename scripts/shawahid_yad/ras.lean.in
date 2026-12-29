@@ -1,0 +1,85 @@
+/-! ## شواهدُ كُتبت باليد: معطياتٌ مركّبةٌ لا يبلغها البحث، وتطبيقُ المبرهنة عليها
+
+`shahid <تطبيق>`: يصوغ التطبيقَ مغلقًا، ويفكّ ما فيه من ثوابت هذا الملفّ إلى حدودها، ويعرضه على النواة، ويكتب برهانَه مرشَّحًا كما يكتب البحث. والأمثلةُ صغيرةٌ تجتمع عليها الفروض، لا أحكامٌ لغويّة.
+-/
+
+open Lean Meta Elab Command Term in
+elab "shahid " t:term : command => do
+  runTermElabM fun _ => do
+    let e ← instantiateMVars (← elabTermAndSynthesize t none)
+    let e := e.replaceLevel fun u => if u.isMVar || u.isParam then some Level.zero else none
+    let e := (fakkMusaid (← getEnv) e).headBeta
+    let some n := e.getAppFn.constName? | throwError "رأسُه ليس مبرهنة"
+    let some c := (← getEnv).find? n | throwError "لا ثابت"
+    let arq := c.type.getForallBinderNames.length
+    let nafy := (natijaOf c.type).consumeMData.isConstOf ``False
+    let e := if nafy && e.getAppNumArgs == arq then mkAppN e.getAppFn (e.getAppArgs.pop) else e
+    unless e.getAppNumArgs + (if nafy then 1 else 0) == arq do throwError "{n}: معطياتُه {e.getAppNumArgs} من {arq}"
+    if e.hasMVar || e.hasFVar || e.hasSyntheticSorry then throwError "{n}: ليس مغلقًا"
+    unless ← yaqbal e (← inferType e) do throwError "{n}: لم تقبله النواة"
+    let some s := tasdir e | throwError "{n}: لم يُصدَّر"
+    let o ← IO.FS.Handle.mk (((← IO.getEnv "SHAHID_MAKHRAJ").getD "/dev/null") ++ ".burhan") .append
+    o.putStrLn s!"{n}\t{if nafy then "نفي" else "تطبيق"}\t{s}"
+
+/- `farigha <اسم> <نقض>`: مبرهنةٌ لا تجتمع فروضُها على جدول اليوم: النقضُ حدٌّ نوعُه نوعُ المبرهنة وقد أُبدلت نتيجتُها `False`. -/
+open Lean Meta Elab Command Term in
+elab "farigha " n:ident t:term : command => do
+  runTermElabM fun _ => do
+    let n ← realizeGlobalConstNoOverloadWithInfo n
+    let some c := (← getEnv).find? n | throwError "لا ثابت"
+    unless c.levelParams.isEmpty do throwError "{n}: لها مستوياتٌ حرّة"
+    let T ← forallTelescope c.type fun xs _ => mkForallFVars xs (mkConst ``False)
+    let e ← instantiateMVars (← elabTermAndSynthesize t (some T))
+    let e := (fakkMusaid (← getEnv) e).headBeta
+    if e.hasMVar || e.hasFVar || e.hasSyntheticSorry then throwError "{n}: ليس مغلقًا"
+    unless ← yaqbal e T do throwError "{n}: لم تقبله النواة"
+    let some s := tasdir e | throwError "{n}: لم يُصدَّر"
+    let o ← IO.FS.Handle.mk (((← IO.getEnv "SHAHID_MAKHRAJ").getD "/dev/null") ++ ".burhan") .append
+    o.putStrLn s!"{n}\tفارغة\t{s}"
+
+/-! ### قسمةُ النصّ بوقود
+
+`String.splitOn` معرَّفةٌ بتناقصٍ مؤسَّس لا تحسبه النواة، فتُحسب نظيرتُها بوقودٍ `qassim`، ومساواتُهما مبرهنةٌ إذا كفى الوقود. -/
+namespace Yad.Qisma
+
+def qassim : Nat → String → String → String.Pos.Raw → String.Pos.Raw → String.Pos.Raw → List String → Option (List String)
+  | 0, _, _, _, _, _, _ => none
+  | n + 1, s, sep, b, i, j, r =>
+    if i.atEnd s then some ((b.extract s i) :: r).reverse
+    else if i.get s == j.get sep then
+      if (j.next sep).atEnd sep then qassim n s sep (i.next s) (i.next s) 0 (b.extract s ((i.next s).unoffsetBy (j.next sep)) :: r)
+      else qassim n s sep b (i.next s) (j.next sep) r
+    else qassim n s sep b ((i.unoffsetBy j).next s) 0 r
+
+theorem qassim_sahih : ∀ (n : Nat) (s sep : String) (b i j : String.Pos.Raw) (r l : List String),
+    qassim n s sep b i j r = some l → String.splitOnAux s sep b i j r = l
+  | 0, _, _, _, _, _, _, _, h => nomatch h
+  | n + 1, s, sep, b, i, j, r, l, h => by
+    unfold qassim at h
+    rw [String.splitOnAux]
+    split at h
+    · rename_i h1; rw [ite_eq_left h1]; exact Option.some.inj h
+    · rename_i h1; rw [ite_eq_right h1]
+      split at h
+      · rename_i h2; rw [ite_eq_left h2]
+        split at h
+        · rename_i h3; dsimp only; rw [ite_eq_left h3]; exact qassim_sahih n _ _ _ _ _ _ _ h
+        · rename_i h3; dsimp only; rw [ite_eq_right h3]; exact qassim_sahih n _ _ _ _ _ _ _ h
+      · rename_i h2; rw [ite_eq_right h2]; exact qassim_sahih n _ _ _ _ _ _ _ h
+
+theorem splitOn_min (n : Nat) {s sep : String} {l : List String} (hs : (sep == "") = false) (h : qassim n s sep 0 0 0 [] = some l) :
+    s.splitOn sep = l := by
+  unfold String.splitOn
+  rw [hs]
+  exact qassim_sahih n _ _ _ _ _ _ _ h
+
+theorem fromUTF8_nafsuh (t : String) : String.fromUTF8? ⟨t.toUTF8.data.toList.toArray⟩ = some t := by
+  have h : (⟨t.toUTF8.data.toList.toArray⟩ : ByteArray) = t.toUTF8 := by simp
+  rw [h]
+  unfold String.fromUTF8?
+  split
+  · rfl
+  · rename_i hn; exact absurd t.isValidUTF8 hn
+end Yad.Qisma
+
+set_option maxRecDepth 4096

@@ -11848,5 +11848,125 @@
   "milaf": "tahaqquq/bawwaba.py",
   "min": "for m in [d] + [os.path.join(d, x) for x in mf]:",
   "ila": "for m in [d]:"
+ },
+ {
+  "ism": "P2087_shahid_burhan_mubaddal",
+  "milaf": "jadawil/shawahid_burhan.tsv",
+  "min": "\nDal.fakk_n\tتطبيق\tcDal.fakk_n| cJisr.IbdalAlfiyya.alifSakina|",
+  "ila": "\nDal.fakk_n\tتطبيق\tcDal.fakk_n| cNat.zero|"
+ },
+ {
+  "ism": "P2088_shahid_farigha_tatbiq",
+  "milaf": "jadawil/shawahid_burhan.tsv",
+  "min": "\nSLGE.Awwalan.la_wad_bila_madlul\tفارغة\t",
+  "ila": "\nSLGE.Awwalan.la_wad_bila_madlul\tتطبيق\t"
+ },
+ {
+  "ism": "P2089_shahid_ibara_ghayruha",
+  "milaf": "jadawil/shawahid_mubarhanat.tsv",
+  "min": "\nDal.fakk_n\tتطبيق\t-\tDal.fakk (Dal.n Jisr.IbdalAlfiyya.alifSakina) = Jisr.IbdalAlfiyya.alifSakina\n",
+  "ila": "\nDal.fakk_n\tتطبيق\t-\tDal.fakk (Dal.n Jisr.IbdalAlfiyya.alifSakina) = 0\n"
+ },
+ {
+  "ism": "P2090_fahis_bila_ras",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "  unless n.toString == ism do return .error s!\"رأسُه {n}\"\n",
+  "ila": ""
+ },
+ {
+  "ism": "P2091_fahis_bila_adad_mutayat",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "    unless adad == arq && arq != 0 do",
+  "ila": "    unless arq != 0 do"
+ },
+ {
+  "ism": "P2092_fahis_yuhmil_alnawat",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "  | .error e => return some (((← (e.toMessageData (← getOptions)).toString).take 160).toString)",
+  "ila": "  | .error _ => return none"
+ },
+ {
+  "ism": "P2093_fahis_jamaa_marduda_tuqbal",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "    if (← raddNawat p s).isSome then\n",
+  "ila": "    if (← raddNawat p s).isSome && j.isEmpty then\n"
+ },
+ {
+  "ism": "P2094_fahis_yasmah_sorry",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "def masmuh : List Name := [``propext, ``Classical.choice, ``Quot.sound]",
+  "ila": "def masmuh : List Name := [``propext, ``Classical.choice, ``Quot.sound, ``sorryAx]"
+ },
+ {
+  "ism": "P2095_fahis_ziyara_tukhfi",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "  if out.isEmpty then zur.modify fun z => jadid.fold (·.insert ·) z",
+  "ila": "  zur.modify fun z => jadid.fold (·.insert ·) z"
+ },
+ {
+  "ism": "P2096_fahis_farigha_bi_natijatiha",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "forallTelescope d.type fun xs _ => mkForallFVars xs (mkConst ``False)",
+  "ila": "forallTelescope d.type fun xs r => mkForallFVars xs r"
+ },
+ {
+  "ism": "P2097_fahis_bila_tamam",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "    if ramz or not out or out[-1] != [\"تمّ\", str(len(asma))] or [x[1] for x in out[:-1]] != asma:\n",
+  "ila": "    if ramz:\n"
+ },
+ {
+  "ism": "P2098_fahis_mughlaqa_bi_furud",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "  if d.type.consumeMData.isForall || !d.levelParams.isEmpty then return .error \"ليست مغلقة\"\n",
+  "ila": ""
+ },
+ {
+  "ism": "P2129_fahis_khayt_wahid",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "  let r := Task.spawn (prio := .dedicated) fun _ =>\n",
+  "ila": "  let r := Task.pure <|\n"
+ },
+ {
+  "ism": "P2130_fahis_bila_hadd",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "    env.addDeclCore (.ofNat hadd) 0 ",
+  "ila": "    env.addDeclCore 0 0 "
+ },
+ {
+  "ism": "P2131_fahis_hisab_munaffadh",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "c.value? (allowOpaque := true)",
+  "ila": "c.value?"
+ },
+ {
+  "ism": "P2132_fahis_bila_ramz",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "    if ramz or not out or ",
+  "ila": "    if not out or "
+ },
+ {
+  "ism": "P2133_adat_mughlaqa_bila_qadim",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": "for m in ard[n] + [(\"مغلقة\", \"-\", \"-\")]]",
+  "ila": "for m in ard[n] or [(\"مغلقة\", \"-\", \"-\")]]"
+ },
+ {
+  "ism": "P2134_adat_dafaat_bi_masdar_wahdah",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": "        if any(l[1].split(\".\")[-1] in akhir for l in satran):\n",
+  "ila": "        if not satran:\n"
+ },
+ {
+  "ism": "P2135_shahid_masdar_yumha",
+  "milaf": "jadawil/shawahid_mubarhanat.tsv",
+  "min": "\nNizam.Wiratha.wirth_15\tفارغة\tيد/wiratha\t",
+  "ila": "\nNizam.Wiratha.wirth_15\tفارغة\t-\t"
+ },
+ {
+  "ism": "P2136_jami_farigha_shahid",
+  "milaf": "Qari/Jami.lean",
+  "min": "if naw == \"فارغة\" || naw == \"بلا شاهد\" then \"la_shahid\"",
+  "ila": "if naw == \"بلا شاهد\" then \"la_shahid\""
  }
 ]

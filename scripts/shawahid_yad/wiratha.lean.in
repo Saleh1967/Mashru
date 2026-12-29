@@ -1,0 +1,59 @@
+namespace Yad.Wiratha
+open Nizam.Wiratha
+
+/-! قطعٌ لا تجتمع فروضُها ما بقي عددُ الملفّات (560 في 2026-12-29) دون أوّلها. فإذا بلغته رُدّ برهانُها، ووجد البحثُ شاهدَها (`--jaddid`)، ويُحذف سطرُها من هنا. -/
+farigha aslIsm_5 (fun r _ h => by have : bilaWirth.length ≤ 20 * 5 := by decide +kernel
+                                  omega)
+farigha aslIsm_6 (fun r _ h => by have : bilaWirth.length ≤ 20 * 6 := by decide +kernel
+                                  omega)
+farigha aslIsm_7 (fun r _ h => by have : bilaWirth.length ≤ 20 * 7 := by decide +kernel
+                                  omega)
+farigha wirth_14 (fun r _ h => by have : N ≤ 40 * 14 := by decide +kernel
+                                  omega)
+farigha wirth_15 (fun r _ h => by have : N ≤ 40 * 15 := by decide +kernel
+                                  omega)
+
+def j : Nat := Nizam.WahdatJadwal.wahdat.findIdx (·.1 == "SLGE.Root")
+def i : Nat := Nizam.WahdatJadwal.wahdat.findIdx (fun p => p.2.contains j)
+def g : Jin := (jinatKhassa (ism j))[0]'(by decide +kernel)
+theorem hj : j ∈ istirad i := by decide +kernel
+shahid jinat_khassa 0 j g (List.getElem_mem _)
+shahid jinat_tuwarrath 0 i j hj g (List.getElem_mem _)
+def b : Nat := Nizam.WahdatJadwal.rutbaJadwal.findIdx (· == 0)
+shahid rutba_sifr (fun _ => true) b (.asl rfl) (by decide +kernel)
+end Yad.Wiratha
+
+namespace Yad.Mudir
+open Nizam Nizam.Mudir
+
+/-- «ما معنى قلم؟»، و«تعلّم …» من المالك، ومعجمُ تشكيلٍ من سطرين. -/
+def n1 : String := "ما معنى قلم؟"
+def n2 : String := "تعلّم ذَهَبَ"
+shahid majhul_marfud .malik n1 "ما".toList ["معنى".toList, "قلم؟".toList] (by decide +kernel) (by decide +kernel) .isal "قلم" (by decide +kernel)
+shahid taallam_malik .malik n2 "ذَهَبَ" (by decide +kernel)
+shahid mutaallim_malik .malik n2 ⟨.mutaallim, "ذَهَبَ"⟩ (by decide +kernel) rfl
+end Yad.Mudir
+
+namespace Yad.Khalaya
+open Nizam Nizam.TarkibKhalaya Nizam.Rabt
+
+def t : List Jisr.RabtMufradat.Qima × List Jisr.RabtMufradat.Rabt := (jumal [dhahabaW, alwaladuW])[0]'(by decide +kernel)
+theorem ht : (t.1, t.2) ∈ jumal [dhahabaW, alwaladuW] := List.getElem_mem _
+theorem ht' : (t.1, t.2) ∈ tahlil [dhahabaW, alwaladuW] := (List.mem_filter.1 ht).1
+def l : Jisr.RabtMufradat.Rabt := (t.2)[0]'(by decide +kernel)
+theorem hl : l ∈ t.2 := List.getElem_mem _
+shahid jumal_isnad [dhahabaW, alwaladuW] t.1 t.2 ht
+shahid tahlil_murakhkhas [dhahabaW, alwaladuW] t.1 t.2 ht' l hl
+shahid tahlil_tamm [dhahabaW, alwaladuW] t.1 t.2 ht' l (tahlil_murakhkhas _ _ _ ht' _ hl)
+end Yad.Khalaya
+
+namespace Yad.Jami
+open Nizam Nizam.Rabt Jisr.Tahlil
+
+def m : Murashshah := ((maqbulaT [dhahabaW, alwaladuW])[0]'(by decide +kernel)).1
+def m' : Murashshah := ((maqbulaT [alwaladuW, dhahibunW])[0]'(by decide +kernel)).1
+def f : Wahda := (wahdaFi m .fil).get (by decide +kernel)
+def mb : Wahda := (wahdaFi m' .mubtada).get (by decide +kernel)
+shahid Nizam.Jami.isnad_filiyya m f (Option.some_get _).symm (i := (isnadOf m).get (by decide +kernel)) (Option.some_get _).symm
+shahid Nizam.Jami.isnad_ismiyya m' (by decide +kernel) mb (Option.some_get _).symm
+end Yad.Jami
