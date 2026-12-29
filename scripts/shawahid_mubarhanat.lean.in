@@ -2,12 +2,12 @@
 
 abbrev Thawabit := Std.HashMap Name (Array Name)
 
-/-- قبولُ النواة للحدّ برهانًا لعبارته، في موضعه وفي خيطٍ وحدَه، بحدّ الفاحص: `addDecl` في ملفٍّ يشغّله `lean` يعود قبل أن تحكم النواة (`Elab.async`)، ورفضُها رسالةٌ بعده
+/-- قبولُ النواة للحدّ برهانًا لعبارته، في موضعه وفي خيطٍ وحدَه، بحدّ الفاحص (`HADD_NABAD` يُنقل منه عند التشغيل): `addDecl` في ملفٍّ يشغّله `lean` يعود قبل أن تحكم النواة (`Elab.async`)، ورفضُها رسالةٌ بعده
 لا استثناء؛ وعدّادُ نبضات النواة لكلّ خيطٍ يتراكم، فحدٌّ على خيط البحث يردّ بعد حينٍ كلَّ مرشَّح. -/
 def yaqbal (p t : Expr) : MetaM Bool := do
   let env ← getEnv
   let r := Task.spawn (prio := .dedicated) fun _ =>
-    env.addDeclCore 10000000 0 (.thmDecl { name := `ShahidMuaqqat, levelParams := [], type := t, value := p }) none
+    env.addDeclCore HADD_NABAD 0 (.thmDecl { name := `ShahidMuaqqat, levelParams := [], type := t, value := p }) none
   match r.get with
   | .ok _ => return true
   | .error _ => return false

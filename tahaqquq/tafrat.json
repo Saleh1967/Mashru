@@ -11968,5 +11968,11 @@
   "milaf": "Qari/Jami.lean",
   "min": "if naw == \"فارغة\" || naw == \"بلا شاهد\" then \"la_shahid\"",
   "ila": "if naw == \"بلا شاهد\" then \"la_shahid\""
+ },
+ {
+  "ism": "P2137_fahis_naqis_yamurr",
+  "milaf": "scripts/fahs_shawahid.py",
+  "min": "    return 1 if rudd or naqis or not rows else 0\n",
+  "ila": "    return 1 if rudd or not rows else 0\n"
  }
 ]

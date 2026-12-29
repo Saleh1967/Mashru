@@ -11,7 +11,7 @@ python3 -I scripts/shawahid_mubarhanat.py --baqi <ملفّ>               أسم
 python3 -I scripts/shawahid_mubarhanat.py --bahth <أسماء> <مجلّد>      يبحث عن معطياتٍ وبراهينِ فروض (ساعاتٌ على الجدول كلِّه): scripts/shawahid_mubarhanat.lean.in
 python3 -I scripts/shawahid_mubarhanat.py --yad <مجلّد> [<دفعة>...]    يصوغ ما كُتب باليد: scripts/shawahid_yad/<دفعة>.lean.in بعد ras.lean.in
 python3 -I scripts/shawahid_mubarhanat.py --jama [<مخرج.burhan>...]    يفحص المودَعَ وما في المخارج معًا، ويكتب الجدولين بأوّل ما قُبل لكلّ مبرهنة، ويسمّي ما رُدّ. وكلُّ ملفٍّ بصيغة المودَع مخرج: سطرٌ سقط من الجدول
-                                                                     (بدمجٍ مثلًا) يعود من اللقطة المختومة shawahid_burhan_20261229.tsv، وما كُتب باليد من دفعته (--jaddid)
+                                                                     (بدمجٍ مثلًا) يعود من لقطةٍ أقدمَ منه، وما كُتب باليد من دفعته (--jaddid)
 والبحثُ بإشراف: يُقتل ما جاوز الذاكرةَ (`SHAHID_DHAKIRA` م.ب) أو طال على اسمٍ (`SHAHID_THAWANI`)، ويُستأنف بما بعده، ويُسجَّل اسمُه في maqtul.txt.
 
 بعد كلّ مبرهنةٍ جديدةٍ أو عبارةٍ مغيَّرة، وكلّ ملفٍّ أو ختمٍ جديد (في البراهين ما يُحسب على جدول الملفّات وجدول المبرهنات والسجلّ المختوم): scripts/tartib_mubarhanat.py والبناء، ثمّ --jaddid؛
@@ -21,6 +21,7 @@ python3 -I scripts/shawahid_mubarhanat.py --jama [<مخرج.burhan>...]    يف�
 """
 import importlib.util
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -62,7 +63,8 @@ def maktab():
 
 
 def qalib(ism):
-    return nass(os.path.join(JADHR, "scripts", ism))
+    """قالبُ البحث في Lean، وفيه حدُّ النبضات من الفاحص نفسِه."""
+    return nass(os.path.join(JADHR, "scripts", ism)).replace("HADD_NABAD", re.search(r"def haddNabad : Nat := (\d+)", FAHIS.LEAN)[1])
 
 
 def asma():
