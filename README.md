@@ -108,6 +108,7 @@ python3 -I scripts/check_nabt.py --help
 - مديرُ الوكلاء: `Nizam/Mudir.lean` والأداةُ `mudir` — يتلقّى أيَّ برومبت بقناته فيقرّر (أمرٌ مرخَّص بمقامه، أو قراءة، أو رفضٌ باسمه) ويشغّل وكلاءَ Mashru بخطّةٍ وإيصالٍ يُعاد:
   والمودَعاتُ المختومة: `python3 -I mudaat/jalb.py` (يجلبها إلى `~/mudaa_dir` ببصماتها)؛ ولا جوابَ معلَّق: ما لم يُحكم فيه يُطبع سببُه وعلاجُه.
   `lake build mudir && .lake/build/bin/mudir --qanat malik "أَعْرِبْ كَتَبَ الطَّالِبُ الدَّرْسَ"`؛ والإطارُ وخطّةُ التطوير في `hawkama/مدير_الوكلاء.md`.
+- تناهي اللفظ المفرد: `Jisr/TanahiMufrad.lean` والأداةُ `mufrad` — التناهي ⟺ حدُّ الطول، وعددُ المرخَّص دالًّا حتى سبع خلايا، والتوليدُ والاسترجاعُ والتتبّع، والمهملُ على المودَع: `.lake/build/bin/mufrad 32,72,104` (`hawkama/تناهي_المفرد.md`).
 
 عدد المبرهنات المدقَّقة (بلا sorry/axiom/native_decide) مرجعُه مخرج `lake env lean Audit.lean` وخطّ الأساس `tahaqquq/khatt_asas.json`؛ والطفرات في `tahaqquq/tafrat.json` كلّها مقتولة عند مرور البوّابة.
 
