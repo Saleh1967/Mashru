@@ -1,0 +1,5 @@
+/-! ما كان البحثُ يختار له جدولَ الملفّات أو جدولَ المبرهنات فيفسد برهانُه مع كلّ ملفٍّ أو مبرهنةٍ جديدة: هنا على معطًى صغيرٍ لا يتبعهما. -/
+namespace Yad.Thabita
+shahid Qaida.fahs_sahih (⟨"١", [⟨"ق", [0], 1⟩]⟩ : Qaida.Qaida Nat) (fun n => n == 0) [.asl 0, .qanun 0] [] [0, 1] (fun _ h => nomatch h) (by decide +kernel) 1 (by decide)
+shahid Nizam.TartibMubarhanat.rutba_daraja [[[]], [[0]]] (by decide) 1 (by decide) [0] (by decide)
+end Yad.Thabita

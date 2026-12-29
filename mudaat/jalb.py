@@ -76,7 +76,7 @@ UKHRA = {
     "tafkir.txt": "https://raw.githubusercontent.com/Saleh1967/alghanem-constitution/f75a43b9f4ed3df059f1feb832f48d96e6f846ba/"
                   "suspended/data__sources/tafkir.txt",
     # لقطةُ شواهد المبرهنات ببراهينها: jadawil/shawahid_burhan.tsv بايتًا عند إيداعٍ من هذا المستودع؛ خُتمت 2026-12-29 بإذن المالك (2026-12-28، 00:07).
-    # يعرضها على النواة scripts/fahs_shawahid.py --milaf، ويعيد منها scripts/shawahid_mubarhanat.py --jama ما سقط من الجدول الحيّ.
+    # يعرضها على النواة scripts/fahs_shawahid.py --milaf، ويعيد منها scripts/shawahid_mubarhanat.py --jama ما سقط من الجدول الحيّ ممّا فيها.
     "shawahid_burhan_20261229.tsv": "https://raw.githubusercontent.com/Saleh1967/Mashru/25119de56518424ec54d090c85c68dd45d0d7325/"
                                     "jadawil/shawahid_burhan.tsv",
 }

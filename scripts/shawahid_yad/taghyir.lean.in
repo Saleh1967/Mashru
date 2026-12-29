@@ -1,0 +1,116 @@
+namespace Yad.Taghyir
+open Nizam.TaghyirMarifi
+
+/-! قاعدةٌ من قانونٍ واحد على الأعداد: الواحدُ من الصفر؛ والحالُ خاليةٌ (`khali`) إلّا حيث كُتبت `W`، والواقعةُ الصفر (`W`). -/
+def r : Qaida.Qanun Nat := ⟨"ق", [0], 1⟩
+def q : Qaida.Qaida Nat := ⟨"١", [r]⟩
+def W : Nat → Prop := fun n => n = 0
+theorem hr : r ∈ q.qawanin := List.mem_singleton.mpr rfl
+theorem hq : ∀ s ∈ q.qawanin, s.muqaddimat ≠ [] := fun s h => by rw [List.mem_singleton.mp h]; decide
+theorem hA (p : Nat) : ¬ Qaida.Murakhkhas q khali p := khali_la_yurakhkhis hq p
+theorem ht : taghyir q khali W 1 := ⟨.qanun r hr fun _ h => .asl (.inr (List.mem_singleton.mp h)), hA 1⟩
+theorem hb : ∀ s ∈ q.qawanin, s.natija = 1 → 0 ∈ s.muqaddimat := fun s h _ => by rw [List.mem_singleton.mp h]; decide
+shahid hal_asghar (q := q) (A := W) (S := fun n => n ≤ 1) (fun p (h : p = 0) => h ▸ Nat.zero_le 1) (fun s h _ => by rw [List.mem_singleton.mp h]; exact Nat.le_refl 1) 1
+  (.qanun r hr fun _ h => .asl (List.mem_singleton.mp h))
+shahid shahid_jadid ht
+shahid shahadat_idafa ht
+shahid sadd_alnaqs (A := khali) (W := W) hr (fun _ h => .inr (List.mem_singleton.mp h)) (hA 1)
+shahid bawwaba_lazima hb ht
+shahid la_dalla_min_alwaqia (q := q) (W := W) ⟨0, rfl, hA 0⟩
+shahid dhakira_sahb hq (C := Nat → Prop) (ramz := fun A => A) (fakk := fun A w p => (numuwSahb q).sual p (Nizam.Jada.run (numuwSahb q) w A)) (fun _ _ _ => rfl) (A := W) (B := W) rfl 0
+
+shahid taghyir_ziyada q (A := khali) (B := W) (fun _ h => h.elim) 1
+shahid shahadat_idafa_maqbula ht
+shahid irtijaa_iff q W W
+
+/-! والسجلُّ بأسمائه: بالاسم 0 أُودع الصفر، وبعده إيداعٌ باسمٍ آخر وطرحٌ وسحب. -/
+def D : Nat → Nat → Prop := fun h p => h = 0 ∧ W p
+def w : List (Amal Nat Nat ⊕ (Nat → Prop)) := [.inl (.inl (1, W)), .inr W, .inl (.inr fun h => h = 2)]
+theorem hw : ∀ a ∈ w, ∀ V, a ≠ .inl (.inl (0, V)) := by
+  intro a ha V e
+  simp only [w, List.mem_cons, List.not_mem_nil, or_false] at ha
+  rcases ha with rfl | rfl | rfl <;> simp at e
+shahid saqit_ism q D 0 1
+shahid kaan_lam_taqa 0 W w (fun _ => khali) (fun _ h => h) hw
+shahid mutakafi_bism q D D
+shahid dhakira_bism (H := Nat) q
+shahid mutakafi_kull hq D D
+shahid dhakira_kull (H := Nat) hq (C := Nat → Nat → Prop) (ramz := fun D => D) (fakk := fun D w p => (numuwKull Nat q).sual p (Nizam.Jada.run (numuwKull Nat q) w D))
+  (fun _ _ _ => rfl) (D := D) (E := D) rfl 0 0
+shahid mem_usulS [((0 : Nat), [(0 : Nat)])] 0
+shahid daftar_amal [((0 : Nat), [(0 : Nat)])] 1 [1]
+shahid usulS_tarhS [((0 : Nat), [(0 : Nat), 1])] [1]
+shahid mem_saqitIsm q [((0 : Nat), [(0 : Nat)]), (1, [5])] 0 1
+
+open Nizam.TaghyirBurhan
+shahid mustaqill_iff q khali W
+shahid Burhan.bawwaba burhan_taghyir q khali W 1 0 hb ht
+shahid Burhan.hala burhan_taghyir q W ⟨0, rfl, hA 0⟩
+end Yad.Taghyir
+
+namespace Yad.Wujuh
+open Nizam.TaghyirMarifi Nizam.TaghyirBurhan
+
+/-! نوعان (`false` تحت `true`) وخاصّةٌ واحدة، وقانونُ وراثةٍ لكلّ زوج. -/
+abbrev Q := Qadiyya Bool Unit
+def w (a b : Bool) : Qaida.Qanun Q := ⟨"و", [.lahu .jawhari b (), .taht a b], .lahu .jawhari a ()⟩
+def q : Qaida.Qaida Q := ⟨"١", [w false false, w false true, w true false, w true true]⟩
+def A : Q → Prop := fun x => x = .lahu .jawhari true () ∨ x = .taht false true
+def B : Q → Prop := fun x => A x ∨ x = .siyaq true
+def C : Q → Prop := fun x => x = .lahu .aradi true ()
+theorem hq : ∀ r ∈ q.qawanin, Shakl r := fun r h => by
+  simp only [q, List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with rfl | rfl | rfl | rfl <;> exact .wiratha _ _ _ _
+theorem bA : BilaTarqiya A := fun _ _ h => by cases h <;> contradiction
+theorem bB : BilaTarqiya B := fun t k h => by
+  cases h with
+  | inl h => exact bA t k h
+  | inr h => contradiction
+theorem bC : BilaTarqiya C := fun _ _ h => by contradiction
+theorem hw : ∀ (t₂ t₁ : Bool) (k : Unit), ∃ s, (⟨s, [.lahu .jawhari t₁ k, .taht t₂ t₁], .lahu .jawhari t₂ k⟩ : Qaida.Qanun Q) ∈ q.qawanin :=
+  fun a b _ => ⟨"و", by cases a <;> cases b <;> simp [q, w]⟩
+theorem hj : Qaida.Murakhkhas q A (.lahu .jawhari false ()) :=
+  .qanun (w false true) (by simp [q]) fun m h => .asl (by simpa [w, A] using h)
+shahid la_tasarrub hq bA (B := B) (fun _ _ h => .inl h) false () hj
+shahid la_jawhari_bila_asl hq (A := C) bC (fun _ _ h => by simp [C] at h) false ()
+shahid aradi_la_yataadda hq (A := C) (B := C) bC true (fun _ _ h => h) .aradi () (.asl rfl)
+shahid wiratha_silala hw (A := A) (t₂ := false) (t₁ := true) (.single (.asl (.inr rfl))) () (.asl (.inl rfl))
+shahid Burhan.tasarrub burhan_taghyir q hq A B bA bB (fun x hx => ⟨.inl, fun h => h.elim id fun e => absurd (e ▸ trivial) hx⟩) false ()
+shahid mushtaqq_yatasarrab (T := Bool) (K := Bool) (fun _ k => k = true) (fun a b => a = false ∧ b = true) (fun _ _ h _ => h.2) (p₁ := false) (p₂ := true) ⟨rfl, rfl⟩ true (by decide)
+open Nizam.MarifaMahsuba in
+shahid waqia_kataba (P := Nat) (fun S => [S.length]) (tawlid_murakhkhas [true]).1
+open Nizam.MarifaMahsuba in
+shahid waqia_ghayr Yad.Taghyir.q khali (fun S => [S.length]) (bs := [false]) (fun h => absurd ((maqbul_jumla [false]).2 h) (by decide +kernel))
+end Yad.Wujuh
+
+namespace Yad.AtharT
+open Nizam.TaghyirMarifi Nizam.AtharTaghyir
+
+/-! ثلاثُ مبرهنات: الأولى بلا مقدّمة، والثانيةُ منها، والثالثةُ منهما. -/
+def J : Jadwal := [[], [0], [0, 1]]
+theorem hJ : Murattab J := by unfold Murattab; decide
+shahid kull_mubarhan hJ 2 (by decide)
+shahid masha_sawa (fun n => n == 1) hJ 2 (by decide)
+shahid masha_iff (fun n => n == 1) hJ 2 (by decide)
+shahid usulW_ziyada (sijill := [("ب", .waqiMakhtum)]) (sijill' := [("ت", .wad), ("ب", .waqiMakhtum)]) (fun _ h => List.mem_cons_of_mem _ h) (fun _ => "ب") (.makhtuma 1) (show Waqi.makhtum [("ب", .waqiMakhtum)] "ب" = true by decide +kernel)
+
+/-! وشبكةٌ فيها قابليّةٌ ومفعوليّة، قبلها شبكةٌ خالية. -/
+def S0 : Madlul.Shabaka.Shabaka := ⟨[], [], [], [], [], []⟩
+def S1 : Madlul.Shabaka.Shabaka := ⟨[("ج", "ف")], [("ف", "م")], [], [], [], []⟩
+theorem hS : ∀ p, S0.aslB p = true → S1.aslB p = true := fun p h => by cases p <;> simp [S0, Madlul.Shabaka.Shabaka.aslB] at h
+shahid mem_qawaninSh S1 ⟨"ش1", [.qabiliyya "ج" "ف", .mafooliyya "ف" "م"], .nisba "ج" "ف" "م"⟩
+shahid shabaka_qaida_sawa hS (.nisba "ج" "ف" "م")
+shahid shabaka_idaa hS (.nisba "ج" "ف" "م")
+shahid mem_taghyirSh hS (.nisba "ج" "ف" "م")
+
+/-! ونظامٌ معرفيٌّ من قانونٍ واحد: الواحدُ من الصفر، وسندُ الصفر بصمةٌ تُزاد في السجلّ. -/
+def n : NizamMarifi.NizamMarifi Nat where
+  ism := "ن"
+  qaida := Yad.Taghyir.q
+  rutba := id
+  mutadarrija := fun r hr => by rw [List.mem_singleton.mp hr]; decide
+  sanad? := fun _ => some "ب"
+  sijill := []
+shahid nizam_tamm n 1
+shahid nizam_idaa n [("ب", .wad)] 1
+end Yad.AtharT

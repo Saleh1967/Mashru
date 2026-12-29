@@ -12154,5 +12154,35 @@
   "milaf": "scripts/fahs_shawahid.py",
   "min": "    return 1 if rudd or naqis or not rows else 0\n",
   "ila": "    return 1 if rudd or not rows else 0\n"
+ },
+ {
+  "ism": "P2138_adat_masdar_yadi",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": "            if bi == \"-\":\n                if (x[1]",
+  "ila": "            if True:\n                if (x[1]"
+ },
+ {
+  "ism": "P2139_adat_jaddid_la_yuid_masdar",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": " | set(dafaat_mukhtalifa(masdar))",
+  "ila": ""
+ },
+ {
+  "ism": "P2140_adat_jaddid_yabhath_an_alyad",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": "    n = [x for x in n if x not in wujida]\n",
+  "ila": ""
+ },
+ {
+  "ism": "P2141_adat_yad_baad_ma_la_masdar_lah",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": "                m.insert(sum(y[1] != \"-\" for y in m), (x[1], bi, x[2]))\n",
+  "ila": "                m.append((x[1], bi, x[2]))\n"
+ },
+ {
+  "ism": "P2142_adat_mukarrar_yuktab_marratayn",
+  "milaf": "scripts/shawahid_mubarhanat.py",
+  "min": "                m[:] = [y for y in m if (y[0], y[2]) != (x[1], x[2])]\n",
+  "ila": ""
  }
 ]

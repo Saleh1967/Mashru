@@ -1,14 +1,13 @@
 namespace Yad.Wiratha
 open Nizam.Wiratha
 
-/-! قطعٌ لا تجتمع فروضُها ما بقي عددُ الملفّات (560 في 2026-12-29) دون أوّلها. فإذا بلغته رُدّ برهانُها، ووجد البحثُ شاهدَها (`--jaddid`)، ويُحذف سطرُها من هنا. -/
+/-! قطعٌ لا تجتمع فروضُها ما لم يجاوز أوّلَها عددُ الملفّات (`wirth`) أو عددُ جذورها (`aslIsm`). فإذا جاوزه رُدّ برهانُها، ووجد البحثُ شاهدَها (`--jaddid`)، ويُحذف سطرُها من هنا (كما حُذف `wirth_14` حين
+صارت الملفّات 564). -/
 farigha aslIsm_5 (fun r _ h => by have : bilaWirth.length ≤ 20 * 5 := by decide +kernel
                                   omega)
 farigha aslIsm_6 (fun r _ h => by have : bilaWirth.length ≤ 20 * 6 := by decide +kernel
                                   omega)
 farigha aslIsm_7 (fun r _ h => by have : bilaWirth.length ≤ 20 * 7 := by decide +kernel
-                                  omega)
-farigha wirth_14 (fun r _ h => by have : N ≤ 40 * 14 := by decide +kernel
                                   omega)
 farigha wirth_15 (fun r _ h => by have : N ≤ 40 * 15 := by decide +kernel
                                   omega)
@@ -19,6 +18,7 @@ def g : Jin := (jinatKhassa (ism j))[0]'(by decide +kernel)
 theorem hj : j ∈ istirad i := by decide +kernel
 shahid jinat_khassa 0 j g (List.getElem_mem _)
 shahid jinat_tuwarrath 0 i j hj g (List.getElem_mem _)
+shahid jinatKull_tuwarrath i (by decide +kernel) j hj g (jinat_khassa (rutba j) j g (List.getElem_mem _))
 def b : Nat := Nizam.WahdatJadwal.rutbaJadwal.findIdx (· == 0)
 shahid rutba_sifr (fun _ => true) b (.asl rfl) (by decide +kernel)
 end Yad.Wiratha
