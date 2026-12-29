@@ -65,19 +65,16 @@ def check(cond, msg):
 
 
 def jadwal_lean():
-    path = os.path.join(ROOT, "Aql", "_MuhakatJadwalTmp.lean")
     lines = ["import Aql.Muhakat", "open Aql.Muhakat"]
     for p in ("true", "false"):
         for j in JIHAT:
             for q in QANAWAT:
                 lines.append(f'#eval (s!"{p}|{j}|{q}|" ++ (reprStr (saqf {p} .{j} .{q})))')
-    try:
+    with tempfile.TemporaryDirectory() as d:   # خارج الشجرة: تجري معه اختباراتٌ تجرد وحداتها (البندُ ٥ متوازٍ)
+        path = os.path.join(d, "MuhakatJadwal.lean")
         with open(path, "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
         p = subprocess.run(["lake", "env", "lean", path], cwd=ROOT, capture_output=True, text=True, timeout=1200)
-    finally:
-        if os.path.exists(path):
-            os.remove(path)
     if p.returncode != 0:
         fails.append("١: تعذّر تقييم الجدول في Lean:\n" + (p.stdout + p.stderr)[-600:])
         return {}

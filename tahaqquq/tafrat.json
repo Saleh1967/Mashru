@@ -10878,6 +10878,102 @@
   "ila": "elif c == \"Z\" and f"
  },
  {
+  "ism": "P1994_ilal_natija_adad",
+  "milaf": "tahaqquq/dawabit/ilal/natija_3.json",
+  "min": "\"صواب\": 86",
+  "ila": "\"صواب\": 87"
+ },
+ {
+  "ism": "P1995_ilal_tajmid_halat",
+  "milaf": "tahaqquq/dawabit/ilal/tajmid.json",
+  "min": "e648279f",
+  "ila": "e648279e"
+ },
+ {
+  "ism": "P1996_ilal_muwallid_madda",
+  "milaf": "scripts/bina_dawabit_ilal.py",
+  "min": "out += [(0, 0), (2, 3)]",
+  "ila": "out += [(0, 0)]"
+ },
+ {
+  "ism": "P1997_ilal_silsilat_sijillat",
+  "milaf": "tahaqquq/dawabit/ilal/natija_2.json",
+  "min": "ffcb2f73",
+  "ila": "ffcb2f74"
+ },
+ {
+  "ism": "P1998_ilal_sihhat_iftial",
+  "milaf": "Jisr/IlalIdgham.lean",
+  "min": "[[3, 28, 14], [19, 28, 9], [3, 28, 15], [4, 28, 10], [1, 28, 10]]",
+  "ila": "[]"
+ },
+ {
+  "ism": "P1999_ilal_madd_fatha",
+  "milaf": "Jisr/IlalIdgham.lean",
+  "min": "match h with | 0 => alif |",
+  "ila": "match h with | 0 => waw |"
+ },
+ {
+  "ism": "P2000_istirja_thulathi",
+  "milaf": "Jisr/IstirjaIlal.lean",
+  "min": "fun s => s.usul == 3).flatMap",
+  "ila": "fun s => s.usul == 9).flatMap"
+ },
+ {
+  "ism": "P2001_jami_khatm",
+  "milaf": "Qari/Jami.lean",
+  "min": "if h != b then return",
+  "ila": "if h == \"\" then return"
+ },
+ {
+  "ism": "P2002_jami_shart_qism",
+  "milaf": "Qari/Jami.lean",
+  "min": "if q.shart.all (· == b) then out := out.modify i (·.push ⟨q, b, 3, d⟩)",
+  "ila": "if true then out := out.modify i (·.push ⟨q, b, 3, d⟩)"
+ },
+ {
+  "ism": "P2003_jami_nun_niswa",
+  "milaf": "Qari/Jami.lean",
+  "min": ", ([56], \"نَ\")]",
+  "ila": "]"
+ },
+ {
+  "ism": "P2004_jami_tawlid_harf",
+  "milaf": "Qari/Jami.lean",
+  "min": "k.c == c / 10 && (i + 1 == n",
+  "ila": "(i + 1 == n"
+ },
+ {
+  "ism": "P2005_jami_ghaib",
+  "milaf": "Qari/Jami.lean",
+  "min": "| none => return .error \"غائب\"",
+  "ila": "| none => return .ok {}"
+ },
+ {
+  "ism": "P2006_adawat_basma",
+  "milaf": "Jisr/AdawatJadwal.lean",
+  "min": "String := \"3746677551",
+  "ila": "String := \"3746677552"
+ },
+ {
+  "ism": "P2007_tartib_tabaqa",
+  "milaf": "Nizam/TartibMubarhanat.lean",
+  "min": "r.any (fun m => Nat.ble q m)",
+  "ila": "r.any (fun m => Nat.ble b m)"
+ },
+ {
+  "ism": "P2008_tartib_rutba",
+  "milaf": "scripts/tartib_mubarhanat.py",
+  "min": "max((r[m] + 1 for m",
+  "ila": "max((r[m] for m"
+ },
+ {
+  "ism": "P2009_ilal_tiwal",
+  "milaf": "Jisr/IlalIdgham.lean",
+  "min": ", [16, 28, 13]]",
+  "ila": "]"
+ },
+ {
   "ism": "P1904_naqs_matlub_jamad_mawt",
   "milaf": "Madlul/NaqsWiratha.lean",
   "min": "  | .jamad, .mawt => none",
@@ -11686,5 +11782,71 @@
   "milaf": "tahaqquq/bawwaba.py",
   "min": "            for x in tartib_ikhtibarat(t, nusus):\n",
   "ila": "            for x in IKHTIBARAT_TAFRAT:\n"
+ },
+ {
+  "ism": "P2076_bawwaba_tatabu",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "    if n < 2:\n        return run\n",
+  "ila": "    if n < 99:\n        return run\n"
+ },
+ {
+  "ism": "P2077_bawwaba_makhraj_ghayrih",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "        f = baqi.pop(tuple(cmd), None)\n",
+  "ila": "        f = baqi.popitem()[1] if tuple(cmd) in baqi else None\n"
+ },
+ {
+  "ism": "P2078_bawwaba_sura_maa_ghayriha",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "for x in saff if x not in WAHDAHU}",
+  "ila": "for x in saff}"
+ },
+ {
+  "ism": "P2079_bawwaba_khuyut_bila_hadd",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "and int(x) > 0 else min(4, os.cpu_count() or 1)",
+  "ila": "and int(x) > 0 else (os.cpu_count() or 1)"
+ },
+ {
+  "ism": "P2080_bawwaba_muhla_ghayr_alkhattaf",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "MUHLAT_KHATTAF = 560 ",
+  "ila": "MUHLAT_KHATTAF = 600 "
+ },
+ {
+  "ism": "P2081_bawwaba_kitaba_abira",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "] = (h.st_mtime_ns, h.st_size)\n",
+  "ila": "] = (len(mf), h.st_size)\n"
+ },
+ {
+  "ism": "P2082_bawwaba_mukhabba_kitaba",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "if asl == ROOT and any(x.endswith(\".py\") for x in mf):",
+  "ila": "if asl != ROOT and any(x.endswith(\".py\") for x in mf):"
+ },
+ {
+  "ism": "P2083_bawwaba_saff_baad_istithna",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "majma.shutdown(wait=False, cancel_futures=True)",
+  "ila": "majma.shutdown(wait=False)"
+ },
+ {
+  "ism": "P2084_bawwaba_mudaat_kharij_alshajara",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "for asl in {ROOT, os.environ.get(\"MUDAA_DIR\") or ROOT}:",
+  "ila": "for asl in {ROOT}:"
+ },
+ {
+  "ism": "P2085_bawwaba_luqta_bila_umq",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "for d, mj, mf in os.walk(asl):",
+  "ila": "for d, mj, mf in [next(os.walk(asl))]:"
+ },
+ {
+  "ism": "P2086_bawwaba_luqta_bila_milaffat",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "for m in [d] + [os.path.join(d, x) for x in mf]:",
+  "ila": "for m in [d]:"
  }
 ]
