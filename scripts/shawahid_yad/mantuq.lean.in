@@ -1,0 +1,78 @@
+namespace Yad.Mantuq
+open Jisr Jisr.MantuqMafhum Jisr.QaydMafhum
+def D1 : Mudaa MantuqMafhum.Shahid String := { wit with kalimat := fun _ => [.laHukm] }
+def D2 : Mudaa MantuqMafhum.Shahid String := { wit with ishara := fun _ => ["ل"] }
+def D3 : Mudaa MantuqMafhum.Shahid String := { D2 with innama := fun _ => true }
+def f1 : MantuqMafhum.Mafhum MantuqMafhum.Shahid String := ⟨.ishara, .ghanam, "ل"⟩
+def f2 : MantuqMafhum.Mafhum MantuqMafhum.Shahid String := (jisr wit [.saima])[0]'(by decide +kernel)
+shahid MantuqMafhum.la_mafhum_bila_haml D1 (m := .saima) (by decide)
+shahid MantuqMafhum.ism_la_mukhalafa D2 (m := .ghanam) (by decide) f1 (by decide +kernel) .sifa
+shahid MantuqMafhum.mani_yamna_mukhalafa D3 (m := .ghanam) (by decide) f1 (by decide +kernel) .sifa
+shahid MantuqMafhum.mukhalafa_min_qayd wit (ms := [.saima]) (f := f2) (k := .sifa) (List.getElem_mem _) (by decide +kernel)
+shahid MantuqMafhum.mukhalafa_shurut wit (ms := [.saima]) (f := f2) (k := .sifa) (List.getElem_mem _) (by decide +kernel)
+def f3 : MantuqMafhum.Mafhum MantuqMafhum.Shahid String := (jisr (bilBunya wit bunya) [.saima])[0]'(by decide +kernel)
+shahid QaydMafhum.mukhalafa_mashuda wit bunya (ms := [.saima]) (f := f3) (k := .sifa) (List.getElem_mem _) (by decide +kernel)
+shahid QaydMafhum.la_mukhalafa_bila_shahid D2 (fun _ => []) (m := .ghanam) (q := .ism) (by decide) (by decide) f1 (by decide +kernel) .sifa
+shahid QaydMafhum.innama_bunya_yamna D2 (fun _ => [.maHarfiyya 0]) (m := .ghanam) (by decide +kernel) f1 (by decide +kernel) .sifa
+end Yad.Mantuq
+
+namespace Yad.Ibdal
+open Jisr.IbdalAlfiyya
+shahid yaWaw_yamna [] (fakkN 80) (fakkN 47) (fakkN 114) [] (by decide) (by decide) (by decide)
+shahid yaBadDamma_yamna [] (fakkN 109) (fakkN 47) (fakkN 30) [] (by decide) (by decide) (by decide)
+shahid yaBadDamma_akhir [] (fakkN 109) (fakkN 47) (by decide) (by decide)
+shahid wawYa_yamna [] (fakkN 64) (fakkN 115) (fakkN 45) [] (by decide) (by decide) (by decide)
+shahid madd_la_ghayrMamnu [] (fakkN 105) (fakkN 115) (fakkN 46) [] (Or.inl ⟨by decide, by decide, by decide⟩)
+end Yad.Ibdal
+
+namespace Yad.Tabaqat
+open Jisr.TabaqatQawaid
+def r : Jisr.TabaqatQawaid.Qayd Bool := ⟨2, fun a => if a then 1 else 0, fun _ a => if a then 1 else 0, fun c a => c.val == 1 && a, fun _ => false, fun _ => false⟩
+theorem hr : r.mahalli := fun _ _ => rfl
+shahid tasmah_zawj r hr [] true true [] (by decide)
+shahid sira_mahalli r hr (0 : Fin 2) [] true
+end Yad.Tabaqat
+
+namespace Yad.Rabt
+open Jisr.RabtMufradat
+shahid fadla_tuhdhaf (ws := [⟨.fil, none, none, true⟩, ⟨.ism, some 1, none, true⟩, ⟨.ism, some 0, none, true⟩]) (l := ⟨.filMaful, none, 0, 2⟩) (ls := [⟨.filIsm, none, 0, 1⟩]) (by decide +kernel) (by decide +kernel)
+shahid Jisr.MabniJabr.alamat_hukmMin [.bina .sigha (some .fatha)] .fatha (by decide +kernel)
+end Yad.Rabt
+
+namespace Yad.Ilal
+open Jisr Jisr.TanahiMufrad Jisr.IlalIdgham Jisr.IstirjaIlal
+def w : List Khana := [.asl 0 0, .asl 1 0, .asl 2 0]
+def M : List (Bool × List Khana × List Nat × List Nat) := [(true, w, [7, 28, 13], [])]
+def x : List Nat := ((suwar true w [7, 28, 13] [])[0]'(by decide +kernel)).1
+def dd : Bool × Ishtiqaq := (istirjaMin M x)[0]'(by decide +kernel)
+shahid istirjaMin_sahih M x dd (List.getElem_mem _)
+def ds : Ishtiqaq := (istirjaS true [(w, [7, 28, 13], [])] x)[0]'(by decide +kernel)
+shahid istirjaS_sahih true [(w, [7, 28, 13], [])] x ds (List.getElem_mem _)
+def sx : Sura := (tahwil true [7, 28, 13] (asl w [7, 28, 13] []))[0]'(by decide +kernel)
+def nm : String := sx.2[0]'(by decide +kernel)
+shahid sijill_min_ahkam true [7, 28, 13] (asl w [7, 28, 13] []) sx (List.getElem_mem _) nm (List.getElem_mem _)
+def dk : Bool × Ishtiqaq := (istirja [(true, w)] [[]] [32, 72, 104])[0]'(by decide +kernel)
+shahid istirja_sahih [(true, w)] [[]] [32, 72, 104] dk (List.getElem_mem _)
+shahid istirja_min_jadwal [(true, w)] [[]] [32, 72, 104] dk (List.getElem_mem _)
+theorem hW : ∀ v ∈ [[Khana.asl 0 0]], v.length ≤ 1 ∧ Ala 1 v := fun v h => by
+  obtain rfl := List.mem_singleton.1 h
+  refine ⟨by decide, fun i g hi => ?_⟩
+  obtain ⟨rfl, _⟩ := Khana.asl.inj (List.mem_singleton.1 hi)
+  decide
+shahid TanahiMufrad.ghilaf [[]] [[.asl 0 0]] 1 1 [[]] hW [0] (by decide +kernel)
+end Yad.Ilal
+
+namespace Yad.Sitta
+open Jisr Jisr.QawaidSitta
+def r0 : Qaida.Qanun QawaidSitta.Qadiyya := qSitta.qawanin[0]'(by decide +kernel)
+theorem hr0 : Qaida.maqbulM qSitta (aslMawdi true [1] Jisr.Utur.abuK true) ⟨r0.natija, silsila r0⟩ = true := by decide +kernel
+shahid la_tamdid true [1] Jisr.Utur.abuK true 1 Jisr.Utur.abuK.khalaya (Qaida.maqbulM_murakhkhas qSitta (aslMawdi true [1] Jisr.Utur.abuK true) ⟨r0.natija, silsila r0⟩ hr0)
+def s0 : Jisr.QawaidJadwal.Saff := Jisr.QawaidJadwal.sitta[0]'(by decide +kernel)
+shahid ghayr_sitta true [1] daluK true (by decide +kernel) (by decide +kernel) (by decide +kernel) s0 (List.getElem_mem _)
+end Yad.Sitta
+
+namespace Yad.Awzan
+open Jisr Jisr.AwzanJami
+def s0 : AwzanJami.Saff := AwzanJami.jadwal[0]'(by decide +kernel)
+shahid shaklKull_mem s0.usul [biakhir 3 s0.wazn] [0] (by decide +kernel) (biakhir 3 s0.wazn) List.mem_cons_self
+end Yad.Awzan

@@ -1,0 +1,77 @@
+namespace Yad.Tahsil
+open Dal Dal.Tahsil
+def khal : Dal.Tahsil.Hukm → List Khaliya
+  | .L _ k => k
+  | _ => []
+def sak : Dal.Tahsil.Siyaq := ⟨none, false, false, false, none, none, []⟩
+def sad : Dal.Tahsil.Siyaq := ⟨some ['ت', '\u064E'], false, false, false, none, none, []⟩
+shahid hamilOf_harf (r := 'ك') (h := (hamilOf 'ك').get (by decide +kernel)) (Option.some_get _).symm
+shahid harakaTanwinOf_salim 'ك' false ['ك'] (.inl rfl) .harakaMinTanwin (khal (harakaTanwinOf 'ك' false)) (by decide +kernel)
+shahid harfHarakaOf_salim 'ك' ['\u064E'] .harfHaraka (khal (harfHarakaOf 'ك' ['\u064E'])) (by decide) (by decide) (by decide) (by decide +kernel)
+shahid maqsuraOf_salim sad [] .alifMaqsura (khal (maqsuraOf sad [])) (by decide +kernel)
+shahid shaddaIbtidaOf_salim 'ك' ['\u0651', '\u064E'] (by decide) .shaddaIbtida (khal (shaddaIbtidaOf 'ك' ['\u0651', '\u064E'])) (by decide +kernel)
+shahid sukunOf_salim 'ك' .sukunMuqaddar (khal (sukunOf 'ك')) (by decide +kernel)
+shahid tanwinOf_salim sad 'ك' ['\u064C'] .tanwin (khal (tanwinOf sad 'ك' ['\u064C'])) (by decide +kernel)
+end Yad.Tahsil
+
+namespace Yad.Tafkir
+open Aql Aql.Tafkir
+
+abbrev W := Aql.Tafkir.Waqi Fard Sifa
+def w1 : W := ⟨.ayyina1, [(.hararaFawqDhawb, true)], majalAsas⟩
+def w2 : W := ⟨.ayyina1, [(.dhawban, true)], majalAsas⟩
+def w3 : W := ⟨.ayyina1, [(.dhawban, false)], majalAsas⟩
+def ms : List (Maaluma Fard Jins Sifa) := .udwiyya .ayyina1 .maaBaynAlatabatayn :: maalumatAsas
+shahid istinbat_salim w1 ms (.juziyya .ayyina1 .sail true) .istinbat (by decide +kernel)
+shahid la_hukm_yunaqid_alhiss w1 ms .sail true .istinbat (by decide +kernel)
+shahid qiyas_salim w1 ms (.juziyya .ayyina1 .dhawban true) .qiyas (by decide +kernel)
+shahid tafsir_la_yurakhkhis w2 ms (.muqtarah (.juziyya .ayyina1 .hararaFawqDhawb true) .tafsir 1) (by decide +kernel)
+shahid tafsir_yahfaz_badail w2 ms .hararaFawqDhawb .dhawban (by decide +kernel) (by decide) (by decide)
+shahid farq_bishahidayn w3 ms .mukaab .dhawban (by decide +kernel)
+end Yad.Tafkir
+
+namespace Yad.Tayy
+open A116 A116.Tayy
+def tq : A116.Tayy.Tayy (A116.Wazn.Root 3) (List A116.Cell) (A116.Wazn.Root 3) :=
+  ⟨fun _ => True, fun r => (A116.Dal.qala r, r), fun p => some p.2, fun _ _ => rfl⟩
+shahid A116.Tayy.Tayy.law (idT Nat) 0 trivial
+shahid A116.Tayy.comp_law (idT Nat) (idT Nat) 0 trivial trivial
+shahid residue_separates (ofFiber [0, 1, 2] (· % 2)) (a₁ := 0) (a₂ := 2) (by show 0 ∈ [0, 1, 2]; decide) (by show 2 ∈ [0, 1, 2]; decide) (by decide) (by decide +kernel)
+shahid unit_residue_injective (idT Nat) (a₁ := 0) (a₂ := 0) trivial trivial rfl
+shahid wad_step_needs_residue tq (fun _ => trivial) (fun _ => rfl)
+end Yad.Tayy
+
+namespace Yad.Slge
+open SLGE SLGE.Law
+theorem hw : ∀ q, Fwaqf q = true → q ≠ 96 := fun q h => live_of_F q (Or.inl h)
+theorem lk : (mk 116 Fwaqf).Lic 0 [0] := ⟨by decide, by decide⟩
+theorem l1 : (Machine.mk 116 δ1 ω Fwaqf).Lic 0 [0] := ⟨by decide, by decide⟩
+shahid HisabJumla.awailS HisabJumla.z HisabJumla.jumla_khatwa HisabJumla.bidaya_jumla.1 HisabJumla.bidaya_jumla.2.1 HisabJumla.bidaya_jumla.2.2.1 HisabJumla.bidaya_jumla.2.2.2.1 HisabJumla.bidaya_jumla.2.2.2.2.1 HisabJumla.bidaya_jumla.2.2.2.2.2.1 HisabJumla.bidaya_jumla.2.2.2.2.2.2.1 HisabJumla.bidaya_jumla.2.2.2.2.2.2.2.1 HisabJumla.bidaya_jumla.2.2.2.2.2.2.2.2.1 HisabJumla.bidaya_jumla.2.2.2.2.2.2.2.2.2
+shahid HisabKalima.awail (HisabKalima.y HisabKalima.FW) (HisabKalima.kalima_khatwa HisabKalima.FW rfl) HisabKalima.bidaya_waqf.1 HisabKalima.bidaya_waqf.2.1 HisabKalima.bidaya_waqf.2.2.1 HisabKalima.bidaya_waqf.2.2.2.1 HisabKalima.bidaya_waqf.2.2.2.2.2.1 HisabKalima.bidaya_waqf.2.2.2.2.2.2.1 HisabKalima.bidaya_waqf.2.2.2.2.2.2.2.1 HisabKalima.bidaya_waqf.2.2.2.2.2.2.2.2
+shahid SLGE.Law.hK 116 Fwaqf (by decide) hw [0] lk
+shahid SLGE.Law.hK1 Fwaqf hw [0] l1
+shahid SLGE.Law.hW1 Fwaqf hw [0] l1
+shahid SLGE.Law.live_of Fwaqf hw [0] l1
+shahid SLGE.Law.from_madd 25 3 13 20 0 13 0 0 (by unfold SoundR; decide) (by unfold SoundR; decide) ⟨by decide, by decide, trivial⟩ ⟨by decide, by decide, trivial⟩ (by decide) (by decide) (by decide) (by decide)
+shahid SLGE.Law.mazid_any_root 25 3 13 0 0 (unitList1[0]'(by decide +kernel)) (List.getElem_mem _) (by unfold SoundR; decide) ⟨by decide, by decide, trivial⟩ (by decide) (by decide) (by decide)
+shahid SLGE.Bridge.iqtiran_needs_madlul (M := Empty) (fun _ _ => True) (fun a => nomatch a) []
+shahid SLGE.Madlul.no_maana_no_dal (L := Nat) (M := Empty) (fun _ _ => True) (fun a => nomatch a) 0
+shahid SLGE.Machine.level_count Mword 3 0 1 (SLGE.Law.hK 116 Fwaqf (by decide) hw)
+shahid SLGE.Hisab.mayyit_sahih HisabKalima.hisabWaqf 8 rfl
+shahid SLGE.wordCells_head [(0, 0, 0, 0)] (by decide) ((wordCells [(0, 0, 0, 0)]).head?.get (by decide +kernel)) (Option.get_mem _)
+end Yad.Slge
+
+namespace Yad.Kull
+open AwzanKull
+def rs : List Nat := [0x642, 0x627, 0x644]
+def U : List (Nat × List Nat) := [(0x642, [0x64E]), (0x627, []), (0x644, [0x64E])]
+def F := (altsAux rs 0 U).get (by decide +kernel)
+def bs := (baseOf 0x642 false).get (by decide +kernel)
+def o := (markOpts [0x64E] 5)[0]'(by decide +kernel)
+shahid altsAux_salim rs U 0 F (Option.some_get _).symm (F[0]'(by decide +kernel)) (List.getElem_mem _)
+shahid baseOf_some 0x642 false bs (Option.some_get _).symm
+shahid carriers_ne rs 0 (by decide)
+shahid mOpts_eq_nil rs 0 [0x64E] (by decide) (by decide) (by decide)
+shahid markOpts_lt [0x64E] 5 (by decide) o (List.getElem_mem _) (o[0]'(by decide +kernel)) (List.getElem_mem _)
+shahid markOpts_ne [0x64E] 5 (by decide) (by decide) (by decide)
+end Yad.Kull

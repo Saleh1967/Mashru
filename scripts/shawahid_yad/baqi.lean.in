@@ -1,0 +1,156 @@
+namespace Yad.Ntp
+open NTP
+def sh : NTP.Shabaka := ⟨fun n => if n = 1 then [0] else [], fun _ => none, fun n _ => if n = 0 then .naam else .laHukm, fun _ => []⟩
+shahid NTP.warith_la_yunqad sh 0 1 0 .naam (by decide) (by decide) (by decide)
+def s0 : Haqiqa → Nat := fun h => if h = ⟨.taht, 1, 2⟩ ∨ h = ⟨.taht, 2, 3⟩ then 5 else 0
+shahid NTP.ziyada_munsuba [qTadiya 1 2 3] s0 ⟨.taht, 1, 3⟩ (by decide)
+end Yad.Ntp
+
+namespace Yad.Shabaka2
+open Madlul.Shabaka
+shahid Madlul.Shabaka.s1 shabaka "الحيوان" "شرب" "الماء" (by decide +kernel) (by decide +kernel)
+shahid Madlul.Shabaka.s4 shabaka "الحيوان" "شرب" "الماء" "الريّ" (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def i1 : Ikhbar String := { fil := ⟨"ضرب", .mutaaddi⟩, fail := some "زيد", mafool := some "عمرو" }
+def i2 : Ikhbar String := { fil := ⟨"ضرب", .mutaaddi⟩, uslub := .musharaka, fail := some "زيد", mafool := some "عمرو" }
+shahid Madlul.MizanSarfi.sharik_mafool i1 i2 rfl
+end Yad.Shabaka2
+
+namespace Yad.Hawass2
+open Madlul.Hawass
+def sj : List (String × Idaa.Naw) := [("w", .waqiMakhtum)]
+def kh : List Khibra := [⟨⟨"w", 1⟩, .lams, "ثلج", "حرارة", "بارد"⟩, ⟨⟨"w", 2⟩, .lams, "ثلج", "حرارة", "بارد"⟩]
+shahid rukhsa_la_tanzil sj mujam kh ⟨⟨"w", 3⟩, .lams, "حجر", "صلابة", "صلب"⟩ "ثلج" "حرارة" "بارد" (by decide +kernel)
+end Yad.Hawass2
+
+namespace Yad.Tahlil2
+open Jisr Jisr.Tahlil
+def m1 : Murashshah := ((murashshahun [qama, zaydun, alimun]).find? (fun m => !m.kharij.isEmpty)).get (by decide +kernel)
+shahid kharij_la_yurakhkhis [qama, zaydun, alimun] m1 (by decide +kernel)
+end Yad.Tahlil2
+
+namespace Yad.Aqliyya2
+open Aql
+shahid AdawatMaani.ibaha_tunaqid_takhyir (ω := Bool) (a := fun _ => True) (b := fun _ => True) ⟨true, trivial, trivial⟩
+def c1 : _root_.Qaida.Iddia String := ⟨"الحيوان", [.asl "الإنسان", .qanun 0]⟩
+theorem mem1 : c1 ∈ aqliyya tKull (qaidaMurakhkhasa _root_.Qaida.qShahid _root_.Qaida.aslShahid iqtirahShahid) wMurakhkhas := by
+  have h : aqliyya tKull (qaidaMurakhkhasa _root_.Qaida.qShahid _root_.Qaida.aslShahid iqtirahShahid) wMurakhkhas = [c1] := by rfl
+  rw [h]; exact List.mem_singleton.2 rfl
+shahid aqliyya_maqbula tKull _root_.Qaida.qShahid _root_.Qaida.aslShahid iqtirahShahid wMurakhkhas c1 mem1
+shahid aqliyya_murakhkhasa tKull _root_.Qaida.qShahid _root_.Qaida.aslShahid iqtirahShahid wMurakhkhas c1 mem1
+shahid kull_hukm_min_alqaida tAll qAkhdh wShahid true (by decide)
+end Yad.Aqliyya2
+
+namespace Yad.SimAql2
+open Aql.SimAql
+def rai : Rai := ⟨"قطعيٌّ سابق", .qati, true⟩
+def h1 : Hala := ⟨"", "صفةُ الشيء كذا", .sifa, .hiss, .tasnif, [.zanni], [rai], false, none⟩
+def h2 : Hala := ⟨"", "الشيءُ موجود", .wujud, .hiss, .wujudAnHissAwAthar, [.qati], [rai], false, none⟩
+shahid qati_yaghlib h1 (t := s0 h1) rfl rai (by decide) (by decide)
+shahid qatiyyan_taliq h2 (t := s0 h2) rfl rai (by decide) (by decide)
+end Yad.SimAql2
+
+namespace Yad.Awzan2
+shahid AwzanIsnad.iljaa (fun n : Nat => n % 2) (fun n : Nat => n) ⟨0, 2, rfl, by decide⟩
+shahid AwzanJins.udwiyya_ratiba ["madkhal"] ["madkhal", "sharh"] (by decide) [⟨1, 2, "madkhal"⟩] 1 2 (by decide +kernel)
+shahid AwzanQanun.lower_bound 54 AwzanQanun.quotientDFA AwzanQanun.upper_bound
+shahid AwzanTarkib.applyMark_la_yughayyir [] [] [A116.Ladder.atom 'ب' .fatha] .damma .kasra (by decide) (by decide) (by decide) AwzanQanun.finalWasl (.inl rfl)
+shahid AwzanTarkib.nodup_zawj (fun (a : Nat) (b : Nat) => (a, b)) [1, 2] [3] (by decide) (by decide) (fun _ _ _ _ e => ⟨congrArg Prod.fst e, congrArg Prod.snd e⟩)
+open AwzanTawfiq in
+shahid licensed_pair [32] [72] (onset [32]) (tgtQ [32]) (onset [72]) (tgtQ [72]) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+open AwzanTawfiq in
+shahid same_action_iff [[32], [33]] (by decide +kernel) (by decide +kernel) [32] [33] (by decide) (by decide)
+end Yad.Awzan2
+
+namespace Yad.Dal2
+open Dal SLGE SLGE.Law
+theorem hS : (Dal.qattaJumla [92, 4, 104]).isSome = true := by decide +kernel
+def S : List (List Syl) := (Dal.qattaJumla [92, 4, 104]).get hS
+theorem hS2 : Dal.qattaJumla [92, 4, 104] = some S := (Option.some_get hS).symm
+shahid Dal.qattaJumla_wahid [92, 4, 104] S S hS2 ((Dal.qattaJumla_iff _ _).mp hS2).2.1 ((Dal.qattaJumla_iff _ _).mp hS2).1 ((Dal.qattaJumla_iff _ _).mp hS2).2.2
+def w1 : List Syl := [(0, 32, 0, 0)]
+theorem hw1 : ((wordChain w1).head?).isSome = true := by decide
+shahid Dal.ras_kalima w1 (by unfold Valid; decide) (((wordChain w1).head?).get hw1) (Option.get_mem hw1)
+shahid Dal.Thulathiyya.la_aqall (Nizam.Hankel.khatwa 117) Fwaqf 0 (fun u => by rw [Dal.Thulathiyya.runJ_run]; rfl) 0 1 [] [0] (by decide) (by decide) (by decide)
+end Yad.Dal2
+
+namespace Yad.JumlaMawdi2
+open Dal Dal.JumlaMawdi
+def ws2 : List Kalima := [dhahaba, alwaladu]
+def l1 : List Ramz := washm 1 dhahaba.khalaya 0
+def l2 : List Ramz := washm 2 alwaladu.khalaya 0
+theorem s1 : ∀ r ∈ l1, Sahih ws2 r := sahih_washm (i := 1) (w := dhahaba) rfl
+theorem s2 : ∀ r ∈ l2, Sahih ws2 r := sahih_washm (i := 2) (w := alwaladu) rfl
+shahid sahih_tahrik (ws := ws2) (a := (104, .khaliya 1 2)) ⟨dhahaba, rfl, rfl⟩ (by decide)
+theorem hi : (isqatHamzaT l1 l2).isSome = true := by decide +kernel
+def n1 : List Ramz × Islah := (isqatHamzaT l1 l2).get hi
+theorem hn : ∃ r, r ∈ n1.1 := ⟨n1.1[0]'(by decide +kernel), List.getElem_mem _⟩
+shahid sahih_isqatHamzaT (ws := ws2) (l := l1) (v := l2) (l' := n1.1) (s := n1.2) s1 s2 (Option.some_get hi).symm (n1.1[0]'(by decide +kernel)) (List.getElem_mem _)
+shahid sahih_rakkibAuxT ws2 [alwaladu] l1 [] 2 (by decide) rfl s1 ((rakkibAuxT l1 [] 2 [alwaladu]).silsila[0]'(by decide +kernel)) (List.getElem_mem _)
+theorem s3 : ∀ r ∈ washm 1 alwaladu.khalaya 0, Sahih [alwaladu] r := sahih_washm (i := 1) (w := alwaladu) rfl
+shahid sahih_ibtidaFormT (ws := [alwaladu]) (w := alwaladu) rfl rfl true (washm 1 alwaladu.khalaya 0) s3 ((ibtidaFormT true (washm 1 alwaladu.khalaya 0))[0]'(by decide +kernel)) (List.getElem_mem _)
+end Yad.JumlaMawdi2
+
+namespace Yad.Harf2
+open HarfBridge A116 A116.Ternary
+def k0 : Harf.Khana := Harf.Khana.all[0]'(by decide +kernel)
+theorem hc : ∀ a ∈ Harf.Hal.all, ∀ o ∈ simX false a, ∀ x ∈ Harf.Khana.all, rel false (Harf.wasl a x) (stepX δC o (proj x)) = true := fun a ha o ho x hx => rel_wasl_cell a ha o ho x hx
+theorem hnb : ∀ a x, Harf.wasl a x ≠ .bad' := fun a x => (not_bad' a (Harf.Hal.mem_all a) x (Harf.Khana.mem_all x)).1
+theorem h0 : some initX ∈ simX false .bad' := mem_of_rel (init_rel false)
+shahid cells_rel false Harf.wasl δC hc .bad' (some initX) [k0] h0
+shahid pending false Harf.wasl δC endW Harf.qabilWasl hc (fun a ha hb o ho x hx => rel_wasl_hadd a ha hb o ho x hx) (fun a ha o ho => rel_wasl_acc a ha o ho) hnb [] (Harf.run Harf.wasl .bad' [k0]) (cellsX δC (some initX) (projW [k0])) k0 [] (cells_rel false Harf.wasl δC hc .bad' (some initX) [k0] h0) (run_ne_bad' Harf.wasl hnb .bad' [k0] (by decide)) (by decide)
+shahid accG_dead δC (fun x => by cases x <;> rfl) [.cv]
+end Yad.Harf2
+
+namespace Yad.Mudir2
+open Nizam.Mudir
+shahid tashkilKalima_wahid A116.Tashkil.mujam "قال" "قَالَ" (by decide +kernel)
+shahid tashkilKalima_muhtamal A116.Tashkil.mujam "كتب" ["كَتَبَ", "كُتُبٌ", "كُتُبٍ", "كُتُبِ", "كُتِبَ"] (by decide +kernel)
+end Yad.Mudir2
+
+namespace Yad.Tasis2
+open TasisDalala TasisDalala.Jadwal
+shahid kafin_yahwi (· ∈ asasAdna) asasAdna_kafin
+shahid asasAdna_asghar asasAdna asasAdna_kafin
+end Yad.Tasis2
+
+namespace Yad.Slge2
+farigha SLGE.Awwalan.la_wad_bila_madlul (fun {_} h _ => h ⟨0, [], [], [], [], false, true, false⟩)
+end Yad.Slge2
+
+namespace Yad.LuzumJ
+open JadwalLuzum Qaida QawaninDalala
+theorem hl : Murakhkhas (qaidaOf jadwal) (fun p => aslB jadwal p = true) (.iltizam (I "عقل/عقالا") (I "طلب")) :=
+  maqbul_murakhkhas _ _ _ iqal_talab_iltizam
+theorem ht : Murakhkhas (qaidaOf jadwal) (fun p => aslB jadwal p = true) (.tadammun (I "فهم/الفهم") (I "عرف")) :=
+  maqbul_murakhkhas _ _ _ fahm_marifa_tadammun
+shahid iltizam_min_taalil jadwal hl
+shahid tadammun_min_juz jadwal ht
+shahid iltizam_saff jadwal hl
+shahid iltizam_jadwal hl
+end Yad.LuzumJ
+
+namespace Yad.NabtJisr
+open Jisr.NabtBridge Nabt.LicensedDerivation
+def ab : NativeTree := .join exampleTag exampleFirst exampleSecond
+def rc : Receipt Dal.Khaliya := ⟨ab, 0, true, 1, [⟨exampleSource, ⟨17, 1, 2, 3, 0, 2⟩⟩]⟩
+def y : NativeContext := ⟨[exampleSource], [rc], [rc]⟩
+theorem ma : Licensed y exampleFirst := .atom _ _ _ _ (by decide)
+theorem mb : Licensed y exampleSecond := .atom _ _ _ _ (by decide)
+theorem mab : Licensed y ab := .join _ _ _ ma mb (by decide) (by decide)
+shahid certificate_join_boundary y exampleTag exampleFirst exampleSecond mab
+end Yad.NabtJisr
+
+namespace Yad.Tahlil3
+open Jisr Jisr.Tahlil
+def yaidu : Dal.Kalima := ⟨[44, 14, 69], false, false⟩   -- يَعِدُ
+theorem hI : (((murashshahun [yaidu, zaydun]).find? (fun m => m.khanat.any (fun x => x.1.ihtimal))).isSome) = true := by decide +kernel
+def mI : Murashshah := ((murashshahun [yaidu, zaydun]).find? (fun m => m.khanat.any (fun x => x.1.ihtimal))).get hI
+theorem hIx : ((mI.khanat.find? (fun x => x.1.ihtimal)).isSome) = true := by decide +kernel
+def xI : Wahda × Option Nat × Nat := (mI.khanat.find? (fun x => x.1.ihtimal)).get hIx
+shahid ihtimal_la_yurakhkhis [yaidu, zaydun] mI xI (by decide +kernel) (by decide +kernel)
+theorem hT : (((murashshahun [yaqinaW]).find? (fun m => m.khanat.any (fun x => x.1.taqdir))).isSome) = true := by decide +kernel
+def mT : Murashshah := ((murashshahun [yaqinaW]).find? (fun m => m.khanat.any (fun x => x.1.taqdir))).get hT
+theorem hTx : ((mT.khanat.find? (fun x => x.1.taqdir)).isSome) = true := by decide +kernel
+def xT : Wahda × Option Nat × Nat := (mT.khanat.find? (fun x => x.1.taqdir)).get hTx
+shahid taqdir_la_yurakhkhis [yaqinaW] mT xT (by decide +kernel) (by decide +kernel)
+end Yad.Tahlil3

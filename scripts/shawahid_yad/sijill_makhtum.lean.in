@@ -1,0 +1,250 @@
+/-! ### قسمةُ النصّ على محرفٍ واحد، على قائمة محارفه: خطوةٌ لكلّ محرف -/
+namespace Yad.Fasl
+open String
+
+def ul : List Char → Nat
+  | [] => 0
+  | c :: l => c.utf8Size + ul l
+
+theorem ul_append : ∀ (a b : List Char), ul (a ++ b) = ul a + ul b
+  | [], _ => (Nat.zero_add _).symm
+  | c :: a, b => by simp only [List.cons_append, ul, ul_append a b]; omega
+
+theorem qadr (c : Char) : 0 < c.utf8Size := Char.utf8Size_pos c
+
+theorem bytes : ∀ (l : List Char), (String.ofList l).utf8ByteSize = ul l
+  | [] => by simp [ul]
+  | c :: l => by
+    have : String.ofList (c :: l) = String.singleton c ++ String.ofList l := by
+      apply String.toList_injective; simp
+    rw [this, String.utf8ByteSize_append, String.utf8ByteSize_singleton, bytes l]; rfl
+
+theorem get_aux : ∀ (a : List Char) (b : List Char) (i : Nat), Pos.Raw.utf8GetAux (a ++ b) ⟨i⟩ ⟨i + ul a⟩ = b.headD default
+  | [], [], i => rfl
+  | [], c :: b, i => by simp [Pos.Raw.utf8GetAux, ul]
+  | d :: a, b, i => by
+    have h := qadr d
+    have hne : ¬ ((⟨i⟩ : Pos.Raw) = ⟨i + (d.utf8Size + ul a)⟩) := by
+      intro e; have := congrArg Pos.Raw.byteIdx e; simp only at this; omega
+    have ih := get_aux a b (i + d.utf8Size)
+    simp only [List.cons_append, Pos.Raw.utf8GetAux, ul, ite_eq_right hne]
+    rw [show i + (d.utf8Size + ul a) = i + d.utf8Size + ul a from by omega]
+    exact ih
+
+theorem go2 : ∀ (a b : List Char) (i : Nat), Pos.Raw.extract.go₂ (a ++ b) ⟨i⟩ ⟨i + ul a⟩ = a
+  | [], [], i => rfl
+  | [], c :: b, i => by simp [Pos.Raw.extract.go₂, ul]
+  | d :: a, b, i => by
+    have h := qadr d
+    have hne : ¬ ((⟨i⟩ : Pos.Raw) = ⟨i + (d.utf8Size + ul a)⟩) := by
+      intro e; have := congrArg Pos.Raw.byteIdx e; simp only at this; omega
+    have ih := go2 a b (i + d.utf8Size)
+    simp only [List.cons_append, Pos.Raw.extract.go₂, ul, ite_eq_right hne]
+    rw [show i + (d.utf8Size + ul a) = i + d.utf8Size + ul a from by omega]
+    exact congrArg (d :: ·) ih
+
+theorem go1 : ∀ (p a b : List Char) (i : Nat), a ≠ [] → Pos.Raw.extract.go₁ (p ++ (a ++ b)) ⟨i⟩ ⟨i + ul p⟩ ⟨i + ul p + ul a⟩ = a
+  | [], [], _, _, h => absurd rfl h
+  | [], c :: a, b, i, _ => by
+    have := go2 (c :: a) b i
+    simp only [List.nil_append, List.cons_append, Pos.Raw.extract.go₁, ul, Nat.add_zero, ite_true] at this ⊢
+    exact this
+  | d :: p, a, b, i, h => by
+    have h0 := qadr d
+    have hne : ¬ ((⟨i⟩ : Pos.Raw) = ⟨i + (d.utf8Size + ul p)⟩) := by
+      intro e; have := congrArg Pos.Raw.byteIdx e; simp only at this; omega
+    have ih := go1 p a b (i + d.utf8Size) h
+    simp only [List.cons_append, Pos.Raw.extract.go₁, ul, ite_eq_right hne]
+    rw [show i + (d.utf8Size + ul p) + ul a = i + d.utf8Size + ul p + ul a from by omega,
+      show i + (d.utf8Size + ul p) = i + d.utf8Size + ul p from by omega]
+    exact ih
+
+theorem qat (p a b : List Char) : Pos.Raw.extract (String.ofList (p ++ (a ++ b))) ⟨ul p⟩ ⟨ul p + ul a⟩ = String.ofList a := by
+  unfold Pos.Raw.extract
+  cases a with
+  | nil => simp [ul]
+  | cons c a =>
+    have h := qadr c
+    have := go1 p (c :: a) b 0 (by simp)
+    simp only [Nat.zero_add] at this
+    have hlt : ¬ ((⟨ul p⟩ : Pos.Raw).byteIdx ≥ (⟨ul p + ul (c :: a)⟩ : Pos.Raw).byteIdx) := by
+      simp only [ul]; omega
+    simp only [String.toList_ofList]
+    rw [ite_eq_right hlt]
+    exact congrArg String.ofList this
+
+/-- القسمةُ على قائمة المحارف. -/
+def fasl (k : Char) : List Char → List Char → List (List Char)
+  | [], cur => [cur.reverse]
+  | c :: cs, cur => if c = k then cur.reverse :: fasl k cs [] else fasl k cs (c :: cur)
+
+theorem aux : ∀ (rest pre cur : List Char) (r : List String),
+    String.splitOnAux (String.ofList (pre ++ (cur.reverse ++ rest))) "\t" ⟨ul pre⟩ ⟨ul pre + ul cur.reverse⟩ 0 r =
+      r.reverse ++ (fasl '\t' rest cur).map String.ofList
+  | [], pre, cur, r => by
+    rw [String.splitOnAux]
+    have h : Pos.Raw.atEnd (String.ofList (pre ++ (cur.reverse ++ []))) ⟨ul pre + ul cur.reverse⟩ = true := by
+      simp only [Pos.Raw.atEnd, bytes, ul_append, ul, decide_eq_true_eq]; omega
+    rw [ite_eq_left h, qat pre cur.reverse []]
+    simp [fasl]
+  | c :: cs, pre, cur, r => by
+    have hc := qadr c
+    rw [String.splitOnAux]
+    have h : ¬ (Pos.Raw.atEnd (String.ofList (pre ++ (cur.reverse ++ c :: cs))) ⟨ul pre + ul cur.reverse⟩ = true) := by
+      simp only [Pos.Raw.atEnd, bytes, ul_append, ul, decide_eq_true_eq]; omega
+    have hg : Pos.Raw.get (String.ofList (pre ++ (cur.reverse ++ c :: cs))) ⟨ul pre + ul cur.reverse⟩ = c := by
+      have := get_aux (pre ++ cur.reverse) (c :: cs) 0
+      simp only [ul_append, Nat.zero_add, List.append_assoc] at this
+      unfold Pos.Raw.get
+      rw [String.toList_ofList]
+      exact this
+    have hs : Pos.Raw.get "\t" 0 = '\t' := by decide +kernel
+    have hn : Pos.Raw.next (String.ofList (pre ++ (cur.reverse ++ c :: cs))) ⟨ul pre + ul cur.reverse⟩ = ⟨ul pre + ul cur.reverse + c.utf8Size⟩ := by
+      unfold Pos.Raw.next; rw [hg]; rfl
+    rw [ite_eq_right h, hg, hs]
+    by_cases e : c = '\t'
+    · subst e
+      have hj : Pos.Raw.atEnd "\t" (Pos.Raw.next "\t" 0) = true := by decide +kernel
+      have hj' : Pos.Raw.next "\t" 0 = ⟨1⟩ := by decide +kernel
+      have ht : ('\t' : Char).utf8Size = 1 := by decide
+      rw [ite_eq_left (by simp)]
+      simp only [hn, hj, ite_true]
+      rw [hj']
+      have hu : (⟨ul pre + ul cur.reverse + ('\t' : Char).utf8Size⟩ : Pos.Raw).unoffsetBy ⟨1⟩ = ⟨ul pre + ul cur.reverse⟩ := by
+        simp [Pos.Raw.unoffsetBy, ht]
+      rw [hu, qat pre cur.reverse ('\t' :: cs)]
+      have ih := aux cs (pre ++ (cur.reverse ++ ['\t'])) [] (String.ofList cur.reverse :: r)
+      have e1 : ul (pre ++ (cur.reverse ++ ['\t'])) = ul pre + ul cur.reverse + ('\t' : Char).utf8Size := by
+        simp only [ul_append, ul]; omega
+      simp only [e1, List.reverse_nil, ul, Nat.add_zero, List.nil_append, List.append_assoc, List.cons_append] at ih
+      rw [ih]
+      simp [fasl]
+    · rw [ite_eq_right (by simpa using e)]
+      have hu : (⟨ul pre + ul cur.reverse⟩ : Pos.Raw).unoffsetBy 0 = ⟨ul pre + ul cur.reverse⟩ := by
+        simp
+      rw [hu, hn]
+      have ih := aux cs pre (c :: cur) r
+      have e1 : ul (c :: cur).reverse = ul cur.reverse + c.utf8Size := by
+        simp only [List.reverse_cons, ul_append, ul]; omega
+      rw [e1, ← Nat.add_assoc] at ih
+      simp only [List.reverse_cons, List.append_assoc, List.cons_append, List.nil_append] at ih
+      rw [ih]
+      simp [fasl, e]
+
+theorem splitOn_ofList (l : List Char) : (String.ofList l).splitOn "\t" = (fasl '\t' l []).map String.ofList := by
+  unfold String.splitOn
+  have h := aux l [] [] []
+  simp only [List.nil_append, List.reverse_nil, ul, Nat.add_zero] at h
+  exact h
+end Yad.Fasl
+
+/-! ### السجلُّ المختوم يُحمَّل بلا خطأ، فيسلَّم -/
+namespace Yad.Makhtum
+open Yad.Fasl
+
+open Lean Elab Term Meta in
+elab "mahrif% " s:str : term => return toExpr s.getString.toList
+open Lean Elab Term Meta in
+elab "asturMahrif%" : term => return toExpr (sijillMakhtum.map String.toList)
+open Lean Elab Term Meta in
+/-- مساواةٌ تحكم بها النواةُ وحدها. -/
+elab "nawat%" : term <= t => do
+  let some (a, x, _) := (← instantiateMVars t).eq? | throwError "ليست مساواة"
+  return mkApp2 (mkConst ``Eq.refl [← getLevel a]) a x
+
+def anwaC : List (List Char) := [mahrif% "واقع-مختوم", mahrif% "وضع", mahrif% "معلومات-سابقة", mahrif% "مرجع-محجوب"]
+def mudaaC : List Char := mahrif% "mudaa"
+def shahidC : List Char := mahrif% "shahid"
+
+theorem mudaaC_nass : String.ofList mudaaC = "mudaa" := nawat%
+theorem shahidC_nass : String.ofList shahidC = "shahid" := nawat%
+
+theorem naw_maruf (w : List Char) (h : w ∈ anwaC) : ∃ k, nawMin (String.ofList w) = some k := by
+  simp only [anwaC, List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with rfl | rfl | rfl | rfl
+  · exact ⟨.waqiMakhtum, by rfl⟩
+  · exact ⟨.wad, by rfl⟩
+  · exact ⟨.maalumatSabiqa, by rfl⟩
+  · exact ⟨.marjaMahjub, by rfl⟩
+
+/-- سطرٌ يقرؤه سجلُّ المودَعات بلا خطأ: مودَعٌ بنوعٍ معروفٍ وبصمةٍ من 64 حرفًا، أو شاهدٌ بحقوله الأربعة. -/
+def salimC : List (List Char) → Bool
+  | [k, b, w, _] => k == mudaaC && (anwaC.contains w && b.length == 64)
+  | [k, _, _, _, _] => k == shahidC
+  | _ => false
+
+theorem qira_mudaa (x : Hal) (n : Nat) (line b w z : String) (k : Idaa.Naw) (hs : line.splitOn "\t" = ["mudaa", b, w, z])
+    (hw : nawMin w = some k) (hb : (b.length == 64) = true) : (qira x n line).akhta = x.akhta := by
+  obtain ⟨dh, mudaat, isdar, qawanin, usul, iddiaat, shawahid, akhta⟩ := x
+  unfold qira
+  dsimp only
+  split
+  · rfl
+  · rw [hs]
+    simp [hw, beq_iff_eq.1 hb]
+
+theorem qira_shahid (x : Hal) (n : Nat) (line a b c d : String) (hs : line.splitOn "\t" = ["shahid", a, b, c, d]) :
+    (qira x n line).akhta = x.akhta := by
+  obtain ⟨dh, mudaat, isdar, qawanin, usul, iddiaat, shawahid, akhta⟩ := x
+  unfold qira
+  dsimp only
+  split
+  · rfl
+  · rw [hs]
+    simp
+
+theorem satr (l : List Char) (h : salimC (fasl '\t' l []) = true) (x : Hal) (n : Nat) :
+    (qiraMin .sijill x n (String.ofList l)).akhta = x.akhta := by
+  have hs := splitOn_ofList l
+  unfold qiraMin
+  split
+  · rfl
+  · dsimp only
+    unfold raas
+    generalize fasl '\t' l [] = L at h hs
+    unfold salimC at h
+    split at h
+    · rename_i k b w z
+      simp only [Bool.and_eq_true, beq_iff_eq, List.contains_iff_mem] at h
+      obtain ⟨rfl, hw, hb⟩ := h
+      obtain ⟨q, hq⟩ := naw_maruf w hw
+      simp only [List.map_cons, List.map_nil, mudaaC_nass] at hs
+      rw [ite_eq_left (by rw [hs]; rfl)]
+      exact qira_mudaa x n _ _ _ _ q hs hq (by rw [String.length_ofList]; exact beq_iff_eq.2 hb)
+    · rename_i k a b c d
+      simp only [beq_iff_eq] at h
+      subst h
+      simp only [List.map_cons, List.map_nil, shahidC_nass] at hs
+      rw [ite_eq_left (by rw [hs]; rfl)]
+      exact qira_shahid x n _ _ _ _ _ hs
+    · cases h
+
+theorem kull : ∀ (L : List (List Char)) (k : Nat) (x : Hal), (L.all fun l => salimC (fasl '\t' l [])) = true → x.akhta = #[] →
+    (((L.map String.ofList).zipIdx k).foldl (fun h (l, n) => qiraMin .sijill h n l) x).akhta = #[]
+  | [], _, _, _, h => h
+  | l :: L, k, x, hL, h => by
+    simp only [List.all_cons, Bool.and_eq_true] at hL
+    simp only [List.map_cons, List.zipIdx_cons, List.foldl_cons]
+    exact kull L (k + 1) _ hL.2 ((satr l hL.1 x k).trans h)
+
+theorem nass : sijillMakhtum = (asturMahrif%).map String.ofList := nawat%
+theorem salim : ((asturMahrif%).all fun l => salimC (fasl '\t' l [])) = true := by decide +kernel
+
+theorem bila_khata : (tahmilMin .sijill {} sijillMakhtum).akhta = #[] := by
+  unfold tahmilMin
+  rw [nass]
+  exact kull _ 1 {} salim rfl
+
+theorem musallam : muhaqqaq (tahmilMutamad false sijillMakhtum []) = .ok (tahmil sijillMakhtum []) := by
+  have h : (tahmil sijillMakhtum []).akhta = #[] := by
+    unfold tahmil
+    simp only [tahmilMin, List.zipIdx_nil, List.foldl_nil]
+    have := bila_khata
+    unfold tahmilMin at this
+    rw [this]; simp
+  unfold tahmilMutamad
+  simp only [beq_self_eq_true, Bool.or_true, ite_true]
+  unfold muhaqqaq
+  rw [h]; rfl
+shahid mutamad_salim sijillMakhtum [] (tahmil sijillMakhtum []) musallam
+end Yad.Makhtum

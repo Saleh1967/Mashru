@@ -1,0 +1,171 @@
+namespace Yad.Masdar
+open Nabt Nabt.UnitDiscovery
+
+/-- «كتب» ثلاثةَ أحرف، وموضعُه كلُّه، وموضعُ حرفه الأوّل. -/
+def m : Source Char := ⟨1, 0, 0, 0, ['ك', 'ت', 'ب']⟩
+def s3 : Span := ⟨1, 0, 0, 0, 0, 3⟩
+def s1 : Span := ⟨1, 0, 0, 0, 0, 1⟩
+def j : Derivation.Root 3 := fun i => ['ك', 'ت', 'ب'][i.val]!
+def j' : Derivation.Root 3 := fun i => ['ت', 'ك', 'ب'][i.val]!
+def n : Derivation.Pattern 3 := [.slot 0, .slot 1, .slot 2]
+def n' : Derivation.Pattern 3 := [.slot 1, .slot 0, .slot 2]
+def q : RootPatternReading := .tri n j
+def q' : RootPatternReading := .tri n' j'
+def m4 : Source Char := ⟨2, 0, 0, 0, ['د', 'ح', 'ر', 'ج']⟩
+def s4 : Span := ⟨2, 0, 0, 0, 0, 4⟩
+def j4 : Derivation.Root 4 := fun i => ['د', 'ح', 'ر', 'ج'][i.val]!
+def n4 : Derivation.Pattern 4 := [.slot 0, .slot 1, .slot 2, .slot 3]
+def h : Hypothesis Char Nat := ⟨m, [['ك'], ['ت', 'ب']], 0, s3, ⟨0⟩, 7, 0, 0, 0, [1]⟩
+def h' : Hypothesis Char Nat := { h with claim := 8 }
+def r : Receipt Char Nat := ⟨h, 0, true, 1, [⟨m, s1⟩]⟩
+def r' : Receipt Char Nat := ⟨h, 0, false, 2, [⟨m, s1⟩]⟩
+
+shahid accepted_receipt_bound [m] [r] h r (by decide)
+shahid conflict_rejects [] [r, r'] (by decide)
+shahid fitsHost_quad_recovers m4 s4 n4 j4 (by decide)
+shahid fitsHost_sound m s3 q (by decide)
+shahid fitsHost_tri_recovers m s3 n j (by decide)
+shahid foreign_target_not_accepted [m] [r] h' r (by decide)
+shahid repeated_proposition_not_progress [] [r] r (by decide)
+shahid repeated_proposition_same_assessment [] [r] r (by decide)
+shahid rootReadings_preserve_ambiguity m s3 [q, q'] q q' (by decide) (by decide) (by decide) (by decide) (by decide)
+shahid uninterpreted_not_accepted [m] [] h r (by decide)
+
+-- «وَدَدَ»: خانتان لحرفٍ واحد
+def nk : Derivation.Pattern 2 := [.slot 0, .literal 'َ', .slot 1, .slot 1]
+def jk : Derivation.Root 2 := fun i => ['و', 'د'][i.val]!
+shahid Derivation.accepted_literal_agrees nk ['و', 'َ', 'د', 'د'] (Derivation.proposedRoot nk ['و', 'َ', 'د', 'د']) 1 'َ' rfl rfl
+shahid Derivation.repeated_slots_agree nk ['و', 'َ', 'د', 'د'] (Derivation.proposedRoot nk ['و', 'َ', 'د', 'د']) 2 3 1 rfl rfl rfl
+end Yad.Masdar
+
+namespace Yad.Ishtiqaq
+open Nabt Nabt.LicensedDerivation Yad.Masdar
+
+def w : Tag := ⟨1, 0, 5, []⟩
+def a : Tree Char := .atom m [] 'ك' ['ت', 'ب']
+def b : Tree Char := .atom m ['ك'] 'ت' ['ب']
+def c : Tree Char := .atom m ['ك', 'ت'] 'ب' []
+def ab : Tree Char := .join w a b
+def abc : Tree Char := .join w ab c
+def d : List (UnitDiscovery.Support Char) := [⟨m, s3⟩]
+def ra (t : Tree Char) (x : Bool) : Receipt Char := ⟨t, 0, x, 1, d⟩
+def y : Context Char := ⟨[m], [ra ab true, ra abc true], [ra ab true, ra abc true]⟩
+def yt : Context Char := ⟨[m], [ra ab true, ra ab false], [ra ab true]⟩
+def yn : Context Char := ⟨[m], [ra ab false], []⟩
+theorem ma : Licensed y a := .atom _ _ _ _ (by decide)
+theorem mb : Licensed y b := .atom _ _ _ _ (by decide)
+theorem mc : Licensed y c := .atom _ _ _ _ (by decide)
+theorem mab : Licensed y ab := .join _ _ _ ma mb (by decide) (by decide)
+theorem mabc : Licensed y abc := .join _ _ _ mab mc (by decide) (by decide)
+
+shahid conflict_rejects yt ab (by decide)
+shahid exhaustive_rejections_establish_necessity y (fun t => t = ab) [ab] ab (fun t h => by simp [h]) rfl mab (fun o h k => absurd (List.mem_singleton.mp h) k)
+shahid known_negative_cannot_be_hidden_by_offered yn ab ab (ra ab false) (by decide) (by decide) (by decide) (by decide) rfl
+shahid licensed_join_original_adjacency y w a b mab
+shahid licensed_premises_retained y ab mab ab (by decide) 0 (by decide)
+shahid pending_blocks_rejection_certificate ⟨[m], [], []⟩ [ab] a ab (by decide) (by decide) (by decide)
+shahid rejected_not_licensed yn ab (by decide)
+end Yad.Ishtiqaq
+
+namespace Yad.Jabr
+open Nabt Nabt.RecursiveLicensedAlgebra
+
+def g : Grammar where
+  root3Allowed _ _ _ := True
+  root4Allowed _ _ _ _ := True
+  lexicalAllowed _ := True
+  lexicalFace _ := { category := .noun }
+  lexicalSurface e := [e]
+  unaryRule _ := ⟨{ category := .root3 }, { category := .noun }, id, fun _ => True⟩
+  binaryRule _ := ⟨{ category := .noun }, { category := .noun }, { category := .nominalClause }, (· ++ ·), fun _ _ => True⟩
+def g' : Grammar := { g with binaryRule := fun _ => ⟨{ category := .noun }, { category := .noun }, { category := .nominalClause }, (· ++ ·), fun _ _ => False⟩ }
+def P : Face → Surface → Prop := fun _ _ => True
+def l : Tree := .leaf (.lexical 0)
+def x : Tree := .leaf (.root3 1 2 3)
+def i : Inventory := ⟨[.lexical 0, .root3 1 2 3], [0], [0]⟩
+theorem aqd : RealizationContracts g P := ⟨fun _ _ => trivial, fun _ _ _ _ _ => trivial, fun _ _ _ _ _ _ _ _ => trivial⟩
+theorem cl : Certified g l := .leaf _ trivial
+theorem cx : Certified g x := .leaf _ trivial
+noncomputable instance : DecidablePred (Certified g) := fun _ => Classical.propDecidable _
+
+shahid aqd.binary 0 l l rfl rfl trivial trivial trivial
+shahid aqd.seed (.lexical 0) trivial
+shahid aqd.unary 0 x rfl trivial trivial
+shahid Unit.certified (⟨l, cl⟩ : Unit g)
+shahid binary_rejected_on_gate_failure g' 0 l l id
+shahid certified_iff_all_node_conditions g (.binary 0 l l)
+shahid certified_realization_sound g P aqd cl
+shahid every_finite_licensed_tree_eventually_generated g i (.binary 0 l l) (by simp [Supported, i, l]) (.binary cl cl rfl rfl trivial)
+shahid licensed_candidates_iff g i 1 (.binary 0 l l)
+shahid licensed_induction g (fun _ => True) (fun _ _ => trivial) (fun _ _ _ _ _ _ => trivial) (fun _ _ _ _ _ _ _ _ _ _ => trivial) cl
+shahid new_carrier_is_one_outer_unit (⟨l, cl⟩ : Unit g)
+shahid unary_rejected_on_interface_mismatch g 0 l (by decide)
+shahid unit_number_injective (⟨l, cl⟩ : Unit g) ⟨l, cl⟩ rfl
+end Yad.Jabr
+
+namespace Yad.Jisr
+open Nabt Nabt.RecursiveSourceBridge Yad.Masdar
+
+def f : Morphology := ⟨"م", "س", "ق", q, readingAlignment 0 q⟩
+def md : Metadata := ⟨"س", "ق", m, s3, Yad.Ishtiqaq.abc, some f, some .root3, [⟨"فاعل", "ق", s3, some s1, none, none⟩], [1], [], .nativeTree, []⟩
+def nd : Node := .leaf (readingSeed q) md
+def nd' : Node := .leaf (readingSeed q) { md with readingId := "ق٢" }
+def nu : Node := .unary 0 { md with morphology := none } nd
+def rt (x : Bool) : Receipt := ⟨nd, 0, x, 1, [⟨m, s3⟩]⟩
+def k : RecursiveSourceBridge.Context := ⟨[m], [rt true], [rt true]⟩
+def k' : RecursiveSourceBridge.Context := ⟨[m], [rt false], []⟩
+theorem mukh : Licensed k nd := by unfold Licensed; decide
+theorem bridge : CertifiedBridge Yad.Jabr.g k Yad.Ishtiqaq.y nd where
+  sourceLicense := mukh
+  hostInventory := rfl
+  hostLicenses c h := by
+    have : c = nd := by simpa [Node.nodes, nd] using h
+    subst this; exact Yad.Ishtiqaq.mabc
+  grammarLicense := .leaf _ trivial
+  realizationAligned c h := by
+    have : c = nd := by simpa [Node.nodes, nd] using h
+    subst this; exact ⟨rfl, rfl⟩
+
+shahid bridge.grammarLicense
+shahid bridge.hostInventory
+shahid bridge.hostLicenses nd (self_mem_nodes nd)
+shahid bridge.realizationAligned
+shahid bridge.sourceLicense
+shahid accepted_receipt_exact_target k nd (rt true) (by decide)
+shahid accepted_receipt_interpreted k nd (rt true) (by decide)
+shahid accepted_receipt_preserves_metadata_and_children k nd (rt true) (by decide)
+shahid foreign_target_rejected k nd' (rt true) (by decide)
+shahid changed_metadata_rejected k nd' (rt true) (by decide)
+shahid changed_ordered_children_rejected k nu (rt true) (by decide)
+shahid known_negative_blocks_source_only k' nd (by decide) (by decide)
+shahid known_negative_cannot_be_hidden_by_offered k' nd [rt true] (by decide) (by decide)
+shahid rejected_not_licensed k' nd (by decide)
+shahid licensed_all_nodes_source_bound k nd nd mukh (self_mem_nodes nd)
+shahid licensed_all_nodes_have_premises k nd nd mukh (self_mem_nodes nd)
+shahid source_bound_all_hosts_reconstruct [m] nd nd (by decide) (self_mem_nodes nd)
+shahid licensed_alignment_preserved k nd nd f mukh (self_mem_nodes nd) rfl
+shahid valid_morphology_refills m s3 f (by decide)
+shahid valid_morphology_alignment m s3 f (by decide)
+shahid valid_morphology_recovers m s3 f (by decide)
+shahid certified_bridge_realization Yad.Jabr.g k nd Yad.Ishtiqaq.y Yad.Jabr.P Yad.Jabr.aqd bridge
+shahid certified_bridge_source_surface Yad.Jabr.g k nd Yad.Ishtiqaq.y bridge
+shahid certified_bridge_retains_section Yad.Jabr.g k nd nd .root3 Yad.Ishtiqaq.y bridge (self_mem_nodes nd) rfl
+shahid certified_bridge_host_reconstruction Yad.Jabr.g k Yad.Ishtiqaq.y nd nd bridge (self_mem_nodes nd)
+end Yad.Jisr
+
+namespace Yad.Nass
+open Nabt Nabt.TextEvidence
+
+def t : Binding := ⟨1, 0, 0, 0, 0, 4, 0, 0⟩
+def r (c : Cue) : Receipt := ⟨t, c, c.code, true, false, [⟨1, 0, 0, 2⟩]⟩
+def u : List Input := [.receipt (r .nounSign)]
+def u' : List Input := [.receipt (r .nounSign), .receipt (r .verbWitness)]
+
+shahid accepted_cue_has_receipt t u .nounSign (by decide)
+shahid admitted_binding_exact t (r .nounSign) (by decide)
+shahid admitted_support_bound t (r .nounSign) (by decide)
+shahid admitted_support_present t (r .nounSign) (by decide)
+shahid conflict_never_classifies t u' (by decide)
+shahid distinct_accepted_cues_conflict t u' .nounSign .verbWitness (by decide) (by decide) (by decide)
+shahid selected_kind_has_witness t u .noun (by decide)
+end Yad.Nass

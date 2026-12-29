@@ -1,0 +1,100 @@
+namespace Yad.Ghalq
+open Nabt Nabt.FourSlotClosure
+
+/-- آلةٌ بحالةٍ واحدةٍ ووزنٍ صفر: كلُّ سلسلةٍ مكافئةٌ للخالية. -/
+def a : Machine Unit Unit := ⟨fun _ _ => (), fun _ _ => 0, fun _ => true⟩
+theorem wazn : ∀ (xs : List Unit) (s : Unit), a.weight s xs = 0
+  | [], _ => rfl
+  | _ :: xs, _ => by simp [Machine.weight, a]; exact wazn xs ()
+theorem asar (xs : List Unit) : Equivalent a xs [] := by
+  unfold Equivalent Machine.effect
+  congr 1
+  funext s; rw [wazn]; rfl
+def b : CertifiedStep a 4 := ⟨fun _ _ => [], fun _ _ _ => by simp, fun x xs _ => asar (x :: xs)⟩
+theorem kull (n : Nat) (xs : List Unit) : HasRepresentative a n xs := ⟨[], by simp, asar xs⟩
+def m : SourceRecord Unit := ⟨"١", [1, 2], [1], [(), ()]⟩
+
+shahid b.short () [()] (by decide)
+shahid b.sound () [()] (by decide)
+shahid all_lengths_of_one_step a 4 (fun x xs _ => kull 4 (x :: xs)) [(), (), (), (), ()]
+shahid all_lengths_of_successor_level a 4 (fun xs _ => kull 4 xs) [(), (), (), (), (), ()]
+shahid four_slot_conditional a (fun xs _ => kull 4 xs) [(), (), (), (), (), ()]
+shahid no_counterexample_of_one_step a 4 (fun x xs _ => kull 4 (x :: xs))
+shahid reduce_short a 4 b [(), (), (), (), ()]
+shahid reduce_sound a 4 b [(), (), (), (), ()]
+shahid source_identity_preserved a 4 b m
+shahid source_reduction_sound a 4 b m
+end Yad.Ghalq
+
+namespace Yad.Tasrif
+open Nabt Nabt.InflectionEvidence
+
+/-- عاملٌ في البايتات 0–2 ومعمولٌ في 3–7: علاقةُ جرٍّ بشاهدها، وعلاقةُ رفعٍ تعارضها. -/
+def a : TextEvidence.Binding := ⟨1, 0, 0, 0, 0, 2, 0, 0⟩
+def m : TextEvidence.Binding := ⟨1, 0, 0, 1, 3, 7, 0, 0⟩
+def k : InflectionEvidence.Context := ⟨a, m, .noun, some .inflected⟩
+def kb : InflectionEvidence.Context := ⟨a, m, .noun, some .built⟩
+def r (n : Relation) : Receipt := ⟨a, m, n, n.code, true, false, [⟨1, 0, 3, 5⟩]⟩
+def u : List Input := [.relation (r .prepositionObject)]
+def u' : List Input := [.relation (r .prepositionObject), .relation (r .activeSubject)]
+
+shahid accepted_has_witness k u (r .prepositionObject) (by decide)
+shahid admitted_identities_exact k (r .prepositionObject) (by decide)
+shahid admitted_relation_context_valid k (r .prepositionObject) (by decide)
+shahid admitted_support_nonempty k (r .prepositionObject) (by decide)
+shahid built_target_only_local kb u ⟨.jarr, .localCase⟩ rfl (by decide)
+shahid conflict_never_assigns k u' (by decide)
+shahid conflicting_relations_empty k u' (r .prepositionObject) (r .activeSubject) (by decide) (by decide) (by decide)
+shahid exact_segmentation_preserves_members (⟨[1, 2, 3], [[1], [2, 3]]⟩ : Segmentation Nat) ⟨rfl, by decide⟩ [2, 3] (by decide) 3 (by decide)
+shahid foreign_endpoint_rejected k { r .prepositionObject with target := a } (.inr (by decide))
+shahid selected_case_has_relation_receipt k u .jarr (by decide)
+end Yad.Tasrif
+
+namespace Yad.Muharrik
+open Aql.TafkirMuharrik
+
+/-- مفهومٌ بشاهدين، وقاعدةٌ من مقدّمته بشرطٍ ومانع. -/
+def f : Mafhum := { id := "م", aba := [], tarif := "ت", fusul := ["ف"], shawahid := ["١", "٢"], wiratha := ["و"], jidhr := true }
+def s : Qaida := { id := "ق", muqaddamat := ["م"], shurut := ["ش"], mawani := ["ن"], natija := "ج", shawahid := ["١", "٢"], amakin := ["*"], hala := "licensed" }
+def h : Hala := ⟨[⟨"١", true⟩, ⟨"٢", true⟩], [], [f], [s], [], []⟩
+/-- وحالٌ مثلُها شاهدُها الوحيد «١». -/
+def f1 : Mafhum := { f with shawahid := ["١"] }
+def h1 : Hala := ⟨[⟨"١", true⟩, ⟨"٢", true⟩], [], [f1], [s], [], []⟩
+theorem bayad : ("ت".all Char.isWhitespace) = false := by simp
+theorem naqs : naqsMafhum (sahb h "٢") f = [] := by
+  simp only [naqsMafhum, show f.tarif = "ت" from rfl, bayad]; decide
+theorem naqs0 : naqsMafhum h f = [] := naqsMafhum_sahb h "٢" f naqs
+theorem hm (g : Hala) (hg : g = h ∨ g = sahb h "٢") : halaMafhum g 3 [] "م" = ("licensed", []) := by
+  have hn : naqsMafhum g f = [] := hg.elim (fun e => e ▸ naqs0) (fun e => e ▸ naqs)
+  have hf : g.mafahim.find? (·.id == "م") = some f := by rcases hg with rfl | rfl <;> decide
+  unfold halaMafhum
+  rw [hf]
+  simp only [hn]
+  rfl
+theorem hfaj (g : Hala) (hg : g = h ∨ g = sahb h "٢") : fajawatQaida g 3 s "ه" "ز" = [] := by
+  unfold fajawatQaida muqaddamatQaida
+  simp only [show s.muqaddamat = ["م"] from rfl, List.flatMap_cons, List.flatMap_nil, hm g hg]
+  rcases hg with rfl | rfl <;> decide
+theorem hq (g : Hala) (hg : g = h ∨ g = sahb h "٢") : (halaQaida g 3 "ق" "ه" "ز").1 = "licensed" := by
+  rw [halaQaida_of_nil g 3 "ق" "ه" "ز" s (by rcases hg with rfl | rfl <;> decide) (hfaj g hg)]; decide
+
+shahid fajawatQaida_sahb h "٢" 3 s "ه" "ز" (hfaj _ (.inr rfl))
+shahid halaQaida_licensed h 3 "ق" "ه" "ز" (hq _ (.inl rfl))
+shahid halaQaida_of_nil h 3 "ق" "ه" "ز" s (by decide) (hfaj _ (.inl rfl))
+shahid majhul_yabqa_majhul h 3 "ق" "ه" "ز" [] s (hq _ (.inl rfl)) (by decide) (by decide) ⟨"ش", by decide, by decide⟩
+shahid mani_muqaddam h 3 "ق" "ه" "ز" ["ن"] s (hq _ (.inl rfl)) (by decide) ⟨"ن", by decide, by decide⟩
+shahid murakhkhasa_fi_nitaqiha h 3 "ق" "ه" "ز" (hq _ (.inl rfl))
+shahid murakhkhasa_muqaddamatuha h 3 "ق" "ه" "ز" (hq _ (.inl rfl))
+shahid naqsMafhum_sahb h "٢" f naqs
+shahid sahb_la_yurakhkhis_mafhum h "٢" 3 [] "م" (by rw [hm _ (.inr rfl)])
+shahid sahb_la_yurakhkhis_qaida h "٢" 3 "ق" "ه" "ز" (hq _ (.inr rfl))
+theorem hready (g : Hala) (hg : g = h ∨ g = sahb h "٢") : (taqyim g 3 "ق" "ه" "ز" ["ش"]).hala = "ready_for_inference" := by
+  unfold taqyim
+  rw [if_neg (not_not_intro (hq g hg)), show g.qawaid.find? (·.id == "ق") = some s by rcases hg with rfl | rfl <;> decide]
+  have h1 : (s.mawani.filter fun b => decide (b ∈ ["ش"])) = [] := by decide
+  have h2 : (s.shurut.filter fun c => decide (c ∉ ["ش"])) = [] := by decide
+  simp only [h1, h2, rattib, List.eraseDups_nil, List.mergeSort_nil, ne_eq, not_true_eq_false, if_false]
+shahid sahb_la_yustantij h "٢" 3 "ق" "ه" "ز" ["ش"] (hready _ (.inr rfl))
+shahid sahb_yuqif_istintaj h1 "١" 2 "ق" "ه" "ز" ["ش"] s "م" f1 (by decide) (by decide) (by decide) (by decide)
+shahid sahb_yuqif_qaida h1 "١" 2 "ق" "ه" "ز" s "م" f1 (by decide) (by decide) (by decide) (by decide)
+end Yad.Muharrik

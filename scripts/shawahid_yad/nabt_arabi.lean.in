@@ -1,0 +1,91 @@
+namespace Yad.Arabi
+open Nabt Nabt.ClassicalLanguageEvidence
+
+/-- ثلاثةُ مصادرَ مصنوعة: متنان ونصٌّ هدف، ولكلٍّ قطعةٌ من بايتاته. -/
+def m : Source := ⟨"ق", .qatr, "ط", "١", [1, 2, 3, 4]⟩
+def mj : Source := ⟨"ج", .jurjaniAwamil, "ط", "١", [9, 1, 7, 2]⟩
+def mh : Source := ⟨"ن", .targetText, "ط", "١", [5, 6, 7]⟩
+def p : Passage := ⟨m, 1, [2, 3]⟩
+def pj : Passage := ⟨mj, 0, [9, 1]⟩
+def ph : Passage := ⟨mh, 0, [5, 6]⟩
+def e : Evidence := ⟨⟨p, "ن", .innaOperators⟩, ⟨ph, "ن", .innaFrame .inna .full .absent⟩⟩
+def ej : Evidence := ⟨⟨pj, "ن", .jurjaniPartition⟩, ⟨ph, "ن", .partition jurjaniPartition⟩⟩
+def k : ClassicalLanguageEvidence.Context := ⟨[m, mj, mh], [e.interpretation, ej.interpretation], [e.reading, ej.reading]⟩
+def t : Request := ⟨ph, "ن", .inna .governed⟩
+def tj : Request := ⟨ph, "ن", .partition jurjaniPartition⟩
+theorem q : supports k t e = true := by decide
+theorem qj : supports k tj ej = true := by decide
+
+shahid attested_bounds [m] p (by decide)
+shahid attested_bytes_exact [m] p (by decide)
+shahid attested_nonempty [m] p (by decide)
+shahid attested_source_exact [m] p (by decide)
+shahid jurjani_partition_requires_jurjani_binding k tj ej qj rfl
+shahid support_excludes_every_use k t e q "ك" "ل"
+shahid support_excludes_external_event k t e q "ك"
+shahid support_excludes_general_language k t e q "ك"
+shahid support_requires_attested_passage k t e q
+shahid support_requires_interpretation k t e q
+shahid support_requires_reading k t e q
+shahid support_rule_application k t e q
+shahid support_scope_binding k t e q
+shahid support_target_binding k t e q
+shahid support_work_binding k t e q
+end Yad.Arabi
+
+namespace Yad.Dawra
+open Nabt Nabt.EvidenceLifecycleV1
+
+/-- أصلان «ا» و«ب»، «ب» من «ا»، ولكلٍّ مصدر؛ وشاهدان مثبتٌ ومنفيٌّ على مفتاحٍ واحد؛ والسؤالُ من أصلٍ ثالثٍ مستقلّ. -/
+def ma : EpistemicMeasurement.Source := ⟨"ا", "١", "نصّ ا"⟩
+def mb : EpistemicMeasurement.Source := ⟨"ب", "١", "نصّ ب"⟩
+def mj : EpistemicMeasurement.Source := ⟨"ج", "١", "نصّ ج"⟩
+def f : EpistemicMeasurement.Key := ⟨.recordedObservation, "ا", "ب", "ج", "د", "ه", 0, "و"⟩
+def s : EpistemicMeasurement.Query := ⟨f, true, "س"⟩
+def u : EpistemicMeasurement.Evidence := ⟨"١", mb, f, true, .observation, "ب", ["ب", "ا"]⟩
+def u' : EpistemicMeasurement.Evidence := ⟨"٢", ma, f, false, .observation, "ا", ["ا"]⟩
+def g : List EpistemicMeasurement.Origin := [⟨"ا", []⟩, ⟨"ب", ["ا"]⟩, ⟨"س", []⟩]
+def b : EpistemicMeasurement.Context := ⟨[ma, mb, mj], g, [u, u']⟩
+def k : SourceBoundContext := ⟨b, [⟨"ا", ma, 0⟩, ⟨"ب", mb, 1⟩, ⟨"س", mj, 0⟩]⟩
+def h : Episode := ⟨"ح", s, k, 5, []⟩
+def r : Report := ⟨h, (match replay h with | .ok x => x | .error _ => [])⟩
+theorem hv : verify h r = true := by decide
+theorem hr : evaluate h = .ok r := by
+  have q := hv
+  unfold verify at q
+  split at q
+  · exact absurd q (by decide)
+  · rename_i a w; rw [w, of_decide_eq_true q]
+theorem hrank : Ranked k := by decide
+theorem hab : EpistemicMeasurement.Parent g "ب" "ا" := ⟨⟨"ب", ["ا"]⟩, by decide, rfl, by decide⟩
+theorem hready : DependencyReady k u := by decide
+theorem hsel : u ∈ EpistemicMeasurement.selected (projected k) s := by decide
+
+shahid changed_episode_rejected { h with budget := 6 } r (by decide)
+shahid evaluated_binding h r hr
+shahid original_budget_preserved k s 0 (by decide)
+shahid ranked_no_cycle k hrank hab
+shahid ranked_parent_decreases k hrank hab
+shahid ready_transitive_source_active k u hready "ا" (.step hab (.refl _))
+shahid selected_is_dependency_ready k s u hsel
+shahid selected_preserves_qualified_key k s u hsel
+shahid selected_refines_em k s u hsel
+shahid unaffected_ready_survives k mj u hready (by decide)
+shahid verified_episode_binding h r hv
+shahid withdrawal_creates_no_polarity k s mj true (by decide)
+shahid withdrawal_creates_no_selected_evidence k s mj u (by decide)
+shahid withdrawal_ready_refines k mj u (by decide)
+
+open Nabt.EpistemicMeasurement in
+shahid conflict_retained b s 2 (by decide) (by decide) (by decide)
+open Nabt.EpistemicMeasurement in
+shahid independent_excludes_transitive_query_origin g "س" u (by decide)
+open Nabt.EpistemicMeasurement in
+shahid insufficient_budget_is_resource_limit b s 1 (by decide)
+open Nabt.EpistemicMeasurement in
+shahid selected_has_no_query_dependency b s u (by decide)
+open Nabt.EpistemicMeasurement in
+shahid selected_preserves_complete_key b s u (by decide)
+open Nabt.EpistemicMeasurement in
+shahid selected_refines_existing_inquiry_support b s u (by decide)
+end Yad.Dawra

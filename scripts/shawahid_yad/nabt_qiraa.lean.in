@@ -1,0 +1,172 @@
+namespace Yad.Qiraa
+open Nabt Nabt.VerifiedReading Yad.Qisma
+
+/-- «س هو ص.»، وسؤالان: «هل س هو ص؟» و«هل ع هو ص؟». -/
+def c : Clause := .fact ⟨"ص", ["س"], true⟩
+def s : Source := ⟨"م", "١", "ن", "س هو ص.\n".toUTF8.data.toList⟩
+def a : VerifiedReading.Literal := ⟨"ص", ["س"], true⟩
+def b : VerifiedReading.Literal := ⟨"ص", ["ع"], true⟩
+def q : List UInt8 := "هل س هو ص؟\n".toUTF8.data.toList
+def q' : List UInt8 := "هل ع هو ص؟\n".toUTF8.data.toList
+
+theorem hS : Reads s [c] := by
+  refine ⟨by decide, by decide +kernel, by decide +kernel, ?_⟩
+  show readSource "س هو ص.\n".toUTF8.data.toList = _
+  unfold readSource
+  rw [fromUTF8_nafsuh]
+  simp only [Option.bind_eq_bind, Option.bind_some]
+  rw [splitOn_min 12 (sep := ".\n") (l := ["س هو ص", ""]) (by decide) (by decide +kernel)]
+  show List.mapM readClause ["س هو ص"] = _
+  have h : readClause "س هو ص" = some c := by
+    unfold readClause
+    rw [splitOn_min 12 (sep := " ") (l := ["س", "هو", "ص"]) (by decide) (by decide +kernel)]
+    decide +kernel
+  simp [h]
+
+theorem sual_min {t body : String} {rest : List String} {x : VerifiedReading.Literal} (h1 : t.splitOn "؟\n" = [body, ""])
+    (h2 : body.splitOn " " = "هل" :: rest) (h3 : readLiteral rest = some x) : readQuery t.toUTF8.data.toList = some x := by
+  unfold readQuery
+  rw [fromUTF8_nafsuh]
+  simp [h1, h2, h3]
+
+theorem hQ : ReadsQuery q a :=
+  ⟨by decide +kernel, by decide +kernel, sual_min (t := "هل س هو ص؟\n") (splitOn_min 16 (by decide) (by decide +kernel))
+    (body := "هل س هو ص") (rest := ["س", "هو", "ص"]) (splitOn_min 16 (by decide) (by decide +kernel)) (by decide +kernel)⟩
+
+theorem hQ' : ReadsQuery q' b :=
+  ⟨by decide +kernel, by decide +kernel, sual_min (t := "هل ع هو ص؟\n") (splitOn_min 16 (by decide) (by decide +kernel))
+    (body := "هل ع هو ص") (rest := ["ع", "هو", "ص"]) (splitOn_min 16 (by decide) (by decide +kernel)) (by decide +kernel)⟩
+
+def f : SemanticInference.Fact (String × List String) := ⟨s.lower, a.lower "ن"⟩
+def k : Certificate := ⟨s, q, [c], a, [.fact f], [a.lower "ن"], [.fact f], [a.lower "ن"]⟩
+def k' : Certificate := ⟨s, q', [c], b, [.fact f], [a.lower "ن"], [.fact f], [a.lower "ن"]⟩
+theorem hv : verify s q k = true := by
+  unfold verify
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  exact ⟨⟨⟨rfl, rfl, hS, hQ⟩, by decide +kernel⟩, by decide +kernel⟩
+theorem hv' : verify s q' k' = true := by
+  unfold verify
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  exact ⟨⟨⟨rfl, rfl, hS, hQ'⟩, by decide +kernel⟩, by decide +kernel⟩
+theorem he : execute s q k = some (evidence s k) := by unfold execute; rw [ite_eq_left hv]
+theorem he' : execute s q' k' = some (evidence s k') := by unfold execute; rw [ite_eq_left hv']
+theorem hm : TextMeaning s [c] (fun _ => True) := fun x hx => by
+  obtain rfl := List.mem_singleton.1 hx
+  trivial
+theorem hsm : SourceMeaning s (fun _ => True) := by
+  unfold SourceMeaning
+  rw [hS.2.2.2]
+  exact hm
+
+shahid changed_query_rejects s q' k (by decide +kernel)
+shahid changed_source_rejects ⟨"م٢", "١", "ن", []⟩ q k (by decide +kernel)
+shahid closed_complete (lower s [c]) [a.lower "ن"] (by decide +kernel) (.fact f (by decide +kernel))
+shahid execution_entails s q k (evidence s k) he (by decide +kernel) (fun _ => True) hm
+shahid execution_exact s q k (evidence s k) he
+shahid query_reading_unique q a a hQ hQ
+shahid reading_unique s [c] [c] hS hS
+shahid source_to_execution_entails s q k (evidence s k) he (by decide +kernel) (fun _ => True) hsm
+shahid unknown_has_no_derivation s q' k' (evidence s k') he' (by decide +kernel) (by decide +kernel)
+shahid verified_parts s q k hv
+shahid verified_source_exact s q k hv
+end Yad.Qiraa
+
+namespace Yad.Mantuq
+open Nabt Nabt.MantuqMafhum Nabt.SourceSemantics Yad.Qiraa
+
+def x : Formula := .atom "ا" [.name "ب"]
+def y : Formula := .atom "ج" []
+def b1 : SourceSemantics.Binding := ⟨[1], "ق", "ن", [], []⟩
+def b2 : SourceSemantics.Binding := ⟨[2], "ق", "ن", [], []⟩
+def r1 : Reading := ⟨b1, some [.both x y], .left (.premise 0)⟩
+def r2 : Reading := ⟨b1, some [x], .premise 0⟩
+theorem hc : common b1 [r1, r2] = some x := by decide
+theorem hp : PremisesHold [.both x y] (fun _ _ => True) (fun _ => "") := fun _ h => by
+  obtain rfl := List.mem_singleton.1 h
+  exact ⟨trivial, trivial⟩
+def m : ClassicalLanguageEvidence.Source := ⟨"ق", .qatr, "ط", "١", [1, 2, 3, 4]⟩
+def i : ThinkingRules.Information := ⟨b1, .information, x, ⟨m, 1, [2, 3]⟩⟩
+def u : Formula := literalFormula "ن" a
+
+shahid infer_sound [.both x y] (.left (.premise 0)) x (fun _ _ => True) (fun _ => "") hp rfl
+shahid common_each b1 [r1, r2] x hc r1 (by decide)
+shahid common_entails b1 [r1, r2] x hc r1 (by decide) [.both x y] rfl (fun _ _ => True) (fun _ => "") hp
+shahid binding_change_blocks b2 [r1, r2] r1 (by decide) (by decide)
+shahid common_covers_reference b1 [r1, r2] (· = r1) (fun _ h => h ▸ List.mem_cons_self) x hc r1 rfl
+shahid acquired_inference_grounded b1 [m] [i] (.premise 0) x (fun _ _ => True) (fun _ => "") (fun j hj => by
+  have h : ThinkingRules.acquire b1 [m] [i] = [i] := by decide
+  rw [h] at hj
+  obtain rfl := List.mem_singleton.1 hj
+  trivial) (by decide)
+shahid source_premises_hold s [c] hS (fun _ => True) hsm (fun _ => "")
+shahid source_to_meaning_consequence s [c] hS (.premise 0) u rfl (fun _ => True) hsm (fun _ => "")
+end Yad.Mantuq
+
+namespace Yad.Maani
+open Nabt Nabt.VerifiedReading Nabt.SourceSemantics Yad.Qiraa
+shahid SourceSemantics.execution_in_world s q k (evidence s k) he (by decide +kernel) (fun _ => True) hsm
+end Yad.Maani
+
+namespace Yad.Rukhsa
+open Nabt Nabt.LicensedInference Yad.Qisma
+
+/-- «عرف زيد الحق.»، وسؤالُه «هل عرف زيد الحق؟». -/
+def s : VerifiedReading.Source := ⟨"م", "١", "ن", "عرف زيد الحق.".toUTF8.data.toList⟩
+def q : List UInt8 := "هل عرف زيد الحق؟".toUTF8.data.toList
+def at1 : AtomForm := .knowing .zayd true
+
+theorem tokens_min (n : Nat) {t u : String} {p l : List String} (h1 : String.ofList (t.toList.map fun c => if asciiSpace c then ' ' else c) = u)
+    (h2 : qassim n u " " 0 0 0 [] = some p) (h3 : p.filterMap (fun t => if t == "" then none else some (canonicalToken t)) = l) : tokens t = l := by
+  unfold tokens
+  rw [String.map_eq_internal, h1, splitOn_min n (by decide) h2, h3]
+
+theorem hsp : splitSource s.raw = some [["عرف", "زيد", "الحق"]] := by
+  show splitSource "عرف زيد الحق.".toUTF8.data.toList = _
+  unfold splitSource
+  rw [fromUTF8_nafsuh]
+  have h1 : "عرف زيد الحق.".splitOn "." = ["عرف زيد الحق", ""] := splitOn_min 20 (by decide) (by decide +kernel)
+  have h2 : tokens "عرف زيد الحق" = ["عرف", "زيد", "الحق"] := tokens_min 20 (u := "عرف زيد الحق") (p := ["عرف", "زيد", "الحق"]) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have h3 : tokens "" = [] := tokens_min 4 (u := "") (p := [""]) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  show (let parts := ("عرف زيد الحق.".splitOn ".").map tokens
+    let lines := if parts.getLast? = some [] then parts.dropLast else parts
+    if lines.isEmpty || lines.any List.isEmpty then none else some lines) = _
+  rw [h1]
+  simp only [List.map, h2, h3]
+  decide +kernel
+
+theorem hqt : queryTokens q = some ["عرف", "زيد", "الحق"] := by
+  show queryTokens "هل عرف زيد الحق؟".toUTF8.data.toList = _
+  unfold queryTokens
+  rw [fromUTF8_nafsuh]
+  have h0 : trimProfile "هل عرف زيد الحق؟" = "هل عرف زيد الحق؟" := by decide +kernel
+  have h1 : "هل عرف زيد الحق؟".splitOn "؟" = ["هل عرف زيد الحق", ""] := splitOn_min 20 (by decide) (by decide +kernel)
+  have h2 : tokens "هل عرف زيد الحق" = ["هل", "عرف", "زيد", "الحق"] := tokens_min 20 (u := "هل عرف زيد الحق") (p := ["هل", "عرف", "زيد", "الحق"]) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  show (match (trimProfile "هل عرف زيد الحق؟").splitOn "؟" with
+    | [body, ""] => match tokens body with | "هل" :: rest => some rest | _ => none
+    | _ => none) = _
+  rw [h0, h1]
+  show (match tokens "هل عرف زيد الحق" with | "هل" :: rest => some rest | _ => none) = _
+  rw [h2]
+  decide +kernel
+
+def rd : LicensedInference.Reading := ⟨[.fact at1.lower], at1.lower⟩
+theorem hrd : LicensedInference.read s.raw q = some rd := by
+  have h1 : readSource s.raw = some [.fact at1] := by
+    unfold readSource; rw [hsp]; decide +kernel
+  have h2 : readQuery q = some at1 := by
+    unfold readQuery; rw [hqt]; decide +kernel
+  unfold LicensedInference.read
+  rw [h1, h2]
+  rfl
+def g : VerifiedReading.GroundAtom := at1.lower.lower "ن"
+def st : VerifiedReading.GroundStep := .fact ⟨s.lower, g⟩
+def c : LicensedInference.Certificate := ⟨rd, [st], [g], [st], [g]⟩
+theorem hv : verify s s q q [c] = true := by
+  unfold verify
+  rw [hrd]
+  decide +kernel
+shahid LicensedInference.verified_execution s s q q [c] hv
+shahid LicensedInference.execution_entails s s q q [c] hv c List.mem_cons_self (by decide +kernel) (fun _ => True) (fun x hx => by
+  obtain rfl := List.mem_singleton.1 hx
+  trivial)
+end Yad.Rukhsa
