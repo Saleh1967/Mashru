@@ -40,9 +40,10 @@
   ٠. المودَعات (`hayyi_mudaat`): بلا MUDAA_DIR مجلّدُه `.mudaa/`، ويُجلب إليه بـ`mudaat/jalb.py` كلُّ ما له مصدرٌ ببصمته المختومة،
      ويُطبع ما لا جلبَ له باسمه (٠أ)؛ وMUDAA_MUKHASSAS منه إن لم يُعيَّن. وما له مصدرٌ ولم يُجلب («غائب:»، «مرفوض»، أو تعذّرُ الجلب) فشلٌ
      باسمه، وبه يُرفض البند ٦ (حارسُ المودَعات، رأسُ البند ٦؛ 2026-12-27).
-  ٥. اختبارات بايثون (shabaka/test_shabaka.py) تمرّ، إن وُجد المودَع (MUDAA_MUKHASSAS). واختباراتُ البند ٥ كلُّها تجري متوازيةً (`mutawazi`؛
-      BAWWABA_KHUYUT، وإلّا عددُ المعالجات إلى أربعة) إلّا test_sura.py، والتقريرُ بترتيبه؛ والطفراتُ (البند ٦) واحدًا بعد واحد كما كانت.
-      ويُطبع زمنُ البنود ١–٥ مع مهلة الخطّاف: يُقرأ قبل كلّ دفعٍ يزيد اختبارًا.
+  ٥. اختبارات بايثون (shabaka/test_shabaka.py) تمرّ، إن وُجد المودَع (MUDAA_MUKHASSAS). واختباراتُ `IKHTIBARAT_TAFRAT` تجري متوازيةً
+      (`mutawazi`؛ BAWWABA_KHUYUT، وإلّا عددُ المعالجات إلى أربعة) إلّا test_sura.py، والتقريرُ بترتيبه؛ والطفراتُ (البند ٦) واحدًا بعد واحد
+      كما كانت. ولا يكتب اختبارٌ في الشجرة ولا في مجلّد المودَعات: تُقابَل أوقاتُ مجلّداتهما قبل البند وبعده، وما كُتب فيه — ولو حُذف — فشلٌ
+      باسم مجلّده (`kitabat`). ويُطبع زمنُ البنود ٠–٥ مع مهلة الخطّاف: يُقرأ قبل كلّ دفعٍ يزيد اختبارًا.
   ٥أ. اختبارات خطّ الأساس والتثبيت (tahaqquq/test_bawwaba.py): رفض JSON التالف وحفظ الحدّ، وفحص بديل تثبيت Lean.
   ٥ب. اختبارات المخزن (mawsua/test_mawsua.py): الفاحص التنفيذيّ المبنيّ من Lean يقبل المخزن ويرفض الفاسد.
   ٥ج. بوّابة الإيداع (mudaat/test_idaa.py): لا ختم بلا إذن ولا نوع، ولا تنظيف؛ وإن عُيّن MUDAA_DIR
@@ -500,8 +501,32 @@ def mutawazi(n):
 
     def khudh(cmd):
         f = baqi.pop(tuple(cmd), None)
-        return f.result() if f else run(cmd)
+        try:
+            return f.result() if f else run(cmd)
+        except BaseException:
+            majma.shutdown(wait=False, cancel_futures=True)   # تخرج البوّابةُ باستثنائها، ولا تنتظر ما لم يبدأ من الصفّ
+            raise
     return khudh
+
+
+def awqat():
+    """وقتُ تعديل كلّ مجلّدٍ في الشجرة ومجلّد المودَعات، بلا .git و.lake و__pycache__: يتغيّر إن أُنشئ فيه شيءٌ أو حُذف. ويُنشأ `__pycache__`
+    حيث ملفُّ بايثون إن غاب، لأنّ إنشاءه أثناء البند يغيّر وقتَ مجلّده."""
+    out = {}
+    for asl in {ROOT, os.environ.get("MUDAA_DIR") or ROOT}:
+        for d, mj, mf in os.walk(asl):
+            mj[:] = [x for x in mj if x not in (".git", ".lake", "__pycache__")]
+            if asl == ROOT and any(x.endswith(".py") for x in mf):
+                os.makedirs(os.path.join(d, "__pycache__"), exist_ok=True)
+            out[os.path.relpath(d, ROOT)] = os.stat(d).st_mtime_ns
+    return out
+
+
+def kitabat(amal):
+    """يُجري amal، ويردّ أسماءَ المجلّدات التي كُتب فيها أثناءه ولو حُذف المكتوب: اختباراتٌ متوازيةٌ تجرد الشجرةَ يفسدها ملفٌّ عابر."""
+    qabl = awqat()
+    amal()
+    return sorted({d for d, _ in set(qabl.items()) ^ set(awqat().items())})
 
 
 def strip_comments(src):
@@ -1309,7 +1334,10 @@ def bunud_2_5(report, fails):
                          + "\n".join(f"  {d[:7]} {p}: {x[:120]}" for d, p, x in ghaib_m[:60])
                          + (f"\n  … و{len(ghaib_m) - 60} غيرها" if len(ghaib_m) > 60 else ""))
 
-    band_5(report, fails, mutawazi(khuyut()))
+    kutiba = kitabat(lambda: band_5(report, fails, mutawazi(khuyut())))
+    report.append("٥ الشجرةُ والمودَعات أثناء البند ٥: " + (f"كُتب في {'، '.join(kutiba)}" if kutiba else "لم يُكتب فيهما"))
+    if kutiba:
+        fails.append("كُتب أثناء البند ٥ في " + "، ".join(kutiba) + ": اختبارٌ يكتب خارج مجلّدٍ مؤقّت فيُفسد ما يجري معه، أو تعديلٌ والبوّابةُ تجري")
 
 
 def band_5(report, fails, run):
@@ -1740,7 +1768,7 @@ def main():
         report.append("٢–٥ تُركت بطلب (--tafrat-faqat)")
     else:
         bunud_2_5(report, fails)
-        report.append(f"١–٥ الزمن: {time.monotonic() - bad:.0f} ث (مهلةُ الخطّاف {MUHLAT_KHATTAF} ث)")
+        report.append(f"٠–٥ الزمن: {time.monotonic() - bad:.0f} ث (مهلةُ الخطّاف {MUHLAT_KHATTAF} ث)")
 
     if "--bila-tafrat" not in sys.argv:
         with open(os.path.join(ROOT, "tahaqquq", "tafrat.json"), encoding="utf-8") as f:

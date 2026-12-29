@@ -240,7 +240,35 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual(bawwaba.load_baseline(self.path), 2)
         code, out, _ = self.gate()
         self.assertEqual(code, 0)
-        self.assertRegex(out, r"(?m)^١–٥ الزمن: \d+ ث \(مهلةُ الخطّاف 560 ث\)$")
+        self.assertRegex(out, r"(?m)^٠–٥ الزمن: \d+ ث \(مهلةُ الخطّاف 560 ث\)$")
+        self.assertIn("\n٥ الشجرةُ والمودَعات أثناء البند ٥: لم يُكتب فيهما\n", out)
+
+    def test_transient_write_during_item_5_is_named(self):
+        # ملفٌّ يُكتب في الشجرة ثمّ يُحذف لا يراه جردُ الباقي (نمطُ test_muhakat.py قبل 2026-12-29)؛ ومخبَّأُ بايثون ليس كتابةً
+        self.write(b'{"mubarhanat": 2}')
+        os.makedirs(os.path.join(self.tmp.name, "Aql"))
+        with open(os.path.join(self.tmp.name, "tahaqquq", "x.py"), "w", encoding="utf-8") as f:
+            f.write("")
+
+        def abir(*_):
+            p = os.path.join(self.tmp.name, "Aql", "_Tmp.lean")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write("")
+            os.remove(p)
+
+        def mukhabba(*_):
+            d = os.path.join(self.tmp.name, "tahaqquq", "__pycache__")
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, "x.pyc"), "wb") as f:
+                f.write(b"")
+
+        with patch.object(bawwaba, "band_5", side_effect=mukhabba):
+            self.assertEqual(self.gate()[0], 0)
+        with patch.object(bawwaba, "band_5", side_effect=abir):
+            code, out, err = self.gate()
+        self.assertEqual(code, 2)
+        self.assertIn("\n٥ الشجرةُ والمودَعات أثناء البند ٥: كُتب في Aql\n", out)
+        self.assertIn("كُتب أثناء البند ٥ في Aql: ", err)
 
     def test_corrupt_baseline_fails_closed(self):
         for data in (b'{"mubarhanat": 2}\n{"mubarhanat": 0}',
@@ -1505,9 +1533,10 @@ class MahzuratTests(unittest.TestCase):
 class MutawaziTests(unittest.TestCase):
     """البندُ ٥ متوازيًا (`mutawazi`): يبدأ اختباران معًا، والتقريرُ والأسبابُ كما في التتابع، وtest_sura.py وحده بعد سائرها، والخيطُ الواحد هو `run` نفسُها.
 
-    الطفرات (شُغّلت معزولةً بلا مودَع 2026-12-29، 00:47 UTC): P2076 وP2077 يقتلهما test_two_start_together_and_report_keeps_its_order
-    وtest_timing_test_runs_alone_after_the_rest معًا، وP2078 الثاني وحده، وP2079 test_thread_count، وP2080 test_hook_limit_is_the_hooks_own
-    وtest_valid_baseline معًا."""
+    الطفرات (شُغّلت معزولةً بلا مودَع 2026-12-29، 01:26 UTC): P2076 يقتلها test_two_start_together_and_report_keeps_its_order
+    وtest_timing_test_runs_alone_after_the_rest معًا، وP2077 هما وtest_exception_stops_the_queue، وP2078
+    test_timing_test_runs_alone_after_the_rest وحده، وP2079 test_thread_count، وP2080 test_hook_limit_is_the_hooks_own وtest_valid_baseline معًا،
+    وP2081 وP2082 test_transient_write_during_item_5_is_named (في BaselineTests)، وP2083 test_exception_stops_the_queue."""
 
     def band(self, n, run):
         report, fails = [], []
@@ -1520,7 +1549,7 @@ class MutawaziTests(unittest.TestCase):
         def natija(cmd):
             return (1 if cmd[-1] == "tahaqquq/test_nafy.py" else 0, "مخرج " + cmd[-1] + "\n")
 
-        maan = threading.Barrier(2, timeout=60)
+        maan = threading.Barrier(2, timeout=20)
 
         def maa_intizar(cmd):
             if cmd[-1] in bawwaba.ATWAL[:2]:
@@ -1548,6 +1577,28 @@ class MutawaziTests(unittest.TestCase):
         self.assertEqual(sorted(x for x, _, _ in sijill), sorted(bawwaba.IKHTIBARAT_TAFRAT))
         self.assertEqual(sijill[-1], ("tahaqquq/test_sura.py", [], True))
         self.assertEqual([x for x, _, asl in sijill if asl], ["tahaqquq/test_sura.py"])
+
+    def test_exception_stops_the_queue(self):
+        # أوّلُ ما يستدعيه البند يرفع استثناءً: يصل موضعَه، ولا يجري بعده من الصفّ إلّا ما بدأ (اثنان بخيطين)
+        rufi, baad, awakhir = threading.Event(), threading.Event(), []
+
+        def run(cmd):
+            if cmd[-1] == "tahaqquq/test_bawwaba.py":
+                rufi.set()
+                raise subprocess.TimeoutExpired(cmd, 1800)
+            if rufi.is_set():
+                if not baad.wait(10):
+                    baad.set()   # لم يصل الاستثناءُ موضعَه: تُترك المهلةُ مرّةً لا لكلّ اختبار
+                awakhir.append(cmd[-1])
+            return 0, ""
+
+        with self.assertRaises(subprocess.TimeoutExpired):
+            self.band(2, run)
+        baad.set()
+        for t in threading.enumerate():
+            if t.name.startswith("ThreadPoolExecutor"):
+                t.join(60)
+        self.assertLessEqual(len(awakhir), 2)
 
     def test_hook_limit_is_the_hooks_own(self):
         with open(os.path.join(bawwaba.ROOT, ".claude", "hooks", "qabl_tamm.sh"), encoding="utf-8") as f:

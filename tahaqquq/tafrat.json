@@ -11812,5 +11812,23 @@
   "milaf": "tahaqquq/bawwaba.py",
   "min": "MUHLAT_KHATTAF = 560 ",
   "ila": "MUHLAT_KHATTAF = 600 "
+ },
+ {
+  "ism": "P2081_bawwaba_kitaba_abira",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "] = os.stat(d).st_mtime_ns\n",
+  "ila": "] = len(mf)\n"
+ },
+ {
+  "ism": "P2082_bawwaba_mukhabba_kitaba",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "if asl == ROOT and any(x.endswith(\".py\") for x in mf):",
+  "ila": "if asl != ROOT and any(x.endswith(\".py\") for x in mf):"
+ },
+ {
+  "ism": "P2083_bawwaba_saff_baad_istithna",
+  "milaf": "tahaqquq/bawwaba.py",
+  "min": "majma.shutdown(wait=False, cancel_futures=True)",
+  "ila": "majma.shutdown(wait=False)"
  }
 ]

@@ -17,6 +17,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DW = os.path.join(H, "tahaqquq", "dawabit", "al_lam_mushaddada")
@@ -37,10 +38,11 @@ sha = hashlib.sha256(open(os.path.join(DW, "mawsul.json"), "rb").read()).hexdige
 tahaqqaq(sha == tajmid["mawsul.json"], "بصمةُ mawsul.json تغيّرت عن المجمَّد")
 
 inp = "\n".join(f"{c['id']}\t{c['surface']}" for c in halat) + "\n"
-tmp = os.path.join(H, "tahaqquq", "_al_lam_tmp.tsv")
-open(tmp, "w", encoding="utf-8").write(inp)
-out = subprocess.run([SIL, tmp], capture_output=True, text=True).stdout
-os.remove(tmp)
+with tempfile.TemporaryDirectory() as d:
+    tmp = os.path.join(d, "mawsul.tsv")
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(inp)
+    out = subprocess.run([SIL, tmp], capture_output=True, text=True).stdout
 
 first = {}
 for ln in out.splitlines():
