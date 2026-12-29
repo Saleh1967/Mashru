@@ -386,7 +386,7 @@ structure Burhan : Prop where
   /-- ٤. ودالّةٌ في الحال والواقعة: لا تكفي الواقعةُ وحدها إن كان فيها ما لا يُرخَّص بلا أصل. -/
   hala : ∀ {P : Type} (q : Qaida P) (W : P → Prop), (∃ w, W w ∧ ¬ Murakhkhas q khali w) →
     ¬ ∃ f : P → Prop, ∀ (A : P → Prop) (p : P), taghyir q A W p ↔ f p
-  /-- ٥. وتغييرُ واقعتين تغييرُ الأولى ثمّ تغييرُ الثانية في الحال بعد الأولى، بلا تكرار؛ والواقعةُ ثانيةً لا تزيد. -/
+  /-- ٥. وتغييرُ واقعتين تغييرُ الأولى ثمّ تغييرُ الثانية في الحال بعد الأولى، بلا تكرار؛ والواقعةُ ثانيةً، وهي باقيةٌ في الأصول، لا تزيد. -/
   taaqub : ∀ {P : Type} (q : Qaida P) (A W₁ W₂ : P → Prop) (p : P),
     (taghyir q A (jam W₁ W₂) p ↔ taghyir q A W₁ p ∨ taghyir q (jam A W₁) W₂ p) ∧
     ¬ (taghyir q A W₁ p ∧ taghyir q (jam A W₁) W₂ p) ∧ ¬ taghyir q (jam A W₁) W₁ p
@@ -399,11 +399,12 @@ structure Burhan : Prop where
     ((∀ p, ¬ D h₀ p) → ∀ (W : P → Prop) (w : List (Amal H P ⊕ (P → Prop))), (∀ a ∈ w, ∀ V, a ≠ .inl (.inl (h₀, V))) →
       ∀ p, Murakhkhas q (fi (radd (baad w (idaa D h₀ W)) (· = h₀))) p ↔ Murakhkhas q (fi (baad w D)) p) ∧
     ∀ p, Murakhkhas q (fi D) p ∧ ¬ Murakhkhas q (fi (radd D (· = h₀))) p ↔ taghyir q (fi (radd D (· = h₀))) (D h₀) p
-  /-- ٨. وأدنى ما يُحفظ: للنموّ وحده الحالُ؛ وللنموّ والسحب بالقول الأصولُ أنفسُها إن لم يكن في القاعدة قانونٌ بلا مقدّمة؛ وللنموّ والسحب بالأسماء لكلّ اسمٍ حالُ ما أُودع به وحده. -/
+  /-- ٨. وأدنى ما يُحفظ: للنموّ وحده الحالُ؛ وللنموّ والسحب بالقول الأصولُ أنفسُها إن لم يكن في القاعدة قانونٌ بلا مقدّمة؛ وللنموّ والسحب بالأسماء لكلّ اسمٍ حالُ ما أُودع به وحده؛ وللأعمال الثلاثة معًا الإيداعاتُ أنفسُها بأسمائها، بشرط السحب بالقول. -/
   dhakira : ∀ {P : Type} (q : Qaida P),
     (∀ A B : P → Prop, Jada.Mutakafi (numuw q) A B ↔ ∀ p, Murakhkhas q A p ↔ Murakhkhas q B p) ∧
     ((∀ r ∈ q.qawanin, r.muqaddimat ≠ []) → ∀ A B : P → Prop, Jada.Mutakafi (numuwSahb q) A B ↔ ∀ p, A p ↔ B p) ∧
-    ∀ {H : Type} (D E : H → P → Prop), Jada.Mutakafi (numuwBism H q) D E ↔ ∀ h p, Murakhkhas q (D h) p ↔ Murakhkhas q (E h) p
+    ∀ {H : Type} (D E : H → P → Prop), (Jada.Mutakafi (numuwBism H q) D E ↔ ∀ h p, Murakhkhas q (D h) p ↔ Murakhkhas q (E h) p) ∧
+      ((∀ r ∈ q.qawanin, r.muqaddimat ≠ []) → (Jada.Mutakafi (numuwKull H q) D E ↔ ∀ h p, D h p ↔ E h p))
   /-- ٩. والحسابُ تامٌّ سليم: التغييرُ، والساقطُ بسحب أقوالٍ أو بسحب اسم، قوائمُ محسوبةٌ على أصولٍ منتهية. -/
   hisab : ∀ {P : Type} [DecidableEq P] (q : Qaida P),
     (∀ (l w : List P) (p : P), (p ∈ taghyirL q l w ↔ taghyir q (· ∈ l) (· ∈ w) p) ∧ (p ∈ saqitL q l w ↔ saqit q (· ∈ l) (· ∈ w) p)) ∧
@@ -437,7 +438,7 @@ theorem burhan_taghyir : Burhan where
   taaqub q A W₁ W₂ p := ⟨TaghyirMarifi.taaqub q A W₁ W₂ p, taaqub_munfasil q A W₁ W₂ p, tikrar q A W₁ p⟩
   sahb q A W p := ⟨fun h => (irtijaa q A W h p).2, baqi_iff q A W p⟩
   huwiyya q D h₀ := ⟨fun hj W w hw p => by rw [kaan_lam_taqa h₀ W w D hj hw], saqit_ism q D h₀⟩
-  dhakira q := ⟨mutakafi_numuw q, fun h => mutakafi_numuwSahb h, fun D E => mutakafi_bism q D E⟩
+  dhakira q := ⟨mutakafi_numuw q, fun h => mutakafi_numuwSahb h, fun D E => ⟨mutakafi_bism q D E, fun h => mutakafi_kull h D E⟩⟩
   hisab q := ⟨fun l w p => ⟨mem_taghyirL q l w p, mem_saqitL q l w p⟩, fun s h p => mem_saqitIsm q s h p⟩
   shahada q := ⟨fahis_tamm q, fun _ _ _ => shahadat_idafa_maqbula⟩
   bawwaba _ _ _ _ _ := bawwaba_lazima

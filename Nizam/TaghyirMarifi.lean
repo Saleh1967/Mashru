@@ -7,13 +7,14 @@ import Madlul.Shabaka
 **الطلب.** المالك (2026-12-29، 08:09 بتوقيت عمّان؛ لفظُه ووقتُه من ملخّص الجلسة بعد ضغطها)، ومعه مرفقٌ عنوانُه «نظام المحرف المحسوب: من الحدث إلى القابلية الأنطولوجية»:
 «حدث وثيقة البرهان بعد تطوير المعرفة المحسوبة التطوير نتيجة تحليل المرفق بعمق وحساب الأثر على mashru»
 والتصميمُ قرارُ البنّاء. والمرفقُ يسمّي مخرجَ النظام «التغيير المعرفي» ‎`ΔK(e,p)`‎ دالّةً في الحدث ونمطه وحدهما، ويشترط لكلّ إضافةٍ شهادةً مستقلّة، ولا مبرهنةَ فيه.
-والقطعةُ تسبق مرحلتَها في خطّة المشروع: اكتمالُ الفاحص والإغلاقُ المحسوب والسحبُ إعادةَ حسابٍ مكتوبةٌ في المرحلة ج٨ (`hawkama/خطة_الجبر_يقود.md`)؛ وتقديمُها قرارُ البنّاء على قراءته للطلب، ينتظر قرارَ المالك.
+والقطعةُ تسبق مرحلتَها في خطّة المشروع: اكتمالُ الفاحص والإغلاقُ المحسوب والسحبُ إعادةَ حسابٍ مكتوبةٌ في المرحلة ج٨، والخطّةُ تقول: «ولا تبدأ مرحلةٌ قبل قبول ما قبلها، إلّا بقرارك.» (`hawkama/خطة_الجبر_يقود.md` §٤). وقدّمها البنّاءُ
+بتفويض المالك العامّ (2026-12-27، 07:46؛ لفظُه من ملخّص الجلسة بعد ضغطها: «اعطيك كل الصلاحيات والاذن من انا المالك») على قراءته لهذا الطلب؛ والطلبُ لا يذكر الخطّة، فيُعرض التقديمُ على المالك.
 ونقدُ صيغه بأمثلتها في `Nizam/TaghyirBurhan.lean`، وحسابُ الأثر على جداول المشروع في `Nizam/AtharTaghyir.lean`، والوثيقةُ `hawkama/المعرفة_المحسوبة_المرخصة.md`.
 
 **النطاق.** قاعدةٌ `q` بقوانينَ منتهية، وأصولٌ `A` أيًّا كانت، وواقعةٌ `W` شواهدُها قضايا تُضاف أصولًا. و«الحال» ما ترخّصه القاعدةُ من الأصول (`Qaida.Murakhkhas`):
 - **الحالُ** أصغرُ مغلقٍ يحوي الأصول (`hal_asghar`، `hal_mughlaq`)، رتيبةٌ مستقرّة (`hal_ratib`، `hal_mustaqirr`)، ولكلّ مرخَّصٍ سندٌ منتهٍ (`sanad_muntahi`).
 - **التغييرُ** `taghyir` ما رُخّص بعد الواقعة ولم يكن مرخَّصًا قبلها. فهو دالّةٌ في الحال والواقعة: تكفي الحالُ (`taghyir_min_alhal`)، ولا تكفي الواقعةُ وحدها إن كان فيها ما لا
-  يُرخَّص بلا أصل (`la_dalla_min_alwaqia`)، وتكرارُها لا يزيد (`tikrar`). ولا إضافةَ بلا شاهدٍ جديدٍ من الواقعة (`shahid_jadid`)، ولا تغييرَ إذا وفقط إذا كان كلُّ شاهدٍ مرخَّصًا من قبل
+  يُرخَّص بلا أصل (`la_dalla_min_alwaqia`)، ولا تزيد ثانيةً ما بقيت في الأصول (`tikrar`). ولا إضافةَ بلا شاهدٍ جديدٍ من الواقعة (`shahid_jadid`)، ولا تغييرَ إذا وفقط إذا كان كلُّ شاهدٍ مرخَّصًا من قبل
   (`la_taghyir_iff`)، ولكلّ إضافةٍ شهادةٌ منتهيةٌ فيها شاهدٌ جديد (`shahadat_idafa`). وإن رُخّصت مقدّماتُ قانونٍ كلُّها أو كانت في الواقعة، ولم تكن نتيجتُه مرخَّصةً، فهي منه (`sadd_alnaqs`)؛
   وما في مقدّمات كلّ قانونٍ يُنتجه قضيّةٌ بعينها لا تزيده واقعةٌ إلّا وهو فيها، أو تلك القضيّةُ مرخَّصةٌ بعدها (`bawwaba_lazima`). وتغييرُ واقعتين تغييرُ الأولى ثمّ تغييرُ الثانية
   في الحال بعد الأولى، بلا تكرار (`taaqub`، `taaqub_munfasil`)، ولا يتبع الترتيب (`tartib_sawa`).
@@ -24,7 +25,7 @@ import Madlul.Shabaka
   يُسقط بعينه ما كان يزيده ما بقي مودَعًا به لو أُودع آخرًا على سائر السجلّ (`saqit_ism`).
 - **وأدنى ما يُحفظ** (بنظام `Nizam/Jada.lean` وكفاية `Nizam/Kifaya.lean`): للنموّ وحده الحالُ (`mutakafi_numuw`، `dhakira_numuw`)؛ وللنموّ والسحب بالقول الأصولُ أنفسُها في كلّ قاعدةٍ
   لا قانونَ فيها بلا مقدّمة (`mutakafi_numuwSahb`، `dhakira_sahb`)، ولا يصحّ في غيرها (`mutakafi_shart`)؛ وللنموّ والسحب بالأسماء لكلّ اسمٍ حالُ ما أُودع به وحده، في كلّ قاعدة
-  (`mutakafi_bism`، `dhakira_bism`).
+  (`mutakafi_bism`، `dhakira_bism`)؛ وللأعمال الثلاثة معًا، إيداعٍ باسمٍ وسحبِ أسماءٍ وطرحِ أقوال، الإيداعاتُ أنفسُها بأسمائها في كلّ قاعدةٍ لا قانونَ فيها بلا مقدّمة (`mutakafi_kull`، `dhakira_kull`).
 - **والحسابُ** على أصولٍ منتهية: `hisab` هو الترخيصُ بعينه وسلسلتُه يقبلها الفاحص (`mem_hisab`، `hisab_shahada`)، ومنه التغييرُ والساقطُ قائمتين (`mem_taghyirL`، `mem_saqitL`)، ومن السجلّ
   بأسمائه الساقطُ بسحب اسم (`daftar_amal`، `mem_saqitIsm`)، وشهادةٌ مختصرةٌ لكلّ مرخَّص (`shahada_maqbula`). **والفاحصُ تامّ** (`fahis_tamm`): كلُّ مرخَّصٍ له سلسلةٌ يقبلها `Qaida.fahs`، وكان المبرهنُ
   في المشروع سلامتَه لا تمامَه (وأقربُه قبولُ سلسلةِ قانونٍ واحدٍ مقدّماتُه أصول: `Jisr.QawaidSitta.silsila_maqbula`، `Nizam.QawaidB.maqbul_silsila`). فلكلّ إضافةٍ أصولٌ منتهيةٌ فيها من الواقعة شاهدٌ جديد، وسلسلةٌ عليها وحدها يقبلها الفاحص (`shahadat_idafa_maqbula`).
@@ -40,7 +41,7 @@ import Madlul.Shabaka
 جديدٍ يُسحب باسمه. (ج) لا زمنَ في الواقعة غيرُ ترتيب ورودها. (د) الوقودُ في `hisab` عددُ القوانين، والحسابُ على القوائم؛ وزمنُه في `hawkama/المعرفة_المحسوبة_المرخصة.md` §٧؛ ومسحةُ الجدول المرتَّب في
 `Nizam/AtharTaghyir.lean`. (هـ) الذاكرةُ الدنيا على أصولٍ وسجلّاتٍ أيًّا كانت؛ ولم تُحسب سعةٌ بالخانات.
 
-المبرهنات 57 بالمعيار الموحَّد (`Nizam/Asas.lean`): 53 لكلّ، و3 تعريفيّة (`hal_mughlaq`، `taaqub_munfasil`، `khutwa_halat`)، و1 وجودٌ بمثالٍ مبنيّ (`irtijaa_shart`).
+المبرهنات 59 بالمعيار الموحَّد (`Nizam/Asas.lean`): 55 لكلّ، و3 تعريفيّة (`hal_mughlaq`، `taaqub_munfasil`، `khutwa_halat`)، و1 وجودٌ بمثالٍ مبنيّ (`irtijaa_shart`).
 وعدُّها خارج الضابط المجمَّد (بنيةٌ لا حكمٌ على تركيبٍ من مصدر) قراءةُ البنّاء تنتظر إمضاءَ المالك.
 -/
 
@@ -181,7 +182,7 @@ theorem bawwaba_lazima {q : Qaida P} {A W : P → Prop} {c n : P} (hq : ∀ r �
   | asl ha => subst hx; exact Or.inl (ha.resolve_left fun ha => h2 (.asl ha))
   | qanun r hr hm => exact Or.inr (hm n (hq r hr hx.symm))
 
-/-- **والتكرارُ لا يزيد:** الواقعةُ نفسُها ثانيةً لا تغيّر شيئًا. -/
+/-- **والتكرارُ لا يزيد ما بقيت الواقعةُ في الأصول.** وإن سُحب منها شيءٌ بينهما فالحكمُ لـ`la_taghyir_iff`: لا تزيد إذا وفقط إذا كان كلُّ شاهدٍ فيها مرخَّصًا ممّا بقي. -/
 theorem tikrar (q : Qaida P) (A W : P → Prop) (p : P) : ¬ taghyir q (jam A W) W p :=
   (la_taghyir_iff q (jam A W) W).2 (fun _ hw => .asl (Or.inr hw)) p
 
@@ -489,6 +490,41 @@ theorem dhakira_bism {H : Type} (q : Qaida P) :
   refine ⟨⟨fun M w p => Murakhkhas q (fi (Jada.run (numuwBism H q) w M)) p, fun D w p => ?_⟩,
     fun k _ _ e => (mutakafi_bism q _ _).1 (Kifaya.akhshan k e)⟩
   exact (mutakafi_bism q (fun h => Murakhkhas q (D h)) D).2 (fun h => hal_mustaqirr q (D h)) w p
+
+/-- ونظامُ الأعمال الثلاثة معًا: إيداعٌ باسم، وسحبُ أسماء، وطرحُ أقوالٍ من كلّ إيداع. -/
+@[reducible] def numuwKull (H : Type) (q : Qaida P) : Jada.Nizam where
+  S := H → P → Prop
+  Q := P
+  O := Prop
+  A := Amal H P ⊕ (P → Prop)
+  sual p D := Murakhkhas q (fi D) p
+  tahdith
+    | .inl a, D => amal a D
+    | .inr V, D => tarhD D V
+
+/-- **ومع الأعمال الثلاثة معًا لا يكفي أقلُّ من الإيداعات أنفسِها:** سجلّان متكافئان إذا وفقط إذا أُودع بكلّ اسمٍ فيهما الأقوالُ نفسُها، في كلّ قاعدةٍ لا قانونَ فيها بلا مقدّمة. -/
+theorem mutakafi_kull {H : Type} {q : Qaida P} (hq : ∀ r ∈ q.qawanin, r.muqaddimat ≠ []) (D E : H → P → Prop) :
+    Jada.Mutakafi (numuwKull H q) D E ↔ ∀ h p, D h p ↔ E h p := by
+  have key : ∀ D E : H → P → Prop, Jada.Mutakafi (numuwKull H q) D E → ∀ h p, D h p → E h p := by
+    intro D E k h p hp
+    have e : Murakhkhas q (fi (tarhD (radd D (· ≠ h)) (· ≠ p))) p = Murakhkhas q (fi (tarhD (radd E (· ≠ h)) (· ≠ p))) p :=
+      k [.inl (.inr (· ≠ h)), .inr (· ≠ p)] p
+    have h1 : Murakhkhas q (fi (tarhD (radd E (· ≠ h)) (· ≠ p))) p := e ▸ .asl ⟨h, ⟨hp, fun hn => hn rfl⟩, fun hn => hn rfl⟩
+    refine Classical.byContradiction fun hE => khali_la_yurakhkhis hq p (hal_ratib (fun x hx => ?_) h1)
+    obtain ⟨g, ⟨hx, hg⟩, hxp⟩ := hx
+    exact hxp fun e1 => hg fun e2 => hE (e1 ▸ e2 ▸ hx)
+  constructor
+  · exact fun k h p => ⟨key D E k h p, key E D (fun w x => (k w x).symm) h p⟩
+  · intro h
+    have e : D = E := funext fun g => funext fun p => propext (h g p)
+    subst e
+    exact fun _ _ => rfl
+
+/-- **فكلُّ ذاكرةٍ تكفي للثلاثة تفرّق بين كلّ سجلّين اختلف فيهما ما أُودع باسم:** لا أضعفَ من حفظ الإيداعات. -/
+theorem dhakira_kull {H : Type} {q : Qaida P} (hq : ∀ r ∈ q.qawanin, r.muqaddimat ≠ []) {C : Type} {ramz : (H → P → Prop) → C}
+    {fakk : C → List (numuwKull H q).A → P → Prop} (k : Kifaya.Kafi (numuwKull H q) ramz fakk) {D E : H → P → Prop}
+    (e : ramz D = ramz E) : ∀ h p, D h p ↔ E h p :=
+  (mutakafi_kull hq D E).1 (Kifaya.akhshan k e)
 
 /-! ## ٥. الحساب: الحالُ والتغييرُ والساقطُ بشهاداتها، على قاعدةٍ منتهيةٍ وأصولٍ منتهية -/
 
