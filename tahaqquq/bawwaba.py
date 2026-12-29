@@ -166,6 +166,9 @@
   ٥ت٢٩. تناهي اللفظ المفرد (tahaqquq/test_tanahi.py؛ Jisr/TanahiMufrad.lean والأداة `mufrad`): أعدادُ المرخَّص بكلّ طولٍ إلى سبعة من عرّافٍ
       مستقلٍّ عن آلة الحالات، والحدودُ الأربعة والاشتقاقُ المسترجَع على ثماني كلماتٍ باليد، والاستعمالُ الخاطئ، دائمًا؛ وسندُ حدّ السبعة وحروفِ
       الزيادة من الكتاب والألفيّة في أسطره إن حضر المودَعان.
+  ٥ت٣٠. الجدولُ الجامع للأوزان وشواهدُ المبرهنات (tahaqquq/test_awzan_jami.py؛ Jisr/AwzanJami.lean): المولَّدان بايتًا وبصمتاهما المختومتان،
+      وخاناتُ أوزانٍ باليد، ومخرجُ `mufrad --awzan` باليد، ولكلّ مبرهنةٍ شاهد، دائمًا؛ وأسانيدُ الصفوف والشواهد وأعدادُ القياس على شطرَي
+      القرآن (hawkama/قياس_الأوزان.md) إن حضرت المودَعات.
   ٥ت٣٥. مستخرِجُ تشغيل C2 (tahaqquq/test_c2.py؛ scripts/istikhraj_c2.py): مُثُلٌ مصنوعةٌ بمواصفةٍ مبدَّلة بـ--mawasafa (48 سجلًّا) — سليمٌ وأربعةُ
       أعطابٍ كلٌّ باسمه (هدفٌ يخالف المرجع، خطوةٌ مجموعُها ≠ lm + aux، failed_field ليس أوّلَ المختلف، بوّابةٌ ناجحة بتقييمٍ جزئيّ)، ومفتاحٌ
       مجهولٌ يُردّ، والثوابتُ الحقيقيّة بلا --mawasafa؛ والمرجعُ المستقلّ على الذرّة 32 حالةً باليد؛ وبالمودَع (JAIS_SLGE3_C0.ipynb في MUDAA_DIR)
@@ -366,6 +369,7 @@ IKHTIBARAT_TAFRAT = (
     # مبكّرًا: ثانيةٌ واحدة. يشغّل mufrad (Jisr/TanahiMufrad وJisr/Intrubiya وSLGE/Law وما تحتها)؛ فطفرةٌ على هذه الملفّات تمرّ بالبناء
     # وتغيّر عددَ المرخَّص قد يقتلها هذا قبل قاتلها القديم.
     "tahaqquq/test_tanahi.py",
+    "tahaqquq/test_awzan_jami.py",
     # مبكّرًا: ثوانٍ. يشغّل scripts/istikhraj_c2.py على مُثُلٍ مصنوعة بلا Lean ولا مودَع (والمودَعُ إن حضر لقسم C0 وحده).
     "tahaqquq/test_c2.py",
     # مبكّرًا: ثوانٍ معدودة. يشغّل jabr --naqs (Madlul/NaqsWiratha.lean وQari/Jabr.lean) ويقرأ lakefile.toml.
@@ -1516,6 +1520,10 @@ def bunud_2_5(report, fails):
     report.append(f"٥ت٢٩ {out.strip().splitlines()[-1] if out.strip() else 'تناهي المفرد: ?'}")
     if code != 0:
         fails.append("اختبار تناهي المفرد فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_awzan_jami.py"])
+    report.append(f"٥ت٣٠ {out.strip().splitlines()[-1] if out.strip() else 'الجدول الجامع للأوزان: ?'}")
+    if code != 0:
+        fails.append("اختبار الجدول الجامع للأوزان فشل:\n" + out[-800:])
 
     code, out = run([sys.executable, "-I", "tahaqquq/test_c2.py"])
     report.append(f"٥ت٣٥ {out.strip().splitlines()[-1] if out.strip() else 'مستخرج C2: ?'}")

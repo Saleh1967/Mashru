@@ -1,10 +1,10 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 528,
-  "muwazzafa": 354,
+  "wahdat": 531,
+  "muwazzafa": 357,
   "ghayr_muwazzafa": 174,
-  "mudaat": 63,
+  "mudaat": 65,
   "mudaat_ghayr_mustamala": 14,
   "mudaat_la_tujlab": 38,
   "tanfidhiyyat": {
@@ -19,7 +19,7 @@
    "marifa": 116,
    "mizan": 8,
    "mudir": 92,
-   "mufrad": 31,
+   "mufrad": 34,
    "nabtBridge": 20,
    "qanunJadwal": 4,
    "qari": 62,
@@ -1379,6 +1379,12 @@
    "silsila",
    "tarkib"
   ],
+  "Jisr.AwzanJadwal": [
+   "mufrad"
+  ],
+  "Jisr.AwzanJami": [
+   "mufrad"
+  ],
   "Jisr.BabFa": [],
   "Jisr.BabFaDawabit": [],
   "Jisr.BabFaQiyas": [],
@@ -1477,6 +1483,9 @@
   "Jisr.MawsulDabit": [],
   "Jisr.MawsulDawabit": [],
   "Jisr.MawsulQiyas": [],
+  "Jisr.MufradShawahid": [
+   "mufrad"
+  ],
   "Jisr.Mulhaqat": [
    "athar",
    "jabr",
@@ -2437,10 +2446,12 @@
     "Jisr/BabJaza.lean",
     "Jisr/BaqiJaza.lean",
     "Jisr/MajariKalim.lean",
+    "Jisr/MufradShawahid.lean",
     "Jisr/NafyFil.lean",
     "Jisr/SakkJumla.lean",
     "Madlul/MizanSarfi.lean",
     "Qari/Mizan.lean",
+    "scripts/bina_awzan.py",
     "tahaqquq/dawabit/athar/fahs_cases.py",
     "tahaqquq/dawabit/fa/fahs_cases.py",
     "tahaqquq/dawabit/ibdal/fahs_cases.py",
@@ -2495,8 +2506,10 @@
     "Jisr/KhulasaIkhbar.lean",
     "Jisr/MabniJabr.lean",
     "Jisr/Mawsul.lean",
+    "Jisr/MufradShawahid.lean",
     "Jisr/SakkJumla.lean",
     "Jisr/TartibMamul.lean",
+    "scripts/bina_awzan.py",
     "tahaqquq/dawabit/abniya/fahs_cases.py",
     "tahaqquq/dawabit/athar/fahs_cases.py",
     "tahaqquq/dawabit/damir/fahs_cases.py",
@@ -2563,7 +2576,9 @@
     "Jisr/Khabar.lean",
     "Jisr/MabniJabr.lean",
     "Jisr/Mawsul.lean",
+    "Jisr/MufradShawahid.lean",
     "Jisr/SakkJumla.lean",
+    "scripts/bina_awzan.py",
     "tahaqquq/dawabit/abniya/fahs_cases.py",
     "tahaqquq/dawabit/athar/fahs_cases.py",
     "tahaqquq/dawabit/damir/fahs_cases.py",
@@ -2808,6 +2823,9 @@
     "Awzan/nusakh/v08/asnaf.py",
     "Awzan/nusakh/v08/tayy.py",
     "Awzan/nusakh/v19/kull.py",
+    "Jisr/MufradShawahid.lean",
+    "scripts/bina_shawahid.py",
+    "scripts/qiyas_awzan.py",
     "tahaqquq/qiyas_d.py",
     "tahaqquq/test_qiyas_d.py"
    ]
@@ -3239,6 +3257,30 @@
     "scripts/istikhraj_nabt65.py",
     "tahaqquq/bawwaba.py",
     "tahaqquq/test_nabt65.py"
+   ]
+  },
+  "awzan_jami.tsv": {
+   "ism": "الجدول الجامع للأوزان — القطعة الأولى",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": true,
+   "mustamil": [
+    "Jisr/AwzanJadwal.lean",
+    "Qari/Mufrad.lean",
+    "scripts/bina_awzan.py",
+    "tahaqquq/test_awzan_jami.py"
+   ]
+  },
+  "shawahid_mufrad.tsv": {
+   "ism": "شواهد مبرهنات المفرد والأوزان",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": true,
+   "mustamil": [
+    "Jisr/MufradShawahid.lean",
+    "Qari/Mufrad.lean",
+    "scripts/bina_shawahid.py",
+    "tahaqquq/test_awzan_jami.py"
    ]
   }
  }

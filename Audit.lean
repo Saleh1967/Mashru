@@ -221,6 +221,8 @@ import Nizam.JabrTadriji
 import Nizam.Hankel
 import Nizam.Tamayuz
 import Jisr.TanahiMufrad
+import Jisr.AwzanJami
+import Jisr.MufradShawahid
 import Nizam.JisrTawrith
 import Dal.Thulathiyya
 import Dal.TahsilIktimal
@@ -6852,6 +6854,30 @@ import Nizam.MarifaMahsuba
 #print axioms Jisr.TanahiMufrad.ihmal_mutlaq_iff
 #print axioms Jisr.TanahiMufrad.awzanShahid_tamm
 #print axioms Jisr.TanahiMufrad.shahid_mufrad
+
+-- برهانُ الأوزان على الجدول الجامع (Jisr/AwzanJami.lean؛ رسالةُ المالك 2026-12-28، 00:07)
+#print axioms Jisr.AwzanJami.shaklKull_mem
+#print axioms Jisr.AwzanJami.sulb_min_jadwal
+#print axioms Jisr.AwzanJami.tammB_iff
+#print axioms Jisr.AwzanJami.awzan_salima
+#print axioms Jisr.AwzanJami.awzan_tamm
+#print axioms Jisr.AwzanJami.awzan_fi_ghilaf
+#print axioms Jisr.AwzanJami.lawahiq_majal
+#print axioms Jisr.AwzanJami.adad_awzan
+#print axioms Jisr.AwzanJami.adad_mushtaqqat
+#print axioms Jisr.AwzanJami.istirja_awzan
+#print axioms Jisr.AwzanJami.jami_awzan
+#print axioms Jisr.AwzanJami.tuwafiq_imla
+#print axioms Jisr.AwzanJami.wahid_awzan
+#print axioms Jisr.AwzanJami.ashkal_tamm
+#print axioms Jisr.AwzanJami.hadhf_yusqit
+#print axioms Jisr.AwzanJami.kifaya_iff
+#print axioms Jisr.AwzanJami.mutadarrija
+#print axioms Jisr.AwzanJami.murakhkhas_iff
+#print axioms Jisr.AwzanJami.murakhkhas_mufrad_iff
+#print axioms Jisr.AwzanJami.mujarrad_ashara
+#print axioms Jisr.AwzanJami.kull_murakhkhas
+#print axioms Jisr.AwzanJami.shahid_katiban
 -- جسرا التوريث والترقيع وإغلاقُ سلّم SLGE من البتّات إلى الجملة (Nizam/JisrTawrith.lean؛ رسالةُ المالك 2026-12-27، 18:15: «… وأثبت جسور الربط من الباينري إلى المخارج والحروف والحركات و١١٦ ثم المقاطع الستة بجبر تدريجي يحفظ المعرفة السابقة ويمنع الدور …»)
 #print axioms Nizam.JisrTawrith.wa_U
 #print axioms Nizam.JisrTawrith.kull_U

@@ -1,4 +1,4 @@
-import Jisr.TanahiMufrad
+import Jisr.MufradShawahid
 
 /-!
 # أداةُ اللفظ المفرد (`mufrad`)
@@ -7,6 +7,9 @@ import Jisr.TanahiMufrad
   `hudud⇥الخلايا⇥ابتداء⇥وصل⇥فصل⇥وقف`، ثمّ سطرٌ لكلّ اشتقاقٍ مسترجَع على جداول الشاهد (`Jisr/TanahiMufrad.lean` §٩):
   `ishtiqaq⇥السابقة⇥الجذر⇥اللاحقة⇥نسبُ كلّ خليّة`؛ وإن لم يوجد فـ`ishtiqaq⇥لا`.
 - `mufrad --adad <n>`: عددُ المرخَّص بكلّ طولٍ من 0 إلى `n` (n ≤ 12): `tul⇥i⇥العدد`، ثمّ `majmu⇥المجموع`.
+- `mufrad --awzan <خلايا>...`: لكلّ كلمةٍ اشتقاقاتُها على الجدول الجامع (`Jisr/AwzanJami.lean`): `ishtiqaq⇥عددُ الأصول⇥الجذر⇥اللاحقة⇥صفوفُ
+  الوزن بأبوابها`؛ وإن لم يوجد فـ`ishtiqaq⇥لا`، وهو «لا اشتقاقَ في الجدول» لا امتناعٌ لغويّ (الإعلالُ والإدغامُ لا يُبنيان).
+- `mufrad --basma`: بصمتا الجدولين المودَعين اللذين وُلّد منهما ما يُبنى.
 - الاستعمالُ الخاطئ يخرج 2 بلا مخرج.
 -/
 
@@ -29,9 +32,20 @@ def satr (l : List Nat) : IO Unit := do
   for (s, w, r, t) in ds do
     IO.println s!"ishtiqaq\t{nass s}\t{nass r}\t{nass t}\t{" ".intercalate ((nasab s w t).map nasabNass)}"
 
+open Jisr.AwzanJami in
+def awzanSatr (l : List Nat) : IO Unit := do
+  IO.println s!"kalima\t{nass l}\t{nm (Fwaqf (run 0 l))}"
+  let mut n := 0
+  for k in [3, 4, 5] do
+    for (_, w, r, t) in istirja [[]] (awzan k) k lawahiqKhalaya l do
+      let q := jadwal.filter fun s => s.usul == k && biakhir 3 s.wazn == biakhir 3 w
+      n := n + 1
+      IO.println s!"ishtiqaq\t{k}\t{nass r}\t{nass t}\t{"؛ ".intercalate (q.map fun s => s!"{s.raqm} {abwab.getD s.bab ""}")}"
+  if n == 0 then IO.println "ishtiqaq\tلا"
+
 def main (args : List String) : IO UInt32 := do
   let khata : IO UInt32 := do
-    IO.eprintln "الاستعمال: mufrad <خلايا>... | mufrad --adad <n ≤ 12>"
+    IO.eprintln "الاستعمال: mufrad <خلايا>... | mufrad --adad <n ≤ 12> | mufrad --awzan <خلايا>... | mufrad --basma"
     return 2
   match args with
   | ["--adad", n] =>
@@ -42,6 +56,16 @@ def main (args : List String) : IO UInt32 := do
         for (c, i) in v.zipIdx do IO.println s!"tul\t{i}\t{c}"
         IO.println s!"majmu\t{v.sum}"
         return 0
+    | none => khata
+  | ["--basma"] => do
+    IO.println s!"awzan_jami.tsv\t{Jisr.AwzanJami.basma}"
+    IO.println s!"shawahid_mufrad.tsv\t{Jisr.MufradShawahid.basma}"
+    return 0
+  | ["--awzan"] => khata
+  | "--awzan" :: ws =>
+    match ws.mapM qiraa with
+    | some ls => for l in ls do awzanSatr l
+                 return 0
     | none => khata
   | [] => khata
   | ws =>

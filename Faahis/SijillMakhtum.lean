@@ -68,6 +68,8 @@ def sijillMakhtum : List String := [
   "mudaa\t228e35f90c6c18113806b5fafcf8c94b204cb61f7b276a7a023cf64159c53648\tواقع-مختوم\tسجلُّ تشغيل مستخرِج v2 (behavioral_baseline_v1.run.json)",
   "mudaa\t4fce6f76e64c6b8e478678bd110b084f56eff4c035353bc2d11fb23eac3af223\tواقع-مختوم\tخطُّ الأساس السلوكيّ المستخرَج من سجلّ C0 (behavioral_baseline_v1.jsonl، 64 صفًّا)",
   "mudaa\t07aef83cff3b23e6e4bbe33f4cadfc540cc46aa6da73a6822e9c7aed80d0b6ff\tواقع-مختوم\tدفتر baseline_v0 لتجربة جيس (SLGE v3 · C0) بمخرجاته",
+  "mudaa\t6c4c1568077a4273ac7bb53e9ecd2e7282fe43a5737acafad4db5823281fa2d2\tمعلومات-سابقة\tالجدول الجامع للأوزان — القطعة الأولى",
+  "mudaa\tb2b4ae97e9faee839967acabb8221171b82210d7e796ced13e003380ac991fd4\tمعلومات-سابقة\tشواهد مبرهنات المفرد والأوزان",
   "shahid\tما عرّفه جدول التعريفات في صفّه 1\tمستودع:Mashru\tمعرّف الإيداع المرصود\t2608833b25594379e87b580878ab7556b42c18ad",
   "shahid\tما عرّفه جدول التعريفات في صفّه 1\tمستودع:Mashru\tالأصل البعيد\thttps://github.com/Saleh1967/mashru",
   "shahid\tما عرّفه جدول التعريفات في صفّه 1\tMashru\tتعريفُه في سطره الأوّل\t# المشروع: محرّك عربيّ مبرهن (الدال وحده ← المدلول وحده ← الدال والمدلول معًا ← العقلية ← الجواب)",
