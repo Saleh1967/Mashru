@@ -1,0 +1,403 @@
+{
+ "tashghil": 2,
+ "naw": "التشغيلُ الثاني على مادّةٍ مكشوفة، بعد قراءة الحالات الفاشلة ومراجعة murajii (الشفرة a57e1af)",
+ "cases_sha256": "415aaf16263fc9cd5b517f5a97fcb11d82c38d8c6495da5e93348bce159fbc65",
+ "shifra": {
+  "Dal/Jumla.lean": {
+   "sha256": "98b4200edc4a5b3cc051bd77f682f3e6b161486a376c2517d2e7f41bd7e9ba4b",
+   "iydaa": "a888aad7599d58b9adfe325baa9e8be83c159254"
+  },
+  "Dal/Khaliya.lean": {
+   "sha256": "135444500327955efb0f6338e71ec374ee92568b41b83c4a1470b385716a4840",
+   "iydaa": "8e1c27ddb943c0a76163fdaed66e56d23b492293"
+  },
+  "Dal/Makharij.lean": {
+   "sha256": "ba9aa41ce1c57766d2c4bfbefbfb26aab5dab6136afce8e61baea567f1538690",
+   "iydaa": "8e1c27ddb943c0a76163fdaed66e56d23b492293"
+  },
+  "Dal/QiraaTahsil.lean": {
+   "sha256": "6d6785aac8819e4b8cd1fceaaf2fd851ab462e221862fb42b144cca906874a48",
+   "iydaa": "7769e1c1c437b65a5c27f96eec5bc3b0c999e4a8"
+  },
+  "Dal/Tahsil.lean": {
+   "sha256": "fe0d6e9166bd70512ef0637c516d9941c0e39f71c9db0df6ee2d2e5b7cf7d3fb",
+   "iydaa": "012191bf9ee8a72f5089c06c6860bc6e909b2d7c"
+  },
+  "Jisr/AdawatJadwal.lean": {
+   "sha256": "7911816a4dc9d3df3375934180c51e1fd0c6cae46005f6d1ac72b891a4d49fee",
+   "iydaa": "3b4b9d5ebda710b19f5afb97d040e290e96ff643"
+  },
+  "Jisr/AwamilJadwal.lean": {
+   "sha256": "b926ee05ccdf21b8fdcd481df612ae599740d39178dbffeaf3b6ba0402f202e6",
+   "iydaa": "53409fc6de4fa34594a2dc842d583a2998ad48aa"
+  },
+  "Jisr/AwzanJadwal.lean": {
+   "sha256": "38883031c0bf9df38128e246b8d6f785142ab4bceece861427348d5ce7f76dd0",
+   "iydaa": "915fe4ae8e4983e0d5b24a87592e5eb500b36b84"
+  },
+  "Jisr/AwzanJami.lean": {
+   "sha256": "a161130189c39d437ad925d37b30462a469cea5ae7974f53ee9898fc87a24893",
+   "iydaa": "915fe4ae8e4983e0d5b24a87592e5eb500b36b84"
+  },
+  "Jisr/FilMuwallad.lean": {
+   "sha256": "915351556cd62358c14afbd9e89332aa95b7c0b50f325c98e9b4471f63228b82",
+   "iydaa": "e151ae9a190dd9f11368b8fcedda2fe4ea796af3"
+  },
+  "Jisr/IlalIdgham.lean": {
+   "sha256": "533765bed31a7b9f9cb4fcfc4289db1692bbd7003bec833116dac9c2dbca3035",
+   "iydaa": "95541a6fbc7dcb4b4adfee45464504d5a73fc815"
+  },
+  "Jisr/Mulhaqat.lean": {
+   "sha256": "48215cd22fed60ab423b680e3f932dbdc7d4798fd34454a17f785af93ea7d431",
+   "iydaa": "2b2f950ebdd9bb465f3bea607cbd44e7cc91ad49"
+  },
+  "Jisr/QawaidJadwal.lean": {
+   "sha256": "8b32e1ac57c03e790c538c64f2929cab98b9df73a4b3fa18ffb87a02ee77d0b3",
+   "iydaa": "bb4741e929c6b817589d7fa28333e2afdb63b69a"
+  },
+  "Jisr/Tahlil.lean": {
+   "sha256": "84f7b3a624d2878aeda3bccd1cd24f0c73ae14a1bfd3a92f2076b02ae256a311",
+   "iydaa": "07110f26e839907d8d7573301246769cba079bc5"
+  },
+  "Jisr/TanahiMufrad.lean": {
+   "sha256": "9074097cb6aab451923b6f82cdc5ff5f5c2ebfe40991da14ccc47af4aeb8fe2c",
+   "iydaa": "ede2640c489b106018de49b5b727cb0b3972b2f8"
+  },
+  "Jisr/Utur.lean": {
+   "sha256": "acdfbd81ca33e89ab596c66e3af83a13b7b683faed6a7d39954fa816eca0e451",
+   "iydaa": "894d35c042ac68705384f8107a704023e4090996"
+  },
+  "Madlul/Fard116.lean": {
+   "sha256": "0976ca6f6c5354aae685d15f2584988b4b304b0ea84147271d84179fab847414",
+   "iydaa": "2424bbf8e444b0b665ab7560ee2639c2cb97bba5"
+  },
+  "Madlul/Fard116Data.lean": {
+   "sha256": "bb001de841804aeaa1aca925a6d2e86b13614ab237327d9818f2cf056abaa832",
+   "iydaa": "d1a507e1790a34bf08647e5ddf211723e5f7cb7d"
+  },
+  "Madlul/JidhrMashhud.lean": {
+   "sha256": "3d7712b3cc05db137a43b28d3ff41eb435366b159826c93f550fbec13ba8a13e",
+   "iydaa": "e151ae9a190dd9f11368b8fcedda2fe4ea796af3"
+  },
+  "Nizam/Athar.lean": {
+   "sha256": "c6664224b005b490bd080f85cc7bc8ae2e58b77634ab4cd848cbe11480b25133",
+   "iydaa": "bf029b2a74760894046438c07d64a269baa07c4d"
+  },
+  "Nizam/IdaaNass.lean": {
+   "sha256": "9572ccb36326624014585793da6b7923e851ea34075b830ae7d989b231d26cd3",
+   "iydaa": "09bab5cfb8ff853e1e993e40493d7a6edf4a67eb"
+  },
+  "Nizam/MasaratDabit.lean": {
+   "sha256": "0c02a119387b61167b4b769f714ddb979f041b0718a7d6c07d0a1af15283e3f6",
+   "iydaa": "596d89bfe4e2190495124f32072e741165bf6217"
+  },
+  "Nizam/MasaratNass.lean": {
+   "sha256": "3debf629e3f6abd3cf4083f9d44b173efad0b5f4a687663be7a002dd951509b3",
+   "iydaa": "a57e1af81d06347d9053a9f1e51287929fddea18"
+  },
+  "Nizam/Rabt.lean": {
+   "sha256": "4e1baf3cc6d31b4cdefc56f04cc23414ae423d22501a3cbd3f7c943965862f8e",
+   "iydaa": "506e52dd2aaedc962d74f66b94b9f7029860de73"
+  },
+  "Nizam/Silsila.lean": {
+   "sha256": "6f35cb23137a9dfb189dacba697e6f96e728a7dd9448b34ca67784e944ee56da",
+   "iydaa": "0c038fa4b5a1f95bd21bb2dfe85447ca660b2571"
+  },
+  "SLGE/Kull.lean": {
+   "sha256": "3c71938dbe5fbfc9f554b096953f68924863ef6e8bb79e523fe0eb6339b2b57f",
+   "iydaa": "eca36029b91d432d3e203857d0530c8813afdbf5"
+  },
+  "SLGE/Maqam.lean": {
+   "sha256": "569a6644a466aa4a54b8273e0f31968c41d377a3c5fdf1b03af01dc2d5c847b2",
+   "iydaa": "eca36029b91d432d3e203857d0530c8813afdbf5"
+  },
+  "SLGE/Muwahhad.lean": {
+   "sha256": "e0743302f3e04fc83fb67873744c7c2aa92f4ad17f9b171406de9366e9cce295",
+   "iydaa": "eca36029b91d432d3e203857d0530c8813afdbf5"
+  },
+  "SLGE/Simat.lean": {
+   "sha256": "ca61d495563f77dce0d4fc87f91fffe02e0ea20b88b85a48baae448170c388d6",
+   "iydaa": "eca36029b91d432d3e203857d0530c8813afdbf5"
+  },
+  "SLGE/Simat2.lean": {
+   "sha256": "c91f8a2ed71d3bb486c2806c3a2d1aaa093815e58a1eb7375b77dd331f27ab4d",
+   "iydaa": "eca36029b91d432d3e203857d0530c8813afdbf5"
+  },
+  "SLGE/Tarkib.lean": {
+   "sha256": "8fd7301ce6b429e53c8ea1fbcc16b2b24034c3aff8dd43b95d1c63ac421098ec",
+   "iydaa": "eca36029b91d432d3e203857d0530c8813afdbf5"
+  },
+  "SLGE/TarkibLit.lean": {
+   "sha256": "9e4613a8f80a677d88ce047147fbac464543ccc44bc08cbd1bfbcb646d3268ac",
+   "iydaa": "eca36029b91d432d3e203857d0530c8813afdbf5"
+  }
+ },
+ "qablaha": {
+  "natija_1.json": "12078ad62571cf580b7bb694d354665d1fbf60ddc7e72b7fb016e4070ac5d0ec"
+ },
+ "lean": [
+  "Nizam.MasaratNass.Dabit.majal",
+  "Nizam.MasaratNass.Dabit.makharij_halat",
+  "Nizam.MasaratNass.Dabit.natija",
+  "Nizam.MasaratNass.Dabit.natija_haql",
+  "Nizam.MasaratNass.Dabit.natija_fia",
+  "Nizam.MasaratNass.Dabit.akhta_1",
+  "Nizam.MasaratNass.Dabit.azwaj_1"
+ ],
+ "halat": 80,
+ "ihsa": {
+  "sawab": 355,
+  "naqsTaghtiya": 0,
+  "tajawuz": 12,
+  "khata": 0,
+  "ikhtiyar": 5
+ },
+ "bil_haql": {
+  "j1": {
+   "sawab": 76,
+   "naqsTaghtiya": 0,
+   "tajawuz": 4,
+   "khata": 0,
+   "ikhtiyar": 0
+  },
+  "j2": {
+   "sawab": 52,
+   "naqsTaghtiya": 0,
+   "tajawuz": 0,
+   "khata": 0,
+   "ikhtiyar": 0
+  },
+  "haffa": {
+   "sawab": 79,
+   "naqsTaghtiya": 0,
+   "tajawuz": 0,
+   "khata": 0,
+   "ikhtiyar": 1
+  },
+  "fajwa": {
+   "sawab": 74,
+   "naqsTaghtiya": 0,
+   "tajawuz": 4,
+   "khata": 0,
+   "ikhtiyar": 2
+  },
+  "marsa": {
+   "sawab": 74,
+   "naqsTaghtiya": 0,
+   "tajawuz": 4,
+   "khata": 0,
+   "ikhtiyar": 2
+  }
+ },
+ "bil_fia": {
+  "موجب": {
+   "sawab": 239,
+   "naqsTaghtiya": 0,
+   "tajawuz": 0,
+   "khata": 0,
+   "ikhtiyar": 0
+  },
+  "حد": {
+   "sawab": 58,
+   "naqsTaghtiya": 0,
+   "tajawuz": 6,
+   "khata": 0,
+   "ikhtiyar": 0
+  },
+  "خارج": {
+   "sawab": 34,
+   "naqsTaghtiya": 0,
+   "tajawuz": 6,
+   "khata": 0,
+   "ikhtiyar": 0
+  },
+  "غموض": {
+   "sawab": 24,
+   "naqsTaghtiya": 0,
+   "tajawuz": 0,
+   "khata": 0,
+   "ikhtiyar": 5
+  }
+ },
+ "akhta": [
+  [
+   "M14",
+   "marsa",
+   "ikhtiyar"
+  ],
+  [
+   "M28",
+   "fajwa",
+   "ikhtiyar"
+  ],
+  [
+   "M28",
+   "marsa",
+   "ikhtiyar"
+  ],
+  [
+   "M42",
+   "fajwa",
+   "ikhtiyar"
+  ],
+  [
+   "M60",
+   "j1",
+   "tajawuz"
+  ],
+  [
+   "M60",
+   "fajwa",
+   "tajawuz"
+  ],
+  [
+   "M60",
+   "marsa",
+   "tajawuz"
+  ],
+  [
+   "M61",
+   "j1",
+   "tajawuz"
+  ],
+  [
+   "M61",
+   "fajwa",
+   "tajawuz"
+  ],
+  [
+   "M61",
+   "marsa",
+   "tajawuz"
+  ],
+  [
+   "M68",
+   "haffa",
+   "ikhtiyar"
+  ],
+  [
+   "M76",
+   "j1",
+   "tajawuz"
+  ],
+  [
+   "M76",
+   "fajwa",
+   "tajawuz"
+  ],
+  [
+   "M76",
+   "marsa",
+   "tajawuz"
+  ],
+  [
+   "M78",
+   "j1",
+   "tajawuz"
+  ],
+  [
+   "M78",
+   "fajwa",
+   "tajawuz"
+  ],
+  [
+   "M78",
+   "marsa",
+   "tajawuz"
+  ]
+ ],
+ "azwaj": [
+  [
+   "M01",
+   "M15",
+   true,
+   true
+  ],
+  [
+   "M07",
+   "M34",
+   true,
+   true
+  ],
+  [
+   "M12",
+   "M26",
+   true,
+   true
+  ],
+  [
+   "M33",
+   "M47",
+   true,
+   true
+  ],
+  [
+   "M37",
+   "M52",
+   true,
+   true
+  ],
+  [
+   "M44",
+   "M46",
+   true,
+   true
+  ],
+  [
+   "M45",
+   "M58",
+   true,
+   true
+  ],
+  [
+   "M49",
+   "M61",
+   true,
+   false
+  ],
+  [
+   "M50",
+   "M62",
+   true,
+   true
+  ],
+  [
+   "M51",
+   "M63",
+   true,
+   true
+  ],
+  [
+   "M53",
+   "M72",
+   true,
+   true
+  ],
+  [
+   "M59",
+   "M69",
+   true,
+   true
+  ],
+  [
+   "M64",
+   "M71",
+   true,
+   true
+  ],
+  [
+   "M65",
+   "M70",
+   true,
+   true
+  ],
+  [
+   "M66",
+   "M73",
+   true,
+   true
+  ]
+ ],
+ "tarikh": "2026-12-30",
+ "malahiz": "عُدّلت Nizam/MasaratNass.lean بعد قراءة الحالات الأربعَ عشرةَ الفاشلة في التشغيل الأوّل وبعد مراجعة murajii على 03ad7ef (سبعةُ تغييراتٍ بأسبابها في mulhaq_1.md §٤). 355 صوابًا من 372 حقلًا مسؤولًا: لا نقصَ تغطية ولا خطأ، و12 تجاوزًا في أربع حالات (M60، M61، M76، M78: حكمٌ جزئيٌّ في العطف)، و5 اختياراتٍ بلا مرجّح في حالات الغموض الأربع (M14، M28، M42، M68). والزيادةُ على التشغيل الأوّل (341) ليست شاهدًا مستقلًّا: الحالاتُ مقروءة. وتشغيلٌ وسيطٌ على الحالات لم يُسجَّل (350 من 372: شرطٌ للموصول أسقط M77، فبُدّل). ولم تُعَد المراجعةُ المستقلّة بعد التعديل."
+}
