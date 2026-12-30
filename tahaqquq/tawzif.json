@@ -1,8 +1,8 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 552,
-  "muwazzafa": 380,
+  "wahdat": 554,
+  "muwazzafa": 382,
   "ghayr_muwazzafa": 172,
   "mudaat": 67,
   "mudaat_ghayr_mustamala": 14,
@@ -16,7 +16,7 @@
    "faahis": 13,
    "hankel": 9,
    "jabr": 166,
-   "jami": 101,
+   "jami": 195,
    "marifa": 116,
    "mizan": 8,
    "mudir": 92,
@@ -275,6 +275,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -317,6 +318,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -325,6 +327,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -340,6 +343,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -349,6 +353,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -357,6 +362,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -374,6 +380,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -382,12 +389,14 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
   "A116.Fasl": [
    "a116-jadwal",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -399,6 +408,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -408,6 +418,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -441,6 +452,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -450,6 +462,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -458,6 +471,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -523,6 +537,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -540,6 +555,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -553,6 +569,7 @@
   "A116.Jadwal": [
    "a116-jadwal",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -560,12 +577,14 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
   "A116.JisrCount": [
    "a116-jadwal",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -573,6 +592,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -581,6 +601,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -597,6 +618,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -611,6 +633,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -624,12 +647,14 @@
   "A116.Makharij": [
    "a116-jadwal",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
   "A116.MakharijIdgham": [
    "a116-jadwal",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -656,12 +681,14 @@
   "A116.Maqayis": [
    "a116-jadwal",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
   "A116.MaqayisData": [
    "a116-jadwal",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -671,6 +698,7 @@
   "A116.Marja": [
    "a116-jadwal",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -688,6 +716,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -696,6 +725,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -716,6 +746,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -724,6 +755,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -733,6 +765,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -742,6 +775,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -750,6 +784,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -758,6 +793,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -767,6 +803,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -776,6 +813,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -813,6 +851,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -821,6 +860,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -830,6 +870,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -838,6 +879,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -845,6 +887,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -854,6 +897,7 @@
   "A116.Sawt": [
    "a116-jadwal",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -879,6 +923,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -886,6 +931,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -904,6 +950,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -931,6 +978,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -960,6 +1008,7 @@
    "awzan",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "taghyir"
@@ -971,6 +1020,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -987,6 +1037,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -994,6 +1045,7 @@
    "a116-jadwal",
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -1111,6 +1163,7 @@
   "Aql.SababShartMani": [],
   "Aql.SalamaMaqbul": [
    "jabr",
+   "jami",
    "rabt",
    "rawabit",
    "taghyir"
@@ -1362,6 +1415,7 @@
    "tarkib"
   ],
   "Dal.QattaTamm": [
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -1396,11 +1450,13 @@
   ],
   "Dal.Thulathiyya": [
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
   "Dal.ThulathiyyaShuhud": [
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -1519,9 +1575,11 @@
   "Jisr.DamirDawabit": [],
   "Jisr.DamirQiyas": [],
   "Jisr.FilBurhan": [
+   "jami",
    "taghyir"
   ],
   "Jisr.FilMuwallad": [
+   "jami",
    "taghyir"
   ],
   "Jisr.HamlJinsDabit": [],
@@ -1572,6 +1630,7 @@
   ],
   "Jisr.Iqtiran": [
    "jabr",
+   "jami",
    "marifa",
    "qari",
    "rawabit",
@@ -1630,6 +1689,7 @@
   ],
   "Jisr.MarjaMutabaqa": [
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -1698,6 +1758,7 @@
   ],
   "Jisr.QabiliyyaJins": [
    "jabr",
+   "jami",
    "mudir",
    "rabt",
    "rawabit",
@@ -1750,6 +1811,7 @@
   "Jisr.TabaqatQawaid": [],
   "Jisr.Tahlil": [
    "jabr",
+   "jami",
    "rabt",
    "rawabit",
    "taghyir",
@@ -1801,6 +1863,7 @@
   ],
   "Madlul.Fard116": [
    "jabr",
+   "jami",
    "mudir",
    "rabt",
    "rawabit",
@@ -1809,6 +1872,7 @@
   ],
   "Madlul.Fard116Data": [
    "jabr",
+   "jami",
    "mudir",
    "rabt",
    "rawabit",
@@ -1828,12 +1892,14 @@
   "Madlul.IshtirakData": [],
   "Madlul.JadwalLuzum": [
    "jabr",
+   "jami",
    "rabt",
    "rawabit",
    "taghyir"
   ],
   "Madlul.JadwalLuzumData": [
    "jabr",
+   "jami",
    "marifa",
    "qari",
    "rabt",
@@ -1843,6 +1909,7 @@
   "Madlul.JadwalLuzumNaql": [],
   "Madlul.JadwalLuzumNaw": [
    "jabr",
+   "jami",
    "marifa",
    "qari",
    "rabt",
@@ -1859,6 +1926,7 @@
    "taghyir"
   ],
   "Madlul.JidhrMashhud": [
+   "jami",
    "taghyir"
   ],
   "Madlul.MizanSarfi": [
@@ -2121,15 +2189,18 @@
   "Nabt.VerifiedReading": [],
   "Nabt.Words": [],
   "Nizam.AlaBitat": [
+   "jami",
    "marifa",
    "taghyir"
   ],
   "Nizam.AlaBitatJadwal": [
+   "jami",
    "marifa",
    "taghyir"
   ],
   "Nizam.Aqd": [
    "jabr",
+   "jami",
    "marifa",
    "qari",
    "rawabit",
@@ -2140,6 +2211,7 @@
   ],
   "Nizam.Asas": [
    "jabr",
+   "jami",
    "marifa",
    "mudir",
    "qari",
@@ -2147,6 +2219,7 @@
    "taghyir"
   ],
   "Nizam.AsbabRadd": [
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -2168,6 +2241,7 @@
   "Nizam.Bitat": [
    "bitat",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -2178,28 +2252,41 @@
   "Nizam.Hankel": [
    "hankel",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
   "Nizam.HankelJadwal": [
    "hankel",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
   "Nizam.IdaaBurhan": [
+   "jami",
    "taghyir"
   ],
   "Nizam.IdaaDabit": [
+   "jami",
    "taghyir"
+  ],
+  "Nizam.IdaaDawabit": [
+   "jami"
   ],
   "Nizam.IdaaNass": [
+   "jami",
    "taghyir"
   ],
+  "Nizam.IdaaQiyas": [
+   "jami"
+  ],
   "Nizam.IdaaShawahid": [
+   "jami",
    "taghyir"
   ],
   "Nizam.IdaaTaghyir": [
+   "jami",
    "taghyir"
   ],
   "Nizam.Iisal": [
@@ -2207,11 +2294,13 @@
   ],
   "Nizam.JabrTadriji": [
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
   "Nizam.Jada": [
    "dhakira",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -2223,10 +2312,12 @@
   ],
   "Nizam.Kifaya": [
    "dhakira",
+   "jami",
    "marifa",
    "taghyir"
   ],
   "Nizam.MarifaMahsuba": [
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -2241,6 +2332,7 @@
   ],
   "Nizam.Phi": [
    "jabr",
+   "jami",
    "marifa",
    "rawabit",
    "taghyir"
@@ -2249,6 +2341,7 @@
   "Nizam.Qiyas": [],
   "Nizam.Rabt": [
    "jabr",
+   "jami",
    "rabt",
    "rawabit",
    "taghyir"
@@ -2276,13 +2369,16 @@
    "tarkib"
   ],
   "Nizam.Taghtiya": [
+   "jami",
    "marifa",
    "taghyir"
   ],
   "Nizam.TaghyirBurhan": [
+   "jami",
    "taghyir"
   ],
   "Nizam.TaghyirMarifi": [
+   "jami",
    "taghyir"
   ],
   "Nizam.Talab": [
@@ -2291,6 +2387,7 @@
   "Nizam.Tamayuz": [
    "hankel",
    "jabr",
+   "jami",
    "marifa",
    "taghyir"
   ],
@@ -2298,6 +2395,7 @@
    "rawabit"
   ],
   "Nizam.TarqimThunai": [
+   "jami",
    "marifa",
    "taghyir"
   ],

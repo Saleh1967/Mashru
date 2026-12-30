@@ -82,7 +82,7 @@ NITAQ = {
     "ج3": ("a2.txt", [(767, 767), (896, 896)]),
     "مغني": ("mughni.txt", [(6114, 6115)]),
 }
-NATIJA_1 = ""  # natija_1.json كما أُودع أوّلًا
+NATIJA_1 = "d877f14fd1fc47a736cf5e1245742d9388f0a5fb224b0ce58a48ecc2fd86b38d"  # natija_1.json كما أُودع أوّلًا
 NS = "Nizam.IdaaNass.Dabit."
 LEAN_NATIJA = [NS + x for x in ["majal", "makharij_halat", "natija", "natija_haql", "natija_fia", "akhta_1", "azwaj_1"]]
 HUQUL = ["hukm", "quwwa", "zaman", "wadia", "sabab"]

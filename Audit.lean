@@ -254,6 +254,7 @@ import Nizam.IdaaBurhan
 import Nizam.IdaaTaghyir
 import Nizam.IdaaShawahid
 import Nizam.IdaaDabit
+import Nizam.IdaaQiyas
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7584,3 +7585,10 @@ import Nizam.IdaaDabit
 #print axioms Nizam.IdaaNass.Dabit.qarinWadia_sawab
 #print axioms Nizam.IdaaNass.Dabit.qarinWadia_zaida
 #print axioms Nizam.IdaaNass.Dabit.qarin_shawahid
+#print axioms Nizam.IdaaNass.Dabit.majal
+#print axioms Nizam.IdaaNass.Dabit.makharij_halat
+#print axioms Nizam.IdaaNass.Dabit.natija
+#print axioms Nizam.IdaaNass.Dabit.natija_haql
+#print axioms Nizam.IdaaNass.Dabit.natija_fia
+#print axioms Nizam.IdaaNass.Dabit.akhta_1
+#print axioms Nizam.IdaaNass.Dabit.azwaj_1
