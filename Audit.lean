@@ -246,6 +246,14 @@ import Nizam.MarifaMahsuba
 import Nizam.TaghyirMarifi
 import Nizam.TaghyirBurhan
 import Nizam.AtharTaghyir
+import Madlul.JidhrMashhud
+import Jisr.FilMuwallad
+import Jisr.FilBurhan
+import Nizam.IdaaNass
+import Nizam.IdaaBurhan
+import Nizam.IdaaTaghyir
+import Nizam.IdaaShawahid
+import Nizam.IdaaDabit
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7461,3 +7469,118 @@ import Nizam.AtharTaghyir
 #print axioms Nizam.AtharTaghyir.shabaka_waqia
 #print axioms Nizam.AtharTaghyir.nizam_tamm
 #print axioms Nizam.AtharTaghyir.nizam_idaa
+#print axioms Madlul.JidhrMashhud.bitsMaqayis_min_qaima
+#print axioms Jisr.FilMuwallad.mem_judhurSaff
+#print axioms Jisr.FilMuwallad.yuwallid_iff
+#print axioms Jisr.FilMuwallad.mem_filSaff
+#print axioms Jisr.FilMuwallad.qiraatSaff_muwallad
+#print axioms Jisr.FilMuwallad.damm_muwallad
+#print axioms Jisr.FilMuwallad.kullFil_muwallad
+#print axioms Jisr.FilMuwallad.majmua_muwallad
+#print axioms Jisr.FilMuwallad.afal_muwallad
+#print axioms Jisr.FilMuwallad.damm_yahmil_q
+#print axioms Jisr.FilMuwallad.damm_yahmil
+#print axioms Jisr.FilMuwallad.majmua_yahmil
+#print axioms Jisr.FilMuwallad.afal_tamm
+#print axioms Nizam.IdaaNass.zuruf_min_jadwal
+#print axioms Nizam.IdaaNass.badail_raqm
+#print axioms Nizam.IdaaNass.jumal_raqm
+#print axioms Nizam.IdaaNass.bunyaAux_ahad
+#print axioms Nizam.IdaaNass.bunya_ahad
+#print axioms Nizam.IdaaNass.buna_min
+#print axioms Nizam.IdaaNass.buna_ahad
+#print axioms Nizam.IdaaNass.arqam_dhikrU
+#print axioms Nizam.IdaaNass.arqam_shibh
+#print axioms Nizam.IdaaNass.mem_ahad_anasir
+#print axioms Nizam.IdaaNass.arqam_fil
+#print axioms Nizam.IdaaNass.arqam_ism
+#print axioms Nizam.IdaaNass.nazarMurashshah_khabar
+#print axioms Nizam.IdaaNass.nazarTarkib_tahmil
+#print axioms Nizam.IdaaNass.nazarBunya_khabar
+#print axioms Nizam.IdaaNass.nazar_khabar
+#print axioms Nizam.IdaaNass.baqiya_nazar
+#print axioms Nizam.IdaaNass.nusakh_tul
+#print axioms Nizam.IdaaNass.arqam_baqiya
+#print axioms Nizam.IdaaNass.mithl_iff
+#print axioms Nizam.IdaaNass.jamia_talab
+#print axioms Nizam.IdaaNass.jamia_muthbat
+#print axioms Nizam.IdaaNass.mem_jamia
+#print axioms Nizam.IdaaNass.jamia_manfi
+#print axioms Nizam.IdaaNass.jamia_lazim
+#print axioms Nizam.IdaaNass.jamia_nafy
+#print axioms Nizam.IdaaNass.nafy_la_yuayyin
+#print axioms Nizam.IdaaNass.lazim_yudaa
+#print axioms Nizam.IdaaNass.jamia_tartib
+#print axioms Nizam.IdaaNass.jamia_tanqus
+#print axioms Nizam.IdaaNass.filKalima_fil
+#print axioms Nizam.IdaaNass.biDamir_infix
+#print axioms Nizam.IdaaNass.filDamir_fil
+#print axioms Nizam.IdaaNass.lamFil_fil
+#print axioms Nizam.IdaaNass.ismDamir_naw
+#print axioms Nizam.IdaaNass.ismAlts_naw
+#print axioms Nizam.IdaaNass.jarrQiraat_naw
+#print axioms Nizam.IdaaNass.hurufMufrada_naw
+#print axioms Nizam.IdaaNass.bilaRabitAlts_fil
+#print axioms Nizam.IdaaNass.kamila_fil
+#print axioms Nizam.IdaaNass.bilaWasl_suffix
+#print axioms Nizam.IdaaNass.alaKitaba_fil
+#print axioms Nizam.IdaaNass.qiraatKalima_fil
+#print axioms Nizam.IdaaNass.MinHu.tasfiya
+#print axioms Nizam.IdaaNass.MinHu.zid
+#print axioms Nizam.IdaaNass.muwazana_min
+#print axioms Nizam.IdaaNass.badail_fil
+#print axioms Nizam.IdaaNass.jumal_mawdi
+#print axioms Nizam.IdaaNass.bunyaAux_fil
+#print axioms Nizam.IdaaNass.bunya_fil
+#print axioms Nizam.IdaaNass.buna_fil
+#print axioms Nizam.IdaaNass.hadath_muwallad
+#print axioms Nizam.IdaaNass.alaqatFil_ghayr
+#print axioms Nizam.IdaaNass.baqiya_manfi
+#print axioms Nizam.IdaaNass.idaa_yudi
+#print axioms Nizam.IdaaNass.alfaz_tul
+#print axioms Nizam.IdaaNass.idaa_arqam
+#print axioms Nizam.IdaaNass.idaa_lazim
+#print axioms Nizam.IdaaNass.idaa_tamm
+#print axioms Nizam.IdaaNass.idaa_nafy
+#print axioms Nizam.IdaaNass.idaa_hadath
+#print axioms Nizam.IdaaNass.idaa_la_yakhlu
+#print axioms Nizam.IdaaNass.hukmM_tafsil
+#print axioms Nizam.IdaaTaghyir.khawass_sadiqa
+#print axioms Nizam.IdaaTaghyir.mem_usul
+#print axioms Nizam.IdaaTaghyir.bilaTarqiya_idaa
+#print axioms Nizam.IdaaTaghyir.jawhari_thabit
+#print axioms Nizam.IdaaTaghyir.la_yataadda
+#print axioms Nizam.IdaaTaghyir.asl_min_shakl
+#print axioms Nizam.IdaaTaghyir.taghyir_biismiha
+#print axioms Nizam.IdaaTaghyir.la_idaa_la_taghyir
+#print axioms Nizam.IdaaTaghyir.bila_ism
+#print axioms Nizam.IdaaTaghyir.taghyir_iff
+#print axioms Nizam.IdaaTaghyir.mudaa_taghyir
+#print axioms Nizam.IdaaTaghyir.taghyir_aynuh
+#print axioms Nizam.IdaaTaghyir.la_qabiliyya_bila_luzum
+#print axioms Nizam.IdaaTaghyir.mem_usulNass
+#print axioms Nizam.IdaaTaghyir.taghyir_nass
+#print axioms Nizam.IdaaTaghyir.la_tanaqud_min_lafz
+#print axioms Nizam.IdaaTaghyir.taarud_iff
+#print axioms Nizam.IdaaTaghyir.taarud_nass
+#print axioms Nizam.IdaaTaghyir.la_taarud_quwwa
+#print axioms Nizam.IdaaTaghyir.utf8_bayt
+#print axioms Nizam.IdaaTaghyir.thumaniyat_bitat
+#print axioms Nizam.IdaaTaghyir.decodeN_encodeAll
+#print axioms Nizam.IdaaTaghyir.tul_encodeAll
+#print axioms Nizam.IdaaTaghyir.char_hadd
+#print axioms Nizam.IdaaTaghyir.nassMin_iff
+#print axioms Nizam.IdaaTaghyir.waqiaThunai_nass
+#print axioms Nizam.IdaaTaghyir.waqiaThunai_ghayr
+#print axioms Nizam.IdaaTaghyir.burhan_idaa
+#print axioms Nizam.IdaaTaghyir.shahid_nafy_madi
+#print axioms Nizam.IdaaTaghyir.shahid_nafy_mudari
+#print axioms Nizam.IdaaTaghyir.shahid_tartib
+#print axioms Nizam.IdaaTaghyir.shahid_kitaba
+#print axioms Nizam.IdaaTaghyir.khalaya_la_takfi
+#print axioms Nizam.IdaaTaghyir.shahid_taliq
+#print axioms Nizam.IdaaTaghyir.shahid_tayin
+#print axioms Nizam.IdaaTaghyir.shahid_ghayr_nass
+#print axioms Nizam.IdaaNass.Dabit.qarinWadia_sawab
+#print axioms Nizam.IdaaNass.Dabit.qarinWadia_zaida
+#print axioms Nizam.IdaaNass.Dabit.qarin_shawahid

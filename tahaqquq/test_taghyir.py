@@ -43,6 +43,34 @@ def milaf(nass):
         return run("--qaida", p)
 
 
+def milafat(nusus):
+    """ملفّاتٌ في تشغيلٍ واحد: لكلٍّ رمزُ الخروج ومخرجُه وحده بعد سطر اسمه."""
+    with tempfile.TemporaryDirectory() as d:
+        P = [os.path.join(d, f"{i}.tsv") for i in range(len(nusus))]
+        for p, nass in zip(P, nusus):
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(nass)
+        c, o, e = run("--qaida", *P)
+    if len(P) == 1 or c != 0:
+        return [(c, o, e)] * len(P)
+    qita = re.split(r"^milaf\t(.*)\n", o, flags=re.M)
+    chk(qita[0] == "" and qita[1::2] == P, f"أسماءُ الملفّات {qita[1::2][:3]}")
+    return [(c, x, e) for x in qita[2::2]]
+
+
+def tashghil(muwallidat):
+    """كلُّ مولِّدٍ يطلب مخرجَ ملفٍّ بعد ملفّ، وطلباتُ الجولة كلِّها في تشغيلٍ واحد."""
+    hayya = [(g, next(g)) for g in muwallidat]
+    while hayya:
+        baqi = []
+        for (g, _), m in zip(hayya, milafat([n for _, n in hayya])):
+            try:
+                baqi.append((g, g.send(m)))
+            except StopIteration:
+                pass
+        hayya = baqi
+
+
 if not os.path.exists(BIN):
     print("الأداة taghyir غيرُ مبنيّة")
     sys.exit(1)
@@ -166,7 +194,8 @@ def fahs_shahada(qaw, mashhud, qawl, nass):
 
 rng = random.Random(20261229)
 adad_waqai = adad_zaid = adad_saqit = adad_ism = adad_kaan = adad_akhiran = 0
-for hala in range(120):
+def hala_ashwaiyya(hala):
+    global adad_waqai, adad_zaid, adad_saqit, adad_ism, adad_kaan, adad_akhiran
     n = rng.randint(3, 14)
     P = [f"ق{i}" for i in range(n)]
     qaw = []
@@ -188,7 +217,8 @@ for hala in range(120):
             hayy.append(f"و{j}")
             ahdath.append(("waqia", f"و{j}", rng.sample(P, rng.randint(1, min(3, n)))))
     rng.shuffle(satr)
-    c, o, e = milaf("\n".join(satr + ["\t".join((a, b, *w)) for a, b, w in ahdath]) + "\n")
+    mashub = rng.choice(hayy) if hayy else None
+    c, o, e = yield "\n".join(satr + ["\t".join((a, b, *w)) for a, b, w in ahdath]) + "\n"
     chk(c == 0, f"٢ خروج {c}: {e}")
     asatir = o.splitlines()
     A, D = set(usul), {}
@@ -220,12 +250,12 @@ for hala in range(120):
         i += 1 + len(farq)
     chk(i == len(asatir), "٢ أسطرٌ زائدة")
     # كأنّها لم تقع: الأعمالُ ثمّ سحبُ واقعةٍ باسمها، والأعمالُ نفسُها بلا تلك الواقعة؛ والحالُ يُقرأ بطرح الأقوال كلِّها في آخر الاثنين
-    if hayy:
-        ism = rng.choice(hayy)
+    if mashub:
+        ism = mashub
         kull = ("tarh", "الكلّ", P)
         hal = []
         for amal in (ahdath + [("sahb", ism, []), kull], [x for x in ahdath if x[:2] != ("waqia", ism)] + [kull]):
-            c, o, e = milaf("\n".join(satr + ["\t".join((a, b, *w)) for a, b, w in amal]) + "\n")
+            c, o, e = yield "\n".join(satr + ["\t".join((a, b, *w)) for a, b, w in amal]) + "\n"
             z = o[o.rindex("tarh\tالكلّ\t"):].splitlines() if c == 0 else [e]
             hal.append(set(z[1:]))
         chk(hal[0] == hal[1], f"٢ كأنّها لم تقع {hala} {ism}: {hal}")
@@ -234,13 +264,16 @@ for hala in range(120):
         saqita = []
         akhiran = [("waqia", k, sorted(v)) for k, v in sorted(D.items()) if k != ism and v] + ([("waqia", ism, sorted(D[ism]))] if D[ism] else [])
         for sutur, amal in ((satr, ahdath + [("sahb", ism, [])]), ([x for x in satr if not x.startswith("asl\t")] + [f"asl\t{x}" for x in sorted(A)], akhiran)):
-            c, o, e = milaf("\n".join(sutur + ["\t".join((a, b, *w)) for a, b, w in amal]) + "\n")
+            c, o, e = yield "\n".join(sutur + ["\t".join((a, b, *w)) for a, b, w in amal]) + "\n"
             chk(c == 0, f"٢ خروج {c}: {e}")
             z = o.splitlines()
             k = max(i for i, x in enumerate(z) if x.split("\t")[0] in ("usul", "waqia", "sahb", "tarh"))
             saqita.append({x.split("\t")[1] for x in z[k + 1:]} if z[k].split("\t")[1] == ism else set())
         chk(saqita[0] == saqita[1], f"٢ ما كان يزيده آخرًا {hala} {ism}: {saqita}")
         adad_akhiran += saqita[0] != set()
+
+
+tashghil([hala_ashwaiyya(i) for i in range(120)])
 chk(adad_waqai > 200 and adad_zaid > 300 and adad_saqit > 100 and adad_ism > 50 and adad_kaan > 50 and adad_akhiran > 50,
     f"٢ العيّنةُ ضعيفة: {adad_waqai} {adad_zaid} {adad_saqit} {adad_ism} {adad_kaan} {adad_akhiran}")
 

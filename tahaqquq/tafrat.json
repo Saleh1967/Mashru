@@ -12184,5 +12184,551 @@
   "milaf": "scripts/shawahid_mubarhanat.py",
   "min": "                m[:] = [y for y in m if (y[0], y[2]) != (x[1], x[2])]\n",
   "ila": ""
+ },
+ {
+  "ism": "P2143_bata_laysa_nasikhan",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "(1, [26, 11, 18]), ",
+  "ila": ""
+ },
+ {
+  "ism": "P2144_majhul_bi_damir",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(b + (if v.saff == some saffMajhul then 1 else 0), [v, damir p k ft])",
+  "ila": "(b, [v, damir p k ft])"
+ },
+ {
+  "ism": "P2145_lada_turfa",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if s == [kh 13 0, kh 17 0, kh 2 3] then l.map fun (t, c, h, m, n) => (t, c, h.filter (· != 1), m, n) else l",
+  "ila": "l"
+ },
+ {
+  "ism": "P2146_jihat_laysat_zurufan",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(zuruf ++ jihat).contains",
+  "ila": "zuruf.contains"
+ },
+ {
+  "ism": "P2147_tahrik_muthanna",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(v.naw == .ism && v.idafa && v.sima.2.2.1.2.2 == 1 && c / 4 == 11)",
+  "ila": "false"
+ },
+ {
+  "ism": "P2148_mughlaq_ada",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "![[kh 3 0, kh 17 0, kh 2 3], [kh 13 0, kh 17 1], [kh 18 0, kh 2 3], [kh 7 0, kh 17 3, kh 14 0, kh 2 3]].contains s &&",
+  "ila": "true &&"
+ },
+ {
+  "ism": "P2149_naqis_akhir_ya",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": " && !(fi && akhirYa a)) (fun p",
+  "ila": ") (fun p"
+ },
+ {
+  "ism": "P2150_sitta_la_tubid_fil",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(z.any fun (_, a) => a.any sittaWahda) || bilaBud ismMuayyan z",
+  "ila": "bilaBud ismMuayyan z"
+ },
+ {
+  "ism": "P2151_jam_maa_madi",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "zid (bilaBud madiJamaa) (fun p => p.2.any fun v => v.naw == .ism && v.sima.2.2.1.2.2 == 2) z",
+  "ila": "z"
+ },
+ {
+  "ism": "P2152_jarr_sitta",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "zid (fun z => z.any fun (b, a) => b == 0 && jarrSitta a) (fun p => p.2.head?.any (·.naw == .ism)) z",
+  "ila": "z"
+ },
+ {
+  "ism": "P2153_in_mukharraka",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(i == 85 || i == 70)",
+  "ila": "(i == 85)"
+ },
+ {
+  "ism": "P2154_sadr_baad_rabit",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "let suwar := [s, bilaRabit s]",
+  "ila": "let suwar := [s]"
+ },
+ {
+  "ism": "P2155_sin_bila_bud",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if filMashhud x then 1 else 0",
+  "ila": "0"
+ },
+ {
+  "ism": "P2156_sin_baad_rabit",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(sin s ++ if s' == s then [] else sin s')",
+  "ila": "sin s"
+ },
+ {
+  "ism": "P2157_naib_ka_fail",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if maj then .naibuhu (dhikrU iz u) else .minhu (dhikrU iz u)",
+  "ila": ".minhu (dhikrU iz u)"
+ },
+ {
+  "ism": "P2158_raqm_bila_izaha",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "w.kalima + iz + 1",
+  "ila": "w.kalima + 1"
+ },
+ {
+  "ism": "P2159_sawfa_hal",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "| .sawfa, none => if mudari then .khabar .muthbat .mustaqbal",
+  "ila": "| .sawfa, none => if mudari then .khabar .muthbat .halAwMustaqbal"
+ },
+ {
+  "ism": "P2160_mubtada_nakira_shibh",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if (m.fard && !alamMarwi u.1) || mudafNakira u",
+  "ila": "if mudafNakira u"
+ },
+ {
+  "ism": "P2161_lil_rajul",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(alif || (h.head? == some 'ل' && (bilaAwwal ['ل'] h).head? == some 'ل'), alif)",
+  "ila": "(alif, alif)"
+ },
+ {
+  "ism": "P2162_ghayr_maqru",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if maqrua t then idaaKalimat (alfaz t) else .laHukm",
+  "ila": "idaaKalimat (alfaz t)"
+ },
+ {
+  "ism": "P2163_infial_bi_damir",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "fun f => !(damirBaad && Jisr.FilMuwallad.infial f)",
+  "ila": "fun _ => true"
+ },
+ {
+  "ism": "P2164_afal_jam_bila_wazn",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": ", [.zaid 0 0, .asl 0 3, .asl 1 0, .zaid 2 3, .asl 2 1]]",
+  "ila": "]"
+ },
+ {
+  "ism": "P2165_khabar_zarf_yusqat",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if khabarZarf a then [.tahmil .kharij]",
+  "ila": "if false then [.tahmil .kharij]"
+ },
+ {
+  "ism": "P2166_jarr_wa_ism_majrur",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(fun p => p.1 == 0 && majrurWahdahu p.2) z",
+  "ila": "(fun _ => false) z"
+ },
+ {
+  "ism": "P2167_karim_jarr",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(judhuIsm v).any (asmaKamila.contains <| sakkanAkhir ·)",
+  "ila": "false"
+ },
+ {
+  "ism": "P2168_lam_amr_baad_alif",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(k == 0 && !l.alif)",
+  "ila": "(k == 0)"
+ },
+ {
+  "ism": "P2169_al_min_kull_lam",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "!alama c || c == 'ْ' || c == 'ّ' || (c == 'ِ' && r.head? == some 'ا')",
+  "ila": "true"
+ },
+ {
+  "ism": "P2170_taa_iftial_zaid",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "(c == 18 && (a == 16 ||",
+  "ila": "(c == 17 && (a == 16 ||"
+ },
+ {
+  "ism": "P2171_lam_amr_ayy_fil",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "((filDamir r k).filter fun a => a.2.head?.any (·.sima.1 == 1)).map fun (b, a) =>",
+  "ila": "(filDamir r k).map fun (b, a) =>"
+ },
+ {
+  "ism": "P2172_yawmaidhin",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "5 ≤ s.length && endsWith s [kh 0 2, kh 23 2, kh 14 3]",
+  "ila": "false"
+ },
+ {
+  "ism": "P2173_maqsura_muthanna",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "!(l.maqsura && a.getLast?.any fun v => v.sima.2.2.1.2.2 == 1 || sittaWahda v) &&",
+  "ila": "true &&"
+ },
+ {
+  "ism": "P2174_amr_fath_sawa",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "zid (bilaBud naqisLam) (fun p => p.2.any amrFath) z",
+  "ila": "z"
+ },
+ {
+  "ism": "P2175_naqis_maa_fil",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "zid (bilaBud (·.naw == .fil)) (fun p => p.1 == 0 && p.2.any naqisLam) z",
+  "ila": "z"
+ },
+ {
+  "ism": "P2176_rabit_wa_faula",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": " || madiFaula v) z",
+  "ila": ") z"
+ },
+ {
+  "ism": "P2177_muayyan_la_yubid_fil",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(z.any fun (_, a) => a.any sittaWahda) || bilaBud ismMuayyan z",
+  "ila": "z.any fun (_, a) => a.any sittaWahda"
+ },
+ {
+  "ism": "P2178_nun_mufrad_yusqat",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": " || (p.1 == 1 && p.2.any fun v => nunMufrad v || taaAsliyya v)",
+  "ila": ""
+ },
+ {
+  "ism": "P2179_atf_dakhil",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if k != 0 && (rabitSaff c).isSome then r else []",
+  "ila": "[]"
+ },
+ {
+  "ism": "P2180_dakhil_mughlaq",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "mughlaqa l.tanwin (baadRabit l k) || baadMashhud l k ismMudaaf (baadRabit l k)",
+  "ila": "baadMashhud l k ismMudaaf (baadRabit l k)"
+ },
+ {
+  "ism": "P2181_laalla_bi_damir",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(i == 4 || i == 5)",
+  "ila": "(i == 4)"
+ },
+ {
+  "ism": "P2182_qad_baad_rabit",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "kalimatQad.contains s || kalimatQad.contains s'",
+  "ila": "kalimatQad.contains s"
+ },
+ {
+  "ism": "P2183_naib_maa_majrur",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if v.sima.2.2.1 == (3, 0, 0) && !b.shibh.isEmpty then [] else ",
+  "ila": ""
+ },
+ {
+  "ism": "P2184_alayhi_mansub",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if u.1.naw == .damir then .alayhi (shakhsOf u.1) else .mansubuhu (dhikrU iz u)",
+  "ila": ".mansubuhu (dhikrU iz u)"
+ },
+ {
+  "ism": "P2185_mubtada_nakira",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(!b.shibh.isEmpty && (!baad || !nakira)) || (m.fard && !alamMarwi u.1) ||",
+  "ila": "(!b.shibh.isEmpty && (!baad || !nakira)) ||"
+ },
+ {
+  "ism": "P2186_bi_al",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "match bilaAwwal ['ب', 'ك'] h with",
+  "ila": "match h with"
+ },
+ {
+  "ism": "P2187_bila_idgham",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(idgham (n.kalimat.map (·.w))).zip n.kalimat",
+  "ila": "(n.kalimat.map (·.w)).zip n.kalimat"
+ },
+ {
+  "ism": "P2188_ilah_bila_wazn",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "fayil b || faal b || ilah b ||",
+  "ila": "fayil b || faal b ||"
+ },
+ {
+  "ism": "P2189_yamin_zarf_faqat",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if !zarf j || jihaYad j then",
+  "ila": "if !zarf j then"
+ },
+ {
+  "ism": "P2190_mudaf_ila_ghayr_majrur",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "jarrBaad := baad.any yaslahMajrur",
+  "ila": "jarrBaad := true"
+ },
+ {
+  "ism": "P2191_nun_muayyan",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(bilaBud fun v => ismMuayyan v && nunMufrad v)",
+  "ila": "(fun _ => false)"
+ },
+ {
+  "ism": "P2192_mim_bila_wasl",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(q.waslBaad || !mimMuharraka p.2) &&",
+  "ila": "true &&"
+ },
+ {
+  "ism": "P2193_kasr_lam_al",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "(c == 'ِ' && r.head? == some 'ا')",
+  "ila": "c == 'ِ'"
+ },
+ {
+  "ism": "P2194_fa_hamza_saqita",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "if i == 0 then [28, 0] else [28, 11]",
+  "ila": "if i == 0 then [28] else [28, 11]"
+ },
+ {
+  "ism": "P2195_halqi_lam",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "(halqi (r.getD 1 9) || halqi (r.getD 2 9))",
+  "ila": "halqi (r.getD 1 9)"
+ },
+ {
+  "ism": "P2196_ajwaf_wawi_yuksar",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "(h.val == 2 && r.getD 1 0 == 28) || ",
+  "ila": ""
+ },
+ {
+  "ism": "P2197_taa_mutakallim",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "⟨[kh 18 1], 3, [(1, 0, 0)], []⟩",
+  "ila": "⟨[kh 18 1], 3, [(2, 0, 0)], []⟩"
+ },
+ {
+  "ism": "P2198_taa_mudari_ghaiba",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "[(2, 0, 0), (3, 1, 0)]",
+  "ila": "[(2, 0, 0)]"
+ },
+ {
+  "ism": "P2199_jidhr_hamza_alif",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "(if c == 0 then [0, 28] else [c])",
+  "ila": "[c]"
+ },
+ {
+  "ism": "P2200_mashhud_lisan_wahdahu",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "mashhud r || Madlul.JidhrMashhud.fiMaqayis r",
+  "ila": "mashhud r"
+ },
+ {
+  "ism": "P2201_mumkin_mudaaf",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": " || (h == 3 && mudaaf b)",
+  "ila": ""
+ },
+ {
+  "ism": "P2202_yahtajBab_kull",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": " && !f.judhur.any mudariBilFath.contains && l.any",
+  "ila": " && l.any"
+ },
+ {
+  "ism": "P2203_yakhaf_yusqat",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "[[6, 28, 25], [1, 11, 26],",
+  "ila": "[[1, 11, 26],"
+ },
+ {
+  "ism": "P2204_asbaha_laysa_nasikhan",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "(4, [21, 26, 4]), ",
+  "ila": ""
+ },
+ {
+  "ism": "P2205_yahtajBab_bila_bud",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "(if yahtajBab l f then 1 else 0)",
+  "ila": "0"
+ },
+ {
+  "ism": "P2206_lugha_bila_bud",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "if f.lugha then 1 else 0 }",
+  "ila": "0 }"
+ },
+ {
+  "ism": "P2207_la_yujtanab",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "l.filter fun f => !yujtanab l f",
+  "ila": "l"
+ },
+ {
+  "ism": "P2208_ghayr_mashhud_sifr",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "| [] => (1, majmua damir true x)",
+  "ila": "| [] => (0, majmua damir true x)"
+ },
+ {
+  "ism": "P2209_niswa_marfua_wahdaha",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "⟨[kh 14 0], 3, [(if y then 3 else 2, 1, 2)], [0, 1, 3]⟩",
+  "ila": "⟨[kh 14 0], 3, [(if y then 3 else 2, 1, 2)], [1]⟩"
+ },
+ {
+  "ism": "P2210_tumu_bila_damir",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "if damir then [⟨[kh 18 1, kh 27 1, kh 28 3], 3, [(2, 0, 2)], []⟩] else []",
+  "ila": "[]"
+ },
+ {
+  "ism": "P2211_hadhf_nun_jazm_wahdahu",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "⟨[kh 28 3], 1, [(if y then 3 else 2, 0, 2)], [0, 3]⟩",
+  "ila": "⟨[kh 28 3], 1, [(if y then 3 else 2, 0, 2)], [3]⟩"
+ },
+ {
+  "ism": "P2212_majhul_ka_malum",
+  "milaf": "Jisr/FilMuwallad.lean",
+  "min": "majhul := babMajhul s, naqis",
+  "ila": "majhul := false, naqis"
+ },
+ {
+  "ism": "P2213_khariatat_maqayis",
+  "milaf": "Madlul/JidhrMashhud.lean",
+  "min": "0x10840808e93040157110c",
+  "ila": "0x10840808e93040157110d"
+ },
+ {
+  "ism": "P2214_lam_amr_sakina",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "if c == kh 13 3 || c == kh 13 2 then",
+  "ila": "if c == kh 13 2 then"
+ },
+ {
+  "ism": "P2215_manfi_yuthbat_alaqatih",
+  "milaf": "Nizam/IdaaTaghyir.lean",
+  "min": "  | .yudi .manfi z l => [.nafy z l]",
+  "ila": "  | .yudi .manfi z l => l.map (.thabit z)"
+ },
+ {
+  "ism": "P2216_mudaa_jawhari",
+  "milaf": "Nizam/IdaaTaghyir.lean",
+  "min": "(khawass m).map fun k => .lahu .aradi (.inl h) (.inl k)",
+  "ila": "(khawass m).map fun k => .lahu .jawhari (.inl h) (.inl k)"
+ },
+ {
+  "ism": "P2217_zaida_la_turaa",
+  "milaf": "Nizam/IdaaDabit.lean",
+  "min": "if !makh.all taw.contains then .zaida else if",
+  "ila": "if"
+ },
+ {
+  "ism": "P2218_tajawuz_sawab",
+  "milaf": "Nizam/IdaaDabit.lean",
+  "min": "  | .laHukm, .laYudi _ => .tajawuz",
+  "ila": "  | .laHukm, .laYudi _ => .sawab"
+ },
+ {
+  "ism": "P2219_imtina_yuadd_sawaban",
+  "milaf": "Nizam/IdaaDabit.lean",
+  "min": "  | _, .laHukm => .naqsTaghtiya",
+  "ila": "  | _, .laHukm => .sawab"
+ },
+ {
+  "ism": "P2220_nass_mukarrar",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "(IdaaTaghyir.usulHukm ⟨masdar, i + 1⟩ m)).eraseDups",
+  "ila": "(IdaaTaghyir.usulHukm ⟨masdar, i + 1⟩ m))"
+ },
+ {
+  "ism": "P2221_harf_ila_fi",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "| 36 => \"إلى\"",
+  "ila": "| 36 => \"في\""
+ },
+ {
+  "ism": "P2222_mansub_almanfi_mawquf",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "      | .muthbat, .mansubuhu d => some",
+  "ila": "      | _, .mansubuhu d => some"
+ },
+ {
+  "ism": "P2223_nafy_bila_tafsil",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "if q = .manfi && 1 < l.length then",
+  "ila": "if q = .manfi && 9 < l.length then"
+ },
+ {
+  "ism": "P2224_ghayr_nass_bila_ismih",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "{if t.isSome then kitabatHukmNass h else \"ليس_نصًّا\"}",
+  "ila": "{kitabatHukmNass h}"
+ },
+ {
+  "ism": "P2225_manfi_yuktab_muthbatan",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "| .manfi => \"منفي\"}",
+  "ila": "| .manfi => \"مثبت\"}"
+ },
+ {
+  "ism": "P2226_jumla_min_sifr",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "s!\"jumla\\t{i + 1}\\t",
+  "ila": "s!\"jumla\\t{i}\\t"
+ },
+ {
+  "ism": "P2227_taliq_yuadd_jumla",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "((A.filter fun s => !(s.isEmpty || s.startsWith \"#\")).map String.toList)",
+  "ila": "(A.map String.toList)"
+ },
+ {
+  "ism": "P2228_milaffat_bila_asma",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "if !rest.isEmpty then IO.println s!\"milaf\\t{p}\"",
+  "ila": "if false then IO.println s!\"milaf\\t{p}\""
+ },
+ {
+  "ism": "P2229_qawl_bila_ism",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "s!\"{ism}: {kitabatKhassa k}\"",
+  "ila": "s!\"{kitabatKhassa k}\""
+ },
+ {
+  "ism": "P2230_mukhatab_ghaib_kitaba",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "| .mukhatab => \"مخاطب\" | .ghaib => \"غائب\"",
+  "ila": "| .mukhatab => \"غائب\" | .ghaib => \"غائب\""
+ },
+ {
+  "ism": "P2231_nafy_yuktab_muthbatan",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "s!\"{kitabatZaman z}: ليس معًا (",
+  "ila": "s!\"{kitabatZaman z}: ("
+ },
+ {
+  "ism": "P2232_istifham_yuktab_amran",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "| .istifham => \"استفهام\"",
+  "ila": "| .istifham => \"أمر\""
+ },
+ {
+  "ism": "P2233_nass_la_yudkhal_alsijill",
+  "milaf": "Qari/Taghyir.lean",
+  "min": "        return ← khata s!\"شهادةٌ ردّها الفاحص: {p}\"\n      s := s ++ [(some ism, w)]\n    | .sahb ism =>",
+  "ila": "        return ← khata s!\"شهادةٌ ردّها الفاحص: {p}\"\n    | .sahb ism =>"
  }
 ]
