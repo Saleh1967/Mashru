@@ -5,7 +5,9 @@ import Nizam.IdaaNass
 
 قولُ المالك في الجلسة (2026-12-30، 07:56 بتوقيت عمّان)، آخرُ رسالته بلفظه: «إضافة ما تودعه من معرفة الثلاث مسارات»؛
 والمساراتُ الثلاثة في نصٍّ ألصقه في الرسالة نفسِها، لا يُنسب إليه لفظًا. والتصميمُ والتعييناتُ قرارُ البنّاء، على المواصفة
-`tahaqquq/dawabit/masarat/wasf.md` (دُفعت في `7e907c6` قبل الحالات، والحالاتُ جُمّدت في `92e53b7` قبل هذه الشفرة، ولم يقرأها البنّاء).
+`tahaqquq/dawabit/masarat/wasf.md` (دُفعت في `7e907c6` قبل الحالات، والحالاتُ جُمّدت في `92e53b7` قبل إيداع الشفرة الأولى `596d89b`، ولم يقرأها البنّاءُ قبله؛ **وهذه الصورةُ
+معدَّلةٌ بعد قراءة الحالات ومراجعة `murajii`**: `natija_2.json` على مادّةٍ مكشوفة، وما تغيّر في `mulhaq_1.md` §٤). ولفظُ المالك ووقتُه من ملخّص
+الجلسة بعد ضغطها، والملصقُ في رسالته نصّان.
 
 الدالّةُ `masarat` تأخذ نصًّا مشكولًا من جملةٍ أو جملتين وتُخرج أربعةَ حقول: حالَ كلّ جملةٍ فرعيّة، والحافّة، والفجوة، والمرسى.
 وهي **فوق** `Nizam.IdaaNass.idaa` لا بديلٌ عنها: تعرف الشكلَ من ألفاظه (بحروفها بلا علامات)، وتقطع النصَّ إلى جملتيه،
@@ -25,21 +27,25 @@ import Nizam.IdaaNass
 - **ما** (`ma`): مع الماضي منفيّ — الكتاب س9784 «فإن نفيه ما فعل»؛ ومع «إلّا» المفرَّغة يودَع الفعلُ مثبتًا للمستثنى
   ولا يودَع الحصر (تعيين؛ القطر س332 يذكر إعرابَه «على حسب العوامل» ولا ينصّ على المعنى).
 - **إنما** (`innama`): ما بعدها بحاله، ولا حصرَ يودَع — الشخصيّة ج3 س1100 «لا يعمل بمفهوم «إنما»».
-- **الموصول** (`mawsul`): الصلةُ قيدٌ على الموصول لا قضيّةٌ مستقلّة — القطر س141 «جملة خبرية ذات ضمير طبق للموصول يسمى
+- **الموصول** (`mawsul`): الصلةُ قيدٌ على الموصول لا قضيّةٌ مستقلّة (تعيينُ البنّاء؛ والقطر يصفها) — القطر س141 «جملة خبرية ذات ضمير طبق للموصول يسمى
   عائدا، وقد يحذف»؛ والجملةُ الكبرى تُسأل عنها `idaa` باسمٍ ظاهرٍ مكانَ الموصول (حيلةُ البنّاء).
 - **المرسى** (`irsa`): ضميرُ الغائب المتّصل في الثانية مرجعُه الاسمُ الظاهرُ الواحد في الأولى (تعيينُ البنّاء، لا نصّ)،
   وباسمين «محتمل» — ج3 س1419 (المجمل، ومنه التردّدُ في عود الضمير)؛ وبلا اسمٍ فجوةُ «مرجع غائب».
 
-## ما بُرهن (لكلّ نصّ، بفكّ التعريف)
+## ما بُرهن (لكلّ قائمة كلمات، بفكّ التعريف)
 
 `inn_la_yudi` (ما بعد «إنْ» لا يودَع قضيّة)، `law_jawab_la_yudi` (جوابُ «لو» لا يودَع)، `law_shart_la_yuthbat`،
-`lawla_qutb` (إن أُودعتا فالأولى مثبتةٌ والثانية منفيّة)، `ma_la_haffa`، `mawsul_sila_la_tudi` (الصلةُ لا تودَع قضيّة)،
-`mawsul_marsa`، `irsa_muayyan` (لا مرجعَ معيَّنًا إلّا باسمٍ واحد). وهي خواصُّ التعريف لا مطابقتُه للنصوص.
+`lawla_qutb` (إن حكمت فالأولى مثبتةٌ والثانية منفيّة)، `ma_la_haffa`، `innama_wahida`، `mawsul_sila_la_tudi` (الصلةُ لا تودَع قضيّة)،
+`mawsul_marsa`، `irsa_muayyan` (في `irsa` وحدها: لا مرجعَ معيَّنًا إلّا باسمٍ واحد). وهي على دوالّ الأشكال (`inn`، `law`، …) لا على `masarat`،
+وخواصُّ التعريف لا مطابقتُه للنصوص.
 
 ## حدُّه
 
-الشكلُ يُعرف من حروف الكلمة بلا علاماتها؛ والقطعُ إلى جملتين بتجربة كلّ موضعٍ وسؤال `idaa`، فإن صلح موضعان فـ«لا حكم»؛
-وكلُّ ما لا تقرؤه `idaa` «لا حكم» هنا؛ والواوُ والفاءُ أوّلَ كلمةٍ تُجرَّبان عاطفتين ولو كانتا من بنيتها، ويحسمه سؤالُ `idaa`؛
+الشكلُ يُعرف من حروف الكلمة بلا علاماتها (فـ«ثَمَّ» تُقرأ «ثُمَّ»)؛ والقطعُ إلى جملتين بتجربة كلّ موضعٍ وسؤال `idaa`، فإن صلح موضعان فـ«لا حكم»؛
+وفي العطف يُخرَج حكمٌ جزئيّ (حالُ ما يودَع من الطرفين، والحافّةُ «لا حكم») حيث لا يودَع الطرفُ الآخر، ومنه عطفُ الاسم على الاسم والضميرُ المنفصل
+واسمُ الإشارة بعد الواو وثلاثُ جملٍ معطوفة — والمؤلّفُ المستقلّ يراها «لا حكم» كلَّها (M60، M61، M76، M78)؛ والاسميّةُ بعد الواو تُعدّ عطفًا وقد تكون حالًا؛
+وجنسُ الموصول لا يُطابَق بفعله؛ و«ضَرَبَ غُلَامَهُ زَيْدٌ» مرجعٌ غائب والمرجعُ بعد الضمير في الجملة؛ والجوابُ بعد «لو» «لا حكم» مطلقًا، والمغني
+س5953–5956 يقيّده («إن كان مساويا للشرط في العموم … لزم انتفاؤه»)؛ والواوُ والفاءُ أوّلَ كلمةٍ تُجرَّبان عاطفتين ولو كانتا من بنيتها، ويحسمه سؤالُ `idaa`؛
 والاسمُ بعد «لولا» يُفحص رفعُه بجعله فاعلًا لفعلٍ ثابت؛ وجنسُ الضمير وعددُه لا يُقرآن في المرسى؛ وغيرُ موصولٍ بالتغيير
 المعرفيّ (`Nizam.IdaaTaghyir`) ولا بالقارئ.
 -/
@@ -141,19 +147,24 @@ structure Khabar where
   asma : List Nat
   damir : Option Nat
   mustatir : Bool
+  /-- فيها حدث (جملةٌ فعليّة). -/
+  fili : Bool
+  /-- عددُ علاقاتها. -/
+  adad : Nat
 
 def khabar (ws : List (List Char)) : Option Khabar :=
   match jumla ws with
-  | .yudi q z l => some ⟨q, z == .mada, asma l, damirGhaib ws.length l, mustatir l⟩
+  | .yudi q z l => some ⟨q, z == .mada, asma l, damirGhaib ws.length l, mustatir l, l.any (fun | .hadath _ => true | _ => false), l.length⟩
   | _ => none
 
 def lam : List Char := "لَمْ".toList
 
-/-- خبرُ جملة الشرط بعد «إنْ»: كما هي، أو بعد «لم» إن كان فعلُها مجزومًا (والأرقامُ تُردّ إلى مواضعها). -/
+/-- خبرُ جملةٍ فعليّةٍ بعد «إنْ»: ماضيةٌ كما هي، أو مضارعُها مجزومٌ فتُسأل بعد «لم» (والأرقامُ تُردّ إلى مواضعها). والاسميّةُ وشبهُ الجملة والمضارعُ
+غيرُ المجزوم لا خبرَ لها هنا (القطر س115 «ويجزم فعلين»). -/
 def khabarShart (ws : List (List Char)) : Option Khabar :=
-  match khabar ws with
+  match (khabar ws).filter fun k => k.fili && k.madi with
   | some k => some k
-  | none => (khabar (lam :: ws)).map fun k => { k with asma := k.asma.map (· - 1), damir := k.damir.map (· - 1) }
+  | none => ((khabar (lam :: ws)).filter (·.fili)).map fun k => { k with asma := k.asma.map (· - 1), damir := k.damir.map (· - 1) }
 
 /-- ماضٍ مثبت. -/
 def madiMuthbat (ws : List (List Char)) : Option Khabar := (khabar ws).filter fun k => k.madi && k.q == .muthbat
@@ -182,10 +193,11 @@ def irsa (a : List Nat) (d : Bool) : Marsa × Fajwa :=
     | _ => (.muhtamal, .laFajwa)
   else (.laMarsa, .laFajwa)
 
-/-- نتيجةُ جملتين بحاليهما وحافّتهما، والمرسى من خبريهما؛ و`iz` عددُ الكلمات قبل الأولى. -/
+/-- نتيجةُ جملتين بحاليهما وحافّتهما، والمرسى من خبريهما؛ و`iz` عددُ الكلمات قبل الأولى. وإن سبق الضميرَ في الثانية اسمٌ ظاهرٌ فيها فالمرسى «محتمل». -/
 def natijatan (h1 h2 : Hal) (f : Haffa) (iz : Nat) (a b : Khabar) : Natija :=
   let m := irsa (a.asma.map (· + iz)) b.damir.isSome
-  ⟨h1, some h2, f, m.2, m.1⟩
+  let qarib := match b.damir with | some p => b.asma.any (· < p) | none => false
+  ⟨h1, some h2, f, if qarib then .laFajwa else m.2, if qarib then .muhtamal else m.1⟩
 
 /-! ## ٤. الربطُ والتعليق -/
 
@@ -198,16 +210,16 @@ def inn (r : List (List Char)) : Natija :=
 
 /-- **لو**: الشرطُ منفيّ، والجوابُ لا حكم. -/
 def law (r : List (List Char)) : Natija :=
-  match (aqsam r).filterMap fun (a, b) => (madiMuthbat a).bind fun x => (madiMuthbat (bilaLamFath b)).map fun y => (x, y) with
+  match (aqsam r).filterMap fun (a, b) => (madiMuthbat a).bind fun x => ((madiMuthbat b).orElse fun _ => madiMuthbat (bilaLamFath b)).map fun y => (x, y) with
   | [(x, y)] => natijatan .manfi .laHukm .sababiyyaMadiya 1 x y
   | [] => if (madiMuthbat r).isSome then ⟨.manfi, none, .laHaffa, .jawabGhaib, .laMarsa⟩ else laHukmKull
   | _ => laHukmKull
 
 def afalThabita : List (List Char) := ["ذَهَبَ".toList, "ذَهَبَتْ".toList, "ذَهَبَتِ".toList]
 
-/-- الاسمُ المرفوع بعد «لولا»: يصلح فاعلًا ظاهرًا لفعلٍ ثابت (فالمنصوبُ بعده مفعولٌ وفاعلُه مستتر، فلا يصلح). -/
+/-- الاسمُ المرفوع بعد «لولا»: يصلح فاعلًا ظاهرًا لفعلٍ ثابت (فالمنصوبُ بعده مفعولٌ وفاعلُه مستتر، فلا يصلح؛ ولا علاقةَ غيرُ الحدث وفاعله، فلا مفعولَ ولا حالَ بعد الاسم). -/
 def ismMarfu (ws : List (List Char)) : Option Khabar :=
-  (afalThabita.findSome? fun v => (khabar (v :: ws)).filter (!·.mustatir)).map fun k => { k with asma := k.asma.map (· - 1), damir := none }
+  (afalThabita.findSome? fun v => (khabar (v :: ws)).filter (fun k => !k.mustatir && k.adad == 2)).map fun k => { k with asma := k.asma.map (· - 1), damir := none }
 
 /-- **لولا**: اسمٌ مرفوع (كلمةٌ أو كلمتان) ثمّ جوابٌ بلامٍ مفتوحة ماضٍ. -/
 def lawla (r : List (List Char)) : Natija :=
@@ -254,16 +266,26 @@ def atf (ws : List (List Char)) : Option Natija :=
 
 def natijaWahida (h : Hal) : Natija := ⟨h, none, .laHaffa, .laFajwa, .laMarsa⟩
 
-/-- **ما**: مع الماضي نفي؛ ومع «إلّا» إثباتٌ للمستثنى. -/
+/-- جملةٌ واحدةٌ بحالها؛ وضميرُ الغائب المتّصل فيها بلا اسمٍ ظاهرٍ قبله فجوةُ «مرجع غائب». -/
+def natijaDamir (h : Hal) (k : Khabar) : Natija :=
+  match k.damir with
+  | some p => if k.asma.any (· < p) then natijaWahida h else ⟨h, none, .laHaffa, .marjiGhaib, .laMarsa⟩
+  | none => natijaWahida h
+
+/-- **ما**: مع الماضي نفي؛ ومع «إلّا» المفرَّغة (فعلٌ، ثمّ «إلّا»، ثمّ اسمٌ واحدٌ مرفوعٌ هو فاعلُه) إثباتٌ للمستثنى، وما سوى هذه الصورة «لا حكم». -/
 def ma (r : List (List Char)) : Natija :=
   match r.findIdx? (mujarrad · == "إلا".toList) with
-  | some i => if i != 0 && (madiMuthbat (r.take i ++ r.drop (i + 1))).isSome then natijaWahida .muthbat else laHukmKull
-  | none => if (madiMuthbat r).isSome then natijaWahida .manfi else laHukmKull
+  | some i =>
+    if i == 1 && r.length == 3 && ((madiMuthbat (r.take 1 ++ r.drop 2)).filter fun k => !k.mustatir && k.adad == 2).isSome
+    then natijaWahida .muthbat else laHukmKull
+  | none => match madiMuthbat r with
+    | some k => natijaDamir .manfi k
+    | none => laHukmKull
 
 /-- **إنما**: ما بعدها بحاله. -/
 def innama (r : List (List Char)) : Natija :=
   match khabar r with
-  | some k => natijaWahida (if k.q == .muthbat then .muthbat else .manfi)
+  | some k => natijaDamir (if k.q == .muthbat then .muthbat else .manfi) k
   | none => laHukmKull
 
 /-! ## ٦. الإحالةُ والتعيين -/
@@ -272,15 +294,19 @@ def badailMawsul (w : List Char) : List (List Char) :=
   if mujarrad w == "الذي".toList then ["الرَّجُلُ".toList, "الرَّجُلَ".toList]
   else if mujarrad w == "التي".toList then ["الْبِنْتُ".toList, "الْبِنْتَ".toList] else []
 
-/-- **الموصول**: الكبرى باسمٍ مكانَه، والصلةُ قيد، والمرسى الموصولُ نفسُه. -/
+/-- **الموصول**: الكبرى تُسأل باسمٍ مكانَه، وشرطُها أن تودَع وألّا يكون فيها اسمٌ ظاهرٌ غيرُه (فالموصولُ يلي الفعلَ، لا نعتًا لاسمٍ قبله)؛ والصلةُ
+الفعليّةُ قيد، والمرسى الموصولُ نفسُه؛ وما سوى ذلك «لا حكم» كلُّه. -/
 def mawsul (ws : List (List Char)) : Option Natija :=
   (ws.findIdx? fun w => !(badailMawsul w).isEmpty).bind fun i =>
-    if i == 0 || (ws.drop (i + 1)).isEmpty then none else
-    let kubra := (badailMawsul (ws.getD i [])).findSome? fun s => (khabar (ws.take i ++ [s])).map fun k => if k.q == .muthbat then Hal.muthbat else Hal.manfi
-    match khabar (ws.drop (i + 1)) with
-    | some k => some ⟨kubra.getD .laHukm, some .qayd, .sila,
-        if k.damir.isSome || k.mustatir then .laFajwa else .aidGhayrZahir, .muayyan (i + 1)⟩
-    | none => some ⟨kubra.getD .laHukm, some .laHukm, .laHukm, .laHukm, .muayyan (i + 1)⟩
+    if i == 0 then none else
+    let kubra := (badailMawsul (ws.getD i [])).findSome? fun s =>
+      ((khabar (ws.take i ++ [s])).filter fun k => k.asma == [i + 1]).map fun k => if k.q == .muthbat then Hal.muthbat else Hal.manfi
+    match kubra, (ws.drop (i + 1)).isEmpty with
+    | some h, false =>
+      match (khabar (ws.drop (i + 1))).filter (·.fili) with
+      | some k => some ⟨h, some .qayd, .sila, if k.damir.isSome || k.mustatir then .laFajwa else .aidGhayrZahir, .muayyan (i + 1)⟩
+      | none => some ⟨h, some .laHukm, .laHukm, .laHukm, .muayyan (i + 1)⟩
+    | _, _ => some laHukmKull
 
 /-- **جملةٌ وحدها فيها ضميرُ غائبٍ متّصل بلا اسمٍ قبله**: فجوةُ «مرجع غائب». -/
 def mufrada (ws : List (List Char)) : Natija :=
@@ -357,30 +383,44 @@ theorem lawla_qutb (r : List (List Char)) (h : (lawla r).j1 ≠ .laHukm) :
 /-- **«ما» وحدها بلا حافّة**: جملةٌ واحدة أو «لا حكم». -/
 theorem ma_la_haffa (r : List (List Char)) : (ma r).j2 = none ∧ ((ma r).haffa = .laHaffa ∨ (ma r).haffa = .laHukm) := by
   unfold ma
-  split <;> split <;> simp [natijaWahida, laHukmKull]
+  split
+  · split <;> simp [natijaWahida, laHukmKull]
+  · split
+    · unfold natijaDamir; split
+      · split <;> simp [natijaWahida]
+      · simp [natijaWahida]
+    · simp [laHukmKull]
 
 /-- **«إنما» لا تودِع حصرًا**: جملةٌ واحدةٌ بحالها. -/
 theorem innama_wahida (r : List (List Char)) : (innama r).j2 = none := by
   unfold innama
-  split <;> simp [natijaWahida, laHukmKull]
+  split
+  · unfold natijaDamir; split
+    · split <;> simp [natijaWahida]
+    · simp [natijaWahida]
+  · simp [laHukmKull]
 
-/-- **الصلةُ لا تودَع قضيّة**: قيدٌ أو «لا حكم». -/
+/-- **الصلةُ لا تودَع قضيّة**: قيدٌ أو «لا حكم» (أو النتيجةُ كلُّها «لا حكم»). -/
 theorem mawsul_sila_la_tudi (ws : List (List Char)) (n : Natija) (h : mawsul ws = some n) :
-    n.j2 = some .qayd ∨ n.j2 = some .laHukm := by
+    n.j2 = some .qayd ∨ n.j2 = some .laHukm ∨ n = laHukmKull := by
   unfold mawsul at h
   simp only [Option.bind_eq_some_iff] at h
   obtain ⟨i, _, h⟩ := h
   split at h
   · simp at h
-  · split at h <;> (simp at h; subst h; simp)
+  · split at h
+    · split at h <;> (simp at h; subst h; simp)
+    · simp at h; subst h; simp
 
-/-- **ومرساها الموصولُ نفسُه**: كلمةٌ معيَّنة. -/
-theorem mawsul_marsa (ws : List (List Char)) (n : Natija) (h : mawsul ws = some n) : ∃ k, n.marsa = .muayyan k := by
+/-- **ومرساها كلمةٌ معيَّنة** (أو النتيجةُ كلُّها «لا حكم»)؛ وأنّها الموصولُ نفسُه بتعريف `mawsul` لا بهذه العبارة. -/
+theorem mawsul_marsa (ws : List (List Char)) (n : Natija) (h : mawsul ws = some n) : (∃ k, n.marsa = .muayyan k) ∨ n = laHukmKull := by
   unfold mawsul at h
   simp only [Option.bind_eq_some_iff] at h
   obtain ⟨i, _, h⟩ := h
   split at h
   · simp at h
-  · split at h <;> (simp at h; subst h; exact ⟨_, rfl⟩)
+  · split at h
+    · split at h <;> (simp at h; subst h; exact .inl ⟨_, rfl⟩)
+    · simp at h; subst h; exact .inr rfl
 
 end Nizam.MasaratNass
