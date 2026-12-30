@@ -12736,5 +12736,35 @@
   "milaf": "Nizam/IdaaNass.lean",
   "min": "let fl := v.naw == .fil || (v.naw == .kharij && v.judhurQ.isSome)",
   "ila": "let fl := v.naw == .fil"
+ },
+ {
+  "ism": "P2235_sullam_mabni_bila_murab",
+  "milaf": "Jisr/SullamImtidad.lean",
+  "min": "| .ismMabni => [[.ism, .ismMurab]]",
+  "ila": "| .ismMabni => [[.ism]]"
+ },
+ {
+  "ism": "P2236_sullam_mushtaq_bila_fil",
+  "milaf": "Jisr/SullamImtidad.lean",
+  "min": "| .mushtaqIsmi => [[.masdarMujarrad], [.masdarMazid], [.fil]]",
+  "ila": "| .mushtaqIsmi => [[.masdarMujarrad], [.masdarMazid]]"
+ },
+ {
+  "ism": "P2237_sullam_istithna_440_yasqut",
+  "milaf": "Jisr/SullamImtidad.lean",
+  "min": "bilaMudari 16 0 = [440]",
+  "ila": "bilaMudari 16 0 = []"
+ },
+ {
+  "ism": "P2238_sullam_hadd_fil_5",
+  "milaf": "Jisr/SullamImtidad.lean",
+  "min": "  | .fil | .filMabni | .filMurab => 4",
+  "ila": "  | .fil | .filMabni | .filMurab => 5"
+ },
+ {
+  "ism": "P2239_sullam_masdar_mazid_13",
+  "milaf": "Jisr/SullamImtidad.lean",
+  "min": "(babOf 12).length = 14 ∧",
+  "ila": "(babOf 12).length = 13 ∧"
  }
 ]

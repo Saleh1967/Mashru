@@ -237,6 +237,7 @@ import Dal.WaqfJisr
 import Dal.JumlaMawdi
 import Nizam.Jami
 import Jisr.MabniJabr
+import Jisr.SullamImtidad
 import Dal.QattaTamm
 import Nizam.Taghtiya
 import Nizam.AlaBitat
@@ -7592,3 +7593,27 @@ import Nizam.IdaaQiyas
 #print axioms Nizam.IdaaNass.Dabit.natija_fia
 #print axioms Nizam.IdaaNass.Dabit.akhta_1
 #print axioms Nizam.IdaaNass.Dabit.azwaj_1
+-- سلّمُ الامتدادات وشرطُ إمكان الانتقال قبل ترخيص التركيب (Jisr/SullamImtidad.lean؛ بتفويض المالك 2026-12-30 22:47): 23 مبرهنة، 17 على الشاهد و3 تعريفيّة و3 «لكلّ» بالعدّ الحرفيّ
+#print axioms Jisr.SullamImtidad.mem_allSp
+#print axioms Jisr.SullamImtidad.needs_rank
+#print axioms Jisr.SullamImtidad.topo_ready
+#print axioms Jisr.SullamImtidad.muawwal_ba3d
+#print axioms Jisr.SullamImtidad.ism_wasmayn
+#print axioms Jisr.SullamImtidad.harf_fil_wasm_wahid
+#print axioms Jisr.SullamImtidad.mushtaq_bila_masdar
+#print axioms Jisr.SullamImtidad.mushtaq_tabi_lil_masdar
+#print axioms Jisr.SullamImtidad.dawr_thulathi
+#print axioms Jisr.SullamImtidad.abwab_asma
+#print axioms Jisr.SullamImtidad.masdar_mazid_zaid
+#print axioms Jisr.SullamImtidad.masdar_tamm
+#print axioms Jisr.SullamImtidad.zawaid_babs
+#print axioms Jisr.SullamImtidad.zawaid_augs
+#print axioms Jisr.SullamImtidad.ism_min_mudari
+#print axioms Jisr.SullamImtidad.istithna_bab
+#print axioms Jisr.SullamImtidad.abniya_ghayr_thulathi
+#print axioms Jisr.SullamImtidad.fil_maqbul_li_kull_bina
+#print axioms Jisr.SullamImtidad.mabni_arid_ala_murab
+#print axioms Jisr.SullamImtidad.hadd_4_yamna5
+#print axioms Jisr.SullamImtidad.hadd_4_yamna_adawat
+#print axioms Jisr.SullamImtidad.khumasi_marfud_bil_hadd4
+#print axioms Jisr.SullamImtidad.bKind_qarar
