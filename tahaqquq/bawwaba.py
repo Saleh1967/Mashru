@@ -218,6 +218,11 @@
       والنصُّ واقعةً باسمها يقابله إغلاقٌ كُتب هناك وتُعاد شهاداتُه، وثنائيُّ النصّ بقلب بتّاته يقابله فاكُّ UTF-8 في بايثون، والمُدخَلُ الخاطئ يخرج 2 بلا مخرج، دائمًا وبلا مودَع.
   ٥ص١٩. ضابطُ «ما تودِعه الجملةُ في المعرفة» المجمَّد (tahaqquq/test_wadaa_dabit.py؛ Nizam/IdaaNass.lean): مثلُ ٥ص، بحقوله الخمسة (الحكم، القوّة، الزمن،
       القائمة، السبب) وفئاته الخمس وأصنافه الثمانية، دائمًا؛ وأسانيدُ الحالات على المودَعات إن حضرت.
+  ٥ت٤٠. سجلُّ الهدف (tahaqquq/test_sijill_hadaf.py؛ tahaqquq/sijill_hadaf.py وhawkama/sijill_hadaf.json؛ قولُ المالك 2026-12-31، 01:31 «تضيع الهدف وندور
+      من غير وصول للهدف جعل كل باينري يحول الى معرفة محسوبة»): الأداةُ تحسب حالَ كلّ بوّابةٍ من المصدر — مبرهنةٌ مصرَّحٌ بها باسمها الكامل في ملفّها بعد نظر
+      namespace وsection وإلغاء التعليقات (السطريّة والمتداخلة) ولها سطرُ `#print axioms` في Audit.lean — لا من قولٍ مكتوب؛ على ملفّات Lean مصنوعةٍ وتوقّعاتٍ
+      باليد، ورموزِ الخروج (0، و1 لسجلٍّ يستشهد بغائب، و2 لمعيب)، ثمّ على المستودع الحقيقيّ: h1 وh2 وh3 مغلقةٌ لا تُفتح، ولا استشهادَ بغائب، دائمًا وبلا مودَع.
+      وحدُّه: لا يبني Lean؛ والترتيبُ والقسمةُ تصميمُ البنّاء لم يُمضِه المالك.
   ٥ت٢٥. استخراجُ سجلّ baseline_v0 من دفتر Colab (tahaqquq/test_nabt65.py؛ scripts/istikhraj_nabt65.py): على دفترٍ مصنوعٍ بصورة الأصل
       (أصولٌ مضمَّنة، تشغيلان، كتلُ SLGE3_FILE بمخرجٍ مقطَّع) يخرج المستخرِجُ 0 والملفّاتُ بايتًا والشهودُ الأربعة صادقةٌ والمقاييسُ المعادةُ والعدُّ
       المتساهل باليد؛ وأربعةُ مداخلَ معيبة (بصمةٌ مزروعة، سطرُ RAW مخالف، sha256 في metrics مخالف، خليّةُ 7 بعددٍ مخالف) كلٌّ يُسمّى ويخرج 1، دائمًا؛
@@ -386,6 +391,8 @@ IKHTIBARAT_TAFRAT = (
     # مبكّرًا: ثلاثُ ثوانٍ. يقرأ jadawil/law.json وNabt/Law.lean (نصًّا) وDal/WiladaJadhr.lean (نصًّا) ويشغّل scripts/hadaf_taallum.py وbitat
     # (lazim، kamil3: Nizam/HadafTaallum وSLGE/Law وDal/WiladaJadhr). طفراتُ SLGE/Law وDal/WiladaJadhr القائمة يقتلها البناءُ قبله.
     "tahaqquq/test_hadaf.py",
+    # مبكّرًا: ثلاثةُ أعشار الثانية. يقرأ hawkama/sijill_hadaf.json وAudit.lean وملفّاتِ Nizam المذكورة فيه (نصًّا)؛ وطفراتُ tahaqquq/sijill_hadaf.py يقتلها هو وحده.
+    "tahaqquq/test_sijill_hadaf.py",
     # مبكّرًا: ثانيةٌ واحدة. يقرأ Madlul/MizanSarfi.lean وMadlul/Shabaka.lean (نصًّا) وAudit.lean وقيدَ المرفق في mudaat/sijill.json، ويشغّل
     # mizan (MizanSarfi وShabaka وQari/Mizan.lean)؛ وطفراتُ Shabaka القائمة (P93–P95) لا تغيّر مخرجَ mizan ولا نصًّا يقرؤه، فلا يتغيّر قاتلُها.
     "tahaqquq/test_mizan.py",
@@ -1677,6 +1684,10 @@ def band_5(report, fails, run):
     report.append(f"٥ص١٩ {out.strip().splitlines()[-1] if out.strip() else 'ضابطُ ما تودعه الجملة: ?'}")
     if code != 0:
         fails.append("اختبار ضابط ما تودِعه الجملةُ فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_sijill_hadaf.py"])
+    report.append(f"٥ت٤٠ {out.strip().splitlines()[-1] if out.strip() else 'سجلّ الهدف: ?'}")
+    if code != 0:
+        fails.append("اختبار سجلّ الهدف فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_nabt65.py"])
     report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'استخراج baseline_v0: ?'}")
     if code != 0:

@@ -12736,5 +12736,59 @@
   "milaf": "Nizam/IdaaNass.lean",
   "min": "let fl := v.naw == .fil || (v.naw == .kharij && v.judhurQ.isSome)",
   "ila": "let fl := v.naw == .fil"
+ },
+ {
+  "ism": "P2249_hadaf_bila_tadqiq",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "elif t[\"ism\"] not in audit:",
+  "ila": "elif False:"
+ },
+ {
+  "ism": "P2250_hadaf_taliq_satri_yubqa",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "if omq == 0 and zawj == \"--\":",
+  "ila": "if False and zawj == \"--\":"
+ },
+ {
+  "ism": "P2251_hadaf_tali_akhir",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "tali = next((i for i, m, _ in natija if not m), None)",
+  "ila": "tali = next((i for i, m, _ in reversed(natija) if not m), None)"
+ },
+ {
+  "ism": "P2252_hadaf_maghlaqa_bila_thawabit",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "maghlaqa = bool(b[\"thawabit\"]) and not ghaib",
+  "ila": "maghlaqa = not ghaib"
+ },
+ {
+  "ism": "P2253_hadaf_namespace_la_yuhsab",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "bada = \".\".join(n for k, n in mudun if k == \"ns\")",
+  "ila": "bada = \"\""
+ },
+ {
+  "ism": "P2254_hadaf_khuruj_ghaib",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "return 1 if any(g for _, _, g in natija) else 0",
+  "ila": "return 0"
+ },
+ {
+  "ism": "P2255_hadaf_section_la_tuftah",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "mudun.append((\"sec\", \"\"))",
+  "ila": "pass"
+ },
+ {
+  "ism": "P2256_hadaf_taliq_mutadakhil",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "omq += 1",
+  "ila": "omq = 1"
+ },
+ {
+  "ism": "P2257_hadaf_aaiq_la_yuhsab",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "for t in b[\"thawabit\"] + b[\"aaiq\"]:",
+  "ila": "for t in b[\"thawabit\"]:"
  }
 ]
