@@ -1,0 +1,14 @@
+namespace Yad.Masarat
+open Nizam.MasaratNass
+
+/-! ما فرضُه حكمٌ على نصٍّ بعينه: «لولا» باسمٍ مرفوعٍ وجوابٍ بلام، وجملةٌ فيها موصول. -/
+def lw : List (List Char) := qatta "زَيْدٌ لَذَهَبَ الْوَلَدُ".toList
+theorem hlw : (lawla lw).j1 ≠ .laHukm := by decide +kernel
+shahid lawla_qutb lw hlw
+
+def mw : List (List Char) := qatta "جَاءَ الَّذِي ضَرَبَ زَيْدًا".toList
+def nm : Natija := ⟨.muthbat, some .qayd, .sila, .laFajwa, .muayyan 2⟩
+theorem hmw : mawsul mw = some nm := by decide +kernel
+shahid mawsul_sila_la_tudi mw nm hmw
+shahid mawsul_marsa mw nm hmw
+end Yad.Masarat

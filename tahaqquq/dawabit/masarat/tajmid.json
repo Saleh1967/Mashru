@@ -1,0 +1,46 @@
+{
+ "naw": "ضابط مجمَّد",
+ "minhaj": "hawkama/منهج_الضوابط.md، الإصدار ١ (بفئة غموض)",
+ "qita": "ما تودِعه المساراتُ الثلاثة (الربط والتعليق، القطب والمنع والحصر، الإحالة والتعيين): حالُ كلّ جملةٍ فرعيّة والحافّةُ والفجوةُ والمرسى، في الأشكال العشرة المعلنة في wasf.md",
+ "masadir": [
+  {
+   "milaf": "mughni.txt",
+   "sha256": "f37ac2bb4b273f59169053dd0ac2abf50a52846a7e87ddf689ee5c0b87f77e7d"
+  },
+  {
+   "milaf": "qatr.txt",
+   "sha256": "2d9241beca1b138187ace8f6782d5eed68f3864f402ec1d5fc90fdeb306ceb9d"
+  },
+  {
+   "milaf": "sibawayhi.txt",
+   "sha256": "a160f940bb194e6fe7e6655d2c7f28e41f1fc648c4c5e340cc4e42306d5cb625"
+  },
+  {
+   "milaf": "a2.txt",
+   "sha256": "8252ca521c91c285b0344b74ab5fc956f088447c8c7811fd5c95c6c2717b8401"
+  }
+ ],
+ "wasf_sha256": "e24f10fed4464bc896fafaac77bef1ac600f49d68b0a7a7df837bb2fada550aa",
+ "wasf_iydaa": "7e907c6",
+ "cases_sha256": "415aaf16263fc9cd5b517f5a97fcb11d82c38d8c6495da5e93348bce159fbc65",
+ "fahs_cases_sha256": "8b7e8b2432c94704f44d85761a53b197e79862bce31f12ad448670773b999a2e",
+ "taalif_sha256": "8cee4e02c1caf3c055673d129bd688d6e0d0575c32f2b1ba67a41804deff0422",
+ "bina_cases_sha256": "926e912ff1ce4d85fb5d9dac653c8d56cd92bd413a24eaeae01a093a925dfb61",
+ "muallif": "وكيلٌ جديد (general-purpose) بالمواصفة والمصادر الأربعة وحدها في مجلّدٍ معزول، بتوجيهٍ محفوظٍ بنصّه في tawjih_muallif.md؛ وسياقُه يحقنه النظامُ آليًّا (CLAUDE.md للمستودع ولقطةُ ذاكرة المستخدم، بإفصاحه في جوابه)، وفي CLAUDE.md وصفُ القطع السابقة (ومنها «صكّ الجملة» و«الموصول» و«باب الجزاء»). أجاب البنّاءَ بالبصمات والأعداد، وبأنّ bina_cases.py (مولِّدُه) وtafrat_fahs/ يحملان محتوى الحالات، وأنّه جعل shakl «خارج» لحالات الفئة «خارج». لم يقرأ البنّاءُ قبل هذا الإيداع cases.json ولا taalif.md ولا bina_cases.py ولا tafrat_fahs/ (غيرُ مودَع)؛ شغّل fahs_cases.py وقرأ رمزَ خروجه وحده",
+ "aadad_muallif": {
+  "jumla": 80,
+  "mujib": 52,
+  "hadd": 14,
+  "kharij": 8,
+  "ghumud": 6,
+  "azwaj": 15,
+  "ashkal": "ش1 4، ش2 4، ش3 7، ش4 4، ش5 6، ش6 18، ش7 7، ش8 7، ش9 6، ش10 9، خارج 8",
+  "fahs": "0 على cases.json (أعاده البنّاء: خروج 0)، ورفض 15 نسخةً مكسورة من 15 بقول المؤلّف"
+ },
+ "tawjih": {
+  "milaf": "tawjih_muallif.md",
+  "sha256_nass": "e022f2f597165b0bb0621ef2bdd67dbd032d999aad77c8774ad80feffa62349d"
+ },
+ "hadd": "سجلُّ أدوات المؤلّف لم يُستخرج؛ الاستقلالُ بإفصاحه. والاستقلالُ إجرائيّ: المؤلّفُ والبنّاء نموذجٌ واحد",
+ "tarikh": "2026-12-30"
+}
