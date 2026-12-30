@@ -12736,5 +12736,113 @@
   "milaf": "Nizam/IdaaNass.lean",
   "min": "let fl := v.naw == .fil || (v.naw == .kharij && v.judhurQ.isSome)",
   "ila": "let fl := v.naw == .fil"
+ },
+ {
+  "ism": "P2235_inn_yudi",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "natijatan .muallaqa .muallaqa .taliq 1 x y",
+  "ila": "natijatan .muthbat .muallaqa .taliq 1 x y"
+ },
+ {
+  "ism": "P2236_law_jawab_yudi",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "natijatan .manfi .laHukm .sababiyyaMadiya 1 x y",
+  "ila": "natijatan .manfi .manfi .sababiyyaMadiya 1 x y"
+ },
+ {
+  "ism": "P2237_lawla_qutb",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "natijatan .muthbat .manfi .imtinaLiwujud 1 x y",
+  "ila": "natijatan .muthbat .muthbat .imtinaLiwujud 1 x y"
+ },
+ {
+  "ism": "P2238_waw_taqib",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "(c :: w') :: r, .jam, false⟩",
+  "ila": "(c :: w') :: r, .tartibTaqib, false⟩"
+ },
+ {
+  "ism": "P2239_thumma_taqib",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "r, .tartibTarakhi, true⟩",
+  "ila": "r, .tartibTaqib, true⟩"
+ },
+ {
+  "ism": "P2240_ma_muthbat",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "then natijaWahida .manfi else laHukmKull",
+  "ila": "then natijaWahida .muthbat else laHukmKull"
+ },
+ {
+  "ism": "P2241_illa_manfi",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "then natijaWahida .muthbat else laHukmKull\n  | none =>",
+  "ila": "then natijaWahida .manfi else laHukmKull\n  | none =>"
+ },
+ {
+  "ism": "P2242_aid_bila_mustatir",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "if k.damir.isSome || k.mustatir then .laFajwa",
+  "ila": "if k.damir.isSome then .laFajwa"
+ },
+ {
+  "ism": "P2243_marsa_mawsul",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "else .aidGhayrZahir, .muayyan (i + 1)⟩",
+  "ila": "else .aidGhayrZahir, .muayyan i⟩"
+ },
+ {
+  "ism": "P2244_marji_ghaib",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "| [] => (.laMarsa, .marjiGhaib)",
+  "ila": "| [] => (.laMarsa, .laFajwa)"
+ },
+ {
+  "ism": "P2245_mufrada_ism_qabl",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "if k.asma.any (· < p) then laHukmKull",
+  "ila": "if false then laHukmKull"
+ },
+ {
+  "ism": "P2246_damir_alayhi",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "| .alayhi .ghaib | .mansubuhu (.damir .ghaib) => some hadath",
+  "ila": "| .mansubuhu (.damir .ghaib) => some hadath"
+ },
+ {
+  "ism": "P2247_inna_mushaddada",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "if m == \"إن\".toList && !w.contains 'ّ' then inn r",
+  "ila": "if m == \"إن\".toList then inn r"
+ },
+ {
+  "ism": "P2248_majzum_bila_lam",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "| none => (khabar (lam :: ws)).map fun k =>",
+  "ila": "| none => (khabar ws).map fun k =>"
+ },
+ {
+  "ism": "P2249_lawla_bila_lam",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "if bilamFath (r.drop k) then",
+  "ila": "if true then"
+ },
+ {
+  "ism": "P2250_lawla_mansub",
+  "milaf": "Nizam/MasaratNass.lean",
+  "min": "(khabar (v :: ws)).filter (!·.mustatir)",
+  "ila": "(khabar (v :: ws)).filter (fun _ => true)"
+ },
+ {
+  "ism": "P2251_qarin_imtina_sawab",
+  "milaf": "Nizam/MasaratDabit.lean",
+  "min": "else if o = la then .naqsTaghtiya else if e = la then .tajawuz",
+  "ila": "else if o = la then .sawab else if e = la then .tajawuz"
+ },
+ {
+  "ism": "P2252_ghumud_ikhtiyar_sawab",
+  "milaf": "Nizam/MasaratDabit.lean",
+  "min": "else if o = b₁ ∨ o = b₂ then .ikhtiyar",
+  "ila": "else if o = b₁ ∨ o = b₂ then .sawab"
  }
 ]

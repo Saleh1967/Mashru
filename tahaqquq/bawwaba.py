@@ -218,6 +218,8 @@
       والنصُّ واقعةً باسمها يقابله إغلاقٌ كُتب هناك وتُعاد شهاداتُه، وثنائيُّ النصّ بقلب بتّاته يقابله فاكُّ UTF-8 في بايثون، والمُدخَلُ الخاطئ يخرج 2 بلا مخرج، دائمًا وبلا مودَع.
   ٥ص١٩. ضابطُ «ما تودِعه الجملةُ في المعرفة» المجمَّد (tahaqquq/test_wadaa_dabit.py؛ Nizam/IdaaNass.lean): مثلُ ٥ص، بحقوله الخمسة (الحكم، القوّة، الزمن،
       القائمة، السبب) وفئاته الخمس وأصنافه الثمانية، دائمًا؛ وأسانيدُ الحالات على المودَعات إن حضرت.
+  ٥ت٤٠. ما تودِعه المساراتُ الثلاثة (tahaqquq/test_masarat.py؛ Nizam/MasaratNass.lean والأداة masarat؛ قولُ المالك 2026-12-30، 07:56):
+      جملُ البنّاء بحقولها الخمسة على مفتاح مواصفته، حارسَ تراجعٍ على مخرجٍ رآه؛ والتوقّعُ المستقلّ في ضابط القطعة.
   ٥ت٢٥. استخراجُ سجلّ baseline_v0 من دفتر Colab (tahaqquq/test_nabt65.py؛ scripts/istikhraj_nabt65.py): على دفترٍ مصنوعٍ بصورة الأصل
       (أصولٌ مضمَّنة، تشغيلان، كتلُ SLGE3_FILE بمخرجٍ مقطَّع) يخرج المستخرِجُ 0 والملفّاتُ بايتًا والشهودُ الأربعة صادقةٌ والمقاييسُ المعادةُ والعدُّ
       المتساهل باليد؛ وأربعةُ مداخلَ معيبة (بصمةٌ مزروعة، سطرُ RAW مخالف، sha256 في metrics مخالف، خليّةُ 7 بعددٍ مخالف) كلٌّ يُسمّى ويخرج 1، دائمًا؛
@@ -420,6 +422,8 @@ IKHTIBARAT_TAFRAT = (
     # Dal/Tahsil، Jisr/Tahlil، Nizam/Rabt…) يقتلها ما قبله كما كان، ولا يبلغه منها إلّا ما نجا.
     "tahaqquq/test_wadaa.py",
     "tahaqquq/test_wadaa_dabit.py",
+    # ثانيتان (وحده في الجلسة 2026-12-30). يشغّل masarat على جمل البنّاء (Nizam/MasaratNass فوق Nizam/IdaaNass)؛ وطفراتُ ما تحته القائمةُ يقتلها ما قبله كما كان.
+    "tahaqquq/test_masarat.py",
     # تسعةٌ هي الأثقلُ زمنًا بأقلّ تشغيلين في الجلسة 2026-12-28 (آلةٌ بنواتين وبالمودَعات: من 9.4 ث إلى 75.7) بعد استثناء test_sura.py (12.6)،
     # جُعلت قبل الأربعة الأخيرة، فلا يجري منها على طفرةٍ إلّا ما يذكرها أو يسمّي ملفَّها (tartib_ikhtibarat)، أو ما نجت ممّا قبله.
     # وtest_athar_dabit.py بقي في موضعه: 45.6 ث في التشغيل الأوّل، و1.4 في الثاني.
@@ -1677,6 +1681,10 @@ def band_5(report, fails, run):
     report.append(f"٥ص١٩ {out.strip().splitlines()[-1] if out.strip() else 'ضابطُ ما تودعه الجملة: ?'}")
     if code != 0:
         fails.append("اختبار ضابط ما تودِعه الجملةُ فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_masarat.py"])
+    report.append(f"٥ت٤٠ {out.strip().splitlines()[-1] if out.strip() else 'المسارات الثلاثة: ?'}")
+    if code != 0:
+        fails.append("اختبار ما تودِعه المساراتُ الثلاثة فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_nabt65.py"])
     report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'استخراج baseline_v0: ?'}")
     if code != 0:
