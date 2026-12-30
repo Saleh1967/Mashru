@@ -12790,5 +12790,71 @@
   "milaf": "tahaqquq/sijill_hadaf.py",
   "min": "for t in b[\"thawabit\"] + b[\"aaiq\"]:",
   "ila": "for t in b[\"thawabit\"]:"
+ },
+ {
+  "ism": "P2258_wahid_mayyita_la_tudkhal",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "    | ⟨cs, _, some (.mayyita _)⟩ => .inr cs",
+  "ila": "    | ⟨cs, _, some (.mayyita _)⟩ => .inl (.khalalTarkib (.mayyita 0))"
+ },
+ {
+  "ism": "P2259_wahid_kull_maqrua_tuhmal",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  if Nizam.Silsila.kullMaqrua t then",
+  "ila": "  if true then"
+ },
+ {
+  "ism": "P2260_wahid_sabab_khalal_yakhfa",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "    | ⟨_, _, some k⟩ => .inl (.khalalTarkib k)",
+  "ila": "    | ⟨_, _, some _⟩ => .inl .ghayrMaqrua"
+ },
+ {
+  "ism": "P2261_wahid_kataba_tazid",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | .inr cs => .hukm (fassir (kataba cs))",
+  "ila": "  | .inr cs => .hukm (fassir (kataba (cs ++ [116])))"
+ },
+ {
+  "ism": "P2262_wahid_tafsir_hukm_fasid",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | some t => .nass t (hukmNass t) (IdaaNass.idaa t)",
+  "ila": "  | some t => .nass t (hukmNass []) (IdaaNass.idaa t)"
+ },
+ {
+  "ism": "P2263_wahid_tafsir_idaa_fasid",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | some t => .nass t (hukmNass t) (IdaaNass.idaa t)",
+  "ila": "  | some t => .nass t (hukmNass t) IdaaNass.Hukm.laHukm"
+ },
+ {
+  "ism": "P2264_wahid_waqia_bila_tarkhis",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | .nass t (.hukm (.maqbul _)) _ => usul h t",
+  "ila": "  | .nass t _ _ => usul h t"
+ },
+ {
+  "ism": "P2265_wahid_waqia_la_tudi",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | .nass t (.hukm (.maqbul _)) _ => usul h t",
+  "ila": "  | .nass t (.hukm (.maqbul _)) _ => []"
+ },
+ {
+  "ism": "P2266_wahid_laNass_ghayr",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | none => .laNass",
+  "ila": "  | none => .nass [] (hukmNass []) IdaaNass.Hukm.laHukm"
+ },
+ {
+  "ism": "P2267_wahid_ramz_mardud",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | .hukm (.mardud _ _) => 'ر'",
+  "ila": "  | .hukm (.mardud _ _) => 'ن'"
+ },
+ {
+  "ism": "P2268_wahid_inl_hukm",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | .inl s => .laKhalaya s",
+  "ila": "  | .inl _ => .hukm (fassir [])"
  }
 ]
