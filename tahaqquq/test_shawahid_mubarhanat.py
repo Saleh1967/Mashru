@@ -23,7 +23,9 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BILA = []
 # لا تجتمع فروضُها: قطعُ `kull` التي تجاوز عددَ الملفّات اليوم في Nizam/Wiratha.lean، و«لا وضعَ بلا مدلول» ونوعُ المدلول غيرُ خالٍ.
 FARIGHA = ["Nizam.Wiratha.aslIsm_5", "Nizam.Wiratha.aslIsm_6", "Nizam.Wiratha.aslIsm_7", "Nizam.Wiratha.wirth_15",
-           "SLGE.Awwalan.la_wad_bila_madlul"]
+           "SLGE.Awwalan.la_wad_bila_madlul",
+           # مساعدتا `where` في برهان إيداع النصّ: فرضُهما أنّ القضيّةَ ليست «له» وأنّها تغيّرت بإيداع نصّ، ولا يجتمعان
+           "Nizam.IdaaTaghyir.taghyir_biismiha.ghayr", "Nizam.IdaaTaghyir.taghyir_nass.ghayr"]
 nfail = nchk = 0
 
 
