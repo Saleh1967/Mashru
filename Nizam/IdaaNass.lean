@@ -460,9 +460,11 @@ def qablTahrik (s : List Nat) : List (Fin 4 × List Nat) :=
 def yaqbalTahrik (h : Fin 4) (s : List Nat) (a : List Wahda) : Bool :=
   match s.getLast?, a.getLast? with
   | some c, some v =>
-    if h == 0 then v.naw == .fil && (v.sima.1 == 2 || (v.sima.1 == 1 && v.halat.contains 0)) else
-    ((v.naw == .damir || (v.naw == .fil && v.sima.2.2.1 == (2, 0, 2))) && c / 4 == 27) ||
-      (haraka c == 2 && ((v.naw == .fil && (v.sima.1 != 1 || v.halat.contains 3)) || v.naw == .adat || v.naw == .nafiya || v.naw == .jarr ||
+    -- فعلٌ، ومنه ما هو خارجَ المجال بقراءة فعل (الناسخُ والناقص: `kharijWahda`): يُحرَّك آخرُه كغيره، فتبقى قراءتُه «خارج» مع المحرَّك
+    let fl := v.naw == .fil || (v.naw == .kharij && v.judhurQ.isSome)
+    if h == 0 then fl && (v.sima.1 == 2 || (v.sima.1 == 1 && v.halat.contains 0)) else
+    ((v.naw == .damir || (fl && v.sima.2.2.1 == (2, 0, 2))) && c / 4 == 27) ||
+      (haraka c == 2 && ((fl && (v.sima.1 != 1 || v.halat.contains 3)) || v.naw == .adat || v.naw == .nafiya || v.naw == .jarr ||
         (v.naw == .ism && v.idafa && v.sima.2.2.1.2.2 == 1 && c / 4 == 11)))
   | _, _ => false
 

@@ -12730,5 +12730,11 @@
   "milaf": "Qari/Taghyir.lean",
   "min": "        return ← khata s!\"شهادةٌ ردّها الفاحص: {p}\"\n      s := s ++ [(some ism, w)]\n    | .sahb ism =>",
   "ila": "        return ← khata s!\"شهادةٌ ردّها الفاحص: {p}\"\n    | .sahb ism =>"
+ },
+ {
+  "ism": "P2234_nasikh_muharrak_yusqat",
+  "milaf": "Nizam/IdaaNass.lean",
+  "min": "let fl := v.naw == .fil || (v.naw == .kharij && v.judhurQ.isSome)",
+  "ila": "let fl := v.naw == .fil"
  }
 ]
