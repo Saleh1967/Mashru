@@ -1,22 +1,28 @@
 import Std.Data.HashMap
 import Nizam.AtharTaghyir
 import Nizam.TaghyirBurhan
+import Nizam.IdaaShawahid
+import Nizam.IdaaDabit
 
 /-!
 # أداةُ التغيير المعرفيّ (`taghyir`)
 
-تشغّل دوالَّ `Nizam/TaghyirMarifi.lean` و`Nizam/TaghyirBurhan.lean` و`Nizam/AtharTaghyir.lean` نفسَها:
-- `taghyir --qaida <ملفّ>`: قاعدةٌ وأصولٌ وأعمالٌ في ملفٍّ واحد، سطرٌ لكلّ شيءٍ مجدولٌ: `asl⇥قول`، `qanun⇥اسم⇥نتيجة⇥مقدّمة⇥…`، `waqia⇥اسم⇥قول⇥…` إيداعٌ باسم،
+تشغّل دوالَّ `Nizam/TaghyirMarifi.lean` و`Nizam/TaghyirBurhan.lean` و`Nizam/AtharTaghyir.lean` و`Nizam/IdaaTaghyir.lean` نفسَها:
+- `taghyir --qaida <ملفّ>…`: قاعدةٌ وأصولٌ وأعمالٌ في ملفٍّ واحد (وإن كثرت الملفّاتُ فكلٌّ وحده بعد سطر `milaf`)، سطرٌ لكلّ شيءٍ مجدولٌ: `asl⇥قول`، `qanun⇥اسم⇥نتيجة⇥مقدّمة⇥…`، `waqia⇥اسم⇥قول⇥…` إيداعٌ باسم،
   و`sahb⇥اسم` سحبُ ذلك الإيداع باسمه، و`tarh⇥عنوان⇥قول⇥…` سحبُ أقوالٍ من كلّ إيداعٍ ومن الأصول؛ وما أوّلُه `#` والسطرُ الفارغ يُتجاوزان. والأعمالُ تُقرأ بترتيبها على سجلٍّ بأسمائه
   (`TaghyirMarifi.daftar`). فلكلّ واقعةٍ سطرُ عددٍ ثمّ أسطرُ تغييرها (`taghyirL`) بشهادةٍ يقبلها الفاحص (`shahada`، والسلسلةُ تُحسب مرّةً لكلّ واقعة)، ولكلّ سحبٍ ما يسقط به (`saqitIsm`، `saqitL`).
   والاسمُ لا يُودَع به ثانيةً حتى يُسحب، ولا يُسحب ما لم يُودَع: يُردّان بأسمائهما.
   والثنائيُّ واقعةً (`TaghyirBurhan.waqia`): `wadaa⇥ثنائيّ⇥قول⇥…` ما تودِعه جملتُه (وهو مقبول)، و`thunai⇥اسم⇥ثنائيّ` يُقرأ: فسطرُه حكمُه (maqbul أو naqis أو mardud) وعددُ ما زاد.
+  **والنصُّ واقعةً، بلا سطرٍ يُكتب لما يودِعه:** `nass⇥اسم⇥جملة` يحسبه من محارفها `IdaaNass.idaa`، فسطرُه حكمُها وعددُ ما زاد، وأقوالُه خواصُّ واقعتها (`IdaaTaghyir.khawass`) مكتوبةً
+  `اسم: زمن: علاقة` (`kitabatQawl`)، يُكتب بها ما في القوانين والأصول؛ و`nassthunai⇥اسم⇥ثنائيّ` النصُّ ببتّات بايتاته في UTF-8 (`IdaaTaghyir.nassMin`)، وما ليس نصًّا لا يودِع شيئًا.
+- `taghyir --nass <ملفّ>`: جملةٌ مشكولةٌ في كلّ سطر، اسمُها مصدرُها (اسمُ الملفّ) ورقمُها فيه: حكمُها، وما تغيّره (`taghyirL` على ما تودِعه `IdaaTaghyir.usulHukm`، بلا أصولٍ ولا قوانين)، وفي سطر `?`
+  ما يُظنّ في لفظها وليس فيه، والشاهدُ الذي يحتاجه (تعيينُ البنّاء، `mawquf`).
 - `taghyir --jadwal <mubarhanat.tsv>`: أثرُ سحب برهان كلّ مبرهنةٍ في جدول المبرهنات، وأثرُ سحب براهين كلّ وحدة (`saqitun`)؛ وبـ`--adad` عددُ الساقط لكلّ رقم؛ وبـ`--ism <اسم>`
   أسماءُ ما يسقط بسحبها.
 والمدخلُ المعيب يُردّ بخروج 2 بلا مخرج، وأوّلُ سطر الخطأ سببُه.
 -/
 
-open Qaida Nizam.TaghyirMarifi Nizam.TaghyirBurhan Nizam.AtharTaghyir Nizam.MarifaMahsuba
+open Qaida Nizam Nizam.TaghyirMarifi Nizam.TaghyirBurhan Nizam.AtharTaghyir Nizam.MarifaMahsuba
 
 /-- خطأٌ باسمه. -/
 def khata (s : String) : IO UInt32 := do
@@ -30,6 +36,7 @@ inductive Hadath where
   | sahb (ism : String)
   | tarh (ism : String) (w : List String)
   | thunai (ism : String) (bs : List Bool)
+  | nass (ism : String) (t : Option (List Char))
 
 structure Milaf where
   usul : List String := []
@@ -60,6 +67,8 @@ def qiraSatr (m : Milaf) (s : String) : Except String Milaf :=
         else .error "سحبُ اسمٍ غيرِ مودَع"
       | "tarh" :: ism :: w => if w.isEmpty then .error "طرحٌ بلا قول" else .ok { m with ahdath := m.ahdath ++ [.tarh ism w] }
       | ["thunai", ism, t] => (qiraThunai t).bind fun bs => m.audi ism (.thunai ism bs)
+      | ["nass", ism, t] => m.audi ism (.nass ism (some t.toList))
+      | ["nassthunai", ism, t] => (qiraThunai t).bind fun bs => m.audi ism (.nass ism (Nizam.IdaaTaghyir.nassMin bs))
       | "wadaa" :: t :: p :: w => (qiraThunai t).bind fun bs =>
         match fassir bs with
         | .maqbul _ => if m.wadaa.any (·.1 == bs) then .error "وضعٌ مكرَّر" else .ok { m with wadaa := m.wadaa ++ [(bs, p :: w)] }
@@ -85,6 +94,40 @@ def hukmIsm (bs : List Bool) : String :=
   | .maqbul _ => "maqbul"
   | .naqis _ => "naqis"
   | .mardud _ _ => "mardud"
+
+/-! ### ما أودعته جملةٌ مكتوبًا، بألفاظ المواصفة (`tahaqquq/dawabit/wadaa/wasf.md`) -/
+
+def kitabatShakhs : IdaaNass.Shakhs → String
+  | .mutakallim => "متكلم" | .mukhatab => "مخاطب" | .ghaib => "غائب"
+
+def kitabatDhikr : IdaaNass.Dhikr → String
+  | .kalima k => s!"k{k}" | .mudaf k x => s!"k{k}+k{x}" | .mudafDamir k s => s!"k{k}+{kitabatShakhs s}" | .damir s => kitabatShakhs s
+
+/-- حرفُ الجرّ برقم صفّه في جدول العوامل. -/
+def kitabatHarf (r : Nat) : String :=
+  match r with
+  | 35 => "من" | 36 => "إلى" | 37 => "عن" | 38 => "على" | 39 => "في" | 40 => "ب" | 41 => "ل" | 42 => "ك" | _ => s!"الصفّ {r}"
+
+def kitabatAlaqa : IdaaNass.Alaqa → String
+  | .hadath k => s!"حدث k{k}" | .minhu d => s!"منه {kitabatDhikr d}" | .naibuhu d => s!"نائبه {kitabatDhikr d}"
+  | .mansubuhu d => s!"منصوبه {kitabatDhikr d}" | .alayhi s => s!"عليه {kitabatShakhs s}" | .biharf r d => s!"بحرف {kitabatHarf r} {kitabatDhikr d}"
+  | .huwaHuwa m k => s!"هو_هو {kitabatDhikr m} {kitabatDhikr k}" | .kain r m j => s!"كائن {kitabatHarf r} {kitabatDhikr m} {kitabatDhikr j}"
+
+def kitabatZaman : IdaaNass.Zaman → String
+  | .mada => "مضى" | .halAwMustaqbal => "حال_أو_مستقبل" | .mustaqbal => "مستقبل" | .laDhikr => "لا_ذكر"
+
+def kitabatKhassa : IdaaTaghyir.Khassa → String
+  | .thabit z a => s!"{kitabatZaman z}: {kitabatAlaqa a}"
+  | .nafy z l => s!"{kitabatZaman z}: ليس معًا ({String.intercalate "، " (l.map kitabatAlaqa)})"
+
+/-- القولُ باسم جملته. وبعد آخر فاصلين «: » زمنٌ من أربعةٍ ثمّ علاقاتٌ لا «: » فيها، فلا تلتبس خاصّتان ولا اسمان. -/
+def kitabatQawl (ism : String) (k : IdaaTaghyir.Khassa) : String := s!"{ism}: {kitabatKhassa k}"
+
+def kitabatHukmNass : IdaaNass.Hukm → String
+  | .yudi q z _ => s!"يودِع\t{match q with | .muthbat => "مثبت" | .manfi => "منفي"}\t{kitabatZaman z}"
+  | .laYudi s => "لا_يودِع\t" ++ match s with
+    | .amr => "أمر" | .nahy => "نهي" | .istifham => "استفهام" | .tanbih => "تنبيه" | .taliq => "تعليق" | .mardud => "مردود"
+  | .laHukm => "لا_حكم"
 
 /-- الواقعةُ: سطرُها وعددُ ما زادت، ثمّ كلُّ زيادةٍ بشهادتها بعد أن يقبلها الفاحص. -/
 def tashghilWaqia (q : Qaida String) (l : List String) (ras : String) (w : List String) : IO (Option String) := do
@@ -116,12 +159,56 @@ def tashghilQaida (m : Milaf) : IO UInt32 := do
       let w := Nizam.TaghyirBurhan.waqia (wadaaMin m) bs
       if let some p ← tashghilWaqia q (usulS s) s!"thunai\t{ism}\t{hukmIsm bs}" w then return ← khata s!"شهادةٌ ردّها الفاحص: {p}"
       s := s ++ [(some ism, w)]
+    | .nass ism t =>
+      let h := (t.map IdaaNass.idaa).getD .laHukm
+      let w := (IdaaTaghyir.khawass h).map (kitabatQawl ism)
+      if let some p ← tashghilWaqia q (usulS s) s!"nass\t{ism}\t{if t.isSome then kitabatHukmNass h else "ليس_نصًّا"}" w then
+        return ← khata s!"شهادةٌ ردّها الفاحص: {p}"
+      s := s ++ [(some ism, w)]
     | .sahb ism =>
       kitabatSaqit s!"sahb\t{ism}" (saqitIsm q s (some ism)).eraseDups
       s := raddS s (some ism)
     | .tarh ism w =>
       kitabatSaqit s!"tarh\t{ism}" (saqitL q (usulS s) w).eraseDups
       s := tarhS s w
+  return 0
+
+/-! ## النصُّ جملًا بأسمائها -/
+
+/-- أشخاصُ الضمائر في الذكر والعلاقة. -/
+def dhikrShakhs : IdaaNass.Dhikr → List IdaaNass.Shakhs
+  | .mudafDamir _ s | .damir s => [s]
+  | _ => []
+
+def alaqaShakhs : IdaaNass.Alaqa → List IdaaNass.Shakhs
+  | .hadath _ => [] | .alayhi s => [s]
+  | .minhu d | .naibuhu d | .mansubuhu d | .biharf _ d => dhikrShakhs d
+  | .huwaHuwa a b | .kain _ a b => dhikrShakhs a ++ dhikrShakhs b
+
+/-- **ما يُظنّ في اللفظ وليس فيه**، ومعه الشاهدُ الذي يحتاجه (تعيينُ البنّاء): أنّ المنصوبَ وقع عليه الفعل، ومن الضمير، وأيُّ علاقات المنفيّ انتفى. -/
+def mawquf : IdaaNass.Hukm → List (String × String)
+  | .yudi q _ l =>
+    (l.filterMap fun a => match q, a with
+      | .muthbat, .mansubuhu d => some (s!"وقع الفعلُ على {kitabatDhikr d}", "شاهدُ سياق")
+      | _, _ => none) ++
+    ((l.flatMap alaqaShakhs).eraseDups.map fun s => (s!"من ال{kitabatShakhs s}", "شاهدُ تعيين")) ++
+    if q = .manfi && 1 < l.length then [("أيُّ علاقاتها انتفى", "شاهدُ تفصيل")] else []
+  | _ => []
+
+/-- كلُّ جملةٍ بحكمها، وما تغيّره وحدها (وتغييرُ النصّ مجموعُها: `IdaaTaghyir.taghyir_nass`)، وما بقي موقوفًا. والحكمُ يُحسب مرّةً لكلّ جملة. -/
+def tashghilNass (masdar : String) (js : List (List Char)) : IO UInt32 := do
+  let q : Qaida (IdaaTaghyir.Q String String) := ⟨"nass", []⟩
+  let ahkam := js.map IdaaNass.idaa
+  let c (p : IdaaNass.Hukm → Bool) := (ahkam.filter p).length
+  IO.println s!"masdar\t{masdar}\tjumal\t{js.length}\tyudi\t{c fun | .yudi _ _ _ => true | _ => false}\tla_yudi\t{c fun | .laYudi _ => true | _ => false}\tla_hukm\t{c (· == .laHukm)}"
+  for (m, i) in ahkam.zipIdx do
+    let D := (taghyirL q [] (IdaaTaghyir.usulHukm ⟨masdar, i + 1⟩ m)).eraseDups
+    IO.println s!"jumla\t{i + 1}\t{kitabatHukmNass m}\t{D.length}"
+    for p in D do
+      match p with
+      | .lahu .aradi (.inl _) (.inl k) => IO.println s!"+\t{kitabatKhassa k}"
+      | _ => return ← khata "تغييرٌ ليس خاصّةً عرضيّةً لواقعة جملة"
+    for (x, sh) in mawquf m do IO.println s!"?\t{x}\t{sh}"
   return 0
 
 /-! ## جدولُ المبرهنات -/
@@ -169,7 +256,7 @@ def talkhis (T : Array SaffM) (J : Jadwal) (awwal : Nat) : IO Unit := do
   for (k, w, own) in martabW.toList.take awwal do
     IO.println s!"wahda\t{k}\t{w}\t{own}"
 
-def istimal : String := "الاستعمال taghyir --qaida <ملفّ> | --jadwal <mubarhanat.tsv> [--adad | --ism <اسم>]"
+def istimal : String := "الاستعمال taghyir --qaida <ملفّ>… | --nass <ملفّ> | --jadwal <mubarhanat.tsv> [--adad | --ism <اسم>]"
 
 def asatirOf (path : String) : IO (Except String (List String)) := do
   try return .ok ((← IO.FS.readFile path).splitOn "\n")
@@ -177,12 +264,23 @@ def asatirOf (path : String) : IO (Except String (List String)) := do
 
 def main (args : List String) : IO UInt32 := do
   match args with
-  | ["--qaida", path] =>
+  | "--qaida" :: path :: rest =>
+    let mut ms : List (String × Milaf) := []
+    for p in path :: rest do
+      match ← asatirOf p with
+      | .error e => return ← khata e
+      | .ok A => match qiraMilaf A with
+        | .error e => return ← khata (if rest.isEmpty then e else s!"{e} في {p}")
+        | .ok m => ms := ms ++ [(p, m)]
+    for (p, m) in ms do
+      if !rest.isEmpty then IO.println s!"milaf\t{p}"
+      let r ← tashghilQaida m
+      if r != 0 then return r
+    return 0
+  | ["--nass", path] =>
     match ← asatirOf path with
     | .error e => khata e
-    | .ok A => match qiraMilaf A with
-      | .error e => khata e
-      | .ok m => tashghilQaida m
+    | .ok A => tashghilNass ((System.FilePath.mk path).fileName.getD path) ((A.filter fun s => !(s.isEmpty || s.startsWith "#")).map String.toList)
   | "--jadwal" :: path :: rest =>
     match ← asatirOf path with
     | .error e => khata e

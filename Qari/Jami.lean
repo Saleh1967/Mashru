@@ -1,5 +1,6 @@
 import Jisr.IstirjaIlal
 import Jisr.IlalQiyas
+import Nizam.IdaaQiyas
 import Jisr.Adawat
 import Jisr.QawaidJadwal
 import Aql.Makan

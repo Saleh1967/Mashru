@@ -1,0 +1,241 @@
+namespace Yad.IdaaFil
+open Jisr.FilMuwallad
+
+/-! ## الفعل: خلايا «كَتَبَ»، وصفُّها 459 في الجدول، ولاحقتُها الأولى (بلا لاحقة) -/
+
+def x : List Nat := [32, 72, 104]
+def r : List Nat := [8, 18, 26]
+def s : Jisr.AwzanJami.Saff := ⟨459, 20, 3, 3, [.asl 0 0, .asl 1 0, .asl 2 0]⟩
+def l : Lahiqa := ⟨[], 0, [(3, 0, 0)], []⟩
+def q : Fil := ⟨0, (3, 0, 0), [], false, false, false, false, [r], [459], true, 0⟩
+theorem hs : s ∈ sufuf 0 := by decide +kernel
+theorem hl : l ∈ lawahiqZ false x 0 := List.mem_cons_self
+theorem hq : q ∈ kullFil false false x := by decide +kernel
+theorem hr : r ∈ q.judhur := by decide +kernel
+theorem hf : q ∈ qiraatSaff false 0 x l s := by decide +kernel
+theorem hm : Muwallad false x q := kullFil_muwallad q hq
+shahid mem_judhurSaff (lugha := false) (kull := false) (z := 0) (s := s) (h := 0) (t := []) (x := x) (r := r)
+shahid yuwallid_iff (z := 0) (s := s) (h := 0) (t := []) (x := x) (r := r)
+shahid mem_filSaff (kull := false) (z := 0) (s := s) (l := l) (lugha := false) (n := false) (rs := [r]) (f := q)
+shahid qiraatSaff_muwallad (damir := false) (kull := false) (z := 0) (x := x) hs hl hf
+shahid damm_muwallad hm (l := []) (fun _ h => absurd h List.not_mem_nil) q List.mem_cons_self
+shahid kullFil_muwallad q hq
+shahid majmua_muwallad (damir := false) (kull := false) (x := x) q (by decide +kernel)
+shahid afal_muwallad (damir := false) (x := x) (f := q) (by decide +kernel)
+shahid damm_yahmil_q hr []
+shahid damm_yahmil (q := q) (l := [q]) ⟨q, List.mem_cons_self, rfl, rfl, rfl, rfl, rfl, hr⟩
+shahid majmua_yahmil hq hr
+shahid afal_tamm (damir := false) (x := x) (r := r) (z := 0) List.mem_cons_self hs hl (by decide +kernel) (by decide +kernel) (ft := (3, 0, 0)) List.mem_cons_self
+end Yad.IdaaFil
+
+namespace Yad.IdaaNass
+open Nizam.IdaaNass Jisr.Tahlil
+
+/-! ## القراءة: كلماتُ «كَتَبَ زَيْدٌ» بخلاياها ورسمها، ووحداتُها، وبنيتُها، ونسختُها -/
+
+def x : List Nat := [32, 72, 104]
+def w₀ : Lafz := ⟨⟨x, false, false⟩, false, false, false, false, false⟩
+def w₁ : Lafz := ⟨⟨[76, 47, 69, 59], false, false⟩, true, false, false, false, false⟩
+def ws : List Lafz := [w₀, w₁]
+def c : List Alaqa := [.hadath 1, .minhu (.kalima 2)]
+def vk : Wahda := ⟨x, 0, .fil, none, (0, 9, (3, 0, 0), true), [], false, false, true, some [[8, 18, 26]], false⟩
+def vz : Wahda := ⟨[76, 47, 69, 59], 1, .ism, none, (9, 0, (3, 0, 0), false), [1], false, false, true, none, false⟩
+def b : Bunya := { fil := some vk, anasir := [(vz, none)], nutq := [(vk, .fil), (vz, .unsur 0)] }
+def nu : Nuskha := ⟨.asl, 0, ws, 0⟩
+
+theorem hj : (0, [vk, vz]) ∈ jumal none ws 0 := by decide +kernel
+theorem hb₀ : (0, [vk]) ∈ badail w₀ 0 {} := by decide +kernel
+theorem eb : bunya [vk, vz] = some b := rfl
+theorem hb : b ∈ buna [vk, vz] := List.mem_cons_self
+theorem ha : vk ∈ ahad b := by decide +kernel
+theorem hu : (vz, none) ∈ b.anasir := List.mem_cons_self
+theorem hnu : nu ∈ nusakh ws := List.mem_cons_self
+shahid badail_raqm hb₀ vk List.mem_cons_self
+shahid jumal_raqm none ws 0 _ hj vk List.mem_cons_self
+shahid jumal_mawdi none ws 0 _ hj vk List.mem_cons_self
+shahid bunyaAux_ahad {} [vk, vz] b eb vk ha
+shahid bunya_ahad eb vk ha
+shahid buna_min hb
+shahid buna_ahad hb vk ha
+shahid bunyaAux_fil {} [vk, vz] b eb vk rfl
+shahid bunya_fil eb (v := vk) rfl
+shahid buna_fil hb (v := vk) rfl
+shahid arqam_fil (iz := 0) (b := b) (v := vk) (fl := none) rfl (a := .hadath 1) (by decide +kernel) 1 (by decide +kernel)
+shahid alaqatFil_ghayr 0 b vk none
+shahid mem_ahad_anasir hu List.mem_cons_self
+shahid arqam_dhikrU (iz := 0) (u := (vz, none)) (n := 2) (by decide +kernel)
+
+/-! والمجرورُ من «ذَهَبَ إِلَى الدَّارِ»، والخبرُ من «زَيْدٌ قَائِمٌ» -/
+def vj : Wahda := ⟨[2, 52, 11], 1, .jarr, some 36, (9, 9, (0, 0, 0), true), [], false, false, true, none, false⟩
+def vd : Wahda := ⟨[71, 68, 11, 62], 2, .ism, none, (9, 1, (3, 0, 0), false), [2], false, false, true, none, false⟩
+shahid arqam_shibh (iz := 0) (b := { shibh := [(vj, vd, none)] }) (a := .biharf 36 (.kalima 3)) (by decide +kernel) 3 (by decide +kernel)
+def vq : Wahda := ⟨[28, 11, 2, 109, 59], 2, .ism, none, (9, 0, (3, 0, 0), false), [1], false, false, true, none, false⟩
+def bi : Bunya := { anasir := [(vz, none), (vq, none)] }
+shahid arqam_ism (iz := 0) (b := bi) (m := (vz, none)) List.mem_cons_self (o := some (vq, none))
+  (fun _ h => Option.some.inj h ▸ List.mem_cons_of_mem _ List.mem_cons_self) (a := .huwaHuwa (.kalima 2) (.kalima 3)) (by decide +kernel) 2 (by decide +kernel)
+
+shahid nusakh_tul hnu
+theorem ht : .tahmil (.khabar .muthbat .mada c) ∈ nazarTarkib nu [vk, vz] := by decide +kernel
+theorem hn : .tahmil (.khabar .muthbat .mada c) ∈ nazarBunya nu [vk, vz] := by decide +kernel
+theorem hz : .tahmil (.khabar .muthbat .mada c) ∈ nazar nu [vk, vz] := by decide +kernel
+shahid nazarTarkib_tahmil ht
+shahid nazarBunya_khabar hn
+shahid nazar_khabar hz
+theorem tm : 1 < (murashshahunBunya b).length := by decide +kernel
+def m : Murashshah := (murashshahunBunya b)[1]'tm
+shahid nazarMurashshah_khabar (n := nu) (b := b) (m := m) (q := .muthbat) (z := .mada) (l := c) (by decide +kernel)
+theorem hbq : .khabar .muthbat .mada c ∈ baqiya ws := by decide +kernel
+shahid baqiya_nazar hbq
+shahid arqam_baqiya hbq (.hadath 1) (by decide +kernel) 1 (by decide +kernel)
+shahid hadath_muwallad hbq (k := 1) (by decide +kernel)
+def wm : List Lafz := [⟨⟨[52, 111], false, false⟩, false, false, false, false, false⟩, ⟨⟨[44, 35, 73, 107], false, false⟩, false, false, false, false, false⟩, w₁]
+def cm : List Alaqa := [.hadath 2, .minhu (.kalima 3)]
+shahid baqiya_manfi (ws := wm) (z := .mada) (l := cm) (by decide +kernel)
+
+/-! ## الكلمة -/
+def vh : Wahda := ⟨[5], 0, .damir, none, (9, 1, (3, 0, 0), true), [], false, false, true, none, false⟩
+def vl : Wahda := ⟨[54], 0, .adat, some 61, (9, 9, (0, 0, 0), true), [], false, false, true, none, false⟩
+def vy : Wahda := ⟨[44, 35, 73, 107], 0, .fil, none, (1, 9, (3, 0, 0), false), [3], false, false, true, some [[8, 18, 26]], false⟩
+def vi : Wahda := ⟨[34, 72, 11, 106, 47], 0, .ism, none, (9, 0, (3, 0, 2), false), [0, 2], false, true, true, none, false⟩
+def vb : Wahda := ⟨[106], 0, .jarr, some 40, (9, 9, (0, 0, 0), true), [], false, false, true, none, false⟩
+def vh₂ : Wahda := { vh with khalaya := [6] }
+def vw : Wahda := ⟨[112], 0, .rabit, some 50, (9, 9, (0, 0, 0), true), [], false, false, true, none, false⟩
+shahid filKalima_fil (d := false) (x := x) (k := 0) (p := (0, vk)) (by decide +kernel) rfl
+shahid biDamir_infix (s := [32, 72, 104, 5]) (q := (x, [5], 3, 0, 0)) (by decide +kernel)
+shahid filDamir_fil (s := [32, 72, 104, 5]) (k := 0) (p := (0, [vk, vh])) (by decide +kernel) List.mem_cons_self rfl
+shahid lamFil_fil (s := [54, 44, 35, 73, 107]) (k := 0) (p := (0, [vl, vy])) (by decide +kernel) (List.mem_cons_of_mem _ List.mem_cons_self) rfl
+shahid ismDamir_naw (s := [34, 72, 11, 106, 47]) (al := false) (k := 0) (a := [vi]) (by decide +kernel) List.mem_cons_self
+shahid ismAlts_naw (s := [34, 72, 11, 106, 47]) (al := false) (k := 0) (a := [vi]) (by decide +kernel) List.mem_cons_self
+shahid jarrQiraat_naw (s := [106, 6]) (k := 0) (a := [vb, vh₂]) (by decide +kernel) List.mem_cons_self
+shahid hurufMufrada_naw ([52, 111], .adat, some 58) (by decide +kernel)
+shahid bilaRabitAlts_fil (s := x) (al := false) (k := 0) (lam := false) (p := (0, [vk])) (by decide +kernel) List.mem_cons_self rfl
+theorem hk : (0, [vk]) ∈ kamila w₀ 0 x := by decide +kernel
+shahid kamila_fil hk List.mem_cons_self rfl
+shahid bilaWasl_suffix x
+shahid alaKitaba_fil (fiha := false) (l := ⟨⟨112 :: x, false, false⟩, false, false, false, false, false⟩) (k := 0) (s := 112 :: x) (p := (0, [vw, vk]))
+  (by decide +kernel) (List.mem_cons_of_mem _ List.mem_cons_self) rfl
+shahid qiraatKalima_fil (l := w₀) (k := 0) (w := {}) (p := (0, [vk])) (by decide +kernel) List.mem_cons_self rfl
+shahid badail_fil hb₀ List.mem_cons_self rfl
+theorem hmin : MinHu [(0, [])] [(0, [])] := fun p h => ⟨p, h, rfl⟩
+shahid MinHu.tasfiya hmin (fun _ => true)
+shahid MinHu.zid hmin (fun _ => true) (fun _ => true)
+shahid muwazana_min (fi := false) (j := kamila w₀ 0 x) (p := (0, [vk])) (by decide +kernel)
+
+/-! ## الجمع -/
+def rs : List Qiraa := [.khabar .muthbat .mada c, .khabar .muthbat .mada [.hadath 1]]
+theorem jm : jamia rs = .yudi .muthbat .mada [.hadath 1] := by decide
+def rn : List Qiraa := [.khabar .manfi .mada c]
+theorem jn : jamia rn = .yudi .manfi .mada c := by decide
+shahid mithl_iff (l := c) (l' := c)
+shahid jamia_talab (rs := [.talab .amr]) (s := .amr)
+shahid jamia_muthbat (rs := rs) (z := .mada) (c := [.hadath 1])
+shahid mem_jamia jm (.hadath 1)
+shahid jamia_manfi (rs := rn) (z := .mada) (l := c)
+shahid jamia_lazim jm (.hadath 1)
+shahid jamia_nafy jn (fun _ => False)
+shahid nafy_la_yuayyin jn (a := .hadath 1) (b := .minhu (.kalima 2)) (by decide) (by decide)
+shahid lazim_yudaa (rs := rs) (by decide) (fun z => by cases z <;> decide) (a := .hadath 1) (fun I h => by
+  obtain ⟨r, hr, hs⟩ := h
+  simp only [rs, List.mem_cons, List.not_mem_nil, or_false] at hr
+  rcases hr with rfl | rfl <;> exact hs _ List.mem_cons_self)
+shahid jamia_tartib (rs := rs) (rs' := rs.reverse) (fun _ => List.mem_reverse.symm)
+shahid jamia_tanqus (rs := [.khabar .muthbat .mada c]) (rs' := rs) (by decide) (fun r h => by
+  rw [List.mem_singleton.1 h]; exact List.mem_cons_self) jm
+
+/-! ## الجملةُ من نصّها -/
+def t : List Char := "كَتَبَ زَيْدٌ".toList
+def tn : List Char := "لَمْ يَكْتُبْ زَيْدٌ".toList
+theorem h : idaa t = .yudi .muthbat .mada c := Nizam.IdaaTaghyir.shahid_nafy_madi.1
+theorem hm : idaa tn = .yudi .manfi .mada cm := Nizam.IdaaTaghyir.shahid_nafy_madi.2.1
+theorem hkc : .hadath 1 ∈ c := List.mem_cons_self
+shahid idaa_yudi (t := t) (q := .muthbat) (z := .mada) (l := c)
+shahid alfaz_tul (t := t) (idaa_yudi.1 h).2.1
+shahid idaa_arqam h (.hadath 1) hkc 1 (by decide)
+shahid idaa_lazim h (.hadath 1)
+shahid idaa_tamm (t := t) (idaa_yudi.1 h).1 (idaa_yudi.1 h).2.1 (List.ne_nil_of_mem hbq) (a := .hadath 1) ((idaa_lazim h _).1 hkc) (z := .mada)
+  (fun r hr => by
+    obtain ⟨l, rs', e, he, _⟩ := jamia_muthbat.1 (idaa_yudi.1 h).2.2
+    rw [e] at hr
+    rcases List.mem_cons.1 hr with rfl | hr
+    · exact ⟨l, rfl⟩
+    · exact he r hr)
+shahid idaa_nafy hm
+shahid idaa_hadath h hkc
+shahid idaa_la_yakhlu h
+shahid hukmM_tafsil [] m
+end Yad.IdaaNass
+
+namespace Yad.IdaaTaghyir
+open Nizam.IdaaNass Nizam.IdaaTaghyir Nizam.TaghyirMarifi Nizam.TaghyirBurhan
+open Yad.IdaaNass (t tn c cm h hm hkc)
+
+/-! ## التغيير: قاعدةٌ بلا قوانين وأصولٌ خالية، واسمُ الجملة الأولى في مصدر -/
+
+abbrev P := Q Unit Unit
+def q : Qaida.Qaida P := ⟨"", []⟩
+def A : P → Prop := fun _ => False
+def i : Ism := ⟨"م", 1⟩
+theorem hq : ∀ r ∈ q.qawanin, Shakl r := fun _ h => nomatch h
+theorem hA : BilaTarqiya A := fun _ _ h => h
+theorem hj : Jadid i A := ⟨fun _ _ h => h, fun _ h => h⟩
+def k : Khassa := .thabit .mada (.hadath 1)
+theorem hkh : k ∈ khawass (idaa t) := by rw [h]; exact List.mem_cons_self
+def p : P := .lahu .aradi (.inl i) (.inl k)
+theorem hp : p ∈ usul i t := mem_usul.2 ⟨k, hkh, rfl⟩
+theorem htg : taghyir q A (· ∈ usul i t) p := mudaa_taghyir hq hj hp
+theorem la : ∀ q z l, idaa "اذْهَبْ".toList ≠ .yudi q z l := by
+  have : idaa "اذْهَبْ".toList = .laYudi .amr := by decide +kernel
+  intro q z l; rw [this]; exact fun e => nomatch e
+shahid khawass_sadiqa h (fun _ _ => True)
+shahid mem_usul (T := Unit) (K := Unit) (h := i) (t := t) (p := p)
+shahid bilaTarqiya_idaa hA i t
+shahid jawhari_thabit (h := i) (t := t) hq hA (.inl i) (.inl k)
+shahid la_yataadda (h := i) (t := t) hq hA (x := .inr ()) (by simp) .aradi (.inl k)
+shahid asl_min_shakl hq (B := fun x => x = .siyaq (.inl i)) (p := .siyaq (.inl i)) (fun _ _ _ e => nomatch e) (.asl rfl)
+shahid taghyir_biismiha hq hA htg
+shahid la_idaa_la_taghyir q A i la p
+shahid bila_ism hq hj .aradi (.inl k)
+shahid taghyir_iff (t := t) hq hA hj p
+shahid mudaa_taghyir hq hj hp
+shahid taghyir_aynuh (t := t) hq hA hj (fun _ _ _ _ h => h) p
+shahid la_qabiliyya_bila_luzum (t := t) hq hA hj (k := ()) (fun _ _ h => h) .aradi (.inl i)
+shahid mem_usulNass (T := Unit) (K := Unit) (m := "م") (js := [t]) (p := p)
+shahid taghyir_nass hq hA "م" [t, tn] p
+shahid la_tanaqud_min_lafz (fun i => if i.mawdi = 1 then t else tn)
+shahid taarud_iff (z := .mada) (z' := .mada) (l := c) (l' := c) (by decide) id
+shahid taarud_nass h hm id
+shahid la_taarud_quwwa h h id
+shahid utf8_bayt 0x643 (by decide) 0xD9 (by decide)
+shahid thumaniyat_bitat [0xD9] (by decide)
+shahid decodeN_encodeAll [0x643] 1 (by decide) (by decide)
+shahid tul_encodeAll [0x643]
+shahid char_hadd 'ك'
+shahid nassMin_iff (bs := thunai t) (t := t)
+shahid waqiaThunai_nass (T := Unit) (K := Unit) i t
+theorem laNass : ¬ ∃ t, thunai t = [true] := fun ⟨t, e⟩ => by
+  have := shahid_ghayr_nass.1
+  rw [nassMin_iff.2 e] at this
+  exact nomatch this
+shahid waqiaThunai_ghayr q A i laNass p
+shahid BurhanIdaa.asl burhan_idaa h
+shahid BurhanIdaa.diqqa burhan_idaa (t := t) (z := .mada) (l := c)
+shahid BurhanIdaa.biism burhan_idaa i t hq hA
+shahid BurhanIdaa.aynuh burhan_idaa i t hq hA hj p
+shahid BurhanIdaa.nass burhan_idaa "م" [t, tn] hq hA p
+shahid BurhanIdaa.sahb burhan_idaa q (fun _ _ => False) i t (fun _ h => h) [] (fun _ h => nomatch h) p
+shahid BurhanIdaa.thunaiyy burhan_idaa (T := Unit) (K := Unit) i (thunai t)
+end Yad.IdaaTaghyir
+
+namespace Yad.IdaaDabit
+open Nizam.IdaaNass Nizam.IdaaNass.Dabit
+shahid qarinWadia_sawab (taw := [.hadath 1]) (makh := [.hadath 1])
+shahid qarinWadia_zaida (taw := [.hadath 1]) (makh := [.hadath 1, .hadath 2])
+end Yad.IdaaDabit
+
+/-! ## المساعدتان `ghayr`: فروضُهما لا تجتمع (ما ليس «له» لا يتغيّر بإيداع نصّ) -/
+
+farigha Nizam.IdaaTaghyir.taghyir_biismiha.ghayr (fun hq => fun hn hp => by
+  obtain ⟨k, e⟩ := Nizam.IdaaTaghyir.taghyir_biismiha.ghayr hq hn hp; exact hn _ _ _ e)
+farigha Nizam.IdaaTaghyir.taghyir_nass.ghayr (fun hq => fun hn h1 h2 => by
+  obtain ⟨i, t, _, ht⟩ := Nizam.IdaaTaghyir.taghyir_nass.ghayr hq hn h1 h2
+  obtain ⟨k, e⟩ := Nizam.IdaaTaghyir.taghyir_biismiha.ghayr hq hn ht; exact hn _ _ _ e)

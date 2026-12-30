@@ -213,6 +213,11 @@
       أمثلةٌ باليد (ومثالُ مرفق المالك على قواعده)، وعرّافٌ كتبه البنّاءُ في بايثون على 120 قاعدةً عشوائيّةً ببذرةٍ ثابتة وسجلٍّ بأسمائه يقابل التغييرَ والساقطَ (بسحب اسمٍ وبطرح أقوال)
       ويعيد فحصَ كلّ شهادةٍ خطوةً خطوة، وسحبُ واقعةٍ باسمها في آخر الأعمال يقابله الملفُّ نفسُه بلا تلك الواقعة، وإيداعُ ما بقي منها آخرًا، وأثرُ سحب كلّ مبرهنةٍ في jadawil/mubarhanat.tsv ببحثٍ على الرسم لا بمسحة، والمُدخَلُ الخاطئ يخرج 2 بلا مخرج، دائمًا؛ واقتباساتُ الوثيقة من الكتب
       المختومة في أسطرها إن حضر المودَع.
+  ٥ت٣٩. ما تودِعه الجملةُ في المعرفة (tahaqquq/test_wadaa.py؛ Nizam/IdaaNass.lean وNizam/IdaaTaghyir.lean والأداة taghyir بـ--nass وأسطر nass في --qaida؛ طلبُ المالك 2026-12-29، 23:24):
+      جملٌ بمتوقَّعٍ كتبه البنّاءُ باليد من مواصفة الضابط (tahaqquq/wadaa/jumal.txt)، ومولِّداتُ تصريفٍ وقوالبَ وجملٍ ببذرةٍ ثابتة (tahaqquq/wadaa/muwallid.py) يُسمّى ما خالفها بسببه ولا زيادةَ فيه،
+      والنصُّ واقعةً باسمها يقابله إغلاقٌ كُتب هناك وتُعاد شهاداتُه، وثنائيُّ النصّ بقلب بتّاته يقابله فاكُّ UTF-8 في بايثون، والمُدخَلُ الخاطئ يخرج 2 بلا مخرج، دائمًا وبلا مودَع.
+  ٥ص١٩. ضابطُ «ما تودِعه الجملةُ في المعرفة» المجمَّد (tahaqquq/test_wadaa_dabit.py؛ Nizam/IdaaNass.lean): مثلُ ٥ص، بحقوله الخمسة (الحكم، القوّة، الزمن،
+      القائمة، السبب) وفئاته الخمس وأصنافه الثمانية، دائمًا؛ وأسانيدُ الحالات على المودَعات إن حضرت.
   ٥ت٢٥. استخراجُ سجلّ baseline_v0 من دفتر Colab (tahaqquq/test_nabt65.py؛ scripts/istikhraj_nabt65.py): على دفترٍ مصنوعٍ بصورة الأصل
       (أصولٌ مضمَّنة، تشغيلان، كتلُ SLGE3_FILE بمخرجٍ مقطَّع) يخرج المستخرِجُ 0 والملفّاتُ بايتًا والشهودُ الأربعة صادقةٌ والمقاييسُ المعادةُ والعدُّ
       المتساهل باليد؛ وأربعةُ مداخلَ معيبة (بصمةٌ مزروعة، سطرُ RAW مخالف، sha256 في metrics مخالف، خليّةُ 7 بعددٍ مخالف) كلٌّ يُسمّى ويخرج 1، دائمًا؛
@@ -411,6 +416,10 @@ IKHTIBARAT_TAFRAT = (
     # من 11 إلى 21 ثانية (وحده بالمودَعات في الجلسة 2026-12-29، بحسب ما يجري معه). يشغّل taghyir (Nizam/TaghyirMarifi وNizam/AtharTaghyir وما يستوردانه من Aql/Qaida وAql/Waqi) ويقرأ jadawil/mubarhanat.tsv؛ وطفراتُ
     # Aql/Qaida وAql/Waqi القائمةُ يقتلها البناءُ قبله.
     "tahaqquq/test_taghyir.py",
+    # ستٌّ وثلاثون ثانية (وحده في الجلسة 2026-12-30). يشغّل taghyir على الجمل (Nizam/IdaaNass وNizam/IdaaTaghyir وما يستوردانه)؛ وطفراتُ ما تحتهما القائمةُ قبله (Dal/QiraaTahsil،
+    # Dal/Tahsil، Jisr/Tahlil، Nizam/Rabt…) يقتلها ما قبله كما كان، ولا يبلغه منها إلّا ما نجا.
+    "tahaqquq/test_wadaa.py",
+    "tahaqquq/test_wadaa_dabit.py",
     # تسعةٌ هي الأثقلُ زمنًا بأقلّ تشغيلين في الجلسة 2026-12-28 (آلةٌ بنواتين وبالمودَعات: من 9.4 ث إلى 75.7) بعد استثناء test_sura.py (12.6)،
     # جُعلت قبل الأربعة الأخيرة، فلا يجري منها على طفرةٍ إلّا ما يذكرها أو يسمّي ملفَّها (tartib_ikhtibarat)، أو ما نجت ممّا قبله.
     # وtest_athar_dabit.py بقي في موضعه: 45.6 ث في التشغيل الأوّل، و1.4 في الثاني.
@@ -1660,6 +1669,14 @@ def band_5(report, fails, run):
     report.append(f"٥ت٣٨ {out.strip().splitlines()[-1] if out.strip() else 'التغيير المعرفي: ?'}")
     if code != 0:
         fails.append("اختبار التغيير المعرفيّ فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_wadaa.py"])
+    report.append(f"٥ت٣٩ {out.strip().splitlines()[-1] if out.strip() else 'ما تودعه الجملة: ?'}")
+    if code != 0:
+        fails.append("اختبار ما تودِعه الجملةُ في المعرفة فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_wadaa_dabit.py"])
+    report.append(f"٥ص١٩ {out.strip().splitlines()[-1] if out.strip() else 'ضابطُ ما تودعه الجملة: ?'}")
+    if code != 0:
+        fails.append("اختبار ضابط ما تودِعه الجملةُ فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_nabt65.py"])
     report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'استخراج baseline_v0: ?'}")
     if code != 0:
