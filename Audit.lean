@@ -255,6 +255,7 @@ import Nizam.IdaaTaghyir
 import Nizam.IdaaShawahid
 import Nizam.IdaaDabit
 import Nizam.IdaaQiyas
+import Nizam.MasaratQiyas
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7592,3 +7593,23 @@ import Nizam.IdaaQiyas
 #print axioms Nizam.IdaaNass.Dabit.natija_fia
 #print axioms Nizam.IdaaNass.Dabit.akhta_1
 #print axioms Nizam.IdaaNass.Dabit.azwaj_1
+#print axioms Nizam.MasaratNass.irsa_muayyan
+#print axioms Nizam.MasaratNass.inn_la_yudi
+#print axioms Nizam.MasaratNass.law_jawab_la_yudi
+#print axioms Nizam.MasaratNass.law_shart_la_yuthbat
+#print axioms Nizam.MasaratNass.lawla_qutb
+#print axioms Nizam.MasaratNass.ma_la_haffa
+#print axioms Nizam.MasaratNass.innama_wahida
+#print axioms Nizam.MasaratNass.mawsul_sila_la_tudi
+#print axioms Nizam.MasaratNass.mawsul_marsa
+#print axioms Nizam.MasaratNass.Dabit.qarin_sawab
+#print axioms Nizam.MasaratNass.Dabit.qarin_imtina
+#print axioms Nizam.MasaratNass.Dabit.qarinGh_ikhtilaf
+#print axioms Nizam.MasaratNass.Dabit.qarin_shawahid
+#print axioms Nizam.MasaratNass.Dabit.majal
+#print axioms Nizam.MasaratNass.Dabit.makharij_halat
+#print axioms Nizam.MasaratNass.Dabit.natija
+#print axioms Nizam.MasaratNass.Dabit.natija_haql
+#print axioms Nizam.MasaratNass.Dabit.natija_fia
+#print axioms Nizam.MasaratNass.Dabit.akhta_1
+#print axioms Nizam.MasaratNass.Dabit.azwaj_1
