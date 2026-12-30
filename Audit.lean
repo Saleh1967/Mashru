@@ -238,6 +238,7 @@ import Dal.JumlaMawdi
 import Nizam.Jami
 import Jisr.MabniJabr
 import Jisr.SullamImtidad
+import Jisr.IkhtibarMabni
 import Dal.QattaTamm
 import Nizam.Taghtiya
 import Nizam.AlaBitat
@@ -7617,3 +7618,22 @@ import Nizam.IdaaQiyas
 #print axioms Jisr.SullamImtidad.hadd_4_yamna_adawat
 #print axioms Jisr.SullamImtidad.khumasi_marfud_bil_hadd4
 #print axioms Jisr.SullamImtidad.bKind_qarar
+-- اختبارُ المبنيّات على حدّ الواجهة 4c وبناءُ البرهان من المبنيّ وأنماط الأوزان (Jisr/IkhtibarMabni.lean؛ بتفويض المالك 2026-12-30 23:57): 18 مبرهنة، 15 على الشاهد وتعريفيّة وعدد «لكلّ» 2
+#print axioms Jisr.IkhtibarMabni.fil_usul_arba
+#print axioms Jisr.IkhtibarMabni.khumasi_asma
+#print axioms Jisr.IkhtibarMabni.hadd_sinf
+#print axioms Jisr.IkhtibarMabni.fawq_arba
+#print axioms Jisr.IkhtibarMabni.fil_mabni_arba
+#print axioms Jisr.IkhtibarMabni.rabt_hadd
+#print axioms Jisr.IkhtibarMabni.mabni_kull_satr
+#print axioms Jisr.IkhtibarMabni.wad_yuwafiq_khalaya
+#print axioms Jisr.IkhtibarMabni.qabl_bad_murab
+#print axioms Jisr.IkhtibarMabni.madi_akhir_fatha
+#print axioms Jisr.IkhtibarMabni.amr_akhir_sukun
+#print axioms Jisr.IkhtibarMabni.mudari_murab
+#print axioms Jisr.IkhtibarMabni.salim_iff
+#print axioms Jisr.IkhtibarMabni.Burhan.salim_asl
+#print axioms Jisr.IkhtibarMabni.Burhan.salim_bina
+#print axioms Jisr.IkhtibarMabni.shahid_burhan_darab
+#print axioms Jisr.IkhtibarMabni.burhan_la_yukhalif_alama
+#print axioms Jisr.IkhtibarMabni.khumasi_fil_marfud
