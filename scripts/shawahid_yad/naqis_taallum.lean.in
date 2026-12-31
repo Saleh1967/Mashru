@@ -1,0 +1,63 @@
+namespace Yad.NaqisTaallum
+open Nizam.Baqi Nizam.Naqis Nizam.NaqisTaallum
+
+/-! ## مسارُ التعلّم للمفهوم الناقص: تطبيقاتٌ مغلقةٌ على فضاءٍ صغير
+
+`fada3` ثلاثُ فرضيّاتٍ ذرّيّةٍ «٠» و«١» و«٢» (متبقّيها عند المعلوم 0 والمنفيّ 0: [7])، و`ftn` فضاءٌ من فرضيّتين تلزمهما الذرّةُ ٠
+(«٠» و«٠ و١»)، و`os1` ملاحظتان: عالمُ القناع 3 يصدق فيه المفهومُ، وعالمُ القناع 1 كذلك. وحدُّ هذه الشواهد: تُثبت أنّ فروضَ كلّ مبرهنةٍ
+تجتمع على هذه المعطيات لا أنّ المبرهنةَ مفيدةٌ ولا أنّ الفضاءَ يحوي النموذجَ الصادق في أيّ ميدان. -/
+
+def os1 : List (Nabt.RuleLearning.Observation Nat) := [.known 3 true, .known 1 true]
+def ftn : List Sigha := [.dharra 0, .wa (.dharra 0) (.dharra 1)]
+
+theorem hyq7 : Yaqini fada3 0 0 7 := by unfold Yaqini; decide
+
+theorem htr : ∀ o ∈ os1, Nabt.RuleLearning.Truthful taqyim (.dharra 0) o := by
+  intro o ho
+  simp only [os1, List.mem_cons, List.not_mem_nil, or_false] at ho
+  rcases ho with rfl | rfl
+  · show taqyim (.dharra 0) 3 = true
+    decide
+  · show taqyim (.dharra 0) 1 = true
+    decide
+
+theorem hcons : Nabt.RuleLearning.consensus taqyim fada3 (0 ||| 7) = some true := by
+  rw [Nabt.RuleLearning.consensus_some_iff]
+  refine ⟨by decide, ?_⟩
+  intro f hf
+  simp only [fada3, List.mem_cons, List.not_mem_nil, or_false] at hf
+  rcases hf with rfl | rfl | rfl <;> (show taqyim _ 7 = true; decide)
+
+theorem htan : Tanabbu ftn 0 0 0 :=
+  (testBit_tanabbuMask (fs := ftn) (K := 0) (D := 0) (by decide) (by decide) 0).1 (by decide)
+
+/-! ## الإكمالُ اليقينيّ والمتبقّي -/
+shahid qima_jami (fun i => i.testBit 0) fada3
+shahid yaqini_iff_yukmil_jami fada3 0 0 7
+shahid yaqini_iff_kull fada3 0 0 7
+shahid yaqini_iff_consensus fada3 0 0 7
+shahid sahih_haqiqi (fs := fada3) (K := 0) (D := 0) (s := 7) (t := .dharra 0) (by decide) hyq7
+shahid sahih_consensus (fs := fada3) (K := 0) (s := 7) (t := .dharra 0) (by decide) hcons
+shahid mem_baqi_jami_iff fada3 0 0 7
+
+/-! ## المسارُ -/
+shahid masar_nil fada3
+shahid masar_cons fada3 (.known 3 true) [.known 1 true]
+shahid mem_masar_subset os1 fada3 (f := .dharra 0) (by decide)
+shahid masar_yabqa os1 fada3 (.dharra 0) (by decide) htr
+
+/-! ## الكلفةُ لا ترتفع -/
+shahid yaqini_mono (fs := fada3) (gs := [.dharra 0]) (by decide) (K := 0) (D := 0) (s := 7) hyq7
+shahid yaqini_update fada3 (.known 3 true) (K := 0) (D := 0) (s := 7) hyq7
+shahid yaqini_update_iff fada3 0 0 7 (.known 3 true)
+shahid taklifa_la_tazid (fs := fada3) (gs := [.dharra 0]) (by decide) (K := 0) (D := 0) (x := 7) (by decide)
+shahid taklifa_masar fada3 os1 (K := 0) (D := 0) (x := 7) (by decide)
+shahid masar_sahih (fs := fada3) (os := os1) (t := .dharra 0) (by decide) htr (K := 0) (D := 0) (x := 1) (by decide)
+shahid shahid_masar_sahih 1 (by decide)
+
+/-! ## التنبّؤ -/
+shahid tanabbu_sahih (fs := ftn) (K := 0) (D := 0) (i := 0) (t := .dharra 0) (by decide) htan
+shahid tanabbu_yazid (fs := ftn) (gs := [.wa (.dharra 0) (.dharra 1)]) (by decide) (K := 0) (D := 0) (i := 0) htan
+shahid tanabbu_masar ftn [.known 3 true] (K := 0) (D := 0) (i := 0) htan
+shahid testBit_tanabbuMask (fs := ftn) (K := 0) (D := 0) (by decide) (by decide) 0
+end Yad.NaqisTaallum
