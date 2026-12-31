@@ -1,0 +1,46 @@
+namespace Yad.NaqisWiratha
+open Nizam.Baqi Nizam.NaqisWiratha Madlul.NaqsWiratha
+open Madlul.Tayin (Qism Qima Khawass)
+
+/-! ## جسرُ المتبقّي إلى دفتر الوراثة: تطبيقاتٌ مغلقةٌ على أقسامٍ وعُقَدٍ مبنيّة
+
+العُقَد الثلاث مبنيّةٌ في Nizam/NaqisWiratha.lean: `kTaghadhdhi` (التغذّي «نعم» وحدَه والباقي «لا حكم»)، و`kNabat` (الحياةُ الثلاث «نعم» والانتقالُ «لا»)،
+و`kTaghadhdhiAqlLa` (التغذّي «نعم» والعقلُ «لا»). والمبرهناتُ السبع `shahid_*` في الملفّ مغلقةٌ بلا معطيات فلا تطبيقَ عليها. وحدُّ هذه الشواهد: تُثبت أنّ فروضَ كلّ مبرهنةٍ تجتمع على هذه المعطيات لا أنّ المبرهنةَ مفيدةٌ
+ولا أنّ جدولَ `matlub` صحيحٌ للّغة. -/
+
+/-! ## الخاصّةُ رقمًا وأقنعتُها -/
+shahid raqm_inj (x := .numuw) (y := .numuw) rfl
+shahid testBit_qinaa (talabP .nabat) 1
+shahid maskOf_talab .nabat
+shahid naqsMask_naqs .insan kTaghadhdhi
+shahid mardud_eq .jamad kTaghadhdhi
+
+/-! ## أحوالُ الخاصّة -/
+shahid hal .insan (qimaOf kTaghadhdhi) .numuw (by decide)
+shahid muwafiq_talab (q := .insan) (g := qimaOf kTaghadhdhi) (x := .taghadhdhi) (by decide)
+shahid mukhalif_talab (q := .insan) (g := qimaOf kTaghadhdhiAqlLa) (x := .aql) (by decide)
+shahid naqsP_talab (q := .insan) (g := qimaOf kTaghadhdhi) (x := .numuw) (by decide)
+
+/-! ## المتبقّي لمسارٍ عامّ ولصيغة القسم -/
+shahid mem_baqi_masar 0 0 [0, 2] 5
+shahid testBit_qat_qism .insan (qimaOf kTaghadhdhi) 1
+shahid not_any_mukhalif (q := .insan) (g := qimaOf kTaghadhdhi) (by decide) .numuw
+shahid manfi_sifr (q := .insan) (g := qimaOf kTaghadhdhi) (by decide)
+shahid qat_eq_naqsMask (q := .insan) (g := qimaOf kTaghadhdhi) (by decide)
+shahid qat_and_manfi_ne (q := .insan) (g := qimaOf kTaghadhdhiAqlLa) (by decide)
+shahid mem_baqi_qism .insan (qimaOf kTaghadhdhi) 30
+shahid mem_baqi_wiratha .insan kTaghadhdhi 30
+shahid baqi_nil_iff .insan kTaghadhdhiAqlLa
+shahid maskOf_eq_zero_iff [1, 2]
+
+/-! ## أحكامُ دفتر nabt تُقرأ من المتبقّي -/
+shahid sifr_fi_baqi_iff .nabat kNabat
+shahid murakhkhas_iff_baqi .nabat kNabat
+shahid mardud_iff_baqi .insan kTaghadhdhiAqlLa
+shahid muallaq_iff_baqi .insan kTaghadhdhi
+
+/-! ## اللازمُ في كلّ إكمالٍ هو الناقص -/
+shahid mem_naqs_iff_bit .insan kTaghadhdhi .numuw
+shahid lazim_iff_naqs .insan kTaghadhdhi (by decide) .numuw
+
+end Yad.NaqisWiratha
