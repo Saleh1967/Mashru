@@ -1,9 +1,9 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 563,
-  "muwazzafa": 394,
-  "ghayr_muwazzafa": 169,
+  "wahdat": 564,
+  "muwazzafa": 396,
+  "ghayr_muwazzafa": 168,
   "mudaat": 67,
   "mudaat_ghayr_mustamala": 14,
   "mudaat_la_tujlab": 38,
@@ -24,7 +24,7 @@
    "mudir": 92,
    "mufrad": 34,
    "nabtBridge": 20,
-   "naqis": 52,
+   "naqis": 54,
    "qanunJadwal": 4,
    "qari": 62,
    "rabt": 85,
@@ -189,7 +189,6 @@
   "Nabt.ReadingEnumeration",
   "Nabt.RecursiveLicensedAlgebra",
   "Nabt.RecursiveSourceBridge",
-  "Nabt.RuleLearning",
   "Nabt.RuleRouting",
   "Nabt.Shakhsiyya1Rules",
   "Nabt.Shakhsiyya3Rules",
@@ -2454,7 +2453,9 @@
   "Nabt.ReadingEnumeration": [],
   "Nabt.RecursiveLicensedAlgebra": [],
   "Nabt.RecursiveSourceBridge": [],
-  "Nabt.RuleLearning": [],
+  "Nabt.RuleLearning": [
+   "naqis"
+  ],
   "Nabt.RuleRouting": [],
   "Nabt.SemanticInference": [
    "athar",
@@ -2701,6 +2702,9 @@
    "naqis"
   ],
   "Nizam.NaqisSullam": [
+   "naqis"
+  ],
+  "Nizam.NaqisTaallum": [
    "naqis"
   ],
   "Nizam.Phi": [
