@@ -1,5 +1,7 @@
 import Nizam.NaqisSullam
 import Nizam.NaqisTaallum
+import Nizam.NaqisWiratha
+import Nizam.NaqisIkhtiar
 
 /-!
 # الأداة `naqis`: صيغةٌ موجبةٌ من مسارات ← حكمُها وإصلاحُها الأدنى واللازمُ والممكن
@@ -14,6 +16,12 @@ import Nizam.NaqisTaallum
       (قراءةُ البنّاء للجدول، لا نصُّ المرفق)، والملاحظةُ `@أ,ب=1` عالمٌ ذرّاتُه الصادقة أ وب وتسميتُه «تتحقّق» (`0` لا تتحقّق، `?` بلا تسمية)؛ فيُطبع لكلّ خطوةٍ
       (0 قبل أيّ ملاحظة ثمّ بعد كلّ واحدة): التسمية، وعددُ الفرضيّات الباقية وأسماؤها، والحالُ (فضاءٌ فارغ / تامّ / ناقص / ممتنع) للإكمال اليقينيّ
       (ما يُكمل **كلَّ** فرضيّةٍ باقية: `baqi K D (jami fs)`)، وإصلاحاتُه الدنيا، والذرّاتُ المتنبَّأ بلزومها (`tanabbuMask`).
+  naqis --wiratha [<خاصّة>=1|0|? ...]   وصلُ المتبقّي بدفتر الوراثة (`Nizam/NaqisWiratha.lean`): عقدةٌ بخواصّها الخمس (taghadhdhi numuw mawt intiqal aql؛ وما لم يُذكر «?» لا حكم)،
+      ولكلّ قسمٍ من الأقسام الأربعة (jamad nabat hayawan insan) سطرٌ بحقوله مفصولةً بجدولة: القسم، والحكم (تامّة: العقدةُ تستوفيه كلَّه، ناقصة: لها إكمالٌ،
+      ممتنعة: خاصّةٌ مخالفةٌ لما يطلبه)، والمتبقّي `baqi (maalum) (manfi) (sighaQism)`، والناقصُ `naqs q k` من دفتر الوراثة، والقسمُ الذي تحكم به `Tayin.sannif` على العقدة.
+  naqis --ikhtar <جدول.tsv>|--sullam [@ذرّات=1|0|? ...] [~ذرّات ...]   اختيارُ الشاهد التالي (`Nizam/NaqisIkhtiar.lean`): بعد الملاحظات `@…` (كما في `--taallum`) يُطبع لكلّ مرشَّحٍ
+      `~أ,ب` (عالمٌ ذرّاتُه الصادقة أ وب؛ و`~` وحدها العالمُ الفارغ) سطرٌ «المرشَّح⇥أسوأُ ما يبقى من الفضاء إن كانت أيُّ فرضيّةٍ باقيةٍ هي الصادقة»، ثمّ سطرُ
+      `ikhtar⇥المختار⇥أسوؤه`: أوّلُ ما أصغرُ أسوئه (أدنى الأسوأ في خطوةٍ واحدة لا في تسلسل)، و`ikhtar⇥-⇥-` إن لم يكن مرشَّحٌ أو كان الفضاءُ فارغًا. وغيرُ `@` و`~` وسيطٌ مجهول.
   `-ذرّة` تسحب ذرّةً من الحيّ، و`+ذرّة` تضيفها، و`!ذرّة` تمنعها (منفيّة: لا تدخل إصلاحًا).
 لكلّ صيغةٍ سطرٌ بحقوله مفصولةً بجدولة: الاسم، والحكم (تامّة: يكمل بما هو حيّ، ناقصة: لها إصلاح، ممتنعة: لا إصلاح بلا منفيّ)، والإصلاحاتُ الدنيا
 `{أ,ب}|{ج}`، واللازمُ (ما في كلّ إصلاح)، والممكنُ (ما في بعضها)؛ وما لا شيء فيه «-».
@@ -158,6 +166,86 @@ def tashgheelTaallum (m : Mudakhkhal) (toks : List String) : Except String (List
     out := out ++ [satrTaallum m.dharrat kd.1 kd.2 hy (obsT.getD i "?") (masarTaallum fs (os.take (i + 1)))]
   pure out
 
+/-- أسماءُ الخواصّ الخمس بترتيب خاناتها (`Madlul.NaqsWiratha.Khassa`). -/
+def ismKhassa : Madlul.NaqsWiratha.Khassa → String
+  | .taghadhdhi => "taghadhdhi"
+  | .numuw => "numuw"
+  | .mawt => "mawt"
+  | .intiqal => "intiqal"
+  | .aql => "aql"
+
+def ismQism : Madlul.Tayin.Qism → String
+  | .jamad => "jamad"
+  | .nabat => "nabat"
+  | .hayawan => "hayawan"
+  | .insan => "insan"
+
+/-- عقدةٌ من سطر الأوامر: `خاصّة=1|0|?` (نعم، لا، لا حكم). خاصّةٌ مكرَّرة أو مجهولة أو قيمةٌ مجهولة خطأٌ باسمها. -/
+def qiraaKhawass (toks : List String) : Except String Madlul.Tayin.Khawass := do
+  let mut k : Madlul.Tayin.Khawass := {}
+  let mut ra : List String := []
+  for t in toks do
+    match t.splitOn "=" with
+    | [n, v] =>
+      if ra.contains n then throw s!"خاصّةٌ مكرَّرة: {n}"
+      ra := ra ++ [n]
+      let q ← if v == "1" then pure Madlul.Tayin.Qima.naam
+        else if v == "0" then pure Madlul.Tayin.Qima.la
+        else if v == "?" then pure Madlul.Tayin.Qima.laHukm
+        else throw s!"قيمةٌ مجهولة في {t}: «{v}» (1 أو 0 أو ?)"
+      match n with
+      | "taghadhdhi" => k := { k with taghadhdhi := q }
+      | "numuw" => k := { k with numuw := q }
+      | "mawt" => k := { k with mawt := q }
+      | "intiqal" => k := { k with intiqal := q }
+      | "aql" => k := { k with aql := q }
+      | _ => throw s!"خاصّةٌ مجهولة: {n}"
+    | _ => throw s!"وسيطٌ مشوَّه: {t}"
+  pure k
+
+def asmaaKhawass (m : Nat) : List String :=
+  (Madlul.NaqsWiratha.Khassa.all.filter fun x => m.testBit (NaqisWiratha.raqm x)).map ismKhassa
+
+/-- سطرُ قسمٍ على عقدة: القسم، وحكمُ المتبقّي، والمتبقّي، وناقصُ دفتر الوراثة، وما تصنّفه `sannif`. -/
+def satrWiratha (k : Madlul.Tayin.Khawass) (q : Madlul.Tayin.Qism) : String :=
+  let g := Madlul.NaqsWiratha.qimaOf k
+  let b := (baqi (NaqisWiratha.maalum q g) (NaqisWiratha.manfi q g) (NaqisWiratha.sighaQism q)).eraseDups
+  let hukm := if b.isEmpty then "ممتنعة" else if b.contains 0 then "تامّة" else "ناقصة"
+  let islah := if b.isEmpty then "-" else "|".intercalate (b.map fun m => "{" ++ ",".intercalate (asmaaKhawass m) ++ "}")
+  let nq := (Madlul.NaqsWiratha.naqs q k).map ismKhassa
+  let sn := match Madlul.Tayin.sannif k with
+    | some q' => ismQism q'
+    | none => "-"
+  "\t".intercalate [ismQism q, hukm, islah, if nq.isEmpty then "-" else ",".intercalate nq, sn]
+
+/-- مرشَّحُ سؤالٍ من سطر الأوامر: `~ذرّات` عالمٌ ذرّاتُه الصادقة بفواصل (و`~` وحدها العالمُ الفارغ). -/
+def qiraaMurashshah (d : List String) (tok : String) : Except String Nat :=
+  let ds := (tok.drop 1).toString
+  qina d (if ds.isEmpty then [] else ds.splitOn ",")
+
+/-- فرضيّاتُ الجدول: كلُّ صيغةٍ باسمها وصيغتِها (`sighaOf` على مساراتها بأرقام ذرّاتها). -/
+def farDiyyat (m : Mudakhkhal) : Except String (List (String × Sigha)) :=
+  m.siyagh.mapM fun (n, ps) => do
+    let ids ← ps.mapM fun p => p.mapM (raqm m.dharrat)
+    pure (n, sighaOf ids)
+
+/-- اختيارُ الشاهد التالي (`Nizam.NaqisIkhtiar.ikhtar`): بعد الملاحظات `@…` يُطبع لكلّ مرشَّحٍ `~…` أسوأُ ما يبقى (`aswa`) على الفضاء المرشَّح،
+ثمّ سطرُ `ikhtar` باسم المختار (أوّلُ ما أصغرُ أسوئه) وأسوئه؛ و`ikhtar⇥-⇥-` إن لم يكن مرشَّحٌ أو كان الفضاءُ فارغًا. غيرُ `@` و`~` وسيطٌ مجهول. -/
+def tashgheelIkhtar (m : Mudakhkhal) (toks : List String) : Except String (List String) := do
+  let (cT, rest) := toks.partition (·.startsWith "~")
+  let (obsT, other) := rest.partition (·.startsWith "@")
+  if let some t := other.head? then throw s!"وسيطٌ مجهول: {t}"
+  let hy ← farDiyyat m
+  let os ← obsT.mapM (qiraaMulahaza m.dharrat)
+  let ws ← cT.mapM (qiraaMurashshah m.dharrat)
+  let g := masarTaallum (hy.map (·.2)) os
+  let satrat := (cT.zip ws).map fun (t, W) => t ++ "\t" ++ toString (NaqisIkhtiar.aswa g W)
+  let akhir :=
+    match (if g.isEmpty then none else NaqisIkhtiar.ikhtar g ws) with
+    | some W => "ikhtar\t" ++ ((cT.zip ws).find? (·.2 == W)).elim "-" (·.1) ++ "\t" ++ toString (NaqisIkhtiar.aswa g W)
+    | none => "ikhtar\t-\t-"
+  pure (satrat ++ [akhir])
+
 def tahmil (args : List String) : IO (Except String (Mudakhkhal × List String)) := do
   match args with
   | "--sullam" :: toks => pure (.ok (mudakhkhalSullam, toks))
@@ -168,6 +256,28 @@ def tahmil (args : List String) : IO (Except String (Mudakhkhal × List String))
   | [] => pure (.error "الاستعمال: naqis [--taallum] <جدول.tsv>|--sullam [±ذرّة|!ذرّة|@ذرّات=1|0|? ...]")
 
 def main (args : List String) : IO UInt32 := do
+  if let "--wiratha" :: rest := args then
+    match qiraaKhawass rest with
+    | .error e => do
+      IO.eprintln s!"naqis: {e}"
+      return 2
+    | .ok k => do
+      for q in [Madlul.Tayin.Qism.jamad, .nabat, .hayawan, .insan] do
+        IO.println (satrWiratha k q)
+      return 0
+  if let "--ikhtar" :: rest := args then
+    match ← tahmil rest with
+    | .error e => do
+      IO.eprintln s!"naqis: {e}"
+      return 2
+    | .ok (m, toks) =>
+      match tashgheelIkhtar m toks with
+      | .ok ls => do
+        for l in ls do IO.println l
+        return 0
+      | .error e => do
+        IO.eprintln s!"naqis: {e}"
+        return 2
   if let "--taallum" :: rest := args then
     match ← tahmil rest with
     | .error e => do
