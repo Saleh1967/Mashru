@@ -230,6 +230,10 @@
   ٥ت٤٢. الثنائيُّ الواحد (tahaqquq/test_thunai_wahid.py؛ Nizam/ThunaiWahid.lean والأداة thunai؛ بوّابة الهدف h4، قولُ المالك 2026-12-31، 01:31 «جعل كل باينري يحول
       الى معرفة محسوبة»): ثنائيّاتٌ مولَّدةٌ بمرمِّز UTF-8 في بايثون، ونصُّها والحكمُ والإيداعُ وعددُه بتوقّعاتٍ كتبها البنّاءُ باليد (حارسُ تراجعٍ لا توقّعٌ مستقلّ)،
       وغيرُ المقبول لا يودِع، والمُدخَلُ المعيبُ يُردّ بخروج 2 بلا مخرج؛ طفراتُه P2280–P2285 على Qari/Thunai.lean.
+  ٥ت٤٣. سلّمُ الامتدادات وحدودُ أصول الأفعال وأصناف الأدوات (tahaqquq/test_imtidad.py؛ Jisr/SullamImtidad.lean وJisr/IkhtibarMabni.lean والأداة imtidad؛ خارجَ مسار الهدف:
+      طلبُ المالك 2026-12-30 22:47 و23:57، سابقٌ لسجلّ الهدف): مخرجُ الأداة يطابق قراءةً مستقلّةً بالبايثون من نصوص Lean (السلّمُ بترتيبه ورتبه ولوازمه من SullamImtidad.lean،
+      وصفوفُ الأوزان والأدوات من AwzanJadwal.lean وAdawatJadwal.lean)، وتوقّعاتٍ كتبها البنّاءُ باليد (حدودُ الأصناف الثمانية، والخماسيُّ أسماءٌ كلُّه، وثمانيةٌ وثلاثون فوق أربع)،
+      ووسيطٌ زائدٌ يخرج 2 بلا مخرج؛ طفراتُه P2300–P2307 على Qari/Imtidad.lean.
   ٥ت٢٥. استخراجُ سجلّ baseline_v0 من دفتر Colab (tahaqquq/test_nabt65.py؛ scripts/istikhraj_nabt65.py): على دفترٍ مصنوعٍ بصورة الأصل
       (أصولٌ مضمَّنة، تشغيلان، كتلُ SLGE3_FILE بمخرجٍ مقطَّع) يخرج المستخرِجُ 0 والملفّاتُ بايتًا والشهودُ الأربعة صادقةٌ والمقاييسُ المعادةُ والعدُّ
       المتساهل باليد؛ وأربعةُ مداخلَ معيبة (بصمةٌ مزروعة، سطرُ RAW مخالف، sha256 في metrics مخالف، خليّةُ 7 بعددٍ مخالف) كلٌّ يُسمّى ويخرج 1، دائمًا؛
@@ -439,6 +443,8 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_masarat_dabit.py",
     # ثوانٍ معدودة (وحده في الجلسة 2026-12-31). يشغّل thunai (Nizam/ThunaiWahid وما يستورده)؛ وطفراتُ ما تحته القائمةُ يقتلها البناءُ أو ما يقتلها قبله.
     "tahaqquq/test_thunai_wahid.py",
+    # ثوانٍ معدودة (وحده في الجلسة 2026-12-31). يشغّل imtidad ويقرأ نصوصَ Lean وجدوليها.
+    "tahaqquq/test_imtidad.py",
     # تسعةٌ هي الأثقلُ زمنًا بأقلّ تشغيلين في الجلسة 2026-12-28 (آلةٌ بنواتين وبالمودَعات: من 9.4 ث إلى 75.7) بعد استثناء test_sura.py (12.6)،
     # جُعلت قبل الأربعة الأخيرة، فلا يجري منها على طفرةٍ إلّا ما يذكرها أو يسمّي ملفَّها (tartib_ikhtibarat)، أو ما نجت ممّا قبله.
     # وtest_athar_dabit.py بقي في موضعه: 45.6 ث في التشغيل الأوّل، و1.4 في الثاني.
@@ -1712,6 +1718,10 @@ def band_5(report, fails, run):
     report.append(f"٥ت٤٢ {out.strip().splitlines()[-1] if out.strip() else 'الثنائيّ الواحد: ?'}")
     if code != 0:
         fails.append("اختبار الثنائيّ الواحد فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_imtidad.py"])
+    report.append(f"٥ت٤٣ {out.strip().splitlines()[-1] if out.strip() else 'سلّم الامتدادات: ?'}")
+    if code != 0:
+        fails.append("اختبار سلّم الامتدادات وحدود المبنيّات فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_nabt65.py"])
     report.append(f"٥ت٢٥ {out.strip().splitlines()[-1] if out.strip() else 'استخراج baseline_v0: ?'}")
     if code != 0:
