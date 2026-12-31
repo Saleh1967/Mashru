@@ -255,6 +255,7 @@ import Nizam.IdaaTaghyir
 import Nizam.IdaaShawahid
 import Nizam.IdaaDabit
 import Nizam.IdaaQiyas
+import Nizam.ThunaiWahid
 import Nizam.MasaratQiyas
 
 -- المرحلة ١: الدال وحده
@@ -7593,6 +7594,22 @@ import Nizam.MasaratQiyas
 #print axioms Nizam.IdaaNass.Dabit.natija_fia
 #print axioms Nizam.IdaaNass.Dabit.akhta_1
 #print axioms Nizam.IdaaNass.Dabit.azwaj_1
+#print axioms Nizam.ThunaiWahid.hukmNass_maqbul
+#print axioms Nizam.ThunaiWahid.tafsir_thunai
+#print axioms Nizam.ThunaiWahid.tafsir_laNass
+#print axioms Nizam.ThunaiWahid.tafsir_wahid
+#print axioms Nizam.ThunaiWahid.mem_waqiaWahid
+#print axioms Nizam.ThunaiWahid.waqiaWahid_murakhkhas
+#print axioms Nizam.ThunaiWahid.waqiaWahid_ghayr
+#print axioms Nizam.ThunaiWahid.waqiaWahid_laNass
+#print axioms Nizam.ThunaiWahid.waqiaWahid_sub
+#print axioms Nizam.ThunaiWahid.waqiaWahid_la_taghyir
+#print axioms Nizam.ThunaiWahid.hukm_la_yakfi
+#print axioms Nizam.ThunaiWahid.idaa_la_yakfi
+#print axioms Nizam.ThunaiWahid.burhan_wahid
+#print axioms Nizam.ThunaiWahid.shawahid_hukm
+#print axioms Nizam.ThunaiWahid.shawahid_tafsir
+#print axioms Nizam.ThunaiWahid.shawahid_idaa
 #print axioms Nizam.MasaratNass.irsa_muayyan
 #print axioms Nizam.MasaratNass.inn_la_yudi
 #print axioms Nizam.MasaratNass.law_jawab_la_yudi

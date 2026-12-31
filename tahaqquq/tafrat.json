@@ -12886,5 +12886,161 @@
   "milaf": "Nizam/MasaratNass.lean",
   "min": "((madiMuthbat b).orElse fun _ => madiMuthbat (bilaLamFath b)).map fun y => (x, y) with",
   "ila": "(madiMuthbat (bilaLamFath b)).map fun y => (x, y) with"
+ },
+ {
+  "ism": "P2260_hadaf_bila_tadqiq",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "elif t[\"ism\"] not in audit:",
+  "ila": "elif False:"
+ },
+ {
+  "ism": "P2261_hadaf_taliq_satri_yubqa",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "if omq == 0 and zawj == \"--\":",
+  "ila": "if False and zawj == \"--\":"
+ },
+ {
+  "ism": "P2262_hadaf_tali_akhir",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "tali = next((i for i, m, _ in natija if not m), None)",
+  "ila": "tali = next((i for i, m, _ in reversed(natija) if not m), None)"
+ },
+ {
+  "ism": "P2263_hadaf_maghlaqa_bila_thawabit",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "maghlaqa = bool(b[\"thawabit\"]) and not ghaib",
+  "ila": "maghlaqa = not ghaib"
+ },
+ {
+  "ism": "P2264_hadaf_namespace_la_yuhsab",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "bada = \".\".join(n for k, n in mudun if k == \"ns\")",
+  "ila": "bada = \"\""
+ },
+ {
+  "ism": "P2265_hadaf_khuruj_ghaib",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "return 1 if any(g for _, _, g in natija) else 0",
+  "ila": "return 0"
+ },
+ {
+  "ism": "P2266_hadaf_section_la_tuftah",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "mudun.append((\"sec\", \"\"))",
+  "ila": "pass"
+ },
+ {
+  "ism": "P2267_hadaf_taliq_mutadakhil",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "omq += 1",
+  "ila": "omq = 1"
+ },
+ {
+  "ism": "P2268_hadaf_aaiq_la_yuhsab",
+  "milaf": "tahaqquq/sijill_hadaf.py",
+  "min": "for t in b[\"thawabit\"] + b[\"aaiq\"]:",
+  "ila": "for t in b[\"thawabit\"]:"
+ },
+ {
+  "ism": "P2269_wahid_mayyita_la_tudkhal",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "    | ⟨cs, _, some (.mayyita _)⟩ => .inr cs",
+  "ila": "    | ⟨cs, _, some (.mayyita _)⟩ => .inl (.khalalTarkib (.mayyita 0))"
+ },
+ {
+  "ism": "P2270_wahid_kull_maqrua_tuhmal",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  if Nizam.Silsila.kullMaqrua t then",
+  "ila": "  if true then"
+ },
+ {
+  "ism": "P2271_wahid_sabab_khalal_yakhfa",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "    | ⟨_, _, some k⟩ => .inl (.khalalTarkib k)",
+  "ila": "    | ⟨_, _, some _⟩ => .inl .ghayrMaqrua"
+ },
+ {
+  "ism": "P2272_wahid_kataba_tazid",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | .inr cs => .hukm (fassir (kataba cs))",
+  "ila": "  | .inr cs => .hukm (fassir (kataba (cs ++ [116])))"
+ },
+ {
+  "ism": "P2273_wahid_tafsir_hukm_fasid",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | some t => .nass t (hukmNass t) (IdaaNass.idaa t)",
+  "ila": "  | some t => .nass t (hukmNass []) (IdaaNass.idaa t)"
+ },
+ {
+  "ism": "P2274_wahid_tafsir_idaa_fasid",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | some t => .nass t (hukmNass t) (IdaaNass.idaa t)",
+  "ila": "  | some t => .nass t (hukmNass t) IdaaNass.Hukm.laHukm"
+ },
+ {
+  "ism": "P2275_wahid_waqia_bila_tarkhis",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | .nass t (.hukm (.maqbul _)) _ => usul h t",
+  "ila": "  | .nass t _ _ => usul h t"
+ },
+ {
+  "ism": "P2276_wahid_waqia_la_tudi",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | .nass t (.hukm (.maqbul _)) _ => usul h t",
+  "ila": "  | .nass t (.hukm (.maqbul _)) _ => []"
+ },
+ {
+  "ism": "P2277_wahid_laNass_ghayr",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | none => .laNass",
+  "ila": "  | none => .nass [] (hukmNass []) IdaaNass.Hukm.laHukm"
+ },
+ {
+  "ism": "P2278_wahid_ramz_mardud",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | .hukm (.mardud _ _) => 'ر'",
+  "ila": "  | .hukm (.mardud _ _) => 'ن'"
+ },
+ {
+  "ism": "P2279_wahid_inl_hukm",
+  "milaf": "Nizam/ThunaiWahid.lean",
+  "min": "  | .inl s => .laKhalaya s",
+  "ila": "  | .inl _ => .hukm (fassir [])"
+ },
+ {
+  "ism": "P2280_thunai_adat_maqbul",
+  "milaf": "Qari/Thunai.lean",
+  "min": "  | .hukm (.maqbul _) => \"مقبول\"",
+  "ila": "  | .hukm (.maqbul _) => \"ناقص\""
+ },
+ {
+  "ism": "P2281_thunai_adat_la_nass_adad",
+  "milaf": "Qari/Thunai.lean",
+  "min": "[s, \"-\", \"لا_نص\", \"-\", \"0\"]",
+  "ila": "[s, \"-\", \"لا_نص\", \"-\", \"1\"]"
+ },
+ {
+  "ism": "P2282_thunai_adat_ghayr_thunai_yuqra",
+  "milaf": "Qari/Thunai.lean",
+  "min": " && s.toList.all fun c => c == '0' || c == '1'",
+  "ila": " && true"
+ },
+ {
+  "ism": "P2283_thunai_adat_mardud_khana",
+  "milaf": "Qari/Thunai.lean",
+  "min": "  | .hukm (.mardud i _) => s!\"مردود:{i}\"",
+  "ila": "  | .hukm (.mardud _ _) => s!\"مردود\""
+ },
+ {
+  "ism": "P2284_thunai_adat_latusal_mawdi",
+  "milaf": "Qari/Thunai.lean",
+  "min": "| .laTusal i => s!\"لا_توصل:{i}\"",
+  "ila": "| .laTusal _ => s!\"لا_توصل:0\""
+ },
+ {
+  "ism": "P2285_thunai_adat_zaman_mada",
+  "milaf": "Qari/Thunai.lean",
+  "min": "  | .mada => \"مضى\"",
+  "ila": "  | .mada => \"مستقبل\""
  }
 ]
