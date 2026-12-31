@@ -262,6 +262,8 @@ import Nizam.MasaratQiyas
 import Nizam.Naqis
 import Nizam.NaqisSullam
 import Nizam.NaqisTaallum
+import Nizam.NaqisWiratha
+import Nizam.NaqisIkhtiar
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7756,3 +7758,56 @@ import Nizam.NaqisTaallum
 #print axioms Nizam.NaqisTaallum.shahid_la_sahih_bila_asl
 #print axioms Nizam.NaqisTaallum.masar_nil
 #print axioms Nizam.NaqisTaallum.masar_cons
+#print axioms Nizam.NaqisWiratha.raqm_inj
+#print axioms Nizam.NaqisWiratha.testBit_qinaa
+#print axioms Nizam.NaqisWiratha.maskOf_talab
+#print axioms Nizam.NaqisWiratha.naqsMask_naqs
+#print axioms Nizam.NaqisWiratha.mardud_eq
+#print axioms Nizam.NaqisWiratha.hal
+#print axioms Nizam.NaqisWiratha.muwafiq_talab
+#print axioms Nizam.NaqisWiratha.mukhalif_talab
+#print axioms Nizam.NaqisWiratha.naqsP_talab
+#print axioms Nizam.NaqisWiratha.mem_baqi_masar
+#print axioms Nizam.NaqisWiratha.testBit_qat_qism
+#print axioms Nizam.NaqisWiratha.not_any_mukhalif
+#print axioms Nizam.NaqisWiratha.manfi_sifr
+#print axioms Nizam.NaqisWiratha.qat_eq_naqsMask
+#print axioms Nizam.NaqisWiratha.qat_and_manfi_ne
+#print axioms Nizam.NaqisWiratha.mem_baqi_qism
+#print axioms Nizam.NaqisWiratha.mem_baqi_wiratha
+#print axioms Nizam.NaqisWiratha.baqi_nil_iff
+#print axioms Nizam.NaqisWiratha.maskOf_eq_zero_iff
+#print axioms Nizam.NaqisWiratha.sifr_fi_baqi_iff
+#print axioms Nizam.NaqisWiratha.murakhkhas_iff_baqi
+#print axioms Nizam.NaqisWiratha.mardud_iff_baqi
+#print axioms Nizam.NaqisWiratha.muallaq_iff_baqi
+#print axioms Nizam.NaqisWiratha.mem_naqs_iff_bit
+#print axioms Nizam.NaqisWiratha.lazim_iff_naqs
+#print axioms Nizam.NaqisWiratha.shahid_insan_naqs
+#print axioms Nizam.NaqisWiratha.shahid_insan_delta
+#print axioms Nizam.NaqisWiratha.shahid_hayawan_naqs
+#print axioms Nizam.NaqisWiratha.shahid_jamad_farigh
+#print axioms Nizam.NaqisWiratha.shahid_nabat_murakhkhas
+#print axioms Nizam.NaqisWiratha.shahid_insan_mardud
+#print axioms Nizam.NaqisWiratha.shahid_hayawan_aql_la
+#print axioms Nizam.NaqisIkhtiar.le_foldl_max_acc
+#print axioms Nizam.NaqisIkhtiar.le_foldl_max_of_mem
+#print axioms Nizam.NaqisIkhtiar.foldl_max_le
+#print axioms Nizam.NaqisIkhtiar.le_aswa
+#print axioms Nizam.NaqisIkhtiar.aswa_le_of
+#print axioms Nizam.NaqisIkhtiar.saf_le_tul
+#print axioms Nizam.NaqisIkhtiar.aswa_le_tul
+#print axioms Nizam.NaqisIkhtiar.length_update_mulahaza
+#print axioms Nizam.NaqisIkhtiar.khutwa_hadd
+#print axioms Nizam.NaqisIkhtiar.khutwa_baqiya
+#print axioms Nizam.NaqisIkhtiar.saf_lt_of_yufarriq
+#print axioms Nizam.NaqisIkhtiar.aswa_lt_of_yufarriq
+#print axioms Nizam.NaqisIkhtiar.ikhtar_none_iff
+#print axioms Nizam.NaqisIkhtiar.ikhtar_mem
+#print axioms Nizam.NaqisIkhtiar.ikhtar_adna
+#print axioms Nizam.NaqisIkhtiar.ikhtar_khutwa
+#print axioms Nizam.NaqisIkhtiar.ikhtar_yufid
+#print axioms Nizam.NaqisIkhtiar.shahid_tawazun
+#print axioms Nizam.NaqisIkhtiar.shahid_aswa
+#print axioms Nizam.NaqisIkhtiar.shahid_yufarriq
+#print axioms Nizam.NaqisIkhtiar.shahid_la_tafrid
