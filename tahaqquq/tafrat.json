@@ -13174,5 +13174,143 @@
   "milaf": "Qari/Imtidad.lean",
   "min": "if alt.isEmpty then \"-\"",
   "ila": "if alt.isEmpty then \"_\""
+ },
+ {
+  "ism": "P2308_naqis_sahb_la_yuftar",
+  "milaf": "Qari/Naqis.lean",
+  "min": "pure (qat (1 <<< i) kd.1, kd.2)",
+  "ila": "pure (kd.1, kd.2)"
+ },
+ {
+  "ism": "P2309_naqis_idafa_la_tudaf",
+  "milaf": "Qari/Naqis.lean",
+  "min": "pure (kd.1 ||| (1 <<< i), kd.2)",
+  "ila": "pure (kd.1, kd.2)"
+ },
+ {
+  "ism": "P2310_naqis_hajb_la_yuhjab",
+  "milaf": "Qari/Naqis.lean",
+  "min": "pure (kd.1, kd.2 ||| (1 <<< i))",
+  "ila": "pure (kd.1, kd.2)"
+ },
+ {
+  "ism": "P2311_naqis_takrar_la_yuhdhaf",
+  "milaf": "Qari/Naqis.lean",
+  "min": "(baqi K D (sighaOf ids)).eraseDups",
+  "ila": "(baqi K D (sighaOf ids))"
+ },
+ {
+  "ism": "P2312_naqis_hukm_ghayr_mumkin_naqisa",
+  "milaf": "Qari/Naqis.lean",
+  "min": "else if b.isEmpty then \"ممتنعة\" else \"ناقصة\"",
+  "ila": "else if b.isEmpty then \"ناقصة\" else \"ممتنعة\""
+ },
+ {
+  "ism": "P2313_naqis_lazim_mumkin",
+  "milaf": "Qari/Naqis.lean",
+  "min": "let lz := if b.isEmpty then 0 else lazimMask b",
+  "ila": "let lz := if b.isEmpty then 0 else mumkinMask b"
+ },
+ {
+  "ism": "P2314_naqis_mumkin_lazim",
+  "milaf": "Qari/Naqis.lean",
+  "min": "wasfMask d (mumkinMask b)",
+  "ila": "wasfMask d lz"
+ },
+ {
+  "ism": "P2315_naqis_masar_farigh",
+  "milaf": "Qari/Naqis.lean",
+  "min": "let path := if p.isEmpty then [] else p.splitOn \",\"",
+  "ila": "let path := p.splitOn \",\""
+ },
+ {
+  "ism": "P2316_naqis_hayy_farigh",
+  "milaf": "Qari/Naqis.lean",
+  "min": "hy := if s.isEmpty then [] else s.splitOn \",\"",
+  "ila": "hy := s.splitOn \",\""
+ },
+ {
+  "ism": "P2317_naqis_taliq_la_yutajawaz",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if ln.isEmpty || ln.startsWith \"#\" then continue",
+  "ila": "if ln.isEmpty then continue"
+ },
+ {
+  "ism": "P2318_naqis_dharra_mukarrara",
+  "milaf": "Qari/Naqis.lean",
+  "min": "      if dh.contains n then throw s!\"ذرّةٌ مكرَّرة: {n}\"\n      dh := dh.push n",
+  "ila": "      dh := dh.push n"
+ },
+ {
+  "ism": "P2319_naqis_qat_aw",
+  "milaf": "Nizam/Naqis.lean",
+  "min": "def qat (S y : Nat) : Nat := y ^^^ (y &&& S)",
+  "ila": "def qat (S y : Nat) : Nat := y ||| (y &&& S)"
+ },
+ {
+  "ism": "P2320_naqis_yukmil_aw",
+  "milaf": "Nizam/Naqis.lean",
+  "min": "s &&& D = 0 ∧ qima (fun i => (K ||| s).testBit i) f = true",
+  "ila": "s &&& D = 0 ∨ qima (fun i => (K ||| s).testBit i) f = true"
+ },
+ {
+  "ism": "P2321_naqis_maskof_and",
+  "milaf": "Nizam/Naqis.lean",
+  "min": "| i :: p => (1 <<< i) ||| maskOf p",
+  "ila": "| i :: p => (1 <<< i) &&& maskOf p"
+ },
+ {
+  "ism": "P2322_naqis_masar_aw",
+  "milaf": "Nizam/Naqis.lean",
+  "min": "| i :: p => .wa (.dharra i) (masar p)",
+  "ila": "| i :: p => .aw (.dharra i) (masar p)"
+ },
+ {
+  "ism": "P2323_naqis_sighaof_wa",
+  "milaf": "Nizam/Naqis.lean",
+  "min": "| p :: ps => .aw (masar p) (sighaOf ps)",
+  "ila": "| p :: ps => .wa (masar p) (sighaOf ps)"
+ },
+ {
+  "ism": "P2324_naqis_baqimasarat_manfi",
+  "milaf": "Nizam/Naqis.lean",
+  "min": "(ps.map fun p => qat K (maskOf p)).filter fun r => r &&& D == 0",
+  "ila": "(ps.map fun p => qat K (maskOf p)).filter fun r => r &&& D != 0"
+ },
+ {
+  "ism": "P2325_naqis_lazim_aw",
+  "milaf": "Nizam/Naqis.lean",
+  "min": "| x :: xs => xs.foldl (· &&& ·) x",
+  "ila": "| x :: xs => xs.foldl (· ||| ·) x"
+ },
+ {
+  "ism": "P2326_naqis_mumkin_and",
+  "milaf": "Nizam/Naqis.lean",
+  "min": "def mumkinMask (l : List Nat) : Nat := l.foldl (· ||| ·) 0",
+  "ila": "def mumkinMask (l : List Nat) : Nat := l.foldl (· &&& ·) 0"
+ },
+ {
+  "ism": "P2327_naqis_mawlid_aqall",
+  "milaf": "scripts/bina_naqis_sullam.py",
+  "min": "res = [r for r in res if not any(o < r for o in res)]",
+  "ila": "res = [r for r in res if not any(o <= r for o in res)]"
+ },
+ {
+  "ism": "P2328_naqis_mawlid_mahjub",
+  "milaf": "scripts/bina_naqis_sullam.py",
+  "min": "rs = [r for r in rs if not (r & mahjub)]",
+  "ila": "rs = [r for r in rs if (r & mahjub)]"
+ },
+ {
+  "ism": "P2329_naqis_mawlid_zid",
+  "milaf": "scripts/bina_naqis_sullam.py",
+  "min": "hayy = (set(fx[\"hayya\"]) - set(sahb)) | set(zid)",
+  "ila": "hayy = (set(fx[\"hayya\"]) - set(sahb))"
+ },
+ {
+  "ism": "P2330_naqis_sullam_hayya",
+  "milaf": "Nizam/NaqisSullam.lean",
+  "min": "def hayya : Nat := 34359738239",
+  "ila": "def hayya : Nat := 34359738238"
  }
 ]

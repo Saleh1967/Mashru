@@ -259,6 +259,8 @@ import Nizam.IdaaDabit
 import Nizam.IdaaQiyas
 import Nizam.ThunaiWahid
 import Nizam.MasaratQiyas
+import Nizam.Naqis
+import Nizam.NaqisSullam
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7675,3 +7677,54 @@ import Nizam.MasaratQiyas
 #print axioms Nizam.MasaratNass.Dabit.natija_fia
 #print axioms Nizam.MasaratNass.Dabit.akhta_1
 #print axioms Nizam.MasaratNass.Dabit.azwaj_1
+#print axioms Nizam.Naqis.qat_bit
+#print axioms Nizam.Naqis.dimn_antisym
+#print axioms Nizam.Naqis.dimn_aw_yamin
+#print axioms Nizam.Naqis.dimn_aw_yasar
+#print axioms Nizam.Naqis.dimn_qat
+#print axioms Nizam.Naqis.dimn_qat_aw
+#print axioms Nizam.Naqis.dimn_qat_min
+#print axioms Nizam.Naqis.dimn_min_qat
+#print axioms Nizam.Naqis.qat_nafs
+#print axioms Nizam.Naqis.qat_munfasil
+#print axioms Nizam.Naqis.aw_and_zero
+#print axioms Nizam.Naqis.and_zero_dimn
+#print axioms Nizam.Naqis.yukmil_baqi
+#print axioms Nizam.Naqis.yukmil_kamil
+#print axioms Nizam.Naqis.yukmil_aqsa
+#print axioms Nizam.Naqis.mem_baqi_iff
+#print axioms Nizam.Naqis.mem_adna_iff
+#print axioms Nizam.Naqis.yumkin_ikmal_iff
+#print axioms Nizam.Naqis.yukmil_zid
+#print axioms Nizam.Naqis.yukmil_qat
+#print axioms Nizam.Naqis.baqi_zid_iff
+#print axioms Nizam.Naqis.istikmal_khutwa
+#print axioms Nizam.Naqis.istikmal_tamm
+#print axioms Nizam.Naqis.baqi_zid_min
+#print axioms Nizam.Naqis.lazim_iff_kull_ikmal
+#print axioms Nizam.Naqis.la_yufid_ghayr_mumkin
+#print axioms Nizam.Naqis.mumkin_muaththir
+#print axioms Nizam.Naqis.fard_iff_aqall
+#print axioms Nizam.Naqis.sahb_la_yustantaj
+#print axioms Nizam.Naqis.testBit_maskOf
+#print axioms Nizam.Naqis.qima_masar
+#print axioms Nizam.Naqis.qima_sighaOf
+#print axioms Nizam.Naqis.mem_baqiMasarat
+#print axioms Nizam.Naqis.dimn_mask_qat
+#print axioms Nizam.Naqis.yukmil_sighaOf
+#print axioms Nizam.Naqis.mem_baqi_masarat
+#print axioms Nizam.Naqis.wirath_ikmal
+#print axioms Nizam.Naqis.testBit_lazimMask
+#print axioms Nizam.Naqis.testBit_mumkinMask
+#print axioms Nizam.Naqis.lazimMask_kull_ikmal
+#print axioms Nizam.Naqis.mumkinMask_iff
+#print axioms Nizam.Naqis.Sullam.tamathul_iff
+#print axioms Nizam.Naqis.Sullam.hakam_sahih
+#print axioms Nizam.Naqis.Sullam.shahid_nafs
+#print axioms Nizam.Naqis.Sullam.shahid_token1
+#print axioms Nizam.Naqis.Sullam.shahid_sensor
+#print axioms Nizam.Naqis.Sullam.shahid_proof
+#print axioms Nizam.Naqis.Sullam.shahid_token1_wa_direct
+#print axioms Nizam.Naqis.Sullam.shahid_token1_mahjub
+#print axioms Nizam.Naqis.Sullam.shahid_wirath
+#print axioms Nizam.Naqis.Sullam.shahid_istirja
