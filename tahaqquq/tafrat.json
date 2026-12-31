@@ -13312,5 +13312,137 @@
   "milaf": "Nizam/NaqisSullam.lean",
   "min": "def hayya : Nat := 34359738239",
   "ila": "def hayya : Nat := 34359738238"
+ },
+ {
+  "ism": "P2331_taallum_jami_farigh",
+  "milaf": "Nizam/NaqisTaallum.lean",
+  "min": "  | [] => .sadiq",
+  "ila": "  | [] => .kadhib"
+ },
+ {
+  "ism": "P2332_taallum_jami_aw",
+  "milaf": "Nizam/NaqisTaallum.lean",
+  "min": "  | f :: fs => .wa f (jami fs)",
+  "ila": "  | f :: fs => .aw f (jami fs)"
+ },
+ {
+  "ism": "P2333_taallum_taqyim_naf",
+  "milaf": "Nizam/NaqisTaallum.lean",
+  "min": "def taqyim (f : Sigha) (W : Nat) : Bool := qima (fun i => W.testBit i) f",
+  "ila": "def taqyim (f : Sigha) (W : Nat) : Bool := qima (fun i => !W.testBit i) f"
+ },
+ {
+  "ism": "P2334_taallum_yaqini_manfi",
+  "milaf": "Nizam/NaqisTaallum.lean",
+  "min": "s &&& D = 0 ∧ ∀ f ∈ fs, qima (fun i => (K ||| s).testBit i) f = true",
+  "ila": "s &&& D ≠ 0 ∧ ∀ f ∈ fs, qima (fun i => (K ||| s).testBit i) f = true"
+ },
+ {
+  "ism": "P2335_taallum_masar_la_yurashshih",
+  "milaf": "Nizam/NaqisTaallum.lean",
+  "min": "os.foldl (fun g o => Nabt.RuleLearning.update taqyim g o) fs",
+  "ila": "os.foldl (fun g _ => g) fs"
+ },
+ {
+  "ism": "P2336_taallum_tanabbu_mumkin",
+  "milaf": "Nizam/NaqisTaallum.lean",
+  "min": "lazimMask (fs.map fun f => lazimMask (baqi K D f))",
+  "ila": "lazimMask (fs.map fun f => mumkinMask (baqi K D f))"
+ },
+ {
+  "ism": "P2337_taallum_fada3",
+  "milaf": "Nizam/NaqisTaallum.lean",
+  "min": "def fada3 : List Sigha := [.dharra 0, .dharra 1, .dharra 2]",
+  "ila": "def fada3 : List Sigha := [.dharra 0, .dharra 1, .dharra 1]"
+ },
+ {
+  "ism": "P2338_taallum_tanabbu_zid",
+  "milaf": "Nizam/NaqisTaallum.lean",
+  "min": "(∃ s, Yukmil K D f s) ∧ ∀ s, Yukmil K D f s → s.testBit i = true",
+  "ila": "(∃ s, Yukmil K D f s) ∧ ∀ s, Yukmil K D f s → s.testBit i = false"
+ },
+ {
+  "ism": "P2339_taallum_hal_naqis",
+  "milaf": "Qari/Naqis.lean",
+  "min": "else \"ناقص\"",
+  "ila": "else \"تامّ\""
+ },
+ {
+  "ism": "P2340_taallum_islah_farigh",
+  "milaf": "Qari/Naqis.lean",
+  "min": "let islah := if g.isEmpty || b.isEmpty then \"-\" else",
+  "ila": "let islah := if b.isEmpty then \"-\" else"
+ },
+ {
+  "ism": "P2341_taallum_mutanabba",
+  "milaf": "Qari/Naqis.lean",
+  "min": "else wasfMask d (tanabbuMask g K D)",
+  "ila": "else wasfMask d (mumkinMask b)"
+ },
+ {
+  "ism": "P2342_taallum_ahd_sahih",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if lb == \"1\" then pure (.known W true)",
+  "ila": "if lb == \"1\" then pure (.known W false)"
+ },
+ {
+  "ism": "P2343_taallum_ahd_la",
+  "milaf": "Qari/Naqis.lean",
+  "min": "else if lb == \"0\" then pure (.known W false)",
+  "ila": "else if lb == \"0\" then pure (.known W true)"
+ },
+ {
+  "ism": "P2344_taallum_ahd_majhul",
+  "milaf": "Qari/Naqis.lean",
+  "min": "else if lb == \"?\" then pure (.unknown W)",
+  "ila": "else if lb == \"?\" then pure (.known W true)"
+ },
+ {
+  "ism": "P2345_taallum_masar_dars",
+  "milaf": "Qari/Naqis.lean",
+  "min": "(masarTaallum fs (os.take (i + 1)))",
+  "ila": "(masarTaallum fs (os.drop i))"
+ },
+ {
+  "ism": "P2346_taallum_tafriq",
+  "milaf": "Qari/Naqis.lean",
+  "min": "let (obsT, kdT) := toks.partition (·.startsWith \"@\")",
+  "ila": "let (obsT, kdT) := toks.partition (·.startsWith \"!\")"
+ },
+ {
+  "ism": "P2347_taallum_masarat",
+  "milaf": "Qari/Naqis.lean",
+  "min": "hy := hy ++ [(n, sighaOf ids)]",
+  "ila": "hy := hy ++ [(n, sighaOf (ids.take 1))]"
+ },
+ {
+  "ism": "P2348_taallum_asma",
+  "milaf": "Qari/Naqis.lean",
+  "min": "let asma := (hy.filter fun (_, f) => g.contains f).map (·.1)",
+  "ila": "let asma := (hy.filter fun (_, f) => !g.contains f).map (·.1)"
+ },
+ {
+  "ism": "P2349_taallum_khutwa_sifr",
+  "milaf": "Qari/Naqis.lean",
+  "min": "hy \"0\" (masarTaallum fs [])",
+  "ila": "hy \"1\" (masarTaallum fs [])"
+ },
+ {
+  "ism": "P2350_taallum_wasf",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if let \"--taallum\" :: rest := args then",
+  "ila": "if let \"--taallum2\" :: rest := args then"
+ },
+ {
+  "ism": "P2351_taallum_hal_farigh",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if g.isEmpty then \"فضاءٌ فارغ\"",
+  "ila": "if g.isEmpty then \"ممتنع\""
+ },
+ {
+  "ism": "P2352_taallum_hal_tamm",
+  "milaf": "Qari/Naqis.lean",
+  "min": "else if b.contains 0 then \"تامّ\"",
+  "ila": "else if b.contains 1 then \"تامّ\""
  }
 ]

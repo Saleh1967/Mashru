@@ -261,6 +261,7 @@ import Nizam.ThunaiWahid
 import Nizam.MasaratQiyas
 import Nizam.Naqis
 import Nizam.NaqisSullam
+import Nizam.NaqisTaallum
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7728,3 +7729,30 @@ import Nizam.NaqisSullam
 #print axioms Nizam.Naqis.Sullam.shahid_token1_mahjub
 #print axioms Nizam.Naqis.Sullam.shahid_wirath
 #print axioms Nizam.Naqis.Sullam.shahid_istirja
+#print axioms Nizam.NaqisTaallum.qima_jami
+#print axioms Nizam.NaqisTaallum.yaqini_iff_yukmil_jami
+#print axioms Nizam.NaqisTaallum.yaqini_iff_kull
+#print axioms Nizam.NaqisTaallum.yaqini_iff_consensus
+#print axioms Nizam.NaqisTaallum.sahih_haqiqi
+#print axioms Nizam.NaqisTaallum.sahih_consensus
+#print axioms Nizam.NaqisTaallum.mem_baqi_jami_iff
+#print axioms Nizam.NaqisTaallum.mem_masar_subset
+#print axioms Nizam.NaqisTaallum.masar_yabqa
+#print axioms Nizam.NaqisTaallum.yaqini_mono
+#print axioms Nizam.NaqisTaallum.yaqini_update
+#print axioms Nizam.NaqisTaallum.yaqini_update_iff
+#print axioms Nizam.NaqisTaallum.taklifa_la_tazid
+#print axioms Nizam.NaqisTaallum.taklifa_masar
+#print axioms Nizam.NaqisTaallum.masar_sahih
+#print axioms Nizam.NaqisTaallum.tanabbu_sahih
+#print axioms Nizam.NaqisTaallum.tanabbu_yazid
+#print axioms Nizam.NaqisTaallum.tanabbu_masar
+#print axioms Nizam.NaqisTaallum.testBit_tanabbuMask
+#print axioms Nizam.NaqisTaallum.shahid_qabl
+#print axioms Nizam.NaqisTaallum.shahid_malahaza_wahida
+#print axioms Nizam.NaqisTaallum.shahid_masar_mutadarrij
+#print axioms Nizam.NaqisTaallum.shahid_tanabbu
+#print axioms Nizam.NaqisTaallum.shahid_masar_sahih
+#print axioms Nizam.NaqisTaallum.shahid_la_sahih_bila_asl
+#print axioms Nizam.NaqisTaallum.masar_nil
+#print axioms Nizam.NaqisTaallum.masar_cons
