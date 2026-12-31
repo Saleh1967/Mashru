@@ -1,0 +1,21 @@
+namespace Yad.GhayrMashkul
+open Dal.GhayrMashkul SLGE.Law
+
+/-! ## غيرُ المشكول: تطبيقاتٌ مغلقةٌ على «كَتَبَ» بخلاياها [32، 72، 104]
+
+`k1` كلمةٌ لكلّ حرفٍ منها خيارٌ واحد، بلا وصل. وفي الوقف من الحالة 0 تبلغ الحالةَ 1 (`Fwaqf 1`)، وبعدها حدُّ الكلمة إلى 37 (`baad`). -/
+
+def k1 : Kalima := ⟨[[[32]], [[72]], [[104]]], false⟩
+
+shahid Fwaqf_hayy 1 (by decide)
+shahid run_khalaya_cons 0 [32] [[72], [104]]
+shahid qiraat_eq Fwaqf (by decide) [[[32]], [[72]], [[104]]] 0
+shahid qiraa_murakhkhasa Fwaqf (by decide) [[[32]], [[72]], [[104]]] 0 [[32], [72], [104]] (by decide)
+shahid qiraa_tamma Fwaqf (by decide) [[[32]], [[72]], [[104]]] 0 [[32], [72], [104]] (by decide) (by decide)
+shahid baqiya_akhir [k1] 0 [0] [] (by decide) [[32], [72], [104]] (by decide)
+shahid baqiya_min_amamiyya [k1] 0 [0] [] [[32], [72], [104]] (by decide)
+shahid baqiya_wasat [k1, k1] 0 [0] [37] (by decide) [[32], [72], [104]] (by decide)
+shahid tadarruj [("كتب", ["كَتَبَ"])] ['ك', 'ت', 'ب'] false true [[[32], [72], [104]]] [[32], [72], [104]] (by decide)
+shahid Nizam.Mudir.hukmDaraja_sabab 0 1
+
+end Yad.GhayrMashkul
