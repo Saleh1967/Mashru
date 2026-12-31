@@ -13126,5 +13126,53 @@
   "milaf": "Qari/Thunai.lean",
   "min": "  | .mada => \"مضى\"",
   "ila": "  | .mada => \"مستقبل\""
+ },
+ {
+  "ism": "P2300_imtidad_ism_murab_ism",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "| .ismMurab => \"ismMurab\"",
+  "ila": "| .ismMurab => \"ismMabni\""
+ },
+ {
+  "ism": "P2301_imtidad_rutba_zaid",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "toString (rk s), kitabatNeeds s",
+  "ila": "toString (rk s + 1), kitabatNeeds s"
+ },
+ {
+  "ism": "P2302_imtidad_afal_min_21",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "20 ≤ s.bab && s.usul == k",
+  "ila": "21 ≤ s.bab && s.usul == k"
+ },
+ {
+  "ism": "P2303_imtidad_ghayruha_hatta_20",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "s.bab < 20 && s.usul == k",
+  "ila": "s.bab ≤ 20 && s.usul == k"
+ },
+ {
+  "ism": "P2304_imtidad_fawq_khamsa",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "a.sinf == s && 4 < a.khalaya.length",
+  "ila": "a.sinf == s && 5 < a.khalaya.length"
+ },
+ {
+  "ism": "P2305_imtidad_wasit_zaid_khuruj_sifr",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "    return 2",
+  "ila": "    return 0"
+ },
+ {
+  "ism": "P2306_imtidad_fasl_badail",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "\"|\".intercalate ((needs s).map",
+  "ila": "\"/\".intercalate ((needs s).map"
+ },
+ {
+  "ism": "P2307_imtidad_badil_farigh",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "if alt.isEmpty then \"-\"",
+  "ila": "if alt.isEmpty then \"_\""
  }
 ]
