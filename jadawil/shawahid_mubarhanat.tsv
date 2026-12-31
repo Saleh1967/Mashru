@@ -5046,6 +5046,18 @@ Nizam.Nand.dnf_adad_shahid	مغلقة	-	(Nizam.Nand.dnf 1 fun x => x 0).adadNand
 Nizam.Nand.ilhaq_ras	تطبيق	-	(Nizam.Nand.ilhaq ((fun x => false) 0) fun i => (fun x => false) i.succ) = fun x => false
 Nizam.Nand.ilhaq_succ	تطبيق	-	Nizam.Nand.ilhaq false (fun x => false) ⟨0, ⋯⟩.succ = (fun x => false) ⟨0, ⋯⟩
 Nizam.Nand.ilhaq_zero	تطبيق	-	Nizam.Nand.ilhaq false (fun x => false) 0 = false
+Nizam.Naqis.aw_and_zero	تطبيق	يد/naqis	(1 ||| 2) &&& 4 = 0 ↔ 1 &&& 4 = 0 ∧ 2 &&& 4 = 0
+Nizam.Naqis.mem_adna_iff	تطبيق	يد/naqis	1 ∈ Nizam.Baqi.adna [1, 2, 3] ↔ 1 ∈ [1, 2, 3] ∧ ∀ (y : Nat), y ∈ [1, 2, 3] → Nizam.Baqi.dimn y 1 = true → y = 1
+Nizam.Naqis.mem_baqiMasarat	تطبيق	يد/naqis	2 ∈ Nizam.Naqis.baqiMasarat 1 0 [[0, 1], [2]] ↔ 2 &&& 0 = 0 ∧ ∃ p, p ∈ [[0, 1], [2]] ∧ Nizam.Naqis.qat 1 (Nizam.Naqis.maskOf p) = 2
+Nizam.Naqis.qat_bit	تطبيق	يد/naqis	(Nizam.Naqis.qat 5 12).testBit 3 = (Nat.testBit 12 3 && !Nat.testBit 5 3)
+Nizam.Naqis.qima_sighaOf	تطبيق	يد/naqis	Nizam.Baqi.qima (fun i => Nat.testBit 3 i) (Nizam.Naqis.sighaOf [[0], [1, 2]]) = true ↔ ∃ p, p ∈ [[0], [1, 2]] ∧ Nizam.Baqi.dimn (Nizam.Naqis.maskOf p) 3 = true
+Nizam.Naqis.sahb_la_yustantaj	مغلقة	-	Nizam.Baqi.baqi 3 0 (Nizam.Baqi.Sigha.dharra 0) = Nizam.Baqi.baqi 3 0 (Nizam.Baqi.Sigha.dharra 1) ∧ Nizam.Baqi.baqi (Nizam.Naqis.qat 1 3) 0 (Nizam.Baqi.Sigha.dharra 0) ≠ Nizam.Baqi.baqi (Nizam.Naqis.qat 1 3) 0 (Nizam.Baqi.Sigha.dharra 1)
+Nizam.Naqis.testBit_lazimMask	تطبيق	يد/naqis	(Nizam.Naqis.lazimMask [3, 1]).testBit 0 = true ↔ ∀ (x : Nat), x ∈ [3, 1] → x.testBit 0 = true
+Nizam.Naqis.testBit_maskOf	تطبيق	يد/naqis	(Nizam.Naqis.maskOf [0, 2]).testBit 2 = true ↔ 2 ∈ [0, 2]
+Nizam.Naqis.testBit_mumkinMask	تطبيق	يد/naqis	(Nizam.Naqis.mumkinMask [3, 1]).testBit 0 = true ↔ ∃ x, x ∈ [3, 1] ∧ x.testBit 0 = true
+Nizam.Naqis.Sullam.shahid_istirja	مغلقة	-	Nizam.Naqis.qat (1 <<< 11) Nizam.Naqis.Sullam.hayya ||| 1 <<< 11 = Nizam.Naqis.Sullam.hayya
+Nizam.Naqis.Sullam.shahid_wirath	مغلقة	-	(Nizam.Naqis.Sullam.azwajWirath.all fun p => Nizam.Baqi.dimn (Nizam.Naqis.maskOf (Nizam.Naqis.Sullam.masarWahid p.fst)) (Nizam.Naqis.maskOf (Nizam.Naqis.Sullam.masarWahid p.snd))) = true
+Nizam.Naqis.Sullam.tamathul_iff	تطبيق	يد/naqis	Nizam.Naqis.Sullam.tamathul [1, 2] [2, 1] = true ↔ ∀ (x : Nat), x ∈ [1, 2] ↔ x ∈ [2, 1]
 Nizam.Phi.Nitaq.sahih	تطبيق	-	false ∈ Nizam.Phi.nitaqBool.qaima
 Nizam.Phi.Shajara.brecOn.eq	تطبيق	-	⋯ = ⋯
 Nizam.Phi.amilJidhr_P	تطبيق	-	Nizam.Phi.amilJidhr { qanun := fun x => true, qanunB := fun x => true, qanun_sawa := ⋯, jidhr := fun x => none, jidhrB := fun x => none, jidhr_sawa := ⋯, haal := fun x => none, haalB := fun x => none, haal_sawa := ⋯, sigha := fun x => [], sighaB := fun x => 0, sigha_sawa := ⋯, shawahid := [], quyud := fun x => Jisr.JadwalLuzum.fahima, mani := fun x => 3 } (0 :: Jisr.NafyFil.Qiyas.majalAadad) 0 = N…
@@ -6880,6 +6892,23 @@ Nizam.Nand.qayyim_fasl	تطبيق	-	((Nizam.Nand.fasl []).qayyim fun x => false)
 Nizam.Nand.qayyim_harf	تطبيق	-	((Nizam.Nand.harf (fun x => false) ⟨0, ⋯⟩).qayyim fun x => false) = ((fun x => false) ⟨0, ⋯⟩ == (fun x => false) ⟨0, ⋯⟩)
 Nizam.Nand.shannon_adad	تطبيق	-	(Nizam.Nand.shannon 7 Nizam.Nand.hirasaF).adadNand + 4 = 4 * 2 ^ 7
 Nizam.Nand.shannon_sahih	تطبيق	-	((Nizam.Nand.shannon 0 fun x => false).qayyim fun x => false) = (fun x => false) fun x => false
+Nizam.Naqis.and_zero_dimn	تطبيق	يد/naqis	1 &&& 4 = 0
+Nizam.Naqis.dimn_antisym	تطبيق	يد/naqis	6 = 6
+Nizam.Naqis.dimn_aw_yamin	تطبيق	يد/naqis	Nizam.Baqi.dimn 5 (5 ||| 2) = true
+Nizam.Naqis.dimn_aw_yasar	تطبيق	يد/naqis	Nizam.Baqi.dimn 2 (5 ||| 2) = true
+Nizam.Naqis.dimn_mask_qat	تطبيق	يد/naqis	Nizam.Baqi.dimn 3 (1 ||| Nizam.Naqis.qat 1 3) = true
+Nizam.Naqis.dimn_min_qat	تطبيق	يد/naqis	Nizam.Baqi.dimn 3 (1 ||| 2) = true
+Nizam.Naqis.dimn_qat	تطبيق	يد/naqis	Nizam.Baqi.dimn (Nizam.Naqis.qat 1 3) 3 = true
+Nizam.Naqis.dimn_qat_aw	تطبيق	يد/naqis	Nizam.Baqi.dimn 3 (1 ||| Nizam.Naqis.qat 1 3) = true
+Nizam.Naqis.dimn_qat_min	تطبيق	يد/naqis	Nizam.Baqi.dimn (Nizam.Naqis.qat 1 3) 2 = true
+Nizam.Naqis.mumkinMask_iff	تطبيق	يد/naqis	(Nizam.Naqis.mumkinMask (Nizam.Baqi.baqi 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)))).testBit 1 = true ↔ ∃ x, x ∈ Nizam.Baqi.baqi 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) ∧ x.testBit 1 = true
+Nizam.Naqis.qat_munfasil	تطبيق	يد/naqis	Nizam.Naqis.qat 4 3 = 3
+Nizam.Naqis.qat_nafs	تطبيق	يد/naqis	Nizam.Naqis.qat 5 5 = 0
+Nizam.Naqis.qima_masar	تطبيق	يد/naqis	Nizam.Baqi.qima (fun i => Nat.testBit 3 i) (Nizam.Naqis.masar [0, 1]) = true ↔ Nizam.Baqi.dimn (Nizam.Naqis.maskOf [0, 1]) 3 = true
+Nizam.Naqis.yukmil_aqsa	تطبيق	يد/naqis	Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) 3
+Nizam.Naqis.yukmil_sighaOf	تطبيق	يد/naqis	Nizam.Naqis.Yukmil 0 0 (Nizam.Naqis.sighaOf [[0], [1]]) 1 ↔ 1 &&& 0 = 0 ∧ ∃ p, p ∈ [[0], [1]] ∧ Nizam.Baqi.dimn (Nizam.Naqis.maskOf p) (0 ||| 1) = true
+Nizam.Naqis.yukmil_zid	تطبيق	يد/naqis	Nizam.Naqis.Yukmil (0 ||| 1) 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) 2 ↔ Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) (1 ||| 2)
+Nizam.Naqis.Sullam.hakam_sahih	تطبيق	يد/naqis	1 ∈ Nizam.Baqi.baqi Nizam.Naqis.Sullam.k_nafs Nizam.Naqis.Sullam.d_nafs (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_nafs)[0].fst ↔ 1 ∈ (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_nafs)[0].snd
 Nizam.Phi.hukmB_phiB	تطبيق	-	Nizam.Phi.rutba (Nizam.Aqd.hukmB (Nizam.Aqd.Mashru JadwalLuzum.Naw.luzum) [] 1) = Nizam.Phi.phiAqdB (Nizam.Aqd.Mashru JadwalLuzum.Naw.luzum) [] 1 [28, 11, 52]
 Nizam.Phi.imtidad_cons	تطبيق	-	(Nizam.Phi.Imtidad Jisr.NafyFil.Qiyas.majalAadad (0 :: Jisr.NafyFil.Qiyas.majalAadad) (fun x => x) fun x => x) ↔ ∃ d, d ∈ Jisr.NafyFil.Qiyas.majalAadad ∧ Nizam.Phi.Imtidad Jisr.NafyFil.Qiyas.majalAadad Jisr.NafyFil.Qiyas.majalAadad (Nizam.Phi.tahdith (fun x => x) 0 d) fun x => x
 Nizam.Phi.jidhr_hadd	تطبيق	-	Nizam.Aqd.ramz32 (List.map Jisr.JisrDal.harf Jisr.JadwalLuzum.fahima) < 32768
@@ -7635,6 +7664,14 @@ Nizam.Nand.hirasaKhaliya_adad	مغلقة	-	Nizam.Nand.hirasaKhaliya.adadNand = 5
 Nizam.Nand.hirasaKhaliya_sahih	تطبيق	-	(Nizam.Nand.hirasaKhaliya.qayyim fun x => false) = (Nizam.Bitat.minBitat7 (Nizam.Nand.qaimaBitat fun x => false)).isSome
 Nizam.Nand.qayyim_haddQaima	تطبيق	-	((Nizam.Nand.haddQaima (fun x => false) []).qayyim fun x => false) = [].all fun i => (fun x => false) i == (fun x => false) i
 Nizam.Nand.tarjim_sahih	تطبيق	-	(Nizam.Nand.qayyimB (Nizam.Nand.tarjim fun x => x) fun x => false) = (fun x => x) fun x => false
+Nizam.Naqis.yukmil_baqi	تطبيق	يد/naqis	Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) 1
+Nizam.Naqis.yukmil_qat	تطبيق	يد/naqis	Nizam.Naqis.Yukmil (0 ||| 1) 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) (Nizam.Naqis.qat 1 3)
+Nizam.Naqis.Sullam.shahid_nafs	تطبيق	يد/naqis	1 ∈ Nizam.Baqi.baqi Nizam.Naqis.Sullam.k_nafs Nizam.Naqis.Sullam.d_nafs (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_nafs)[0].fst ↔ 1 ∈ (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_nafs)[0].snd
+Nizam.Naqis.Sullam.shahid_proof	تطبيق	يد/naqis	1 ∈ Nizam.Baqi.baqi Nizam.Naqis.Sullam.k_proof Nizam.Naqis.Sullam.d_proof (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_proof)[0].fst ↔ 1 ∈ (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_proof)[0].snd
+Nizam.Naqis.Sullam.shahid_sensor	تطبيق	يد/naqis	1 ∈ Nizam.Baqi.baqi Nizam.Naqis.Sullam.k_sensor Nizam.Naqis.Sullam.d_sensor (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_sensor)[0].fst ↔ 1 ∈ (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_sensor)[0].snd
+Nizam.Naqis.Sullam.shahid_token1	تطبيق	يد/naqis	1 ∈ Nizam.Baqi.baqi Nizam.Naqis.Sullam.k_token1 Nizam.Naqis.Sullam.d_token1 (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_token1)[0].fst ↔ 1 ∈ (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_token1)[0].snd
+Nizam.Naqis.Sullam.shahid_token1_mahjub	تطبيق	يد/naqis	1 ∈ Nizam.Baqi.baqi Nizam.Naqis.Sullam.k_token1_mahjub Nizam.Naqis.Sullam.d_token1_mahjub (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_token1_mahjub)[0].fst ↔ 1 ∈ (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_token1_mahjub)[0].snd
+Nizam.Naqis.Sullam.shahid_token1_wa_direct	تطبيق	يد/naqis	1 ∈ Nizam.Baqi.baqi Nizam.Naqis.Sullam.k_token1_wa_direct Nizam.Naqis.Sullam.d_token1_wa_direct (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_token1_wa_direct)[0].fst ↔ 1 ∈ (Nizam.Naqis.Sullam.qanun.zip Nizam.Naqis.Sullam.tab_token1_wa_direct)[0].snd
 Nizam.Phi.amil_sawa	تطبيق	-	Nizam.Phi.amilQanunB { qanun := fun x => true, qanunB := fun x => true, qanun_sawa := ⋯, jidhr := fun x => none, jidhrB := fun x => none, jidhr_sawa := ⋯, haal := fun x => none, haalB := fun x => none, haal_sawa := ⋯, sigha := fun x => [], sighaB := fun x => 0, sigha_sawa := ⋯, shawahid := [], quyud := fun x => Jisr.JadwalLuzum.fahima, mani := fun x => 3 } (0 :: Jisr.NafyFil.Qiyas.majalAadad) = Ni…
 Nizam.Phi.yujadMaftuh_U	تطبيق	-	Nizam.Phi.yujadMaftuh [] = Nizam.Phi.K3.U ↔ ∀ (x : Nizam.Phi.K3), x ∈ [] → x ≠ Nizam.Phi.K3.P
 Nizam.Phi.yujadN_N	تطبيق	-	(Nizam.Phi.yujadN Nizam.Phi.nitaqFarigh fun x => Nizam.Phi.K3.P) = Nizam.Phi.K3.N ↔ Nizam.Phi.nitaqFarigh.mustanfad = true ∧ ∀ (d : Nat), (fun x => Nizam.Phi.K3.P) d = Nizam.Phi.K3.N
@@ -8415,6 +8452,7 @@ Nizam.JisrTawrith.bridge_no_patch	تطبيق	-	(¬0 ∈ Jisr.NafyFil.Qiyas.majal
 Nizam.JisrTawrith.jisr_amud	تطبيق	-	(Nizam.JabrTadriji.rukhsa { qanun := fun x x_1 => Nizam.Phi.K3.P, ajza := fun x x_1 => Jisr.NafyFil.Qiyas.majalAadad } (0 + 0) 0 = Nizam.Phi.K3.P → Nizam.JabrTadriji.nazil { qanun := fun x x_1 => Nizam.Phi.K3.P, ajza := fun x x_1 => Jisr.NafyFil.Qiyas.majalAadad } 0 0 0 ≠ [] ∧ ∀ (v : (fun x => Nat) 0), v ∈ Nizam.JabrTadriji.nazil { qanun := fun x x_1 => Nizam.Phi.K3.P, ajza := fun x x_1 => Jisr.Na…
 Nizam.Kifaya.nihaya_fatah	تطبيق	يد/kifaya	(Nizam.Kifaya.adadFiat (Nizam.Kifaya.tasfiya 3 Nizam.Kifaya.fatah (Nizam.Kifaya.tahriratKamil 3))).getLast? = some (List.map (Nizam.Jada.Min.mk Nizam.Kifaya.kamil) Nizam.Kifaya.thamaniya).length ∧ (Nizam.Kifaya.adadFiat (Nizam.Kifaya.tasfiya 3 Nizam.Kifaya.fatah (Nizam.Kifaya.tahriratSahb 3))).getLast? = some (List.map (Nizam.Jada.Min.mk Nizam.Kifaya.sahbFaqat) Nizam.Kifaya.mumaththilSahb).length …
 Nizam.Nand.dnf_sahih	تطبيق	-	((Nizam.Nand.dnf 0 fun x => false).qayyim fun x => false) = (fun x => false) fun x => false
+Nizam.Naqis.yukmil_kamil	تطبيق	يد/naqis	∃ x, x ∈ Nizam.Baqi.baqi 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) ∧ Nizam.Baqi.dimn x 3 = true
 Nizam.Phi.aqd_phi	تطبيق	يد/sullam	Nizam.Phi.rutba (Nizam.Aqd.hukmB { qanun := fun x => true, qanunB := fun x => true, qanun_sawa := ⋯, jidhr := fun x => some 0, jidhrB := fun x => some 0, jidhr_sawa := ⋯, haal := fun x => none, haalB := fun x => none, haal_sawa := ⋯, sigha := fun x => [], sighaB := fun x => 0, sigha_sawa := ⋯, shawahid := [], quyud := fun x => [], mani := fun x => 0 } [] 0) = Nizam.Phi.phiAqd { qanun := fun x => t…
 Nizam.Phi.shajara_N	تطبيق	-	(Nizam.Phi.phi Jisr.NafyFil.Qiyas.majalAadad (Nizam.Phi.Shajara.waraqa fun x => Nizam.Phi.K3.P) fun x => x) = Nizam.Phi.K3.N ↔ ∀ (τ : Nat → Nat), Nizam.Phi.Imtidad Jisr.NafyFil.Qiyas.majalAadad (Nizam.Phi.mahdhuf (Nizam.Phi.Shajara.waraqa fun x => Nizam.Phi.K3.P)) (fun x => x) τ → ∃ F, F ∈ Nizam.Phi.awraq (Nizam.Phi.Shajara.waraqa fun x => Nizam.Phi.K3.P) ∧ F τ = Nizam.Phi.K3.N
 Nizam.Phi.shajara_P	تطبيق	-	(Nizam.Phi.phi Jisr.NafyFil.Qiyas.majalAadad (Nizam.Phi.Shajara.waraqa fun x => Nizam.Phi.K3.P) fun x => x) = Nizam.Phi.K3.P ↔ ∃ τ, Nizam.Phi.Imtidad Jisr.NafyFil.Qiyas.majalAadad (Nizam.Phi.mahdhuf (Nizam.Phi.Shajara.waraqa fun x => Nizam.Phi.K3.P)) (fun x => x) τ ∧ ∀ (F : (Nat → Nat) → Nizam.Phi.K3), F ∈ Nizam.Phi.awraq (Nizam.Phi.Shajara.waraqa fun x => Nizam.Phi.K3.P) → F τ = Nizam.Phi.K3.P
@@ -8586,6 +8624,11 @@ Nizam.Jami.mawdi_append	تطبيق	-	Dal.Thulathiyya.mawdiOf (Jisr.NafyFil.Qiyas
 Nizam.JisrTawrith.khaliya_bitat	تطبيق	-	(0, 0).fst < 29 ∧ (0, 0).snd < 4 ∧ Nizam.JabrTadriji.rukhsa Nizam.JabrTadriji.slge 0 (SLGE.carrierDec (0, 0).fst) = Nizam.Phi.K3.P ∧ SLGE.cellEnc (0, 0).fst (0, 0).snd < 116 ∧ SLGE.cellDec (SLGE.cellEnc (0, 0).fst (0, 0).snd) = (0, 0) ∧ ∃ k, ↑k = SLGE.cellEnc (0, 0).fst (0, 0).snd ∧ (Nizam.Bitat.khaliya7 k).length = 7 ∧ Nizam.Bitat.minBitat7 (Nizam.Bitat.khaliya7 k) = some k
 Nizam.JisrTawrith.maqta_khalaya	تطبيق	-	SLGE.Valid (1, 2, 0, 0) ∧ SLGE.Law.AlifOK (1, 2, 0, 0) ∧ (1, 2, 0, 0).fst < 6 ∧ SLGE.sylDec (SLGE.sylEnc (1, 2, 0, 0)) = (1, 2, 0, 0) ∧ SLGE.cellsOf (1, 2, 0, 0) ≠ [] ∧ ∀ (y : Nat × Nat), y ∈ SLGE.cellsOf (1, 2, 0, 0) → Nizam.JabrTadriji.rukhsa Nizam.JabrTadriji.slge 1 y = Nizam.Phi.K3.P
 Nizam.Nand.shannon_dnf	تطبيق	-	((Nizam.Nand.shannon 0 fun x => false).qayyim fun x => false) = (Nizam.Nand.dnf 0 fun x => false).qayyim fun x => false
+Nizam.Naqis.la_yufid_ghayr_mumkin	تطبيق	يد/naqis	Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) (Nizam.Naqis.qat (1 <<< 2) 3)
+Nizam.Naqis.lazim_iff_kull_ikmal	تطبيق	يد/naqis	(∀ (x : Nat), x ∈ Nizam.Baqi.baqi 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) → x.testBit 0 = true) ↔ ∀ (s : Nat), Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) s → s.testBit 0 = true
+Nizam.Naqis.mem_baqi_iff	تطبيق	يد/naqis	1 ∈ Nizam.Baqi.baqi 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) ↔ Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) 1 ∧ ∀ (y : Nat), Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) y → Nizam.Baqi.dimn y 1 = true → y = 1
+Nizam.Naqis.wirath_ikmal	تطبيق	يد/naqis	0 ∈ Nizam.Baqi.baqi 3 0 (Nizam.Naqis.masar [0])
+Nizam.Naqis.yumkin_ikmal_iff	تطبيق	يد/naqis	(∃ s, Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) s) ↔ Nizam.Baqi.baqi 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) ≠ []
 Nizam.Phi.aqd_phi_mashru	تطبيق	-	Nizam.Phi.rutba (Nizam.Aqd.hukmB (Nizam.Aqd.Mashru JadwalLuzum.Naw.luzum) Nizam.Aqd.kataba (Nizam.Aqd.ramzNass "علم")) = Nizam.Phi.phiAqd (Nizam.Aqd.Mashru JadwalLuzum.Naw.luzum) Nizam.Aqd.kataba (Nizam.Aqd.ramzNass "علم") (List.range 32768)
 Nizam.Phi.kull_ma_kull_min_phi	تطبيق	-	((∃ q, Nizam.Aqd.hukmB { qanun := fun x => true, qanunB := fun x => true, qanun_sawa := ⋯, jidhr := fun x => none, jidhrB := fun x => none, jidhr_sawa := ⋯, haal := fun x => none, haalB := fun x => none, haal_sawa := ⋯, sigha := fun x => [], sighaB := fun x => 0, sigha_sawa := ⋯, shawahid := [], quyud := fun x => Jisr.JadwalLuzum.fahima, mani := fun x => 3 } (0 :: Jisr.NafyFil.Qiyas.majalAadad) 0 …
 Nizam.Phi.shajara_U	تطبيق	-	(Nizam.Phi.phi Jisr.NafyFil.Qiyas.majalAadad (Nizam.Phi.Shajara.waraqa fun x => Nizam.Phi.K3.P) fun x => x) = Nizam.Phi.K3.U ↔ (¬∃ τ, Nizam.Phi.Imtidad Jisr.NafyFil.Qiyas.majalAadad (Nizam.Phi.mahdhuf (Nizam.Phi.Shajara.waraqa fun x => Nizam.Phi.K3.P)) (fun x => x) τ ∧ ∀ (F : (Nat → Nat) → Nizam.Phi.K3), F ∈ Nizam.Phi.awraq (Nizam.Phi.Shajara.waraqa fun x => Nizam.Phi.K3.P) → F τ = Nizam.Phi.K3.P)…
@@ -8690,6 +8733,11 @@ Nizam.JabrTadriji.rukhsa_jumla	تطبيق	-	Nizam.JabrTadriji.rukhsa Nizam.JabrT
 Nizam.JabrTadriji.thunaiya_jumla	تطبيق	-	Nizam.JabrTadriji.rukhsa Nizam.JabrTadriji.slge 4 [] ≠ Nizam.Phi.K3.U
 Nizam.Jami.tafsir_jami	تطبيق	-	∃ m, m ∈ Jisr.Tahlil.murashshahun [Jisr.Tahlil.yaktubR] ∧ Jisr.Tahlil.hukmM [Jisr.Tahlil.yaktubR] m = Jisr.Utur.Hukm.murakhkhas ∧ (Dal.rakkib (Jisr.Tahlil.idgham [Jisr.Tahlil.yaktubR])).khalal = none ∧ Jisr.Mulhaqat.itarOK m.itar = true
 Nizam.Jami.waqf_mawdi	تطبيق	-	Dal.Thulathiyya.f ([5] ++ [75]) = true ∧ Dal.Thulathiyya.F83 (List.foldl Dal.Thulathiyya.delta83 (Dal.Thulathiyya.mawdiOf [5]) [75]) = true
+Nizam.Naqis.baqi_zid_iff	تطبيق	يد/naqis	2 ∈ Nizam.Baqi.baqi (0 ||| 1) 0 ((Nizam.Baqi.Sigha.dharra 0).wa (Nizam.Baqi.Sigha.dharra 1)) ↔ 2 ∈ Nizam.Baqi.adna (List.map (Nizam.Naqis.qat 1) (Nizam.Baqi.baqi 0 0 ((Nizam.Baqi.Sigha.dharra 0).wa (Nizam.Baqi.Sigha.dharra 1))))
+Nizam.Naqis.fard_iff_aqall	تطبيق	يد/naqis	(∀ (z : Nat), z ∈ Nizam.Baqi.baqi 0 0 ((Nizam.Baqi.Sigha.dharra 0).wa (Nizam.Baqi.Sigha.dharra 1)) ↔ z = 3) ↔ Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).wa (Nizam.Baqi.Sigha.dharra 1)) 3 ∧ ∀ (s : Nat), Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).wa (Nizam.Baqi.Sigha.dharra 1)) s → Nizam.Baqi.dimn 3 s = true
+Nizam.Naqis.lazimMask_kull_ikmal	تطبيق	يد/naqis	(Nizam.Naqis.lazimMask (Nizam.Baqi.baqi 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)))).testBit 1 = true ↔ ∀ (s : Nat), Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) s → s.testBit 1 = true
+Nizam.Naqis.mem_baqi_masarat	تطبيق	يد/naqis	2 ∈ Nizam.Baqi.baqi 1 0 (Nizam.Naqis.sighaOf [[0, 1], [2]]) ↔ 2 ∈ Nizam.Baqi.adna (Nizam.Naqis.baqiMasarat 1 0 [[0, 1], [2]])
+Nizam.Naqis.mumkin_muaththir	تطبيق	يد/naqis	¬Nizam.Naqis.Yukmil 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) (Nizam.Naqis.qat (1 <<< 0) 1)
 Nizam.Phi.hukmB_shajara_mashru	تطبيق	-	Nizam.Phi.rutba (Nizam.Aqd.hukmB (Nizam.Aqd.Mashru JadwalLuzum.Naw.juz) Jisr.NafyFil.Qiyas.majalAadad 0) = Nizam.Phi.phi (List.range 32768) (Nizam.Phi.shajaraAqd (Nizam.Aqd.Mashru JadwalLuzum.Naw.juz) Jisr.NafyFil.Qiyas.majalAadad 0) fun x => 0
 Nizam.Phi.kataba_phi	مغلقة	-	Nizam.Phi.phiAqd (Nizam.Aqd.Mashru JadwalLuzum.Naw.taraduf) Nizam.Aqd.kataba (Nizam.Aqd.ramzNass "علم") (List.range 32768) = Nizam.Phi.K3.P ∧ Nizam.Phi.phiAqd (Nizam.Aqd.Mashru JadwalLuzum.Naw.luzum) Nizam.Aqd.kataba (Nizam.Aqd.ramzNass "علم") (List.range 32768) = Nizam.Phi.K3.U
 Nizam.Silsila.silsila_murakhkhas	تطبيق	-	Nizam.Shahada.hukm (Nizam.Silsila.jumla [Dal.Tahsil.shadda]) = Nizam.Shahada.Natija.murakhkhas ↔ Nizam.Silsila.kalimatM [Dal.Tahsil.shadda] ≠ [] ∧ (∀ (k : Nizam.Silsila.KalimaM), k ∈ Nizam.Silsila.kalimatM [Dal.Tahsil.shadda] → Dal.Tahsil.tahsil k.w ≠ [] ∧ (∀ (m : Dal.Tahsil.Maqta), m ∈ Dal.Tahsil.tahsil k.w → ∃ s ks, m.hukm = Dal.Tahsil.Hukm.L s ks) ∧ Nizam.Silsila.qariOk (Dal.QiraaTahsil.qiraa k…
@@ -8782,6 +8830,8 @@ Nizam.JabrTadriji.rukhsa_jumla_ValidS	تطبيق	-	Nizam.JabrTadriji.rukhsa Niza
 Nizam.JabrTadriji.thunaiya	تطبيق	-	Nizam.JabrTadriji.rukhsa Nizam.JabrTadriji.slge 0 (0, 0) ≠ Nizam.Phi.K3.U
 Nizam.Jami.jamia	تطبيق	يد/sullam	Nizam.Silsila.kalimatM "إِلَى الدَّارِ".toList ≠ [] ∧ (∀ (k : Nizam.Silsila.KalimaM), k ∈ Nizam.Silsila.kalimatM "إِلَى الدَّارِ".toList → Dal.Tahsil.tahsil k.w ≠ [] ∧ (∀ (m : Dal.Tahsil.Maqta), m ∈ Dal.Tahsil.tahsil k.w → ∃ s ks, m.hukm = Dal.Tahsil.Hukm.L s ks) ∧ Nizam.Silsila.qariOk (Dal.QiraaTahsil.qiraa k.w false) = true) ∧ (∀ (w : Dal.Kalima), w ∈ Nizam.Silsila.kalimatDal "إِلَى الدَّارِ".to…
 Nizam.MarifaMahsuba.mutadarrij	مغلقة	-	Nizam.TarqimThunai.Mutadarrij Nizam.AlaBitat.naql Nizam.AlaBitat.qabulC 0 7
+Nizam.Naqis.baqi_zid_min	تطبيق	يد/naqis	∃ y, y ∈ Nizam.Baqi.baqi 0 0 ((Nizam.Baqi.Sigha.dharra 0).aw (Nizam.Baqi.Sigha.dharra 1)) ∧ Nizam.Naqis.qat 1 y = 0
+Nizam.Naqis.istikmal_khutwa	تطبيق	يد/naqis	Nizam.Naqis.qat 1 3 ∈ Nizam.Baqi.baqi (0 ||| 1) 0 ((Nizam.Baqi.Sigha.dharra 0).wa (Nizam.Baqi.Sigha.dharra 1))
 Nizam.TaghyirMarifi.shahadat_idafa_maqbula	تطبيق	يد/taghyir	∃ L ks, (∀ (x : Nat), x ∈ L → Nizam.TaghyirMarifi.khali x ∨ (fun x => x = 0) x) ∧ (∃ w, w ∈ L ∧ (fun x => x = 0) w ∧ ¬Qaida.Murakhkhas { isdar := "١", qawanin := [{ ism := "ق", muqaddimat := [0], natija := 1 }] } Nizam.TaghyirMarifi.khali w) ∧ Qaida.maqbul { isdar := "١", qawanin := [{ ism := "ق", muqaddimat := [0], natija := 1 }] } (fun x => decide (x ∈ L)) { qawl := 1, silsila := ks } = true
 Nizam.Tamayuz.akhraja_yakhruju	مغلقة	-	Nizam.Hankel.jadwalW.lughaJ Nizam.Tamayuz.akhraja = true ∧ Nizam.Hankel.jadwalW.lughaJ Nizam.Tamayuz.yakhruju = true ∧ ¬Nizam.Tamayuz.LaTamayuz (Nizam.Hankel.saff Nizam.Hankel.jadwalW.lughaJ) Nizam.Tamayuz.akhraja Nizam.Tamayuz.yakhruju ∧ ¬Nizam.Tamayuz.LaTamayuz Nizam.Tamayuz.hawamil Nizam.Tamayuz.akhraja Nizam.Tamayuz.yakhruju
 Nizam.Tamayuz.kataba_kutiba_saff	مغلقة	-	Nizam.Tamayuz.LaTamayuz (Nizam.Hankel.saff Nizam.Hankel.jadwalW.lughaJ) Nizam.Tamayuz.kataba Nizam.Tamayuz.kutiba
@@ -8852,6 +8902,7 @@ Nizam.MarifaMahsuba.jumlaRaqm_maqbul	تطبيق	-	Nizam.AlaBitat.qabulC (Nizam.A
 Nizam.MarifaMahsuba.jumlaRaqm_raqm	تطبيق	يد/mutafarriqat_4	Nizam.MarifaMahsuba.jumlaRaqm (Nizam.MarifaMahsuba.raqmJumla (Nizam.MarifaMahsuba.jumlaRaqm 0)) = Nizam.MarifaMahsuba.jumlaRaqm 0
 Nizam.MarifaMahsuba.rukhsa_f	تطبيق	يد/mutafarriqat_4	Dal.Thulathiyya.f (SLGE.Law.sentChain [(Dal.qatta [92, 4, 104]).get ⋯]) = true
 Nizam.MarifaMahsuba.rumuz_hayy	تطبيق	-	SLGE.Law.run 0 (Nizam.AlaBitat.rumuz []).fst < 96
+Nizam.Naqis.istikmal_tamm	تطبيق	يد/naqis	0 ∈ Nizam.Baqi.baqi (0 ||| 3) 0 ((Nizam.Baqi.Sigha.dharra 0).wa (Nizam.Baqi.Sigha.dharra 1))
 Nizam.Tamayuz.saff_la_yakfi_sigha	مغلقة	-	¬Nizam.Tamayuz.Kafi (Nizam.Hankel.saff Nizam.Hankel.jadwalW.lughaJ) Nizam.Tamayuz.sighaAwwal
 Nizam.ThunaiWahid.burhan_wahid	مغلقة	-	Nizam.ThunaiWahid.BurhanWahid
 SLGE.Law.sent_levels	مغلقة	-	SLGE.Law.Msent.lev 3 0 0 = 0 ∧ SLGE.Law.Msent.lev 3 0 1 = 168 ∧ SLGE.Law.Msent.lev 3 0 2 = 61096 ∧ SLGE.Law.Msent.lev 3 0 3 = 21443968
