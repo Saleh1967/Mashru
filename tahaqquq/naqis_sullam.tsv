@@ -1,0 +1,51 @@
+# نصُّ المرفق «نبت • ما قبل وعلاقته بما بعد» (SLGE_Matrices_AR.html)، منقولٌ من <script id=store> بـ scripts/bina_naqis_sullam.py؛ المرفقُ خارج المستودع وغيرُ مودَع
+# بصمةُ المرفق (sha256): 87027c85fe7672591174253647df6f8b27c6c13c41a548e7a8845fd9799c2cea
+# atom⇥اسمٌ⇥وصف (ترتيبُها رقمُ الذرّة) | live⇥الأسماء (ما عدا ذلك غيرُ حيّ) | formula⇥اسمٌ⇥مسارٌ (ذرّاتٌ بفواصل؛ والصيغةُ فصلُ مساراتها)⇥عنوان
+atom	clock	وحدة مقياس الرصد
+atom	definition	تعريف السبق الصارم
+atom	prior	معلومة سابقة ذات صلة
+atom	middle	اتحاد ب في الخبرين
+atom	proof	برهان تعدي السبق
+atom	frame	تعيين الجلسة
+atom	sensor	سند مستقل موصول بالجلسة
+atom	direct	شهادة مباشرة أخرى على سبق أ لج
+atom	version	مراجعة قواعد القراءة
+atom	schema	صلاحية قالب الجملتين
+atom	bytes1	البايتات الأصلية للخبر الأول
+atom	token1	ثم في موضع الربط للخبر الأول
+atom	parse1	حدود الطرفين للخبر الأول
+atom	temporal1	وجه العطف الزمني للخبر الأول
+atom	syn1	إسناد طرفي الخبر للخبر الأول
+atom	direct_read1	قراءة خبرية مثبتة للخبر الأول
+atom	same1	تطابق اسمي الطرفين مع السجل للخبر الأول
+atom	agrees1	رصد يؤيد السبق للخبر الأول
+atom	bytes2	البايتات الأصلية للخبر الثاني
+atom	token2	ثم في موضع الربط للخبر الثاني
+atom	parse2	حدود الطرفين للخبر الثاني
+atom	temporal2	وجه العطف الزمني للخبر الثاني
+atom	syn2	إسناد طرفي الخبر للخبر الثاني
+atom	direct_read2	قراءة خبرية مثبتة للخبر الثاني
+atom	same2	تطابق اسمي الطرفين مع السجل للخبر الثاني
+atom	agrees2	رصد يؤيد السبق للخبر الثاني
+atom	law.t_prior	سند تمييز السابق من الترجيح
+atom	law.sib_relation	سند افتقار طرفي الإسناد
+atom	law.qatr_link	سند العطف وزيادة المعرفة بالترتيب
+atom	law.L048	سند ثمّ للترتيب والتراخي
+atom	law.s_word	سند معنى العبارة ومعنى الفكرة
+atom	law.j_inference	سند المنطوق ومدلول المدلول
+atom	law.t_correspond	سند اختبار مطابقة الفكر
+atom	law.s_concept	سند المفهوم عند المتلقي
+atom	law.j_universal	سند التفريع على الكلي
+live	agrees1,agrees2,bytes1,bytes2,clock,definition,direct_read1,direct_read2,frame,law.L048,law.j_inference,law.j_universal,law.qatr_link,law.s_concept,law.s_word,law.sib_relation,law.t_correspond,law.t_prior,middle,parse1,parse2,prior,proof,same1,same2,schema,sensor,syn1,syn2,temporal1,temporal2,token1,token2,version
+formula	form1	bytes1,parse1,token1	موضع الرابط الأول وطرفاه
+formula	form2	bytes2,parse2,token2	موضع الرابط الثاني وطرفاه
+formula	abstract	clock,definition,law.t_prior,prior,schema,version	علاقة سبق بين رصدين
+formula	read1	bytes1,clock,definition,frame,law.L048,law.qatr_link,law.s_word,law.sib_relation,law.t_prior,parse1,prior,schema,syn1,temporal1,token1,version	قراءة الرابط الأول زمنية
+formula	read2	bytes2,clock,definition,frame,law.L048,law.qatr_link,law.s_word,law.sib_relation,law.t_prior,parse2,prior,schema,syn2,temporal2,token2,version	قراءة الرابط الثاني زمنية
+formula	said1	bytes1,clock,definition,direct_read1,frame,law.L048,law.j_inference,law.qatr_link,law.s_word,law.sib_relation,law.t_prior,parse1,prior,schema,syn1,temporal1,token1,version	النص يقرر أ قبل ب
+formula	said2	bytes2,clock,definition,direct_read2,frame,law.L048,law.j_inference,law.qatr_link,law.s_word,law.sib_relation,law.t_prior,parse2,prior,schema,syn2,temporal2,token2,version	النص يقرر ب قبل ج
+formula	fact1	agrees1,bytes1,clock,definition,direct_read1,frame,law.L048,law.j_inference,law.qatr_link,law.s_concept,law.s_word,law.sib_relation,law.t_correspond,law.t_prior,parse1,prior,same1,schema,sensor,syn1,temporal1,token1,version	ثبت أ قبل ب
+formula	fact2	agrees2,bytes2,clock,definition,direct_read2,frame,law.L048,law.j_inference,law.qatr_link,law.s_concept,law.s_word,law.sib_relation,law.t_correspond,law.t_prior,parse2,prior,same2,schema,sensor,syn2,temporal2,token2,version	ثبت ب قبل ج
+formula	implied	bytes1,bytes2,clock,definition,direct_read1,direct_read2,frame,law.L048,law.j_inference,law.j_universal,law.qatr_link,law.s_word,law.sib_relation,law.t_prior,middle,parse1,parse2,prior,proof,schema,syn1,syn2,temporal1,temporal2,token1,token2,version	يلزم من الخبرين أ قبل ج
+formula	verified	clock,direct,frame	ثبت أ قبل ج في السجل
+formula	verified	agrees1,agrees2,bytes1,bytes2,clock,definition,direct_read1,direct_read2,frame,law.L048,law.j_inference,law.j_universal,law.qatr_link,law.s_concept,law.s_word,law.sib_relation,law.t_correspond,law.t_prior,middle,parse1,parse2,prior,proof,same1,same2,schema,sensor,syn1,syn2,temporal1,temporal2,token1,token2,version	ثبت أ قبل ج في السجل

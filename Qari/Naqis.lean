@@ -1,0 +1,125 @@
+import Nizam.NaqisSullam
+
+/-!
+# الأداة `naqis`: صيغةٌ موجبةٌ من مسارات ← حكمُها وإصلاحُها الأدنى واللازمُ والممكن
+
+سندُها طلبُ المالك في الجلسة (2026-12-31، 11:06 بتوقيت عمّان): «… جبر رياضي للمفهوم الناقص … والتنبؤ بالمفهوم الناقص واستكماله …».
+الحسابُ `Nizam.Baqi.baqi` (المتبقّي) و`Nizam.Naqis.lazimMask`/`mumkinMask`، لا حسابٌ آخر.
+
+الاستعمال:
+  naqis <جدول.tsv> [±ذرّة|!ذرّة ...]   جدولٌ بصيغة `tahaqquq/naqis_sullam.tsv` (atom / live / formula).
+  naqis --sullam [±ذرّة|!ذرّة ...]      سلّمُ المرفق المبنيُّ في `Nizam/NaqisSullam.lean` (بلا ملفّ).
+  `-ذرّة` تسحب ذرّةً من الحيّ، و`+ذرّة` تضيفها، و`!ذرّة` تمنعها (منفيّة: لا تدخل إصلاحًا).
+لكلّ صيغةٍ سطرٌ بحقوله مفصولةً بجدولة: الاسم، والحكم (تامّة: يكمل بما هو حيّ، ناقصة: لها إصلاح، ممتنعة: لا إصلاح بلا منفيّ)، والإصلاحاتُ الدنيا
+`{أ,ب}|{ج}`، واللازمُ (ما في كلّ إصلاح)، والممكنُ (ما في بعضها)؛ وما لا شيء فيه «-».
+
+حدُّه: لا يقرأ إلّا ما كان في الجدول؛ ذرّةٌ مجهولة أو سطرٌ مجهول يُردّ بخروج 2 باسمه قبل أيّ طباعة؛ والأدنى بالاحتواء لا الأرخص ولا الوحيد.
+-/
+
+open Nizam Nizam.Baqi Nizam.Naqis
+
+structure Mudakhkhal where
+  dharrat : List String
+  k0 : Nat
+  siyagh : List (String × List (List String))
+
+def raqm (d : List String) (a : String) : Except String Nat :=
+  match d.findIdx? (· == a) with
+  | some i => .ok i
+  | none => .error s!"ذرّةٌ مجهولة: {a}"
+
+def qina (d : List String) (asma : List String) : Except String Nat :=
+  asma.foldlM (fun m a => do
+    let i ← raqm d a
+    pure (m ||| (1 <<< i))) 0
+
+def qiraJadwal (nass : String) : Except String Mudakhkhal := do
+  let mut dh : Array String := #[]
+  let mut hy : List String := []
+  let mut sg : Array (String × List (List String)) := #[]
+  for ln in nass.splitOn "\n" do
+    if ln.isEmpty || ln.startsWith "#" then continue
+    match ln.splitOn "\t" with
+    | "atom" :: n :: _ =>
+      if dh.contains n then throw s!"ذرّةٌ مكرَّرة: {n}"
+      dh := dh.push n
+    | ["live", s] => hy := if s.isEmpty then [] else s.splitOn ","
+    | "formula" :: n :: p :: _ =>
+      let path := if p.isEmpty then [] else p.splitOn ","
+      match sg.findIdx? (·.1 == n) with
+      | some i => sg := sg.modify i fun (a, ps) => (a, ps ++ [path])
+      | none => sg := sg.push (n, [path])
+    | _ => throw s!"سطرٌ مجهول: {(ln.take 40).toString}"
+  let d := dh.toList
+  let k ← qina d hy
+  pure ⟨d, k, sg.toList⟩
+
+/-- سلّمُ المرفق المبنيّ (`Nizam.Naqis.Sullam`): الأسماءُ والمسارات والحيّ. -/
+def mudakhkhalSullam : Mudakhkhal :=
+  ⟨Sullam.dharrat, Sullam.hayya,
+    (Sullam.asma.zip Sullam.masarat).map fun (n, ps) =>
+      (n, ps.map fun p => p.map fun i => Sullam.dharrat.getD i "?")⟩
+
+/-- يطبّق `±ذرّة` و`!ذرّة` على (الحيّ، المنفيّ). -/
+def tabbiq (d : List String) (kd : Nat × Nat) (tok : String) : Except String (Nat × Nat) :=
+  if tok.startsWith "-" then do
+    let i ← raqm d (tok.drop 1).toString
+    pure (qat (1 <<< i) kd.1, kd.2)
+  else if tok.startsWith "+" then do
+    let i ← raqm d (tok.drop 1).toString
+    pure (kd.1 ||| (1 <<< i), kd.2)
+  else if tok.startsWith "!" then do
+    let i ← raqm d (tok.drop 1).toString
+    pure (kd.1, kd.2 ||| (1 <<< i))
+  else .error s!"وسيطٌ مجهول: {tok}"
+
+def asmaaQina (d : List String) (m : Nat) : List String :=
+  ((List.range d.length).filter fun i => m.testBit i).map fun i => d.getD i "?"
+
+def kitabaMajmua (d : List String) (m : Nat) : String :=
+  "{" ++ ",".intercalate (asmaaQina d m) ++ "}"
+
+def wasfMask (d : List String) (m : Nat) : String :=
+  if m == 0 then "-" else ",".intercalate (asmaaQina d m)
+
+def satr (d : List String) (K D : Nat) (n : String) (ps : List (List String)) : Except String String := do
+  let mut ids : List (List Nat) := []
+  for p in ps do
+    let mut q : List Nat := []
+    for a in p do
+      q := q ++ [← raqm d a]
+    ids := ids ++ [q]
+  let b := (baqi K D (sighaOf ids)).eraseDups
+  let hukm := if b.contains 0 then "تامّة" else if b.isEmpty then "ممتنعة" else "ناقصة"
+  let islah := if b.isEmpty then "-" else "|".intercalate (b.map (kitabaMajmua d))
+  let lz := if b.isEmpty then 0 else lazimMask b
+  pure ("\t".intercalate [n, hukm, islah, wasfMask d lz, wasfMask d (mumkinMask b)])
+
+def tashgheel (m : Mudakhkhal) (toks : List String) : Except String (List String) := do
+  let mut kd : Nat × Nat := (m.k0, 0)
+  for t in toks do
+    kd ← tabbiq m.dharrat kd t
+  m.siyagh.mapM fun (n, ps) => satr m.dharrat kd.1 kd.2 n ps
+
+def tahmil (args : List String) : IO (Except String (Mudakhkhal × List String)) := do
+  match args with
+  | "--sullam" :: toks => pure (.ok (mudakhkhalSullam, toks))
+  | path :: toks =>
+    match ← (IO.FS.readFile path).toBaseIO with
+    | .ok nass => pure ((qiraJadwal nass).map fun m => (m, toks))
+    | .error e => pure (.error s!"لا أقرأ الملفّ {path}: {e}")
+  | [] => pure (.error "الاستعمال: naqis <جدول.tsv>|--sullam [±ذرّة|!ذرّة ...]")
+
+def main (args : List String) : IO UInt32 := do
+  match ← tahmil args with
+  | .error e => do
+    IO.eprintln s!"naqis: {e}"
+    return 2
+  | .ok (m, toks) =>
+    match tashgheel m toks with
+    | .ok ls => do
+      for l in ls do IO.println l
+      return 0
+    | .error e => do
+      IO.eprintln s!"naqis: {e}"
+      return 2
