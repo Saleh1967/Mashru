@@ -1,0 +1,47 @@
+namespace Yad.Thunai
+open Nizam.ThunaiWahid Nizam.IdaaNass Nizam.IdaaTaghyir Nizam.TaghyirMarifi Nizam.TaghyirBurhan Nizam.MarifaMahsuba Nizam.AlaBitat
+
+/-! ## «كَتَبَ زَيْدٌ»: حكمُها المقبولُ بجملتها، وإيداعُها الحدثُ ومن هو منه -/
+def t : List Char := "كَتَبَ زَيْدٌ".toList
+def cz : List Nat := match khalayaNass t with | .inr c => c | _ => []
+def S : Jumla := (Dal.qattaJumla (rumuz (kataba cz)).1).getD []
+theorem hS : hukmNass t = .hukm (.maqbul S) := by decide +kernel
+theorem hid : idaa t = .yudi .muthbat .mada [.hadath 1, .minhu (.kalima 2)] := by decide +kernel
+
+/-! ## الأصولُ والقاعدةُ والمقولةُ المودَعة -/
+abbrev P := Q Unit Unit
+def i : Ism := ⟨"م", 1⟩
+def k : Khassa := .thabit .mada (.hadath 1)
+theorem hkh : k ∈ khawass (idaa t) := by rw [hid]; exact List.mem_cons_self
+def p : P := .lahu .aradi (.inl i) (.inl k)
+theorem hp : p ∈ usul i t := mem_usul.2 ⟨k, hkh, rfl⟩
+theorem hpw : p ∈ waqiaWahid (T := Unit) (K := Unit) i (thunai t) := by rw [waqiaWahid_murakhkhas i hS]; exact hp
+def q : Qaida.Qaida P := ⟨"", []⟩
+def A : P → Prop := fun _ => False
+
+/-! ## ما ليس مقبولًا: «كَتَبَ بْ» تُميت السلسلةَ، وبتٌّ واحدٌ لا نصَّ له -/
+def tb : List Char := "كَتَبَ بْ".toList
+theorem hb : ∀ S, hukmNass tb ≠ .hukm (.maqbul S) := fun S e => by
+  have h : Nizam.ThunaiWahid.ramz (hukmNass tb) = 'ر' := shawahid_hukm.2.2.2.1
+  rw [e] at h
+  simp [Nizam.ThunaiWahid.ramz] at h
+theorem laNass : ¬ ∃ t, thunai t = [true] := tafsir_laNass.1 shawahid_tafsir.2.2.2
+theorem hbn : ¬ ∃ t S, thunai t = [true] ∧ hukmNass t = .hukm (.maqbul S) := fun ⟨t, _, e, _⟩ => laNass ⟨t, e⟩
+
+shahid hukmNass_maqbul (t := t) (S := S)
+shahid tafsir_thunai t
+shahid tafsir_laNass (bs := [true])
+shahid tafsir_wahid (tafsir_thunai t)
+shahid mem_waqiaWahid hpw
+shahid waqiaWahid_murakhkhas (T := Unit) (K := Unit) i hS
+shahid waqiaWahid_ghayr (T := Unit) (K := Unit) i hb
+shahid waqiaWahid_laNass (T := Unit) (K := Unit) i laNass
+shahid waqiaWahid_sub hpw
+shahid waqiaWahid_la_taghyir q A i hbn p
+shahid BurhanWahid.tafsir burhan_wahid [true]
+shahid BurhanWahid.hukm burhan_wahid t S
+shahid BurhanWahid.idaa burhan_wahid (T := Unit) (K := Unit) i t
+shahid BurhanWahid.la_taghyir burhan_wahid q A i [true] hbn p
+shahid BurhanWahid.la_yughni burhan_wahid
+shahid shawahid_idaa i
+end Yad.Thunai
