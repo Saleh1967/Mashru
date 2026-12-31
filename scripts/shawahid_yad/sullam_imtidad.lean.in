@@ -1,0 +1,27 @@
+namespace Yad.SullamImtidad
+open Jisr Jisr.SullamImtidad Jisr.IkhtibarMabni
+
+/-! ## سلّمُ الامتدادات: عضويّةُ امتدادٍ، ولزومُ «حرف الجذر» اللفظَ، ورتبةُ المقدَّم، ودورُ الترتيب -/
+theorem hn : [Sp.lafz] ∈ needs Sp.harfJidhr := by decide
+theorem hl : Sp.lafz ∈ [Sp.lafz] := List.mem_cons_self
+theorem h1 : 1 < allSp.length := by decide
+
+/-! ## جدول الأوزان: صفٌّ من الباب 20 (ماضٍ مجرّد)، وبرهانُ «ضَرَبَ» عليه -/
+def s20 := (babOf 20).headD (AwzanJami.jadwal.head (by decide +kernel))
+theorem hs : s20 ∈ babOf 20 := by decide +kernel
+theorem hj : s20 ∈ AwzanJami.jadwal := by decide +kernel
+theorem h20 : 20 ≤ s20.bab := by decide +kernel
+def b0 : Burhan := ⟨[12, 15, 26], s20, MabniJabr.tahlil "ضرب" [.qalib .madi, .lahiqa .bila], bKind .fil⟩
+theorem hb0 : b0.salim = true := by decide +kernel
+
+shahid mem_allSp Sp.lafz
+shahid needs_rank Sp.harfJidhr (mem_allSp _) [Sp.lafz] hn Sp.lafz hl
+shahid topo_ready 1 h1
+shahid mushtaq_tabi_lil_masdar A116.Majaz.Hukm.haqiqa A116.Majaz.Hukm.majaz A116.Majaz.Hukm.laHukm
+shahid fil_maqbul_li_kull_bina Abniya.Bina.fataha
+shahid fil_usul_arba s20 hj h20
+shahid burhan_la_yukhalif_alama s20 hs
+shahid salim_iff b0
+shahid Burhan.salim_asl hb0
+shahid Burhan.salim_bina hb0
+end Yad.SullamImtidad

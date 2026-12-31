@@ -12738,6 +12738,90 @@
   "ila": "let fl := v.naw == .fil"
  },
  {
+  "ism": "P2286_sullam_mabni_bila_murab",
+  "milaf": "Jisr/SullamImtidad.lean",
+  "min": "| .ismMabni => [[.ism, .ismMurab]]",
+  "ila": "| .ismMabni => [[.ism]]"
+ },
+ {
+  "ism": "P2287_sullam_mushtaq_bila_fil",
+  "milaf": "Jisr/SullamImtidad.lean",
+  "min": "| .mushtaqIsmi => [[.masdarMujarrad], [.masdarMazid], [.fil]]",
+  "ila": "| .mushtaqIsmi => [[.masdarMujarrad], [.masdarMazid]]"
+ },
+ {
+  "ism": "P2288_sullam_istithna_440_yasqut",
+  "milaf": "Jisr/SullamImtidad.lean",
+  "min": "bilaMudari 16 0 = [440]",
+  "ila": "bilaMudari 16 0 = []"
+ },
+ {
+  "ism": "P2289_sullam_hadd_fil_5",
+  "milaf": "Jisr/SullamImtidad.lean",
+  "min": "  | .fil | .filMabni | .filMurab => 4",
+  "ila": "  | .fil | .filMabni | .filMurab => 5"
+ },
+ {
+  "ism": "P2290_sullam_masdar_mazid_13",
+  "milaf": "Jisr/SullamImtidad.lean",
+  "min": "(babOf 12).length = 14 ∧",
+  "ila": "(babOf 12).length = 13 ∧"
+ },
+ {
+  "ism": "P2291_ikhtibar_fil_usul_khamsa",
+  "milaf": "Jisr/IkhtibarMabni.lean",
+  "min": "20 ≤ s.bab → s.usul ≤ 4 := by decide +kernel",
+  "ila": "20 ≤ s.bab → s.usul ≤ 3 := by decide +kernel"
+ },
+ {
+  "ism": "P2292_ikhtibar_rabt_hadd_thalatha",
+  "milaf": "Jisr/IkhtibarMabni.lean",
+  "min": "a.sinf = 0 → rabtB a = true → a.khalaya.length ≤ 4)",
+  "ila": "a.sinf = 0 → rabtB a = true → a.khalaya.length ≤ 3)"
+ },
+ {
+  "ism": "P2293_ikhtibar_hubbadha_istithna_272",
+  "milaf": "Jisr/IkhtibarMabni.lean",
+  "min": "(a.sinf = 6 ∨ a.sinf = 7) → a.khalaya.length ≤ 4 ∨ a.raqm = 271)",
+  "ila": "(a.sinf = 6 ∨ a.sinf = 7) → a.khalaya.length ≤ 4 ∨ a.raqm = 272)"
+ },
+ {
+  "ism": "P2294_ikhtibar_madi_istithna_naqis",
+  "milaf": "Jisr/IkhtibarMabni.lean",
+  "min": "= [498, 500, 507] ∧",
+  "ila": "= [498, 500] ∧"
+ },
+ {
+  "ism": "P2295_ikhtibar_burhan_bila_hadd",
+  "milaf": "Jisr/IkhtibarMabni.lean",
+  "min": "SullamImtidad.lic b.jidhr && SullamImtidad.Admits b.hadd b.jidhr &&",
+  "ila": "SullamImtidad.lic b.jidhr && true &&"
+ },
+ {
+  "ism": "P2296_ikhtibar_mahw_la_yahdhif_sukun",
+  "milaf": "Jisr/IkhtibarMabni.lean",
+  "min": "c.toNat ≤ 0x0652",
+  "ila": "c.toNat ≤ 0x0651"
+ },
+ {
+  "ism": "P2297_ikhtibar_hadd_fil_naqis_thalatha",
+  "milaf": "Jisr/IkhtibarMabni.lean",
+  "min": "[6, 7, 5, 5, 2, 4, 5, 4] := by",
+  "ila": "[6, 7, 5, 5, 2, 4, 5, 3] := by"
+ },
+ {
+  "ism": "P2298_ikhtibar_amr_bab_wahid",
+  "milaf": "Jisr/IkhtibarMabni.lean",
+  "min": "def amrBabs : List Nat := [24, 30]",
+  "ila": "def amrBabs : List Nat := [24]"
+ },
+ {
+  "ism": "P2299_ikhtibar_sukun_ila_fatha",
+  "milaf": "Jisr/IkhtibarMabni.lean",
+  "min": "| .sukun => some 3 | _ => none",
+  "ila": "| .sukun => some 0 | _ => none"
+ },
+ {
   "ism": "P2235_inn_yudi",
   "milaf": "Nizam/MasaratNass.lean",
   "min": "natijatan .muallaqa .muallaqa .taliq 1 x y",
@@ -13042,5 +13126,53 @@
   "milaf": "Qari/Thunai.lean",
   "min": "  | .mada => \"مضى\"",
   "ila": "  | .mada => \"مستقبل\""
+ },
+ {
+  "ism": "P2300_imtidad_ism_murab_ism",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "| .ismMurab => \"ismMurab\"",
+  "ila": "| .ismMurab => \"ismMabni\""
+ },
+ {
+  "ism": "P2301_imtidad_rutba_zaid",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "toString (rk s), kitabatNeeds s",
+  "ila": "toString (rk s + 1), kitabatNeeds s"
+ },
+ {
+  "ism": "P2302_imtidad_afal_min_21",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "20 ≤ s.bab && s.usul == k",
+  "ila": "21 ≤ s.bab && s.usul == k"
+ },
+ {
+  "ism": "P2303_imtidad_ghayruha_hatta_20",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "s.bab < 20 && s.usul == k",
+  "ila": "s.bab ≤ 20 && s.usul == k"
+ },
+ {
+  "ism": "P2304_imtidad_fawq_khamsa",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "a.sinf == s && 4 < a.khalaya.length",
+  "ila": "a.sinf == s && 5 < a.khalaya.length"
+ },
+ {
+  "ism": "P2305_imtidad_wasit_zaid_khuruj_sifr",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "    return 2",
+  "ila": "    return 0"
+ },
+ {
+  "ism": "P2306_imtidad_fasl_badail",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "\"|\".intercalate ((needs s).map",
+  "ila": "\"/\".intercalate ((needs s).map"
+ },
+ {
+  "ism": "P2307_imtidad_badil_farigh",
+  "milaf": "Qari/Imtidad.lean",
+  "min": "if alt.isEmpty then \"-\"",
+  "ila": "if alt.isEmpty then \"_\""
  }
 ]
