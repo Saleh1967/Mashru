@@ -14,6 +14,11 @@
 حدُّه: ما يُفحص الجدولُ المنقول وجداولُ الاختبار الصغيرة وتسلسلاتُ التعديل التي في القائمة (وعشوائيّةٌ بذرتُها ثابتة)، لا كلُّ جدول؛ وأنّ المنقولَ هو
 ما في المرفق يُفحص بالمرفق وحدَه حين يُعيَّن؛ والأدنى بالاحتواء لا الأرخص ولا الوحيد.
 
+٤. **مسارُ التعلّم** (`naqis --taallum`؛ Nizam/NaqisTaallum.lean): صيغُ الجدول فرضيّاتٌ متنافسة (قراءةُ البنّاء)، والملاحظةُ `@أ,ب=1|0|?`. يُقابَل المخرجُ بمرجعٍ
+   في بايثون لا يقرأ شفرةَ Lean: ترشيحُ الفضاء بالعضويّة (مسارٌ منه ⊆ ذرّات العالم) والتسميةُ، والإكمالُ اليقينيُّ الأدنى بعدٍّ غاشمٍ على كلّ مجموعةٍ جزئيّة،
+   والمتنبَّأُ بلزومه بتقاطع الإكمالات الدنيا لكلّ فرضيّةٍ باقية؛ على جداولَ عشوائيّةٍ صغيرةٍ بذرتُها ثابتة، وعلى حالاتٍ كتبتُها بيدي، وعلى سلّم المرفق (الترشيحُ وحده:
+   ذرّاتُه فوق الستّ عشرة فلا عدّ غاشمَ للإكمال المشترك، وفيه حالتان بيدي). وملاحظاتٌ معيبةٌ تُردّ بخروج 2 وبلا شيءٍ على المخرج.
+
 الطفرات (P2310 وما بعدها في tahaqquq/tafrat.json): يقتلها هذا الاختبار بعد بناء الأداة (وبعضُها `lake build` قبله).
 
 التشغيل: python3 -I tahaqquq/test_naqis.py
@@ -197,6 +202,123 @@ SAGHIRA = [
      ["f", "g"]),
 ]
 
+# ===== مسارُ التعلّم =====
+TAMM, NAQIS_T, MAMTANI_T, FARIGH = "تامّ", "ناقص", "ممتنع", "فضاءٌ فارغ"
+
+# حالاتٌ بيدي لمسار التعلّم: (الجدول، الوسائط، الأسطرُ المتوقَّعة: تسمية، عددُ الباقية، أسماؤها، الحال، الإصلاحاتُ الدنيا للإكمال المشترك، المتنبَّأ)
+T3 = "atom\ta\tx\natom\tb\ty\natom\tc\tz\nlive\t\nformula\tA\ta\tA\nformula\tB\tb\tB\nformula\tC\tc\tC\n"
+TA = "atom\ta\tx\natom\tb\ty\nlive\ta\nformula\tA\ta\tA\nformula\tB\tb\tB\n"
+YAD_T = [
+    (T3, ["@a,b=1", "@a=1"],
+     ["0\t3\tA,B,C\tناقص\t{a,b,c}\t-",
+      "@a,b=1\t2\tA,B\tناقص\t{a,b}\t-",
+      "@a=1\t1\tA\tناقص\t{a}\ta"]),
+    (T3, ["@a=0", "@b=0", "@c=0"],
+     ["0\t3\tA,B,C\tناقص\t{a,b,c}\t-",
+      "@a=0\t2\tB,C\tناقص\t{b,c}\t-",
+      "@b=0\t1\tC\tناقص\t{c}\tc",
+      "@c=0\t0\t-\tفضاءٌ فارغ\t-\t-"]),
+    (TA, ["@a=?", "@a=0", "@a,b=0"],                  # الحيّ a: A تامّة، وB تحتاج b
+     ["0\t2\tA,B\tناقص\t{b}\t-",
+      "@a=?\t2\tA,B\tناقص\t{b}\t-",              # بلا تسمية لا يُرشَّح شيء
+      "@a=0\t1\tB\tناقص\t{b}\tb",                  # A صادقةٌ على {a} فتسقط بتسمية «لا»
+      "@a,b=0\t0\t-\tفضاءٌ فارغ\t-\t-"]),
+    (TA, ["!b", "@a=1"],                              # b محجوبة: الإكمالُ المشترك ممتنع، وبعد سقوط B يصير تامًّا
+     ["0\t2\tA,B\tممتنع\t-\t-",
+      "@a=1\t1\tA\tتامّ\t{}\t-"]),
+    (TA, ["!b", "@a=0"],                              # يبقى B وحده ومحجوبٌ ما يحتاج
+     ["0\t2\tA,B\tممتنع\t-\t-",
+      "@a=0\t1\tB\tممتنع\t-\t-"]),
+]
+
+# أخطاءُ مسار التعلّم: كلٌّ يُردّ بخروج 2 وبلا شيءٍ على المخرج
+SAI_T = ["@z=1", "@a=2", "@a", "@a=1=1", "@a,,b=1", "@a=", "@=x"]
+
+
+def qara_t(nass):
+    """الجدولُ بقراءةٍ مستقلّة: (الذرّات، الحيّ، [(اسم، [مجموعةُ مسار])] بترتيب أوّل ظهور)."""
+    dh, hy, sg, tartib = qara(nass)
+    return dh, hy, [(n, sg[n]) for n in tartib]
+
+
+def baqi_baqiyya(fs, hy, mahjub):
+    """الإكمالُ المشترك الأدنى لقائمة صيغٍ (كلٌّ قائمةُ مسارات)، بعدٍّ غاشمٍ على كلّ مجموعةٍ جزئيّة."""
+    ذرّات = set()
+    for ms in fs:
+        for p in ms:
+            ذرّات |= p
+    مرشّحة = sorted(ذرّات - hy - mahjub)
+    assert len(مرشّحة) <= 16, len(مرشّحة)
+    وجد = []
+    for k in range(len(مرشّحة) + 1):
+        for c in itertools.combinations(مرشّحة, k):
+            S = frozenset(c)
+            if any(r <= S for r in وجد):
+                continue
+            if all(any(p <= hy | S for p in ms) for ms in fs):
+                وجد.append(S)
+    return وجد
+
+
+def tarshih(hyp, ahd, dh):
+    """يرشّح الفرضيّاتِ [(اسم، مسارات)] بملاحظات [(مجموعةُ الذرّات الصادقة، تسميةٌ True|False|None)]."""
+    for W, lb in ahd:
+        if lb is None:
+            continue
+        hyp = [(n, ms) for n, ms in hyp if any(p <= W for p in ms) == lb]
+    return hyp
+
+
+def qabil_taallum(fahs, wasf, dh, hy, hyp, tokens, ahd_tokens, satr, mushtarak=True):
+    """يقابل أسطرَ `--taallum` بالمرجع. `ahd_tokens` أزواجُ (الرمز، مجموعةُ الذرّات، التسمية)."""
+    fahs(len(satr) == len(ahd_tokens) + 1, f"{wasf}: عددُ الأسطر {len(satr)} لا {len(ahd_tokens) + 1}")
+    if len(satr) != len(ahd_tokens) + 1:
+        return
+    idx = {a: i for i, a in enumerate(dh)}
+    h2, mahjub = tabbiq(hy, set(), tokens)
+    for i in range(len(satr)):
+        tag = "0" if i == 0 else ahd_tokens[i - 1][0]
+        baq = tarshih(hyp, [(W, lb) for _, W, lb in ahd_tokens[:i]], dh)
+        f = satr[i].split("\t")
+        fahs(len(f) == 6, f"{wasf} [{i}]: حقولُ السطر {f}")
+        if len(f) != 6:
+            continue
+        fahs(f[0] == tag, f"{wasf} [{i}]: التسمية {f[0]} لا {tag}")
+        fahs(f[1] == str(len(baq)), f"{wasf} [{i}]: عددُ الباقية {f[1]} لا {len(baq)}")
+        asma = [n for n, _ in baq]
+        fahs(f[2] == (",".join(asma) if asma else "-"), f"{wasf} [{i}]: الباقية {f[2]} لا {asma}")
+        if not mushtarak:
+            continue
+        if not baq:
+            fahs(f[3] == FARIGH and f[4] == "-" and f[5] == "-", f"{wasf} [{i}]: الفضاءُ الفارغ {f[3:]}")
+            continue
+        r = baqi_baqiyya([ms for _, ms in baq], h2, mahjub)
+        hk = TAMM if frozenset() in r else (MAMTANI_T if not r else NAQIS_T)
+        fahs(f[3] == hk, f"{wasf} [{i}]: الحال {f[3]} لا {hk}")
+        isl = "-" if not r else "|".join("{" + ",".join(sorted(x, key=idx.get)) + "}" for x in r)
+        fahs(sorted(f[4].split("|")) == sorted(isl.split("|")) and f[4].count("|") == isl.count("|"),
+             f"{wasf} [{i}]: الإصلاحات {f[4]} لا {isl}")
+        رد = [baqi_baqiyya([ms], h2, mahjub) for _, ms in baq]
+        if any(not x for x in رد):
+            tn = []
+        else:
+            مش = frozenset.intersection(*[frozenset.intersection(*x) for x in رد])
+            tn = sorted(مش, key=idx.get)
+        fahs(f[5] == (",".join(tn) if tn else "-"), f"{wasf} [{i}]: المتنبَّأ {f[5]} لا {tn}")
+
+
+def jadwal_ashwai(rnd):
+    """جدولٌ صغيرٌ عشوائيّ (بذرةٌ ثابتة) يُكتب نصًّا: 4–6 ذرّات، حيٌّ عشوائيّ، 2–4 صيغٍ بمسارٍ أو اثنين."""
+    n = rnd.randint(4, 6)
+    ذ = [f"a{i}" for i in range(n)]
+    حيّ = [a for a in ذ if rnd.random() < 0.35]
+    out = [f"atom\t{a}\tx" for a in ذ] + ["live\t" + ",".join(حيّ)]
+    for j in range(rnd.randint(2, 4)):
+        for _ in range(rnd.randint(1, 2)):
+            out.append(f"formula\th{j}\t" + ",".join(rnd.sample(ذ, rnd.randint(0, 3))) + f"\th{j}")
+    return "\n".join(out) + "\n", ذ
+
+
 # أخطاءُ الجدول: كلٌّ يُردّ بخروج 2 وبلا شيءٍ على المخرج
 SAI = {
     "ذرّة مجهولة في مسار": "atom\ta\tx\nlive\ta\nformula\tf\ta,zzz\tl\n",
@@ -292,6 +414,64 @@ def main():
     fahs(r.returncode == 2 and r.stdout == "", f"٥ بلا وسيط: خروج {r.returncode}")
     r = shaghghil("/لا/ملفّ/بهذا/الاسم.tsv")
     fahs(r.returncode == 2 and r.stdout == "", f"٥ ملفٌّ غائب: خروج {r.returncode}")
+
+    # ٧. مسارُ التعلّم (`--taallum`): حالاتي، ثمّ المرجعُ الغاشم على جداولَ عشوائيّة، ثمّ سلّمُ المرفق
+    for nz, ws, mtw in YAD_T:
+        with tempfile.TemporaryDirectory() as d:
+            pth = pathlib.Path(d) / "j.tsv"
+            pth.write_text(nz, encoding="utf-8")
+            r = subprocess.run([str(ADAT), "--taallum", str(pth), *ws], capture_output=True, text=True, timeout=300)
+        fahs(r.returncode == 0, f"٧ بيدي {ws}: خروج {r.returncode} {r.stderr[-100:]}")
+        fahs(r.stdout.splitlines() == mtw, f"٧ بيدي {ws}: المخرج {r.stdout.splitlines()} والمتوقَّع بيدي {mtw}")
+    rnd = random.Random(20261232)
+
+    def shaghghil_t(nz, *ws):
+        with tempfile.TemporaryDirectory() as d:
+            pth = pathlib.Path(d) / "j.tsv"
+            pth.write_text(nz, encoding="utf-8")
+            return subprocess.run([str(ADAT), "--taallum", str(pth), *ws], capture_output=True, text=True, timeout=300)
+
+    for k in range(40):
+        nz, ذ = jadwal_ashwai(rnd)
+        d2, h2, hyp = qara_t(nz)
+        tokens = [rnd.choice("-+!") + rnd.choice(ذ) for _ in range(rnd.randint(0, 2))]
+        ahd = []
+        for _ in range(rnd.randint(0, 4)):
+            W = frozenset(a for a in ذ if rnd.random() < 0.5)
+            lb = rnd.choice([True, False, None])
+            ahd.append(("@" + ",".join(a for a in ذ if a in W) + "=" + {True: "1", False: "0", None: "?"}[lb], W, lb))
+        r = shaghghil_t(nz, *tokens, *[a[0] for a in ahd])
+        fahs(r.returncode == 0, f"٧ عشوائيّ {k} {tokens} {[a[0] for a in ahd]}: خروج {r.returncode} {r.stderr[-100:]}")
+        if r.returncode == 0:
+            qabil_taallum(fahs, f"٧ عشوائيّ {k} {tokens}", d2, h2, hyp, tokens, ahd, r.stdout.splitlines())
+    # سلّمُ المرفق: الترشيحُ وحده بالمرجع (الذرّاتُ فوق الستّ عشرة فلا عدَّ غاشمَ للإكمال المشترك)، والمدمَجُ في Lean = الملفّ
+    حيّة = [a for a in dh if a in hy]
+    for ws in (["@=0"], ["@=1"], ["@" + ",".join(حيّة) + "=1"], ["@" + ",".join(حيّة) + "=0"], ["@" + ",".join(dh) + "=1", "@" + ",".join(dh) + "=?"],
+               ["@" + ",".join(dh) + "=0"], ["@clock,token1=1", "@" + ",".join(حيّة) + "=1"]):
+        r1 = subprocess.run([str(ADAT), "--taallum", "--sullam", *ws], capture_output=True, text=True, timeout=300)
+        r2 = subprocess.run([str(ADAT), "--taallum", str(JADWAL), *ws], capture_output=True, text=True, timeout=300)
+        fahs(r1.returncode == 0 and r1.stdout == r2.stdout, f"٧ سلّم {ws[:1]}: المدمَجُ غيرُ الملفّ")
+        ahd = []
+        for w in ws:
+            lhs, rhs = w[1:].split("=")
+            ahd.append((w, frozenset(x for x in lhs.split(",") if x), {"1": True, "0": False, "?": None}[rhs]))
+        qabil_taallum(fahs, f"٧ سلّم {ws[:1]}", dh, hy, [(n, sg[n]) for n in tartib], [], ahd, r1.stdout.splitlines(), mushtarak=False)
+    # حالتان بيدي على السلّم (قراءتي لمسارات الجدول): الإكمالُ المشترك بعد سحب token1 {token1}، وبعد سحب token1 وtoken2 {token1,token2}؛
+    # والمتنبَّأ فارغٌ فيهما لأنّ ما يلزم **كلَّ** فرضيّةٍ باقية — وفيها صيغٌ تامّةٌ (abstract، form2…) لا تحتاج token1 (كتبتُ أوّلًا {token1} خطأً وصحّحتُه)
+    r = subprocess.run([str(ADAT), "--taallum", "--sullam", "-token1"], capture_output=True, text=True, timeout=300)
+    fahs(r.stdout.splitlines() == ["0\t11\tform1,form2,abstract,read1,read2,said1,said2,fact1,fact2,implied,verified\tناقص\t{token1}\t-"],
+         f"٧ سلّم -token1: {r.stdout.splitlines()}")
+    r = subprocess.run([str(ADAT), "--taallum", "--sullam", "-token1", "-token2"], capture_output=True, text=True, timeout=300)
+    fahs(r.stdout.splitlines() == ["0\t11\tform1,form2,abstract,read1,read2,said1,said2,fact1,fact2,implied,verified\tناقص\t{token1,token2}\t-"],
+         f"٧ سلّم -token1 -token2: {r.stdout.splitlines()}")
+    # أخطاءٌ: خروج 2 وبلا شيءٍ على المخرج، ولو سبقتها ملاحظةٌ صحيحة
+    for w in SAI_T:
+        r = shaghghil_t(T3, "@a=1", w)
+        fahs(r.returncode == 2 and r.stdout == "" and r.stderr != "", f"٧ ملاحظةٌ معيبة {w}: خروج {r.returncode}، مخرج «{r.stdout[:40]}»")
+    r = shaghghil_t(T3, "@z=1")
+    fahs("z" in r.stderr, "٧ الذرّةُ المجهولة في الملاحظة تُسمّى")
+    r = subprocess.run([str(ADAT), "--taallum"], capture_output=True, text=True, timeout=300)
+    fahs(r.returncode == 2 and r.stdout == "", f"٧ --taallum بلا جدول: خروج {r.returncode}")
 
     # ٦. المولِّدُ والجدولُ والملفّ المولَّد متّسقة: Nizam/NaqisSullam.lean هو ما يولّده scripts/bina_naqis_sullam.py من الجدول (لا يُحرَّر يدويًّا)
     r = subprocess.run([sys.executable, "-I", str(JADHR / "scripts" / "bina_naqis_sullam.py"), "--check"], capture_output=True, text=True, timeout=300)

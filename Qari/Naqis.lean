@@ -1,4 +1,5 @@
 import Nizam.NaqisSullam
+import Nizam.NaqisTaallum
 
 /-!
 # الأداة `naqis`: صيغةٌ موجبةٌ من مسارات ← حكمُها وإصلاحُها الأدنى واللازمُ والممكن
@@ -9,6 +10,10 @@ import Nizam.NaqisSullam
 الاستعمال:
   naqis <جدول.tsv> [±ذرّة|!ذرّة ...]   جدولٌ بصيغة `tahaqquq/naqis_sullam.tsv` (atom / live / formula).
   naqis --sullam [±ذرّة|!ذرّة ...]      سلّمُ المرفق المبنيُّ في `Nizam/NaqisSullam.lean` (بلا ملفّ).
+  naqis --taallum <جدول.tsv>|--sullam [±ذرّة|!ذرّة|@ذرّات=1|0|? ...]   مسارُ التعلّم (`Nizam/NaqisTaallum.lean`): صيغُ الجدول **فرضيّاتٌ متنافسة**
+      (قراءةُ البنّاء للجدول، لا نصُّ المرفق)، والملاحظةُ `@أ,ب=1` عالمٌ ذرّاتُه الصادقة أ وب وتسميتُه «تتحقّق» (`0` لا تتحقّق، `?` بلا تسمية)؛ فيُطبع لكلّ خطوةٍ
+      (0 قبل أيّ ملاحظة ثمّ بعد كلّ واحدة): التسمية، وعددُ الفرضيّات الباقية وأسماؤها، والحالُ (فضاءٌ فارغ / تامّ / ناقص / ممتنع) للإكمال اليقينيّ
+      (ما يُكمل **كلَّ** فرضيّةٍ باقية: `baqi K D (jami fs)`)، وإصلاحاتُه الدنيا، والذرّاتُ المتنبَّأ بلزومها (`tanabbuMask`).
   `-ذرّة` تسحب ذرّةً من الحيّ، و`+ذرّة` تضيفها، و`!ذرّة` تمنعها (منفيّة: لا تدخل إصلاحًا).
 لكلّ صيغةٍ سطرٌ بحقوله مفصولةً بجدولة: الاسم، والحكم (تامّة: يكمل بما هو حيّ، ناقصة: لها إصلاح، ممتنعة: لا إصلاح بلا منفيّ)، والإصلاحاتُ الدنيا
 `{أ,ب}|{ج}`، واللازمُ (ما في كلّ إصلاح)، والممكنُ (ما في بعضها)؛ وما لا شيء فيه «-».
@@ -16,7 +21,7 @@ import Nizam.NaqisSullam
 حدُّه: لا يقرأ إلّا ما كان في الجدول؛ ذرّةٌ مجهولة أو سطرٌ مجهول يُردّ بخروج 2 باسمه قبل أيّ طباعة؛ والأدنى بالاحتواء لا الأرخص ولا الوحيد.
 -/
 
-open Nizam Nizam.Baqi Nizam.Naqis
+open Nizam Nizam.Baqi Nizam.Naqis Nizam.NaqisTaallum
 
 structure Mudakhkhal where
   dharrat : List String
@@ -101,6 +106,58 @@ def tashgheel (m : Mudakhkhal) (toks : List String) : Except String (List String
     kd ← tabbiq m.dharrat kd t
   m.siyagh.mapM fun (n, ps) => satr m.dharrat kd.1 kd.2 n ps
 
+/-- ملاحظةٌ من سطر الأوامر: `@ذرّات=1|0|?` (عالمٌ ذرّاتُه الصادقة مسمّاةٌ بفواصل، وتسميتُه). -/
+def qiraaMulahaza (d : List String) (tok : String) :
+    Except String (Nabt.RuleLearning.Observation Nat) :=
+  match ((tok.drop 1).toString).splitOn "=" with
+  | [ds, lb] => do
+    let W ← qina d (if ds.isEmpty then [] else ds.splitOn ",")
+    if lb == "1" then pure (.known W true)
+    else if lb == "0" then pure (.known W false)
+    else if lb == "?" then pure (.unknown W)
+    else .error s!"تسميةٌ مجهولة في {tok}: «{lb}» (1 أو 0 أو ?)"
+  | _ => .error s!"ملاحظةٌ مشوَّهة: {tok}"
+
+/-- سطرُ خطوةٍ من مسار التعلّم: التسمية، وعددُ الباقية وأسماؤها، والحال، والإصلاحاتُ الدنيا لإكمالها اليقينيّ، والمتنبَّأ بلزومه.
+أسماءُ الباقية بالتصفية على عضويّة صيغتها في الفضاء المُرشَّح (التصفيةُ في `RuleLearning.update` بالصيغة وحدها). -/
+def satrTaallum (d : List String) (K D : Nat) (hy : List (String × Sigha))
+    (tag : String) (g : List Sigha) : String :=
+  let asma := (hy.filter fun (_, f) => g.contains f).map (·.1)
+  let b := (baqi K D (jami g)).eraseDups
+  let hukm :=
+    if g.isEmpty then "فضاءٌ فارغ"
+    else if b.contains 0 then "تامّ"
+    else if b.isEmpty then "ممتنع"
+    else "ناقص"
+  let islah := if g.isEmpty || b.isEmpty then "-" else "|".intercalate (b.map (kitabaMajmua d))
+  let tanb :=
+    if g.isEmpty || g.any (fun f => (baqi K D f).isEmpty) then "-"
+    else wasfMask d (tanabbuMask g K D)
+  "\t".intercalate [tag, toString g.length, if asma.isEmpty then "-" else ",".intercalate asma, hukm, islah, tanb]
+
+def tashgheelTaallum (m : Mudakhkhal) (toks : List String) : Except String (List String) := do
+  let (obsT, kdT) := toks.partition (·.startsWith "@")
+  let mut kd : Nat × Nat := (m.k0, 0)
+  for t in kdT do
+    kd ← tabbiq m.dharrat kd t
+  let mut hy : List (String × Sigha) := []
+  for (n, ps) in m.siyagh do
+    let mut ids : List (List Nat) := []
+    for p in ps do
+      let mut q : List Nat := []
+      for a in p do
+        q := q ++ [← raqm m.dharrat a]
+      ids := ids ++ [q]
+    hy := hy ++ [(n, sighaOf ids)]
+  let mut os : List (Nabt.RuleLearning.Observation Nat) := []
+  for t in obsT do
+    os := os ++ [← qiraaMulahaza m.dharrat t]
+  let fs := hy.map (·.2)
+  let mut out : List String := [satrTaallum m.dharrat kd.1 kd.2 hy "0" (masarTaallum fs [])]
+  for i in List.range os.length do
+    out := out ++ [satrTaallum m.dharrat kd.1 kd.2 hy (obsT.getD i "?") (masarTaallum fs (os.take (i + 1)))]
+  pure out
+
 def tahmil (args : List String) : IO (Except String (Mudakhkhal × List String)) := do
   match args with
   | "--sullam" :: toks => pure (.ok (mudakhkhalSullam, toks))
@@ -108,9 +165,22 @@ def tahmil (args : List String) : IO (Except String (Mudakhkhal × List String))
     match ← (IO.FS.readFile path).toBaseIO with
     | .ok nass => pure ((qiraJadwal nass).map fun m => (m, toks))
     | .error e => pure (.error s!"لا أقرأ الملفّ {path}: {e}")
-  | [] => pure (.error "الاستعمال: naqis <جدول.tsv>|--sullam [±ذرّة|!ذرّة ...]")
+  | [] => pure (.error "الاستعمال: naqis [--taallum] <جدول.tsv>|--sullam [±ذرّة|!ذرّة|@ذرّات=1|0|? ...]")
 
 def main (args : List String) : IO UInt32 := do
+  if let "--taallum" :: rest := args then
+    match ← tahmil rest with
+    | .error e => do
+      IO.eprintln s!"naqis: {e}"
+      return 2
+    | .ok (m, toks) =>
+      match tashgheelTaallum m toks with
+      | .ok ls => do
+        for l in ls do IO.println l
+        return 0
+      | .error e => do
+        IO.eprintln s!"naqis: {e}"
+        return 2
   match ← tahmil args with
   | .error e => do
     IO.eprintln s!"naqis: {e}"
