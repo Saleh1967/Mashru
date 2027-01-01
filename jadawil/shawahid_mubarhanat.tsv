@@ -2211,6 +2211,13 @@ Dal.QismMufrad.kull_nodup	مغلقة	-	Dal.QismMufrad.kull.Nodup
 Dal.QismMurakkab.kull_hasir	تطبيق	-	Dal.QismMurakkab.istifham ∈ Dal.QismMurakkab.kull
 Dal.QismMurakkab.kull_length	مغلقة	-	Dal.QismMurakkab.kull.length = 6
 Dal.QismMurakkab.kull_nodup	مغلقة	-	Dal.QismMurakkab.kull.Nodup
+Dal.GhayrMashkul.Fwaqf_hayy	تطبيق	يد/ghayr_mashkul	Dal.GhayrMashkul.hayy 1 = true
+Dal.GhayrMashkul.hayy_96	مغلقة	-	Dal.GhayrMashkul.hayy 96 = false
+Dal.GhayrMashkul.ila_hamza	مغلقة	-	have rs := Dal.GhayrMashkul.qiraat SLGE.Law.Fwaqf 0 ((Dal.GhayrMashkul.khiyaratKalima ['ا', 'ل', 'ى'] true).toOption.getD []); rs.length = 6 ∧ [[2], [52], [11]] ∈ rs
+Dal.GhayrMashkul.kataba_alkitab	مغلقة	-	(match Dal.GhayrMashkul.darajatJumla A116.Tashkil.mujam [['ك', 'ت', 'ب'], ['ا', 'ل', 'ك', 'ت', 'ا', 'ب']] with | Except.ok ds => List.map (fun d => (d.ula.length, d.thaniya.length, List.map (Dal.GhayrMashkul.nass d.kalima) d.thalitha)) ds | Except.error a => []) = [(138, 117, ["كَتَبَ", "كُتُبِ", "كُتِبَ"]), (84, 84, ["الْكِتَابَ", "الْكِتَابُ", "الْكِتَابِ"])]
+Dal.GhayrMashkul.kataba_qanun	مغلقة	-	have rs := Dal.GhayrMashkul.qiraat SLGE.Law.Fwaqf 0 ((Dal.GhayrMashkul.khiyaratKalima ['ك', 'ت', 'ب'] true).toOption.getD []); rs.length = 138 ∧ [[32], [72], [104]] ∈ rs ∧ [[33], [73], [107]] ∈ rs ∧ ¬[[35], [72], [104]] ∈ rs
+Dal.GhayrMashkul.qala_alif	مغلقة	-	have rs := Dal.GhayrMashkul.qiraat SLGE.Law.Fwaqf 0 ((Dal.GhayrMashkul.khiyaratKalima ['ق', 'ا', 'ل'] true).toOption.getD []); rs.length = 7 ∧ (rs.all fun r => r.head? == some [28]) = true
+Dal.GhayrMashkul.tadarruj	تطبيق	يد/ghayr_mashkul	[[32], [72], [104]] ∈ [[[32], [72], [104]]]
 Dal.harakatIltiqa_lt	مغلقة	-	Dal.harakatIltiqa < 3
 Dal.isqat_ghayr_sakin	تطبيق	-	Dal.isqatHamza Jisr.NafyFil.Qiyas.majalAadad Jisr.NafyFil.Qiyas.majalAadad = none
 Dal.joinH_cons_cons	تطبيق	-	Dal.joinH ((0 :: Jisr.NafyFil.Qiyas.majalAadad) :: A116.FractalTarkib.ayat14) = 0 :: Dal.joinH (Jisr.NafyFil.Qiyas.majalAadad :: A116.FractalTarkib.ayat14)
@@ -5009,6 +5016,7 @@ Nizam.Mudir.badil_najah	تطبيق	-	Nizam.Mudir.jamBadil [Nizam.Mudir.Natija.na
 Nizam.Mudir.bila_maqam_la_qisma	مغلقة	-	Nizam.Mudir.qismOf Nizam.Mudir.Qanat.majhul = Nizam.Hukm.laHukm
 Nizam.Mudir.farigh_marfud	تطبيق	-	Nizam.Mudir.qarar Nizam.Mudir.Qanat.malik "" = Nizam.Mudir.Qarar.rafd Nizam.Mudir.Rafd.farigh
 Nizam.Mudir.foldl_max_ge	تطبيق	-	0 ≤ List.foldl (fun m x => max m x.thiql) 0 []
+Nizam.Mudir.hukmDaraja_sabab	تطبيق	يد/ghayr_mashkul	(Nizam.Mudir.hukmDaraja 0 1 = "لا_حكم" ↔ 0 = 0) ∧ (Nizam.Mudir.hukmDaraja 0 1 = "مرشَّحٌ_واحد" ↔ 0 ≠ 0 ∧ 1 = 1)
 Nizam.Mudir.insha_ghayr_qabil	تطبيق	-	Nizam.Mudir.tasdiqOf "إنشاء" = Nizam.Mudir.Tasdiq.ghayrQabil
 Nizam.Mudir.khabar_bila_shahid	تطبيق	-	Nizam.Mudir.tasdiqOf "خبر" = Nizam.Mudir.Tasdiq.laHukmBilaShahid
 Nizam.Mudir.khata_yaghlib_badil	تطبيق	-	Nizam.Mudir.jamBadil [Nizam.Mudir.Natija.khata] = Nizam.Mudir.Natija.khata
@@ -5029,6 +5037,7 @@ Nizam.Mudir.rafd_lahu_ilaj	تطبيق	-	Nizam.Mudir.ilajRafd Nizam.Mudir.Rafd.fa
 Nizam.Mudir.shahid_tasnif	مغلقة	-	Nizam.Mudir.tasnifNTP "الزَّيْتُونُ" = "العقدة «الزيتون» (" ++ toString NTP.nZayt ++ ")\tالقسم بالوراثة: نبات\tحملُ «يسير» إسناديًّا: لا حكم\tالشبكةُ شاهدٌ مبنيّ لا مودَع"
 Nizam.Mudir.shawahid_qarar	مغلقة	-	Nizam.Mudir.qarar Nizam.Mudir.Qanat.malik "اقْرَأْ كَتَبَ الطَّالِبُ" = Nizam.Mudir.Qarar.tanfidh Nizam.Mudir.Amr.iqra "كَتَبَ الطَّالِبُ" ∧ Nizam.Mudir.qarar Nizam.Mudir.Qanat.majhul "اقْرَأْ كَتَبَ" = Nizam.Mudir.Qarar.rafd (Nizam.Mudir.Rafd.bilaMaqam Nizam.Mudir.Amr.iqra) ∧ Nizam.Mudir.qarar Nizam.Mudir.Qanat.wakil "تَعَلَّمْ الْمَاءُ سَائِلٌ" = Nizam.Mudir.Qarar.rafd (Nizam.Mudir.Rafd.ghayrMur…
 Nizam.Mudir.shawahid_tasdiq	مغلقة	-	Nizam.Mudir.tasdiqOf "خبرٌ مثبت" = Nizam.Mudir.Tasdiq.laHukmBilaShahid ∧ Nizam.Mudir.tasdiqOf "إنشاء" = Nizam.Mudir.Tasdiq.ghayrQabil ∧ Nizam.Mudir.tasdiqOf "لا حكم" = Nizam.Mudir.Tasdiq.laHukm
+Nizam.Mudir.tashkilJumla_shahid	مغلقة	-	Nizam.Mudir.tashkilJumla A116.Tashkil.mujam "كتب الكتاب" = "كتب\tمحتمَل\tد1=138 د2=117 د3=3\tكَتَبَ كُتُبِ كُتِبَ\tكَ،كُ،كِ | تَ،تُ،تِ،تْ،تَّ،تُّ،تِّ | بَ،بُ،بِ،بَّ،بُّ،بِّ\nالكتاب\tمحتمَل\tد1=84 د2=84 د3=3\tالْكِتَابَ الْكِتَابُ الْكِتَابِ\tا | لْ،ل | كَ،كُ،كِ،كَّ،كُّ،كِّ | تَ،تَّ | ا | بَ،بُ،بِ،بْ،بَّ،بُّ،بِّ\n" ∧ Nizam.Mudir.natijaKhatwa Nizam.Mudir.Wakil.tashkil 0 (Nizam.Mudir.tashkilJumla A11…
 Nizam.Mudir.tashkilKalima_muhtamal	تطبيق	يد/baqi	Nizam.Mudir.tashkilKalima A116.Tashkil.mujam "كتب" = toString "كتب" ++ toString "\t" ++ toString (Nizam.Mudir.tajrid "كتب") ++ toString "\tمحتمَل\t" ++ toString (" ".intercalate ["كَتَبَ", "كُتُبٌ", "كُتُبٍ", "كُتُبِ", "كُتِبَ"])
 Nizam.Mudir.tashkil_shahid	مغلقة	-	Nizam.Mudir.tashkilNass A116.Tashkil.mujam "قال كتب" = "قال\tقال\tمرشَّحٌ_واحد\tقَالَ\nكتب\tكتب\tمحتمَل\tكَتَبَ كُتُبٌ كُتُبٍ كُتُبِ كُتِبَ\n" ∧ Nizam.Mudir.natijaKhatwa Nizam.Mudir.Wakil.tashkil 0 (Nizam.Mudir.tashkilNass A116.Tashkil.mujam "قال كتب") = Nizam.Mudir.Natija.najah ∧ Nizam.Mudir.natijaKhatwa Nizam.Mudir.Wakil.tashkil 0 (Nizam.Mudir.tashkilNass A116.Tashkil.mujam "قال غول") = Nizam.Mu…
 Nizam.Mudir.thiql_ashadd	تطبيق	-	(Nizam.Mudir.ashadd Nizam.Mudir.Natija.najah Nizam.Mudir.Natija.najah).thiql = max Nizam.Mudir.Natija.najah.thiql Nizam.Mudir.Natija.najah.thiql
@@ -6242,6 +6251,7 @@ Dal.Adad.adad_wasl	تطبيق	-	Dal.Adad.adad (Jisr.NafyFil.Qiyas.majalAadad ++ 
 Dal.Adad.fakk_adad	تطبيق	-	Dal.Adad.fakk (Dal.Adad.adad Jisr.NafyFil.Qiyas.majalAadad) = Jisr.NafyFil.Qiyas.majalAadad
 Dal.Adad.fakk_majal	تطبيق	-	0 < 116
 Dal.Adad.qima_snoc	تطبيق	-	Dal.Adad.qima (Jisr.NafyFil.Qiyas.majalAadad ++ [0]) = 116 * Dal.Adad.qima Jisr.NafyFil.Qiyas.majalAadad + 0
+Dal.GhayrMashkul.run_khalaya_cons	تطبيق	يد/ghayr_mashkul	SLGE.Law.run 0 (Dal.GhayrMashkul.khalaya [[32], [72], [104]]) = SLGE.Law.run (SLGE.Law.run 0 [32]) (Dal.GhayrMashkul.khalaya [[72], [104]])
 Dal.ibtidaForm_lt	تطبيق	-	0 < 117
 Dal.isqatHamza_lt	تطبيق	يد/mutafarriqat_2	((Dal.isqatHamza [0] [3]).get ⋯).fst[0] < 117
 Dal.joinH_splitH	تطبيق	-	Dal.joinH (SLGE.Law.splitH Jisr.NafyFil.Qiyas.majalAadad) = Jisr.NafyFil.Qiyas.majalAadad
@@ -7354,6 +7364,7 @@ AwzanTayy.unfold_fold	تطبيق	-	Jisr.JadwalLuzum.fahima ∈ AwzanTayy.unfold 
 AwzanWazn.wbChain_ok	تطبيق	-	AwzanWazn.total Jisr.NafyFil.Qiyas.majalAadad (AwzanWazn.wbChain Jisr.NafyFil.Qiyas.majalAadad []).num = (AwzanWazn.wbChain Jisr.NafyFil.Qiyas.majalAadad []).den ∧ (∀ (y : Nat), y ∈ Jisr.NafyFil.Qiyas.majalAadad → 0 < (AwzanWazn.wbChain Jisr.NafyFil.Qiyas.majalAadad []).num y) ∧ 0 < (AwzanWazn.wbChain Jisr.NafyFil.Qiyas.majalAadad []).den
 Dal.Adad.adad_sigha	تطبيق	-	Dal.Adad.adad Jisr.NafyFil.Qiyas.majalAadad = Dal.Adad.majmuAwwal Jisr.NafyFil.Qiyas.majalAadad.length + Dal.Adad.qima Jisr.NafyFil.Qiyas.majalAadad
 Dal.Adad.adad_tabdil	تطبيق	-	Dal.Adad.adad (Jisr.NafyFil.Qiyas.majalAadad ++ 0 :: Jisr.NafyFil.Qiyas.majalAadad) + 116 ^ Jisr.NafyFil.Qiyas.majalAadad.length * 0 = Dal.Adad.adad (Jisr.NafyFil.Qiyas.majalAadad ++ 0 :: Jisr.NafyFil.Qiyas.majalAadad) + 116 ^ Jisr.NafyFil.Qiyas.majalAadad.length * 0
+Dal.GhayrMashkul.qiraat_eq	تطبيق	يد/ghayr_mashkul	Dal.GhayrMashkul.qiraat SLGE.Law.Fwaqf 0 [[[32]], [[72]], [[104]]] = List.filter (fun r => SLGE.Law.Fwaqf (SLGE.Law.run 0 (Dal.GhayrMashkul.khalaya r))) (Dal.GhayrMashkul.taayinat [[[32]], [[72]], [[104]]])
 Dal.ibtida_lt	تطبيق	-	0 < 117
 Dal.qattaJumla_sahih	تطبيق	يد/mutafarriqat_2	SLGE.Law.ValidS ((Dal.qattaJumla [92, 4, 104]).get ⋯) ∧ SLGE.Law.sentChain ((Dal.qattaJumla [92, 4, 104]).get ⋯) = [92, 4, 104]
 Dal.rakkibAux_lt	تطبيق	-	0 < 117
@@ -7981,6 +7992,9 @@ AwzanTawfiq.actQ_append	تطبيق	-	AwzanTawfiq.actQ (Jisr.NafyFil.Qiyas.majalA
 AwzanTawfiq.actQ_eq_actV	تطبيق	-	AwzanTawfiq.actQ Jisr.NafyFil.Qiyas.majalAadad = AwzanTabaqat.actV Jisr.NafyFil.Qiyas.majalAadad
 AwzanTawfiq.classes_count	تطبيق	-	∃ R, R.length = 28 ∧ (List.map AwzanTawfiq.actQ R).Nodup ∧ (∀ (r : List Nat), r ∈ R → r ∈ AwzanTabaqat.cvvLicensed) ∧ ∀ (u : List Nat), u ∈ AwzanTabaqat.cvvLicensed → ∃ r, r ∈ R ∧ AwzanTawfiq.actQ r = AwzanTawfiq.actQ u
 AwzanTawfiq.licensedQ_eq	تطبيق	-	AwzanTawfiq.licensedQ Jisr.NafyFil.Qiyas.majalAadad = AwzanTabaqat.licensedUnit Jisr.NafyFil.Qiyas.majalAadad
+Dal.GhayrMashkul.baqiya_min_amamiyya	تطبيق	يد/ghayr_mashkul	[[32], [72], [104]] ∈ Dal.GhayrMashkul.amamiyya [{ khiyar := [[[32]], [[72]], [[104]]], wasl := false }] 0 [0]
+Dal.GhayrMashkul.qiraa_murakhkhasa	تطبيق	يد/ghayr_mashkul	SLGE.Law.Fwaqf (SLGE.Law.run 0 (Dal.GhayrMashkul.khalaya [[32], [72], [104]])) = true
+Dal.GhayrMashkul.qiraa_tamma	تطبيق	يد/ghayr_mashkul	[[32], [72], [104]] ∈ Dal.GhayrMashkul.qiraat SLGE.Law.Fwaqf 0 [[[32]], [[72]], [[104]]]
 Dal.isqat_closed	تطبيق	يد/mutafarriqat_3	SLGE.Law.run 0 ([0] ++ [4 * 8 + 3, 4 * 23 + 3, 32]) = 96 ∧ Dal.isqatHamza ([0] ++ [4 * 8 + 3]) [4 * 23 + 3, 32] = some ([0] ++ [4 * 8 + Dal.harakatIltiqa, 4 * 23 + 3, 32], Dal.Islah.tahrik) ∧ SLGE.Law.run 0 ([0] ++ [4 * 8 + Dal.harakatIltiqa, 4 * 23 + 3, 32]) = SLGE.Law.run 0 [32]
 Dal.isqat_mover	تطبيق	يد/mutafarriqat_3	Dal.isqatHamza [0] [4 * 23 + 3, 32] = some ([0] ++ [4 * 23 + 3, 32], Dal.Islah.la) ∧ SLGE.Law.run 0 ([0] ++ [4 * 23 + 3, 32]) = SLGE.Law.run 0 [32]
 Dal.rakkib_abjadiyya	تطبيق	-	44 < 117
@@ -8372,6 +8386,8 @@ AwzanTarkib.jary_haraka	تطبيق	-	AwzanTarkib.jary 0 (AwzanMughlaq.slgeW (Jis
 AwzanTasnif.umq_hadd	تطبيق	-	AwzanTasnif.umq AwzanTasnifJadwal.s_tayy_5 [] ≤ List.length AwzanTasnifJadwal.s_tayy_5
 AwzanTawfiq.tawfiq	تطبيق	يد/mutafarriqat_4	AwzanTawfiq.actQ ([32] ++ [32]) = if AwzanTawfiq.domQ (AwzanTawfiq.onset [32]) (AwzanTawfiq.tgtQ [32]) = true then AwzanTawfiq.mkQ (AwzanTawfiq.onset [32]) (AwzanTawfiq.tgtQ [32]) else AwzanTawfiq.mkQ (AwzanTawfiq.onset [32]) AwzanQaida.deadCls
 AwzanTayy.four_laws_fold	تطبيق	-	AwzanQawanin.runT 0 [] = AwzanQawanin.phiR (AwzanQawanin.runC (fun x x_1 => false) 0 []) ∧ AwzanQawanin.runT 0 [] ≠ 9
+Dal.GhayrMashkul.baqiya_akhir	تطبيق	يد/ghayr_mashkul	∃ q, q ∈ [0] ∧ SLGE.Law.Fwaqf (SLGE.Law.run q (Dal.GhayrMashkul.khalaya [[32], [72], [104]])) = true
+Dal.GhayrMashkul.baqiya_wasat	تطبيق	يد/ghayr_mashkul	∃ q, q ∈ [0] ∧ SLGE.Law.run q (Dal.GhayrMashkul.khalaya [[32], [72], [104]]) ≠ 96 ∧ [37].contains (Dal.GhayrMashkul.baad [{ khiyar := [[[32]], [[72]], [[104]]], wasl := false }, { khiyar := [[[32]], [[72]], [[104]]], wasl := false }] 0 (SLGE.Law.run q (Dal.GhayrMashkul.khalaya [[32], [72], [104]]))) = true
 Dal.isqat_madd	تطبيق	يد/mutafarriqat_3	SLGE.Law.run 0 ([0] ++ [4 * SLGE.maddOf 0 + 3, 4 * 23 + 3, 32]) = 96 ∧ Dal.isqatHamza ([0] ++ [4 * SLGE.maddOf 0 + 3]) [4 * 23 + 3, 32] = some ([0] ++ [4 * 23 + 3, 32], Dal.Islah.hadhfMadd) ∧ SLGE.Law.run 0 ([0] ++ [4 * 23 + 3, 32]) = SLGE.Law.run 0 [32]
 Dal.JumlaMawdi.silsila_rakkibT	تطبيق	-	List.map (fun x => x.fst) (Dal.JumlaMawdi.rakkibT []).silsila = (Dal.rakkib []).silsila
 Dal.qatta_tamm	تطبيق	-	Dal.qatta (SLGE.Law.wordChain []) = some []
