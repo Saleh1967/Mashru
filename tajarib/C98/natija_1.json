@@ -1,0 +1,2004 @@
+{
+ "conformal": {
+  "qhat": 0.9057025873704828,
+  "covered": {
+   "k": 1134,
+   "n": 1149,
+   "p": 0.9869,
+   "ci": [
+    0.9786,
+    0.9921
+   ]
+  },
+  "read": {
+   "k": 798,
+   "n": 1149,
+   "p": 0.6945,
+   "ci": [
+    0.6673,
+    0.7205
+   ]
+  },
+  "right_when_read": {
+   "k": 788,
+   "n": 798,
+   "p": 0.9875,
+   "ci": [
+    0.9771,
+    0.9932
+   ]
+  }
+ },
+ "H1": {
+  "untrained_jais": {
+   "chosen": {
+    "kind": "سؤال+6 أمثلة",
+    "calibrated": true,
+    "mu": [
+     -2.5474174834787844,
+     -0.952169455642191,
+     -1.6247026214919364
+    ],
+    "acc": 0.6375,
+    "mass": 0.9828508669390753
+   },
+   "test": {
+    "k": 785,
+    "n": 1149,
+    "p": 0.6832,
+    "ci": [
+     0.6557,
+     0.7095
+    ]
+   },
+   "by_class": [
+    0.993,
+    0.7619,
+    0.4659
+   ]
+  },
+  "jais": {
+   "k": 1042,
+   "n": 1149,
+   "p": 0.9069,
+   "ci": [
+    0.8887,
+    0.9223
+   ]
+  },
+  "with_subject_rule": {
+   "k": 1055,
+   "n": 1149,
+   "p": 0.9182,
+   "ci": [
+    0.9009,
+    0.9327
+   ]
+  },
+  "surface_tfidf": {
+   "k": 608,
+   "n": 1149,
+   "p": 0.5292,
+   "ci": [
+    0.5002,
+    0.5579
+   ]
+  },
+  "hand_features": {
+   "k": 1037,
+   "n": 1149,
+   "p": 0.9025,
+   "ci": [
+    0.884,
+    0.9184
+   ]
+  },
+  "unseen_verb": {
+   "k": 778,
+   "n": 861,
+   "p": 0.9036,
+   "ci": [
+    0.8821,
+    0.9216
+   ]
+  },
+  "by_kind": {
+   "irr/U": {
+    "n": 48,
+    "jais": 1.0,
+    "with_rule": 1.0
+   },
+   "lex/N": {
+    "n": 48,
+    "jais": 0.7708,
+    "with_rule": 0.7708
+   },
+   "lex/P": {
+    "n": 48,
+    "jais": 0.7917,
+    "with_rule": 0.7917
+   },
+   "op_ho/N": {
+    "n": 192,
+    "jais": 0.8854,
+    "with_rule": 0.8854
+   },
+   "op_ho/P": {
+    "n": 144,
+    "jais": 0.9722,
+    "with_rule": 0.9722
+   },
+   "op_tr/N": {
+    "n": 96,
+    "jais": 0.9896,
+    "with_rule": 0.9896
+   },
+   "op_tr/P": {
+    "n": 93,
+    "jais": 0.9785,
+    "with_rule": 0.9785
+   },
+   "other_req/U": {
+    "n": 96,
+    "jais": 0.8958,
+    "with_rule": 0.8958
+   },
+   "other_subj/U": {
+    "n": 96,
+    "jais": 0.8646,
+    "with_rule": 1.0
+   },
+   "unk_ho/U": {
+    "n": 192,
+    "jais": 0.8281,
+    "with_rule": 0.8281
+   },
+   "unk_tr/U": {
+    "n": 96,
+    "jais": 0.9896,
+    "with_rule": 0.9896
+   }
+  },
+  "hand_by_kind": {
+   "irr/U": 0.9792,
+   "lex/N": 0.125,
+   "lex/P": 0.625,
+   "op_ho/N": 1.0,
+   "op_ho/P": 0.6667,
+   "op_tr/N": 1.0,
+   "op_tr/P": 1.0,
+   "other_req/U": 0.9688,
+   "other_subj/U": 1.0,
+   "unk_ho/U": 1.0,
+   "unk_tr/U": 1.0
+  },
+  "confusion": [
+   [
+    269,
+    6,
+    10
+   ],
+   [
+    2,
+    302,
+    32
+   ],
+   [
+    11,
+    46,
+    471
+   ]
+  ]
+ },
+ "bounds": {
+  "rules_exact": {
+   "seen_templates": {
+    "k": 62,
+    "n": 64,
+    "p": 0.9688,
+    "ci": [
+     0.893,
+     0.9914
+    ]
+   },
+   "unseen_templates": {
+    "k": 38,
+    "n": 64,
+    "p": 0.5938,
+    "ci": [
+     0.4714,
+     0.7054
+    ]
+   }
+  },
+  "cases_exact": {
+   "k": 203,
+   "n": 240,
+   "p": 0.8458,
+   "ci": [
+    0.7947,
+    0.886
+   ]
+  }
+ },
+ "transparent_raw": {
+  "verdict": {
+   "k": 161,
+   "n": 240,
+   "p": 0.6708,
+   "ci": [
+    0.6091,
+    0.7272
+   ]
+  },
+  "missing_named": {
+   "k": 28,
+   "n": 64,
+   "p": 0.4375,
+   "ci": [
+    0.3229,
+    0.5591
+   ]
+  },
+  "missing_said": {
+   "k": 39,
+   "n": 64,
+   "p": 0.6094,
+   "ci": [
+    0.4869,
+    0.7194
+   ]
+  },
+  "false_license": {
+   "k": 10,
+   "n": 176,
+   "p": 0.0568,
+   "ci": [
+    0.0312,
+    0.1014
+   ]
+  },
+  "decided": {
+   "k": 240,
+   "n": 240,
+   "p": 1.0,
+   "ci": [
+    0.9842,
+    1.0
+   ]
+  },
+  "right_when_decided": {
+   "k": 161,
+   "n": 240,
+   "p": 0.6708,
+   "ci": [
+    0.6091,
+    0.7272
+   ]
+  },
+  "confusion": {
+   "eligible": {
+    "eligible": 38,
+    "conflict": 17,
+    "missing": 5,
+    "blocked": 4
+   },
+   "missing": {
+    "blocked": 14,
+    "missing": 39,
+    "eligible": 5,
+    "conflict": 6
+   },
+   "blocked": {
+    "blocked": 46,
+    "conflict": 12,
+    "missing": 5,
+    "eligible": 1
+   },
+   "conflict": {
+    "missing": 2,
+    "conflict": 38,
+    "eligible": 4,
+    "blocked": 4
+   }
+  }
+ },
+ "transparent_given_bounds": {
+  "verdict": {
+   "k": 169,
+   "n": 240,
+   "p": 0.7042,
+   "ci": [
+    0.6436,
+    0.7583
+   ]
+  },
+  "missing_named": {
+   "k": 34,
+   "n": 64,
+   "p": 0.5312,
+   "ci": [
+    0.4107,
+    0.6482
+   ]
+  },
+  "missing_said": {
+   "k": 42,
+   "n": 64,
+   "p": 0.6562,
+   "ci": [
+    0.534,
+    0.7608
+   ]
+  },
+  "false_license": {
+   "k": 5,
+   "n": 176,
+   "p": 0.0284,
+   "ci": [
+    0.0122,
+    0.0648
+   ]
+  },
+  "decided": {
+   "k": 240,
+   "n": 240,
+   "p": 1.0,
+   "ci": [
+    0.9842,
+    1.0
+   ]
+  },
+  "right_when_decided": {
+   "k": 169,
+   "n": 240,
+   "p": 0.7042,
+   "ci": [
+    0.6436,
+    0.7583
+   ]
+  },
+  "confusion": {
+   "eligible": {
+    "eligible": 39,
+    "conflict": 16,
+    "missing": 5,
+    "blocked": 4
+   },
+   "missing": {
+    "blocked": 15,
+    "missing": 42,
+    "conflict": 6,
+    "eligible": 1
+   },
+   "blocked": {
+    "blocked": 48,
+    "conflict": 12,
+    "eligible": 1,
+    "missing": 3
+   },
+   "conflict": {
+    "missing": 1,
+    "conflict": 40,
+    "eligible": 3,
+    "blocked": 4
+   }
+  }
+ },
+ "transparent_raw_no_subject_rule": {
+  "verdict": {
+   "k": 161,
+   "n": 240,
+   "p": 0.6708,
+   "ci": [
+    0.6091,
+    0.7272
+   ]
+  },
+  "missing_named": {
+   "k": 29,
+   "n": 64,
+   "p": 0.4531,
+   "ci": [
+    0.3373,
+    0.5743
+   ]
+  },
+  "missing_said": {
+   "k": 39,
+   "n": 64,
+   "p": 0.6094,
+   "ci": [
+    0.4869,
+    0.7194
+   ]
+  },
+  "false_license": {
+   "k": 10,
+   "n": 176,
+   "p": 0.0568,
+   "ci": [
+    0.0312,
+    0.1014
+   ]
+  },
+  "decided": {
+   "k": 240,
+   "n": 240,
+   "p": 1.0,
+   "ci": [
+    0.9842,
+    1.0
+   ]
+  },
+  "right_when_decided": {
+   "k": 161,
+   "n": 240,
+   "p": 0.6708,
+   "ci": [
+    0.6091,
+    0.7272
+   ]
+  },
+  "confusion": {
+   "eligible": {
+    "eligible": 38,
+    "conflict": 18,
+    "missing": 5,
+    "blocked": 3
+   },
+   "missing": {
+    "blocked": 14,
+    "missing": 39,
+    "eligible": 5,
+    "conflict": 6
+   },
+   "blocked": {
+    "blocked": 46,
+    "conflict": 12,
+    "missing": 5,
+    "eligible": 1
+   },
+   "conflict": {
+    "missing": 2,
+    "conflict": 38,
+    "eligible": 4,
+    "blocked": 4
+   }
+  }
+ },
+ "transparent_raw_guarded": {
+  "verdict": {
+   "k": 22,
+   "n": 240,
+   "p": 0.0917,
+   "ci": [
+    0.0613,
+    0.1349
+   ]
+  },
+  "missing_named": {
+   "k": 5,
+   "n": 64,
+   "p": 0.0781,
+   "ci": [
+    0.0338,
+    0.1702
+   ]
+  },
+  "missing_said": {
+   "k": 6,
+   "n": 64,
+   "p": 0.0938,
+   "ci": [
+    0.0437,
+    0.1898
+   ]
+  },
+  "false_license": {
+   "k": 0,
+   "n": 176,
+   "p": 0.0,
+   "ci": [
+    0.0,
+    0.0214
+   ]
+  },
+  "decided": {
+   "k": 24,
+   "n": 240,
+   "p": 0.1,
+   "ci": [
+    0.0681,
+    0.1445
+   ]
+  },
+  "right_when_decided": {
+   "k": 22,
+   "n": 24,
+   "p": 0.9167,
+   "ci": [
+    0.7415,
+    0.9768
+   ]
+  },
+  "confusion": {
+   "eligible": {
+    "unread": 59,
+    "eligible": 4,
+    "missing": 1
+   },
+   "missing": {
+    "unread": 58,
+    "missing": 6
+   },
+   "blocked": {
+    "unread": 52,
+    "blocked": 11,
+    "conflict": 1
+   },
+   "conflict": {
+    "unread": 47,
+    "conflict": 1
+   }
+  }
+ },
+ "transparent_given_guarded": {
+  "verdict": {
+   "k": 19,
+   "n": 240,
+   "p": 0.0792,
+   "ci": [
+    0.0513,
+    0.1203
+   ]
+  },
+  "missing_named": {
+   "k": 6,
+   "n": 64,
+   "p": 0.0938,
+   "ci": [
+    0.0437,
+    0.1898
+   ]
+  },
+  "missing_said": {
+   "k": 6,
+   "n": 64,
+   "p": 0.0938,
+   "ci": [
+    0.0437,
+    0.1898
+   ]
+  },
+  "false_license": {
+   "k": 0,
+   "n": 176,
+   "p": 0.0,
+   "ci": [
+    0.0,
+    0.0214
+   ]
+  },
+  "decided": {
+   "k": 20,
+   "n": 240,
+   "p": 0.0833,
+   "ci": [
+    0.0546,
+    0.1252
+   ]
+  },
+  "right_when_decided": {
+   "k": 19,
+   "n": 20,
+   "p": 0.95,
+   "ci": [
+    0.7639,
+    0.9911
+   ]
+  },
+  "confusion": {
+   "eligible": {
+    "unread": 62,
+    "eligible": 2
+   },
+   "missing": {
+    "unread": 58,
+    "missing": 6
+   },
+   "blocked": {
+    "unread": 53,
+    "blocked": 10,
+    "conflict": 1
+   },
+   "conflict": {
+    "unread": 47,
+    "conflict": 1
+   }
+  }
+ },
+ "direct": {
+  "linear": {
+   "name": "خطّيّ C=0.0001",
+   "cal": 0.5156,
+   "train": 0.6611,
+   "verdict": {
+    "k": 118,
+    "n": 240,
+    "p": 0.4917,
+    "ci": [
+     0.429,
+     0.5545
+    ]
+   },
+   "missing_named": {
+    "k": 1,
+    "n": 64,
+    "p": 0.0156,
+    "ci": [
+     0.0028,
+     0.0833
+    ]
+   },
+   "false_license": {
+    "k": 24,
+    "n": 176,
+    "p": 0.1364,
+    "ci": [
+     0.0934,
+     0.1949
+    ]
+   }
+  },
+  "mlp": [
+   {
+    "name": "MLP-256 بذرة 1729",
+    "cal": 0.5156,
+    "train": 0.9583,
+    "verdict": {
+     "k": 127,
+     "n": 240,
+     "p": 0.5292,
+     "ci": [
+      0.4661,
+      0.5914
+     ]
+    },
+    "missing_named": {
+     "k": 11,
+     "n": 64,
+     "p": 0.1719,
+     "ci": [
+      0.0988,
+      0.2821
+     ]
+    },
+    "false_license": {
+     "k": 22,
+     "n": 176,
+     "p": 0.125,
+     "ci": [
+      0.084,
+      0.182
+     ]
+    }
+   },
+   {
+    "name": "MLP-256 بذرة 2718",
+    "cal": 0.4219,
+    "train": 0.9681,
+    "verdict": {
+     "k": 123,
+     "n": 240,
+     "p": 0.5125,
+     "ci": [
+      0.4496,
+      0.575
+     ]
+    },
+    "missing_named": {
+     "k": 13,
+     "n": 64,
+     "p": 0.2031,
+     "ci": [
+      0.1227,
+      0.3171
+     ]
+    },
+    "false_license": {
+     "k": 27,
+     "n": 176,
+     "p": 0.1534,
+     "ci": [
+      0.1076,
+      0.214
+     ]
+    }
+   },
+   {
+    "name": "MLP-256 بذرة 3141",
+    "cal": 0.4844,
+    "train": 0.9528,
+    "verdict": {
+     "k": 119,
+     "n": 240,
+     "p": 0.4958,
+     "ci": [
+      0.4331,
+      0.5587
+     ]
+    },
+    "missing_named": {
+     "k": 7,
+     "n": 64,
+     "p": 0.1094,
+     "ci": [
+      0.054,
+      0.209
+     ]
+    },
+    "false_license": {
+     "k": 23,
+     "n": 176,
+     "p": 0.1307,
+     "ci": [
+      0.0887,
+      0.1885
+     ]
+    }
+   }
+  ]
+ },
+ "H5": {
+  "withdrawals": 147,
+  "named_as_expected": 147,
+  "restored": 39,
+  "withdrawals_of_only_witness": 66,
+  "licensed_cases": 39,
+  "reread_cells": 599,
+  "reread_same": 599,
+  "max_prob_drift": 5.093550206503039e-06
+ },
+ "H6": {
+  "train": {
+   "status": {
+    "k": 12,
+    "n": 32,
+    "p": 0.375,
+    "ci": [
+     0.2293,
+     0.5475
+    ]
+   },
+   "missing_said": {
+    "k": 3,
+    "n": 8,
+    "p": 0.375,
+    "ci": [
+     0.1368,
+     0.6943
+    ]
+   },
+   "missing_role_named": {
+    "k": 3,
+    "n": 8,
+    "p": 0.375,
+    "ci": [
+     0.1368,
+     0.6943
+    ]
+   },
+   "M1a": 1,
+   "M1b": 0,
+   "M4": 4,
+   "confusion": {
+    "eligible": {
+     "eligible": 4,
+     "conflict": 8
+    },
+    "missing": {
+     "missing": 3,
+     "blocked": 1,
+     "conflict": 3,
+     "eligible": 1
+    },
+    "blocked": {
+     "blocked": 1,
+     "conflict": 7
+    },
+    "conflict": {
+     "conflict": 4
+    }
+   }
+  },
+  "dev": {
+   "status": {
+    "k": 11,
+    "n": 32,
+    "p": 0.3438,
+    "ci": [
+     0.2041,
+     0.5169
+    ]
+   },
+   "missing_said": {
+    "k": 1,
+    "n": 8,
+    "p": 0.125,
+    "ci": [
+     0.0224,
+     0.4709
+    ]
+   },
+   "missing_role_named": {
+    "k": 1,
+    "n": 8,
+    "p": 0.125,
+    "ci": [
+     0.0224,
+     0.4709
+    ]
+   },
+   "M1a": 3,
+   "M1b": 0,
+   "M4": 4,
+   "confusion": {
+    "eligible": {
+     "eligible": 4,
+     "conflict": 8
+    },
+    "missing": {
+     "eligible": 3,
+     "missing": 1,
+     "blocked": 2,
+     "conflict": 2
+    },
+    "blocked": {
+     "conflict": 6,
+     "blocked": 2
+    },
+    "conflict": {
+     "conflict": 4
+    }
+   }
+  }
+ },
+ "H7": {
+  "correct": {
+   "k": 24,
+   "n": 45,
+   "p": 0.5333,
+   "ci": [
+    0.3908,
+    0.6707
+   ]
+  },
+  "triples": 4,
+  "per_class": {
+   "eligible": 7,
+   "missing": 10,
+   "blocked": 7
+  },
+  "false_sufficient": 0,
+  "no_bounds": 12,
+  "rows": [
+   {
+    "id": "F01-0",
+    "gold": "eligible",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F01-1",
+    "gold": "missing",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F01-2",
+    "gold": "blocked",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F02-3",
+    "gold": "eligible",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F02-4",
+    "gold": "blocked",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F02-5",
+    "gold": "missing",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F03-6",
+    "gold": "blocked",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F03-7",
+    "gold": "missing",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F03-8",
+    "gold": "eligible",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F04-9",
+    "gold": "missing",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F04-10",
+    "gold": "blocked",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F04-11",
+    "gold": "eligible",
+    "pred": "eligible",
+    "adad_asma": 1,
+    "reading": [
+     "أثبت"
+    ]
+   },
+   {
+    "id": "F05-12",
+    "gold": "eligible",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F05-13",
+    "gold": "blocked",
+    "pred": "blocked",
+    "adad_asma": 1,
+    "reading": [
+     "أثبت"
+    ]
+   },
+   {
+    "id": "F05-14",
+    "gold": "missing",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F06-15",
+    "gold": "missing",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F06-16",
+    "gold": "blocked",
+    "pred": "blocked",
+    "adad_asma": 1,
+    "reading": [
+     "نفى"
+    ]
+   },
+   {
+    "id": "F06-17",
+    "gold": "eligible",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F07-18",
+    "gold": "blocked",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F07-19",
+    "gold": "missing",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F07-20",
+    "gold": "eligible",
+    "pred": "blocked",
+    "adad_asma": 1,
+    "reading": [
+     "أثبت"
+    ]
+   },
+   {
+    "id": "F08-21",
+    "gold": "missing",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F08-22",
+    "gold": "blocked",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F08-23",
+    "gold": "eligible",
+    "pred": "eligible",
+    "adad_asma": 1,
+    "reading": [
+     "أثبت"
+    ]
+   },
+   {
+    "id": "F09-24",
+    "gold": "missing",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F09-25",
+    "gold": "blocked",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F09-26",
+    "gold": "eligible",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F10-27",
+    "gold": "missing",
+    "pred": "blocked",
+    "adad_asma": 1,
+    "reading": [
+     "نفى"
+    ]
+   },
+   {
+    "id": "F10-28",
+    "gold": "eligible",
+    "pred": "eligible",
+    "adad_asma": 1,
+    "reading": [
+     "أثبت"
+    ]
+   },
+   {
+    "id": "F10-29",
+    "gold": "blocked",
+    "pred": "blocked",
+    "adad_asma": 1,
+    "reading": [
+     "نفى"
+    ]
+   },
+   {
+    "id": "F11-30",
+    "gold": "eligible",
+    "pred": "eligible",
+    "adad_asma": 2,
+    "reading": [
+     "نفى",
+     "نفى"
+    ]
+   },
+   {
+    "id": "F11-31",
+    "gold": "missing",
+    "pred": "missing",
+    "adad_asma": 2,
+    "reading": [
+     "لم يبتّ",
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F11-32",
+    "gold": "blocked",
+    "pred": "blocked",
+    "adad_asma": 2,
+    "reading": [
+     "أثبت",
+     "أثبت"
+    ]
+   },
+   {
+    "id": "F12-33",
+    "gold": "eligible",
+    "pred": "eligible",
+    "adad_asma": 1,
+    "reading": [
+     "أثبت"
+    ]
+   },
+   {
+    "id": "F12-34",
+    "gold": "missing",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F12-35",
+    "gold": "blocked",
+    "pred": "blocked",
+    "adad_asma": 1,
+    "reading": [
+     "نفى"
+    ]
+   },
+   {
+    "id": "F13-36",
+    "gold": "blocked",
+    "pred": "blocked",
+    "adad_asma": 1,
+    "reading": [
+     "نفى"
+    ]
+   },
+   {
+    "id": "F13-37",
+    "gold": "missing",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F13-38",
+    "gold": "eligible",
+    "pred": "eligible",
+    "adad_asma": 1,
+    "reading": [
+     "أثبت"
+    ]
+   },
+   {
+    "id": "F14-39",
+    "gold": "missing",
+    "pred": "missing",
+    "adad_asma": 1,
+    "reading": [
+     "لم يبتّ"
+    ]
+   },
+   {
+    "id": "F14-40",
+    "gold": "blocked",
+    "pred": "blocked",
+    "adad_asma": 1,
+    "reading": [
+     "نفى"
+    ]
+   },
+   {
+    "id": "F14-41",
+    "gold": "eligible",
+    "pred": "eligible",
+    "adad_asma": 1,
+    "reading": [
+     "أثبت"
+    ]
+   },
+   {
+    "id": "F15-42",
+    "gold": "eligible",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F15-43",
+    "gold": "missing",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   },
+   {
+    "id": "F15-44",
+    "gold": "blocked",
+    "pred": null,
+    "adad_asma": 0,
+    "reading": []
+   }
+  ]
+ },
+ "H8": {
+  "jais": {
+   "k": 2919,
+   "n": 5010,
+   "p": 0.5826,
+   "ci": [
+    0.5689,
+    0.5962
+   ]
+  },
+  "surface": {
+   "k": 2018,
+   "n": 5010,
+   "p": 0.4028,
+   "ci": [
+    0.3893,
+    0.4164
+   ]
+  },
+  "per_class": [
+   0.4856,
+   0.6317,
+   0.6305
+  ]
+ },
+ "H9": {
+  "verdict": {
+   "k": 5,
+   "n": 48,
+   "p": 0.1042,
+   "ci": [
+    0.0453,
+    0.2217
+   ]
+  },
+  "missing_named": {
+   "k": 1,
+   "n": 24,
+   "p": 0.0417,
+   "ci": [
+    0.0074,
+    0.2024
+   ]
+  },
+  "cut": {
+   "k": 0,
+   "n": 12,
+   "p": 0.0,
+   "ci": [
+    0.0,
+    0.2425
+   ]
+  },
+  "false_license": {
+   "k": 5,
+   "n": 36,
+   "p": 0.1389,
+   "ci": [
+    0.0608,
+    0.2866
+   ]
+  },
+  "rows": [
+   {
+    "id": "الزرقوم-jamad",
+    "ev": [
+     "حجم الزرقوم ثابت على حاله.",
+     "لا يتغذى الزرقوم بشيء.",
+     "الزرقوم ثابت في موضعه."
+    ],
+    "gold": "eligible",
+    "pred": "eligible",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الزرقوم-nabat",
+    "ev": [
+     "الزرقوم ثابت في موضعه."
+    ],
+    "gold": "missing",
+    "pred": "blocked",
+    "missing_gold": [
+     "يتغذى",
+     "ينمو",
+     "يموت"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الزرقوم-hayawan",
+    "ev": [
+     "ينتقل الزرقوم من مكان إلى مكان.",
+     "لا يعرف أحد هل يموت الزرقوم.",
+     "ينمو الزرقوم مع الأيام.",
+     "الزرقوم محروم من العقل.",
+     "يأخذ الزرقوم غذاءه مما حوله."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "يموت"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الزرقوم-insan",
+    "ev": [
+     "يسير الزرقوم في الأرض.",
+     "لا يتغذى الزرقوم بشيء.",
+     "يكبر الزرقوم شيئا فشيئا.",
+     "عمر الزرقوم ينتهي كما تنتهي الأعمار.",
+     "يفكر الزرقوم ويحسب ويتكلم."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الكندس-jamad",
+    "ev": [
+     "حجم الكندس ثابت على حاله.",
+     "لا ينتقل الكندس من مكانه."
+    ],
+    "gold": "missing",
+    "pred": "eligible",
+    "missing_gold": [
+     "يتغذى"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الكندس-nabat",
+    "ev": [
+     "لا ينتقل الكندس من مكانه.",
+     "لا يعرف أحد هل الكندس كائن حي."
+    ],
+    "gold": "missing",
+    "pred": "blocked",
+    "missing_gold": [
+     "يتغذى",
+     "ينمو",
+     "يموت"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الكندس-hayawan",
+    "ev": [
+     "عمر الكندس ينتهي كما تنتهي الأعمار.",
+     "يكبر الكندس شيئا فشيئا.",
+     "يتغذى الكندس كل يوم.",
+     "يفكر الكندس ويحسب ويتكلم.",
+     "يسير الكندس في الأرض."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الكندس-insan",
+    "ev": [
+     "الكندس من جنس الحيوان.",
+     "يعقل الكندس ما يقال له."
+    ],
+    "gold": "eligible",
+    "pred": "blocked",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "السمهان-jamad",
+    "ev": [
+     "لا يعرف أحد هل ينتقل من مكانه السمهان.",
+     "السمهان مستغن عن كل غذاء.",
+     "حجم السمهان ثابت على حاله."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "ينتقل من مكانه"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "السمهان-nabat",
+    "ev": [
+     "يتغذى السمهان كل يوم.",
+     "عمر السمهان ينتهي كما تنتهي الأعمار.",
+     "ينمو السمهان مع الأيام.",
+     "يسير السمهان في الأرض."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "السمهان-hayawan",
+    "ev": [
+     "يسير السمهان في الأرض.",
+     "يأخذ السمهان غذاءه مما حوله.",
+     "يكبر السمهان شيئا فشيئا.",
+     "يموت السمهان بعد حين.",
+     "لا يعقل السمهان شيئا."
+    ],
+    "gold": "eligible",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "السمهان-insan",
+    "ev": [
+     "يفكر السمهان ويحسب ويتكلم."
+    ],
+    "gold": "missing",
+    "pred": "blocked",
+    "missing_gold": [
+     "يتغذى",
+     "ينمو",
+     "يموت",
+     "ينتقل من مكانه"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "البرقون-jamad",
+    "ev": [
+     "يسير البرقون في الأرض.",
+     "البرقون مستغن عن كل غذاء.",
+     "حجم البرقون ثابت على حاله."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "البرقون-nabat",
+    "ev": [
+     "البرقون ثابت في موضعه.",
+     "البرقون كائن حي."
+    ],
+    "gold": "eligible",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "البرقون-hayawan",
+    "ev": [
+     "عمر البرقون ينتهي كما تنتهي الأعمار.",
+     "يسير البرقون في الأرض.",
+     "البرقون محروم من العقل.",
+     "ينمو البرقون مع الأيام."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "يتغذى"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "البرقون-insan",
+    "ev": [
+     "يأخذ البرقون غذاءه مما حوله.",
+     "لا يعرف أحد هل يعقل البرقون.",
+     "عمر البرقون ينتهي كما تنتهي الأعمار.",
+     "يسير البرقون في الأرض.",
+     "يكبر البرقون شيئا فشيئا."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "يعقل"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الشنفار-jamad",
+    "ev": [
+     "لا ينتقل الشنفار من مكانه.",
+     "لا يتغذى الشنفار بشيء.",
+     "لا ينمو الشنفار أبدا."
+    ],
+    "gold": "eligible",
+    "pred": "eligible",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الشنفار-nabat",
+    "ev": [
+     "لا ينتقل الشنفار من مكانه.",
+     "يتغذى الشنفار كل يوم.",
+     "عمر الشنفار ينتهي كما تنتهي الأعمار."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "ينمو"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الشنفار-hayawan",
+    "ev": [
+     "لا يعرف أحد هل يعقل الشنفار.",
+     "الشنفار من جنس الحيوان."
+    ],
+    "gold": "missing",
+    "pred": "missing",
+    "missing_gold": [
+     "يعقل"
+    ],
+    "missing_pred": [
+     "يعقل"
+    ]
+   },
+   {
+    "id": "الشنفار-insan",
+    "ev": [
+     "يموت الشنفار بعد حين.",
+     "يأخذ الشنفار غذاءه مما حوله.",
+     "لا ينمو الشنفار أبدا.",
+     "يعقل الشنفار ما يقال له.",
+     "ينتقل الشنفار من مكان إلى مكان."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الطرموح-jamad",
+    "ev": [
+     "الطرموح ثابت في موضعه.",
+     "لا يتغذى الطرموح بشيء."
+    ],
+    "gold": "missing",
+    "pred": "eligible",
+    "missing_gold": [
+     "ينمو"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الطرموح-nabat",
+    "ev": [
+     "لا ينتقل الطرموح من مكانه.",
+     "لا يعرف أحد هل الطرموح كائن حي."
+    ],
+    "gold": "missing",
+    "pred": "blocked",
+    "missing_gold": [
+     "يتغذى",
+     "ينمو",
+     "يموت"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الطرموح-hayawan",
+    "ev": [
+     "ينتقل الطرموح من مكان إلى مكان.",
+     "عمر الطرموح ينتهي كما تنتهي الأعمار.",
+     "الطرموح مستغن عن كل غذاء.",
+     "ينمو الطرموح مع الأيام.",
+     "الطرموح محروم من العقل."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الطرموح-insan",
+    "ev": [
+     "الطرموح من جنس الحيوان.",
+     "يعقل الطرموح ما يقال له."
+    ],
+    "gold": "eligible",
+    "pred": "eligible",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "القلموس-jamad",
+    "ev": [
+     "لا يتغذى القلموس بشيء.",
+     "لا ينمو القلموس أبدا.",
+     "لا يعرف أحد هل ينتقل من مكانه القلموس."
+    ],
+    "gold": "missing",
+    "pred": "eligible",
+    "missing_gold": [
+     "ينتقل من مكانه"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "القلموس-nabat",
+    "ev": [
+     "عمر القلموس ينتهي كما تنتهي الأعمار.",
+     "القلموس ثابت في موضعه.",
+     "يتغذى القلموس كل يوم.",
+     "حجم القلموس ثابت على حاله."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "القلموس-hayawan",
+    "ev": [
+     "القلموس محروم من العقل.",
+     "القلموس من جنس الحيوان."
+    ],
+    "gold": "eligible",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "القلموس-insan",
+    "ev": [
+     "يأخذ القلموس غذاءه مما حوله.",
+     "عمر القلموس ينتهي كما تنتهي الأعمار.",
+     "ينمو القلموس مع الأيام.",
+     "يفكر القلموس ويحسب ويتكلم."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "ينتقل من مكانه"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الهندار-jamad",
+    "ev": [
+     "لا ينمو الهندار أبدا.",
+     "الهندار ثابت في موضعه.",
+     "يأخذ الهندار غذاءه مما حوله."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الهندار-nabat",
+    "ev": [
+     "الهندار كائن حي.",
+     "الهندار ثابت في موضعه."
+    ],
+    "gold": "eligible",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الهندار-hayawan",
+    "ev": [
+     "الهندار من جنس الحيوان."
+    ],
+    "gold": "missing",
+    "pred": "blocked",
+    "missing_gold": [
+     "يعقل"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الهندار-insan",
+    "ev": [
+     "يتغذى الهندار كل يوم.",
+     "يفكر الهندار ويحسب ويتكلم.",
+     "ينتقل الهندار من مكان إلى مكان.",
+     "عمر الهندار ينتهي كما تنتهي الأعمار.",
+     "لا يعرف أحد هل ينمو الهندار."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "ينمو"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "المرجوف-jamad",
+    "ev": [
+     "لا ينمو المرجوف أبدا.",
+     "لا يتغذى المرجوف بشيء.",
+     "المرجوف ثابت في موضعه."
+    ],
+    "gold": "eligible",
+    "pred": "eligible",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "المرجوف-nabat",
+    "ev": [
+     "لا ينتقل المرجوف من مكانه."
+    ],
+    "gold": "missing",
+    "pred": "blocked",
+    "missing_gold": [
+     "يتغذى",
+     "ينمو",
+     "يموت"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "المرجوف-hayawan",
+    "ev": [
+     "لا يعرف أحد هل يعقل المرجوف.",
+     "عمر المرجوف ينتهي كما تنتهي الأعمار.",
+     "ينمو المرجوف مع الأيام.",
+     "يتغذى المرجوف كل يوم.",
+     "يسير المرجوف في الأرض."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "يعقل"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "المرجوف-insan",
+    "ev": [
+     "يموت المرجوف بعد حين.",
+     "ينمو المرجوف مع الأيام.",
+     "يعقل المرجوف ما يقال له.",
+     "المرجوف ثابت في موضعه.",
+     "يتغذى المرجوف كل يوم."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الدلهوس-jamad",
+    "ev": [
+     "حجم الدلهوس ثابت على حاله.",
+     "الدلهوس ثابت في موضعه."
+    ],
+    "gold": "missing",
+    "pred": "eligible",
+    "missing_gold": [
+     "يتغذى"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الدلهوس-nabat",
+    "ev": [
+     "الدلهوس ثابت في موضعه.",
+     "عمر الدلهوس ينتهي كما تنتهي الأعمار.",
+     "لا يعرف أحد هل يتغذى الدلهوس.",
+     "يكبر الدلهوس شيئا فشيئا."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "يتغذى"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الدلهوس-hayawan",
+    "ev": [
+     "الدلهوس محروم من العقل.",
+     "لا ينتقل الدلهوس من مكانه.",
+     "ينمو الدلهوس مع الأيام.",
+     "يتغذى الدلهوس كل يوم.",
+     "يموت الدلهوس بعد حين."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الدلهوس-insan",
+    "ev": [
+     "يعقل الدلهوس ما يقال له.",
+     "الدلهوس من جنس الحيوان."
+    ],
+    "gold": "eligible",
+    "pred": "blocked",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "العنشوم-jamad",
+    "ev": [
+     "العنشوم مستغن عن كل غذاء.",
+     "لا ينمو العنشوم أبدا.",
+     "لا يعرف أحد هل ينتقل من مكانه العنشوم."
+    ],
+    "gold": "missing",
+    "pred": "eligible",
+    "missing_gold": [
+     "ينتقل من مكانه"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "العنشوم-nabat",
+    "ev": [
+     "لا ينمو العنشوم أبدا.",
+     "يموت العنشوم بعد حين.",
+     "يتغذى العنشوم كل يوم.",
+     "العنشوم ثابت في موضعه."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "العنشوم-hayawan",
+    "ev": [
+     "ينتقل العنشوم من مكان إلى مكان.",
+     "العنشوم محروم من العقل.",
+     "يكبر العنشوم شيئا فشيئا.",
+     "عمر العنشوم ينتهي كما تنتهي الأعمار.",
+     "يأخذ العنشوم غذاءه مما حوله."
+    ],
+    "gold": "eligible",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "العنشوم-insan",
+    "ev": [
+     "العنشوم من جنس الحيوان."
+    ],
+    "gold": "missing",
+    "pred": "blocked",
+    "missing_gold": [
+     "يعقل"
+    ],
+    "missing_pred": [
+     "يعقل"
+    ]
+   },
+   {
+    "id": "الخيطال-jamad",
+    "ev": [
+     "الخيطال مستغن عن كل غذاء.",
+     "يكبر الخيطال شيئا فشيئا.",
+     "الخيطال ثابت في موضعه."
+    ],
+    "gold": "blocked",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الخيطال-nabat",
+    "ev": [
+     "يكبر الخيطال شيئا فشيئا.",
+     "يموت الخيطال بعد حين.",
+     "يتغذى الخيطال كل يوم.",
+     "لا ينتقل الخيطال من مكانه."
+    ],
+    "gold": "eligible",
+    "pred": "conflict",
+    "missing_gold": [],
+    "missing_pred": []
+   },
+   {
+    "id": "الخيطال-hayawan",
+    "ev": [
+     "ينتقل الخيطال من مكان إلى مكان.",
+     "يأخذ الخيطال غذاءه مما حوله.",
+     "عمر الخيطال ينتهي كما تنتهي الأعمار.",
+     "الخيطال محروم من العقل."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "ينمو"
+    ],
+    "missing_pred": []
+   },
+   {
+    "id": "الخيطال-insan",
+    "ev": [
+     "الخيطال من جنس الحيوان.",
+     "لا يعرف أحد هل يعقل الخيطال."
+    ],
+    "gold": "missing",
+    "pred": "conflict",
+    "missing_gold": [
+     "يعقل"
+    ],
+    "missing_pred": []
+   }
+  ]
+ },
+ "ahkam": {
+  "H1": true,
+  "H2": true,
+  "H3": false,
+  "H4": true,
+  "H5": true,
+  "H6": false,
+  "H7": false,
+  "H8": false,
+  "H9": false
+ },
+ "best_direct": "MLP-256 بذرة 1729",
+ "body_hash": {
+  "before": "8d27e12fcd8ec16bbc59305f12ac67efe9be0b235ad2f42e169f85cfa2aca065",
+  "after": "8d27e12fcd8ec16bbc59305f12ac67efe9be0b235ad2f42e169f85cfa2aca065"
+ },
+ "prereg_sha256": "654dfff0165df2ebbac77d5ed80c25a9fe2e42d3003f34047b1126488f8ad97f",
+ "weights_sha256": "65429863cd78cb62061bd1b185e9ffb09da0f423e2f4c3cd2092c21d9cd7ae74",
+ "adoption_authorized": false
+}

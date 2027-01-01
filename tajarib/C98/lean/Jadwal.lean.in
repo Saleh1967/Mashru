@@ -1,0 +1,15 @@
+import Nizam.ShabakaShaffafa
+open Nizam.ShabakaShaffafa Nabt.PropertyEvidence
+/-- جدولُ الطبقة المحسوبة على كلّ مدخلٍ إلى ثلاثة مطلوباتٍ وشاهدين، ومطلوبين وثلاثة شواهد. -/
+def q : Nat → Qiraa | 0 => .athbat | 1 => .nafa | 2 => .lamYabutt | _ => .lamTuqra
+def v : Verdict → String | .conflict => "C" | .rejected => "R" | .pending => "P" | .licensed => "L"
+def row (n m signs code : Nat) : String :=
+  let T : Fin n → Matlub Nat := fun i => ⟨i.val, (signs / 2 ^ i.val) % 2 == 1⟩
+  let ρ : Nat → Nat → Qiraa := fun i j => q ((code / 4 ^ (i * m + j)) % 4)
+  let E := List.range m
+  v (hukm ρ T E) ++ String.join ((List.finRange n).map fun i => if naqis ρ T E i then "1" else "0")
+def main : IO Unit := do
+  let out ← IO.getStdout
+  for (n, m) in [(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2)] do
+    for s in List.range (2 ^ n) do
+      for c in List.range (4 ^ (n * m)) do out.putStrLn (row n m s c)

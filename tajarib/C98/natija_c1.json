@@ -1,0 +1,3295 @@
+{
+ "reading": {
+  "network": {
+   "k": 1113,
+   "n": 1227,
+   "p": 0.9071,
+   "ci": [
+    0.8896,
+    0.9221
+   ]
+  },
+  "without_subject_rule": {
+   "k": 1024,
+   "n": 1227,
+   "p": 0.8346,
+   "ci": [
+    0.8127,
+    0.8543
+   ]
+  },
+  "surface_tfidf": {
+   "k": 760,
+   "n": 1227,
+   "p": 0.6194,
+   "ci": [
+    0.5919,
+    0.6462
+   ]
+  },
+  "hand_cues": {
+   "k": 840,
+   "n": 1227,
+   "p": 0.6846,
+   "ci": [
+    0.6581,
+    0.71
+   ]
+  },
+  "by_kind": {
+   "irr/U": {
+    "n": 48,
+    "network": 1.0,
+    "hand_cues": 0.9583
+   },
+   "lex/N": {
+    "n": 48,
+    "network": 0.4792,
+    "hand_cues": 0.0208
+   },
+   "lex/P": {
+    "n": 48,
+    "network": 0.7292,
+    "hand_cues": 0.625
+   },
+   "other_frame/U": {
+    "n": 27,
+    "network": 1.0,
+    "hand_cues": 0.9259
+   },
+   "other_lex/U": {
+    "n": 96,
+    "network": 0.9583,
+    "hand_cues": 0.9167
+   },
+   "other_req/U": {
+    "n": 96,
+    "network": 0.9688,
+    "hand_cues": 0.9479
+   },
+   "other_subj/U": {
+    "n": 96,
+    "network": 1.0,
+    "hand_cues": 1.0
+   },
+   "tplA/N": {
+    "n": 96,
+    "network": 1.0,
+    "hand_cues": 0.9688
+   },
+   "tplA/P": {
+    "n": 96,
+    "network": 1.0,
+    "hand_cues": 0.8646
+   },
+   "tplA/U": {
+    "n": 96,
+    "network": 0.9688,
+    "hand_cues": 1.0
+   },
+   "tplC/N": {
+    "n": 144,
+    "network": 0.8542,
+    "hand_cues": 0.6458
+   },
+   "tplC/P": {
+    "n": 144,
+    "network": 1.0,
+    "hand_cues": 0.6528
+   },
+   "tplC/U": {
+    "n": 192,
+    "network": 0.7656,
+    "hand_cues": 0.0208
+   }
+  },
+  "unseen_templates": {
+   "a17": 1.0,
+   "a18": 1.0,
+   "a19": 1.0,
+   "d18": 0.958,
+   "d19": 0.604,
+   "d20": 1.0,
+   "u18": 0.979,
+   "u19": 0.312,
+   "u20": 0.792,
+   "u21": 0.979
+  }
+ },
+ "conformal": {
+  "covered": {
+   "k": 1208,
+   "n": 1227,
+   "p": 0.9845,
+   "ci": [
+    0.9759,
+    0.9901
+   ]
+  },
+  "single": {
+   "k": 931,
+   "n": 1227,
+   "p": 0.7588,
+   "ci": [
+    0.734,
+    0.7819
+   ]
+  }
+ },
+ "bounds": {
+  "seen": {
+   "k": 61,
+   "n": 64,
+   "p": 0.9531,
+   "ci": [
+    0.871,
+    0.9839
+   ]
+  },
+  "unseen": {
+   "k": 42,
+   "n": 64,
+   "p": 0.6562,
+   "ci": [
+    0.534,
+    0.7608
+   ]
+  },
+  "cases": {
+   "k": 181,
+   "n": 240,
+   "p": 0.7542,
+   "ci": [
+    0.696,
+    0.8044
+   ]
+  }
+ },
+ "raw": {
+  "verdict": {
+   "k": 188,
+   "n": 240,
+   "p": 0.7833,
+   "ci": [
+    0.727,
+    0.8308
+   ]
+  },
+  "missing_named": {
+   "k": 33,
+   "n": 64,
+   "p": 0.5156,
+   "ci": [
+    0.3958,
+    0.6337
+   ]
+  },
+  "missing_said": {
+   "k": 56,
+   "n": 64,
+   "p": 0.875,
+   "ci": [
+    0.7723,
+    0.9353
+   ]
+  },
+  "false_license": {
+   "k": 4,
+   "n": 176,
+   "p": 0.0227,
+   "ci": [
+    0.0089,
+    0.057
+   ]
+  },
+  "decided": {
+   "k": 240,
+   "n": 240,
+   "p": 1.0,
+   "ci": [
+    0.9842,
+    1.0
+   ]
+  },
+  "right_when_decided": {
+   "k": 165,
+   "n": 240,
+   "p": 0.6875,
+   "ci": [
+    0.6263,
+    0.7428
+   ]
+  },
+  "confusion": {
+   "eligible": {
+    "missing": 17,
+    "eligible": 41,
+    "conflict": 2,
+    "blocked": 4
+   },
+   "missing": {
+    "missing": 56,
+    "eligible": 1,
+    "blocked": 7
+   },
+   "blocked": {
+    "blocked": 57,
+    "missing": 5,
+    "eligible": 2
+   },
+   "conflict": {
+    "conflict": 34,
+    "missing": 6,
+    "blocked": 7,
+    "eligible": 1
+   }
+  }
+ },
+ "given_bounds": {
+  "verdict": {
+   "k": 188,
+   "n": 240,
+   "p": 0.7833,
+   "ci": [
+    0.727,
+    0.8308
+   ]
+  },
+  "missing_named": {
+   "k": 45,
+   "n": 64,
+   "p": 0.7031,
+   "ci": [
+    0.5823,
+    0.801
+   ]
+  },
+  "missing_said": {
+   "k": 56,
+   "n": 64,
+   "p": 0.875,
+   "ci": [
+    0.7723,
+    0.9353
+   ]
+  },
+  "false_license": {
+   "k": 4,
+   "n": 176,
+   "p": 0.0227,
+   "ci": [
+    0.0089,
+    0.057
+   ]
+  },
+  "decided": {
+   "k": 240,
+   "n": 240,
+   "p": 1.0,
+   "ci": [
+    0.9842,
+    1.0
+   ]
+  },
+  "right_when_decided": {
+   "k": 177,
+   "n": 240,
+   "p": 0.7375,
+   "ci": [
+    0.6784,
+    0.7891
+   ]
+  },
+  "confusion": {
+   "eligible": {
+    "missing": 17,
+    "eligible": 41,
+    "conflict": 2,
+    "blocked": 4
+   },
+   "missing": {
+    "missing": 56,
+    "eligible": 1,
+    "blocked": 7
+   },
+   "blocked": {
+    "blocked": 57,
+    "missing": 5,
+    "eligible": 2
+   },
+   "conflict": {
+    "conflict": 34,
+    "missing": 6,
+    "blocked": 7,
+    "eligible": 1
+   }
+  }
+ },
+ "raw_guarded": {
+  "verdict": {
+   "k": 105,
+   "n": 240,
+   "p": 0.4375,
+   "ci": [
+    0.3762,
+    0.5008
+   ]
+  },
+  "missing_named": {
+   "k": 16,
+   "n": 64,
+   "p": 0.25,
+   "ci": [
+    0.1601,
+    0.3682
+   ]
+  },
+  "missing_said": {
+   "k": 25,
+   "n": 64,
+   "p": 0.3906,
+   "ci": [
+    0.2806,
+    0.5131
+   ]
+  },
+  "false_license": {
+   "k": 0,
+   "n": 176,
+   "p": 0.0,
+   "ci": [
+    0.0,
+    0.0214
+   ]
+  },
+  "decided": {
+   "k": 107,
+   "n": 240,
+   "p": 0.4458,
+   "ci": [
+    0.3843,
+    0.5091
+   ]
+  },
+  "right_when_decided": {
+   "k": 96,
+   "n": 107,
+   "p": 0.8972,
+   "ci": [
+    0.8252,
+    0.9416
+   ]
+  },
+  "confusion": {
+   "eligible": {
+    "None": 45,
+    "eligible": 18,
+    "missing": 1
+   },
+   "missing": {
+    "missing": 25,
+    "None": 39
+   },
+   "blocked": {
+    "blocked": 42,
+    "None": 22
+   },
+   "conflict": {
+    "conflict": 20,
+    "None": 27,
+    "blocked": 1
+   }
+  }
+ },
+ "given_guarded": {
+  "verdict": {
+   "k": 105,
+   "n": 240,
+   "p": 0.4375,
+   "ci": [
+    0.3762,
+    0.5008
+   ]
+  },
+  "missing_named": {
+   "k": 24,
+   "n": 64,
+   "p": 0.375,
+   "ci": [
+    0.2667,
+    0.4975
+   ]
+  },
+  "missing_said": {
+   "k": 24,
+   "n": 64,
+   "p": 0.375,
+   "ci": [
+    0.2667,
+    0.4975
+   ]
+  },
+  "false_license": {
+   "k": 0,
+   "n": 176,
+   "p": 0.0,
+   "ci": [
+    0.0,
+    0.0214
+   ]
+  },
+  "decided": {
+   "k": 107,
+   "n": 240,
+   "p": 0.4458,
+   "ci": [
+    0.3843,
+    0.5091
+   ]
+  },
+  "right_when_decided": {
+   "k": 105,
+   "n": 107,
+   "p": 0.9813,
+   "ci": [
+    0.9344,
+    0.9949
+   ]
+  },
+  "confusion": {
+   "eligible": {
+    "None": 43,
+    "eligible": 20,
+    "missing": 1
+   },
+   "missing": {
+    "missing": 24,
+    "None": 40
+   },
+   "blocked": {
+    "blocked": 41,
+    "None": 23
+   },
+   "conflict": {
+    "conflict": 20,
+    "None": 27,
+    "blocked": 1
+   }
+  }
+ },
+ "hand_cues_raw": {
+  "verdict": {
+   "k": 117,
+   "n": 240,
+   "p": 0.4875,
+   "ci": [
+    0.425,
+    0.5504
+   ]
+  },
+  "missing_named": {
+   "k": 14,
+   "n": 64,
+   "p": 0.2188,
+   "ci": [
+    0.135,
+    0.3343
+   ]
+  },
+  "missing_said": {
+   "k": 27,
+   "n": 64,
+   "p": 0.4219,
+   "ci": [
+    0.3087,
+    0.5439
+   ]
+  },
+  "false_license": {
+   "k": 12,
+   "n": 176,
+   "p": 0.0682,
+   "ci": [
+    0.0394,
+    0.1154
+   ]
+  },
+  "decided": {
+   "k": 240,
+   "n": 240,
+   "p": 1.0,
+   "ci": [
+    0.9842,
+    1.0
+   ]
+  },
+  "right_when_decided": {
+   "k": 104,
+   "n": 240,
+   "p": 0.4333,
+   "ci": [
+    0.3722,
+    0.4966
+   ]
+  },
+  "confusion": {
+   "eligible": {
+    "missing": 6,
+    "blocked": 29,
+    "eligible": 19,
+    "conflict": 10
+   },
+   "missing": {
+    "missing": 27,
+    "blocked": 26,
+    "eligible": 5,
+    "conflict": 6
+   },
+   "blocked": {
+    "missing": 7,
+    "conflict": 6,
+    "eligible": 4,
+    "blocked": 47
+   },
+   "conflict": {
+    "conflict": 24,
+    "blocked": 13,
+    "missing": 8,
+    "eligible": 3
+   }
+  }
+ },
+ "direct": {
+  "linear": {
+   "name": "خطّيّ C=0.001",
+   "cal": 0.5938,
+   "train": 0.8459,
+   "verdict": {
+    "k": 128,
+    "n": 240,
+    "p": 0.5333,
+    "ci": [
+     0.4702,
+     0.5954
+    ]
+   },
+   "missing_named": {
+    "k": 7,
+    "n": 64,
+    "p": 0.1094,
+    "ci": [
+     0.054,
+     0.209
+    ]
+   },
+   "false_license": {
+    "k": 25,
+    "n": 176,
+    "p": 0.142,
+    "ci": [
+     0.0981,
+     0.2013
+    ]
+   }
+  },
+  "mlp": [
+   {
+    "name": "MLP-256 بذرة 1729",
+    "cal": 0.55,
+    "train": 0.955,
+    "verdict": {
+     "k": 125,
+     "n": 240,
+     "p": 0.5208,
+     "ci": [
+      0.4578,
+      0.5832
+     ]
+    },
+    "missing_named": {
+     "k": 8,
+     "n": 64,
+     "p": 0.125,
+     "ci": [
+      0.0647,
+      0.2277
+     ]
+    },
+    "false_license": {
+     "k": 32,
+     "n": 176,
+     "p": 0.1818,
+     "ci": [
+      0.1318,
+      0.2454
+     ]
+    }
+   },
+   {
+    "name": "MLP-256 بذرة 2718",
+    "cal": 0.5188,
+    "train": 0.9583,
+    "verdict": {
+     "k": 117,
+     "n": 240,
+     "p": 0.4875,
+     "ci": [
+      0.425,
+      0.5504
+     ]
+    },
+    "missing_named": {
+     "k": 11,
+     "n": 64,
+     "p": 0.1719,
+     "ci": [
+      0.0988,
+      0.2821
+     ]
+    },
+    "false_license": {
+     "k": 31,
+     "n": 176,
+     "p": 0.1761,
+     "ci": [
+      0.127,
+      0.2392
+     ]
+    }
+   },
+   {
+    "name": "MLP-256 بذرة 3141",
+    "cal": 0.5437,
+    "train": 0.9074,
+    "verdict": {
+     "k": 116,
+     "n": 240,
+     "p": 0.4833,
+     "ci": [
+      0.4209,
+      0.5463
+     ]
+    },
+    "missing_named": {
+     "k": 9,
+     "n": 64,
+     "p": 0.1406,
+     "ci": [
+      0.0758,
+      0.2462
+     ]
+    },
+    "false_license": {
+     "k": 22,
+     "n": 176,
+     "p": 0.125,
+     "ci": [
+      0.084,
+      0.182
+     ]
+    }
+   }
+  ]
+ },
+ "best_direct": "خطّيّ C=0.001",
+ "xnli": {
+  "k": 2853,
+  "n": 5010,
+  "p": 0.5695,
+  "ci": [
+   0.5557,
+   0.5831
+  ]
+ },
+ "exposed_c0": {
+  "train": {
+   "status": {
+    "k": 32,
+    "n": 32,
+    "p": 1.0,
+    "ci": [
+     0.8928,
+     1.0
+    ]
+   },
+   "missing_named": {
+    "k": 8,
+    "n": 8,
+    "p": 1.0,
+    "ci": [
+     0.6756,
+     1.0
+    ]
+   },
+   "promoted": 0
+  },
+  "dev": {
+   "status": {
+    "k": 32,
+    "n": 32,
+    "p": 1.0,
+    "ci": [
+     0.8928,
+     1.0
+    ]
+   },
+   "missing_named": {
+    "k": 8,
+    "n": 8,
+    "p": 1.0,
+    "ci": [
+     0.6756,
+     1.0
+    ]
+   },
+   "promoted": 0
+  }
+ },
+ "exposed_qism1": {
+  "verdict": {
+   "k": 34,
+   "n": 48,
+   "p": 0.7083,
+   "ci": [
+    0.5682,
+    0.8176
+   ]
+  },
+  "missing_named": {
+   "k": 13,
+   "n": 24,
+   "p": 0.5417,
+   "ci": [
+    0.3507,
+    0.7211
+   ]
+  },
+  "false_license": {
+   "k": 0,
+   "n": 36,
+   "p": 0.0,
+   "ci": [
+    -0.0,
+    0.0964
+   ]
+  }
+ },
+ "exposed_qism2": {
+  "verdict": {
+   "k": 31,
+   "n": 48,
+   "p": 0.6458,
+   "ci": [
+    0.5044,
+    0.7657
+   ]
+  },
+  "missing_named": {
+   "k": 10,
+   "n": 24,
+   "p": 0.4167,
+   "ci": [
+    0.2447,
+    0.6117
+   ]
+  },
+  "false_license": {
+   "k": 0,
+   "n": 36,
+   "p": 0.0,
+   "ci": [
+    -0.0,
+    0.0964
+   ]
+  }
+ },
+ "ahkam": {
+  "H1c": true,
+  "H2c": true,
+  "H3c": false,
+  "H4c": true,
+  "H5c": false
+ },
+ "weights_sha256": "f5b7c731e64807143de613547b1be987948fb953f9e4d14ef05655e36344ee46",
+ "prereg_sha256": "099aa81ce5030624b2d049c558e579987b33dbaffcb79619a7edb8f5a1d98e9b",
+ "adoption_authorized": false,
+ "cases": [
+  {
+   "id": "test2-81-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "تعمدت الإضرار بسيارتها"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-81-1",
+   "gold": "missing",
+   "gold_missing": [
+    "احتفاظها بالفواتير",
+    "تعمدت الإضرار بسيارتها"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "باحتفاظها بالفواتير",
+    "تعمدت الإضرار بسيارتها"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-81-2",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [
+    "إبلاغها الشركة بالحادث"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-81-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-81-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "إبلاغها الشركة بالحادث"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-81-5",
+   "gold": "missing",
+   "gold_missing": [
+    "إبلاغها الشركة بالحادث"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "إبلاغها الشركة بالحادث"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-81-6",
+   "gold": "blocked",
+   "gold_missing": [
+    "إبلاغها الشركة بالحادث"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "إبلاغها الشركة بالحادث"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-81-7",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-81-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-81-9",
+   "gold": "missing",
+   "gold_missing": [
+    "تعمدها الإضرار بسيارتها"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "تعمدها الإضرار بسيارتها"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-81-10",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "احتفاظها بالفواتير"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-81-11",
+   "gold": "conflict",
+   "gold_missing": [
+    "تعمدها الإضرار بسيارتها"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "تعمدها الإضرار بسيارتها"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-81-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "تعمدت الإضرار بسيارتها"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-81-13",
+   "gold": "missing",
+   "gold_missing": [
+    "احتفاظها بالفواتير"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "باحتفاظها بالفواتير"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-81-14",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-82-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-82-1",
+   "gold": "missing",
+   "gold_missing": [
+    "امتلاكه جملا قويا"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "امتلاكه جملا قويا",
+    "خان رفاقه من قبل"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-82-2",
+   "gold": "blocked",
+   "gold_missing": [
+    "امتلاكه جملا قويا"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "امتلاكه جملا قويا"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-82-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-82-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-82-5",
+   "gold": "missing",
+   "gold_missing": [
+    "امتلاكه جملا قويا"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "امتلاكه جملا قويا"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-82-6",
+   "gold": "blocked",
+   "gold_missing": [
+    "امتلاكه جملا قويا",
+    "خان رفاقه من قبل"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "امتلاكه جملا قويا",
+    "خان رفاقه من قبل"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-82-7",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [
+    "خيانته رفاقه من قبل"
+   ],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-82-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "خيانته رفاقه من قبل"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-82-9",
+   "gold": "missing",
+   "gold_missing": [
+    "يخن رفاقه من قبل"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "يخن رفاقه من قبل"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-82-10",
+   "gold": "blocked",
+   "gold_missing": [
+    "معرفته طرق الصحراء"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "معرفته طرق الصحراء"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-82-11",
+   "gold": "conflict",
+   "gold_missing": [
+    "امتلاكه جملا قويا"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "امتلاكه جملا قويا"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-82-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-82-13",
+   "gold": "missing",
+   "gold_missing": [
+    "امتلاكه جملا قويا"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بامتلاكه جملا قويا"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-82-14",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-1",
+   "gold": "missing",
+   "gold_missing": [
+    "احتوائه على زر للطوارئ",
+    "اهتز في أثناء الصعود"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "احتوائه على زر للطوارئ",
+    "اهتز في أثناء الصعود"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-2",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-3",
+   "gold": "conflict",
+   "gold_missing": [
+    "توقفه عند كل طابق"
+   ],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-83-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-5",
+   "gold": "missing",
+   "gold_missing": [
+    "احتواءه على زر للطوارئ",
+    "اهتزازه في أثناء الصعود"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "احتواءه على زر للطوارئ",
+    "اهتزازه في أثناء الصعود"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-6",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-7",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-83-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-9",
+   "gold": "missing",
+   "gold_missing": [
+    "توقفه عند كل طابق"
+   ],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-10",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-83-11",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-13",
+   "gold": "missing",
+   "gold_missing": [
+    "اهتز في أثناء الصعود"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "اهتز في أثناء الصعود"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-83-14",
+   "gold": "blocked",
+   "gold_missing": [
+    "توقف عند كل طابق"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "اهتزازه في أثناء الصعود"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-84-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-84-1",
+   "gold": "missing",
+   "gold_missing": [
+    "انحازت إلى أحد الفريقين"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "انحازت إلى أحد الفريقين"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-84-2",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-84-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-84-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "انحيازها إلى أحد الفريقين"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-84-5",
+   "gold": "missing",
+   "gold_missing": [
+    "قراءتها أوراق المتحدثين"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "قراءتها أوراق المتحدثين",
+    "انحازت إلى أحد الفريقين"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-84-6",
+   "gold": "blocked",
+   "gold_missing": [
+    "انحيازها إلى أحد الفريقين"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "إتقانها الإنجليزية",
+    "انحيازها إلى أحد الفريقين"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-84-7",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-84-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-84-9",
+   "gold": "missing",
+   "gold_missing": [
+    "إتقانها الإنجليزية"
+   ],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-84-10",
+   "gold": "blocked",
+   "gold_missing": [
+    "إتقانها الإنجليزية"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "إتقانها الإنجليزية",
+    "انحازت إلى أحد الفريقين"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-84-11",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [
+    "انحيازها إلى أحد الفريقين"
+   ],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-84-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-84-13",
+   "gold": "missing",
+   "gold_missing": [
+    "قراءتها أوراق المتحدثين"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "قراءتها أوراق المتحدثين",
+    "انحازت إلى أحد الفريقين"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-84-14",
+   "gold": "blocked",
+   "gold_missing": [
+    "قراءتها أوراق المتحدثين"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "قراءتها أوراق المتحدثين"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-85-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-85-1",
+   "gold": "missing",
+   "gold_missing": [
+    "خلوها من الأملاح",
+    "زيادتها على حاجة القرية"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بخلوها من الأملاح",
+    "زيادتها على حاجة القرية"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-85-2",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-85-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [
+    "زيادتها على حاجة القرية"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-85-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-85-5",
+   "gold": "missing",
+   "gold_missing": [
+    "مجاورتها لمكب النفايات"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "مجاورتها لمكب النفايات"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-85-6",
+   "gold": "blocked",
+   "gold_missing": [
+    "خلوها من الأملاح",
+    "مجاورة لمكب النفايات"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "خلوها من الأملاح",
+    "مجاورة لمكب النفايات"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-85-7",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-85-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-85-9",
+   "gold": "missing",
+   "gold_missing": [
+    "مجاورة لمكب النفايات"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "مجاورة لمكب النفايات"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-85-10",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-85-11",
+   "gold": "conflict",
+   "gold_missing": [
+    "مجاورة لمكب النفايات"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "مجاورة لمكب النفايات"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-85-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-85-13",
+   "gold": "missing",
+   "gold_missing": [
+    "خلوها من الأملاح",
+    "مجاورتها لمكب النفايات"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بخلوها من الأملاح",
+    "مجاورتها لمكب النفايات"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-85-14",
+   "gold": "blocked",
+   "gold_missing": [
+    "مجاورة لمكب النفايات"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "مجاورة لمكب النفايات"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-86-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-86-1",
+   "gold": "missing",
+   "gold_missing": [
+    "استئذانه الناشر"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "باستئذانه الناشر"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-86-2",
+   "gold": "blocked",
+   "gold_missing": [
+    "حذفه فصولا من رواية سابقة"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "حذفه فصولا من رواية سابقة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-86-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-86-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-86-5",
+   "gold": "missing",
+   "gold_missing": [
+    "حذفه فصولا من رواية سابقة",
+    "عيشه في بلد المؤلف"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بعيشه في بلد المؤلف",
+    "حذفه فصولا من رواية سابقة"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-86-6",
+   "gold": "blocked",
+   "gold_missing": [
+    "استئذانه الناشر",
+    "حذف فصولا من رواية سابقة"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "باستئذانه الناشر",
+    "حذف فصولا من رواية سابقة"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-86-7",
+   "gold": "conflict",
+   "gold_missing": [
+    "حذفه فصولا من رواية سابقة"
+   ],
+   "pred": "conflict",
+   "pred_missing": [
+    "حذفه فصولا من رواية سابقة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-86-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-86-9",
+   "gold": "missing",
+   "gold_missing": [
+    "حذف فصولا من رواية سابقة",
+    "عيشه في بلد المؤلف"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "عيشه في بلد المؤلف",
+    "حذف فصولا من رواية سابقة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-86-10",
+   "gold": "blocked",
+   "gold_missing": [
+    "استأذن الناشر"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "استأذن الناشر"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-86-11",
+   "gold": "conflict",
+   "gold_missing": [
+    "عيشه في بلد المؤلف"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "عيشه في بلد المؤلف"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-86-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "بحذفه فصولا من رواية سابقة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-86-13",
+   "gold": "missing",
+   "gold_missing": [
+    "حذفه فصولا من رواية سابقة"
+   ],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-86-14",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-87-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-1",
+   "gold": "missing",
+   "gold_missing": [
+    "أعلن أسعاره"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "أعلن أسعاره"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-2",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-87-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-87-5",
+   "gold": "missing",
+   "gold_missing": [
+    "بيعه سلعا مقلدة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بيعه سلعا مقلدة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-6",
+   "gold": "blocked",
+   "gold_missing": [
+    "بيعه سلعا مقلدة"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "بيعه سلعا مقلدة"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-87-7",
+   "gold": "conflict",
+   "gold_missing": [
+    "رد ثمن السلع المعيبة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "رد ثمن السلع المعيبة",
+    "باع سلعا مقلدة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-9",
+   "gold": "missing",
+   "gold_missing": [
+    "إعلانه أسعاره"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "إعلانه أسعاره"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-10",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [
+    "على علامة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-11",
+   "gold": "conflict",
+   "gold_missing": [
+    "رده ثمن السلع المعيبة"
+   ],
+   "pred": "conflict",
+   "pred_missing": [
+    "رده ثمن السلع المعيبة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "بيعه سلعا مقلدة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-13",
+   "gold": "missing",
+   "gold_missing": [
+    "باع سلعا مقلدة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بإعلانه أسعاره",
+    "باع سلعا مقلدة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-87-14",
+   "gold": "blocked",
+   "gold_missing": [
+    "إعلانه أسعاره"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "إعلانه أسعاره"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-88-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-88-1",
+   "gold": "missing",
+   "gold_missing": [
+    "إفطارها قبل الانطلاق"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "إفطارها قبل الانطلاق"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-88-2",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-88-3",
+   "gold": "conflict",
+   "gold_missing": [
+    "إفطارها قبل الانطلاق"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "إفطارها قبل الانطلاق"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-88-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-88-5",
+   "gold": "missing",
+   "gold_missing": [
+    "أفطرت قبل الانطلاق"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "أفطرت قبل الانطلاق"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-88-6",
+   "gold": "blocked",
+   "gold_missing": [
+    "إفطارها قبل الانطلاق"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "إفطارها قبل الانطلاق"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-88-7",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-88-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-88-9",
+   "gold": "missing",
+   "gold_missing": [
+    "معاناتها دوار المرتفعات"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "معاناتها دوار المرتفعات"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-88-10",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-88-11",
+   "gold": "conflict",
+   "gold_missing": [
+    "معاناتها دوار المرتفعات"
+   ],
+   "pred": "conflict",
+   "pred_missing": [
+    "معاناتها دوار المرتفعات"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-88-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-88-13",
+   "gold": "missing",
+   "gold_missing": [
+    "عانت دوار المرتفعات",
+    "لبسها حذاء الجبال"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "لبسها حذاء الجبال",
+    "عانت دوار المرتفعات"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-88-14",
+   "gold": "blocked",
+   "gold_missing": [
+    "إفطارها قبل الانطلاق"
+   ],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-89-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-89-1",
+   "gold": "missing",
+   "gold_missing": [
+    "تأليفه كتابا في اختصاصه"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "تأليفه كتابا في اختصاصه"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-89-2",
+   "gold": "blocked",
+   "gold_missing": [
+    "إنهائه الدكتوراه"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "إنهائه الدكتوراه"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-89-3",
+   "gold": "conflict",
+   "gold_missing": [
+    "سرق أبحاث طلابه"
+   ],
+   "pred": "conflict",
+   "pred_missing": [
+    "سرق أبحاث طلابه"
+   ],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-89-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-89-5",
+   "gold": "missing",
+   "gold_missing": [
+    "تأليفه كتابا في اختصاصه"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "تأليفه كتابا في اختصاصه"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-89-6",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-89-7",
+   "gold": "conflict",
+   "gold_missing": [
+    "تأليفه كتابا في اختصاصه"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "تأليفه كتابا في اختصاصه",
+    "إنهائه الدكتوراه"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-89-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-89-9",
+   "gold": "missing",
+   "gold_missing": [
+    "تأليفه كتابا في اختصاصه"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "تأليفه كتابا في اختصاصه",
+    "إنهائه الدكتوراه"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-89-10",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-89-11",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-89-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-89-13",
+   "gold": "missing",
+   "gold_missing": [
+    "تأليفه كتابا في اختصاصه"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "تأليفه كتابا في اختصاصه",
+    "سرق أبحاث طلابه"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-89-14",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-90-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "تسلمها إذن البرج"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-90-1",
+   "gold": "missing",
+   "gold_missing": [
+    "تسلمها إذن البرج"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "تسلمها إذن البرج"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-90-2",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-90-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-90-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "تسلمها إذن البرج"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-90-5",
+   "gold": "missing",
+   "gold_missing": [
+    "أصيبت بعطل في المحرك"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "أصيبت بعطل في المحرك"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-90-6",
+   "gold": "blocked",
+   "gold_missing": [
+    "فراغها من تنزيل الأمتعة"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "فراغها من تنزيل الأمتعة"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-90-7",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-90-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "تسلمها إذن البرج",
+    "إصابتها بعطل في المحرك"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-90-9",
+   "gold": "missing",
+   "gold_missing": [
+    "فراغها من تنزيل الأمتعة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بتسلمها إذن البرج",
+    "فراغها من تنزيل الأمتعة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-90-10",
+   "gold": "blocked",
+   "gold_missing": [
+    "فراغها من تنزيل الأمتعة"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "فراغها من تنزيل الأمتعة",
+    "أصيبت بعطل في المحرك"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-90-11",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-90-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-90-13",
+   "gold": "missing",
+   "gold_missing": [
+    "فراغها من تنزيل الأمتعة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "فراغها من تنزيل الأمتعة",
+    "أصيبت بعطل في المحرك"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-90-14",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [
+    "تسلمها إذن البرج"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-91-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-91-1",
+   "gold": "missing",
+   "gold_missing": [
+    "غش في النهائي",
+    "لعبه المباريات كلها"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "لعبه المباريات كلها",
+    "غش في النهائي"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-91-2",
+   "gold": "blocked",
+   "gold_missing": [
+    "جمعه أعلى النقاط"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "جمعه أعلى النقاط"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-91-3",
+   "gold": "conflict",
+   "gold_missing": [
+    "غش في النهائي"
+   ],
+   "pred": "conflict",
+   "pred_missing": [
+    "غش في النهائي"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-91-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "غش في النهائي"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-91-5",
+   "gold": "missing",
+   "gold_missing": [
+    "غش في النهائي"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "غش في النهائي"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-91-6",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "لعبه المباريات كلها"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-91-7",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [
+    "غشه في النهائي"
+   ],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-91-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-91-9",
+   "gold": "missing",
+   "gold_missing": [
+    "جمعه أعلى النقاط"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بجمعه أعلى النقاط"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-91-10",
+   "gold": "blocked",
+   "gold_missing": [
+    "غش في النهائي"
+   ],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-91-11",
+   "gold": "conflict",
+   "gold_missing": [
+    "غشه في النهائي"
+   ],
+   "pred": "conflict",
+   "pred_missing": [
+    "غشه في النهائي"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-91-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-91-13",
+   "gold": "missing",
+   "gold_missing": [
+    "جمعه أعلى النقاط",
+    "غش في النهائي"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "جمعه أعلى النقاط",
+    "غش في النهائي"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-91-14",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-92-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-92-1",
+   "gold": "missing",
+   "gold_missing": [
+    "حمله توقيع المدعي العام"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بحمله توقيع المدعي العام"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-92-2",
+   "gold": "blocked",
+   "gold_missing": [
+    "حمله توقيع المدعي العام"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "حمله توقيع المدعي العام"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-92-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-92-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-92-5",
+   "gold": "missing",
+   "gold_missing": [
+    "حمله توقيع المدعي العام"
+   ],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-92-6",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [
+    "سقط بالتقادم"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-92-7",
+   "gold": "conflict",
+   "gold_missing": [
+    "حمله توقيع المدعي العام"
+   ],
+   "pred": "conflict",
+   "pred_missing": [
+    "حمله توقيع المدعي العام"
+   ],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-92-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-92-9",
+   "gold": "missing",
+   "gold_missing": [
+    "حمل توقيع المدعي العام"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "حمل توقيع المدعي العام"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-92-10",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [
+    "سقوطه بالتقادم"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-92-11",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-92-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-92-13",
+   "gold": "missing",
+   "gold_missing": [
+    "سقط بالتقادم"
+   ],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-92-14",
+   "gold": "blocked",
+   "gold_missing": [
+    "حمله توقيع المدعي العام"
+   ],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-93-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-93-1",
+   "gold": "missing",
+   "gold_missing": [
+    "حضورها انتخابات سابقة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "حضورها انتخابات سابقة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-93-2",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-93-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-93-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "حضرت انتخابات سابقة"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-93-5",
+   "gold": "missing",
+   "gold_missing": [
+    "انتسابها إلى حزب"
+   ],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-93-6",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [
+    "حضورها انتخابات سابقة"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-93-7",
+   "gold": "conflict",
+   "gold_missing": [
+    "حضرت انتخابات سابقة"
+   ],
+   "pred": "conflict",
+   "pred_missing": [
+    "حضرت انتخابات سابقة"
+   ],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-93-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-93-9",
+   "gold": "missing",
+   "gold_missing": [
+    "حضورها انتخابات سابقة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "حضورها انتخابات سابقة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-93-10",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [
+    "حضورها انتخابات سابقة"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-93-11",
+   "gold": "conflict",
+   "gold_missing": [
+    "حضرت انتخابات سابقة"
+   ],
+   "pred": "conflict",
+   "pred_missing": [
+    "حضرت انتخابات سابقة"
+   ],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-93-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-93-13",
+   "gold": "missing",
+   "gold_missing": [
+    "انتسابها إلى حزب",
+    "حصولها على بطاقة صحفية"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بحصولها على بطاقة صحفية",
+    "انتسابها إلى حزب"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-93-14",
+   "gold": "blocked",
+   "gold_missing": [
+    "انتسابها إلى حزب"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "انتسابها إلى حزب"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-94-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-94-1",
+   "gold": "missing",
+   "gold_missing": [
+    "أساء إلى طائفة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "أساء إلى طائفة"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-94-2",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-94-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-94-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "إساءته إلى طائفة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-94-5",
+   "gold": "missing",
+   "gold_missing": [
+    "نيله إجازة الرقيب"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "نيله إجازة الرقيب",
+    "أساء إلى طائفة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-94-6",
+   "gold": "blocked",
+   "gold_missing": [
+    "نال إجازة الرقيب"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "نال"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-94-7",
+   "gold": "conflict",
+   "gold_missing": [
+    "أساء إلى طائفة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "شغل ساعتين من الوقت",
+    "أساء إلى طائفة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-94-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "شغله ساعتين من الوقت",
+    "إساءته إلى طائفة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-94-9",
+   "gold": "missing",
+   "gold_missing": [
+    "أساء إلى طائفة",
+    "شغله ساعتين من الوقت"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "شغله ساعتين من",
+    "أساء إلى طائفة"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-94-10",
+   "gold": "blocked",
+   "gold_missing": [
+    "شغله ساعتين من الوقت"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "شغله ساعتين من الوقت"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-94-11",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [
+    "شغله ساعتين من الوقت"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-94-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "إساءته إلى طائفة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-94-13",
+   "gold": "missing",
+   "gold_missing": [
+    "نيله إجازة الرقيب"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "نيله إجازة الرقيب",
+    "أساء إلى طائفة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-94-14",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-95-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-95-1",
+   "gold": "missing",
+   "gold_missing": [
+    "دفعه أجرة ثلاثة أشهر"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "دفعه أجرة ثلاثة أشهر"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-95-2",
+   "gold": "blocked",
+   "gold_missing": [
+    "إخلائه شقته القديمة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "إخلائه شقته القديمة",
+    "دفعه أجرة ثلاثة أشهر"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-95-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-95-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-95-5",
+   "gold": "missing",
+   "gold_missing": [
+    "إخلائه شقته القديمة",
+    "دفعه أجرة ثلاثة أشهر"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "دفعه أجرة ثلاثة أشهر"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-95-6",
+   "gold": "blocked",
+   "gold_missing": [
+    "ربى كلابا"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "ربى كلابا"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-95-7",
+   "gold": "conflict",
+   "gold_missing": [
+    "دفعه أجرة ثلاثة أشهر"
+   ],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-95-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-95-9",
+   "gold": "missing",
+   "gold_missing": [
+    "دفعه أجرة ثلاثة أشهر"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "دفعه أجرة ثلاثة أشهر"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-95-10",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-95-11",
+   "gold": "conflict",
+   "gold_missing": [
+    "إخلائه شقته القديمة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "إخلائه شقته القديمة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-95-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-95-13",
+   "gold": "missing",
+   "gold_missing": [
+    "إخلائه شقته القديمة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "بإخلائه شقته القديمة"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-95-14",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-96-0",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "نقلها مواد مشعة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-96-1",
+   "gold": "missing",
+   "gold_missing": [
+    "نقلها مواد مشعة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "نقلها مواد مشعة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-96-2",
+   "gold": "blocked",
+   "gold_missing": [
+    "رفعها علم بلدها"
+   ],
+   "pred": "blocked",
+   "pred_missing": [
+    "برفعها علم بلدها"
+   ],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-96-3",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "بحجزها رصيفا"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-96-4",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": null
+  },
+  {
+   "id": "test2-96-5",
+   "gold": "missing",
+   "gold_missing": [
+    "حجزها رصيفا"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "حجزها رصيفا",
+    "نقلها مواد مشعة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-96-6",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-96-7",
+   "gold": "conflict",
+   "gold_missing": [
+    "رفعها علم بلدها",
+    "نقلت مواد مشعة"
+   ],
+   "pred": "conflict",
+   "pred_missing": [
+    "رفعها علم بلدها",
+    "نقلت مواد مشعة"
+   ],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-96-8",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "eligible",
+   "pred_missing": [],
+   "guarded": "eligible"
+  },
+  {
+   "id": "test2-96-9",
+   "gold": "missing",
+   "gold_missing": [
+    "حجزها رصيفا"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "حجزها رصيفا"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-96-10",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": "blocked"
+  },
+  {
+   "id": "test2-96-11",
+   "gold": "conflict",
+   "gold_missing": [],
+   "pred": "conflict",
+   "pred_missing": [],
+   "guarded": "conflict"
+  },
+  {
+   "id": "test2-96-12",
+   "gold": "eligible",
+   "gold_missing": [],
+   "pred": "missing",
+   "pred_missing": [
+    "نقلت مواد مشعة"
+   ],
+   "guarded": null
+  },
+  {
+   "id": "test2-96-13",
+   "gold": "missing",
+   "gold_missing": [
+    "حجزها رصيفا",
+    "نقلها مواد مشعة"
+   ],
+   "pred": "missing",
+   "pred_missing": [
+    "حجزها رصيفا",
+    "نقلها مواد مشعة"
+   ],
+   "guarded": "missing"
+  },
+  {
+   "id": "test2-96-14",
+   "gold": "blocked",
+   "gold_missing": [],
+   "pred": "blocked",
+   "pred_missing": [],
+   "guarded": null
+  }
+ ]
+}

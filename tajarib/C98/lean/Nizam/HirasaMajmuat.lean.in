@@ -1,0 +1,155 @@
+import Nizam.ShabakaShaffafa
+
+/-!
+# الحراسةُ بالمجموعات
+
+القارئُ المعايَر لا يقول دائمًا كلمةً واحدة: قد يعطي لكلّ خليّةٍ **مجموعةَ** قيمٍ ممكنة. لا يلزم أن تكون كلُّ خليّةٍ محسومةً ليُنطق بالحكم؛
+يكفي أن يكون الحكمُ واحدًا مهما كانت القيمةُ داخل مجموعتها. هنا الدالّةُ التي تفحص ذلك، وبرهانُ أنّها لا تنطق إلّا بحكم المرجع
+ما دامت قيمُه داخل المجموعات، وأنّ كلَّ حالةٍ تعدُّها ممكنةٌ حقًّا (فلا تمتنع بلا سبب).
+-/
+
+namespace Nizam
+namespace HirasaMajmuat
+open Nabt.PropertyEvidence Nizam.ShabakaShaffafa
+variable {μ σ : Type}
+
+/-- أثرُ قراءةٍ واحدةٍ على حالة المطلوب: (أله داعم؟، أله قادح؟). -/
+def khatwa (s : Bool) (q : Qiraa) (x : Bool × Bool) : Bool × Bool := (yadam s q || x.1, yaqdah s q || x.2)
+
+/-- الحالاتُ الممكنةُ لمطلوبٍ إشارتُه `s` إذا كانت قراءةُ كلّ شاهدٍ واحدةً من مجموعتها. -/
+def halat (s : Bool) (S : σ → List Qiraa) : List σ → List (Bool × Bool)
+  | [] => [(false, false)]
+  | e :: E => (halat s S E).flatMap fun x => (S e).map fun q => khatwa s q x
+
+/-- حالةُ المطلوب تحت قراءةٍ معيّنة. -/
+def hala (s : Bool) (f : σ → Qiraa) (E : List σ) : Bool × Bool :=
+  (E.any fun e => yadam s (f e), E.any fun e => yaqdah s (f e))
+
+/-- **الشمول:** كلُّ قراءةٍ داخل المجموعات حالتُها معدودة. -/
+theorem halat_tashmal (s : Bool) (S : σ → List Qiraa) (f : σ → Qiraa) :
+    ∀ E : List σ, (∀ e ∈ E, f e ∈ S e) → hala s f E ∈ halat s S E
+  | [], _ => by simp [halat, hala]
+  | e :: E, h => by
+      have ih := halat_tashmal s S f E (fun x hx => h x (List.mem_cons_of_mem _ hx))
+      simp only [halat, List.mem_flatMap, List.mem_map]
+      exact ⟨hala s f E, ih, f e, h e List.mem_cons_self, by simp [khatwa, hala, List.any_cons]⟩
+
+/-- **التحقّق:** وكلُّ حالةٍ معدودةٍ لها قراءةٌ داخل المجموعات تبلغها، إن لم يتكرّر الشاهد. فلا امتناعَ من حالةٍ موهومة. -/
+theorem halat_tahaqquq [DecidableEq σ] (s : Bool) (S : σ → List Qiraa) :
+    ∀ E : List σ, E.Nodup → ∀ x ∈ halat s S E, ∃ f : σ → Qiraa, (∀ e ∈ E, f e ∈ S e) ∧ hala s f E = x
+  | [], _, x, hx => by
+      simp only [halat, List.mem_singleton] at hx
+      exact ⟨fun _ => .lamYabutt, by simp, by simp [hala, hx]⟩
+  | e :: E, hd, x, hx => by
+      simp only [halat, List.mem_flatMap, List.mem_map] at hx
+      obtain ⟨y, hy, q, hq, rfl⟩ := hx
+      obtain ⟨hn, hE⟩ := List.nodup_cons.mp hd
+      obtain ⟨f, hf, rfl⟩ := halat_tahaqquq s S E hE y hy
+      refine ⟨fun z => if z = e then q else f z, ?_, ?_⟩
+      · intro z hz
+        by_cases h : z = e
+        · subst h; simpa using hq
+        · rcases List.mem_cons.mp hz with h' | h'
+          · exact absurd h' h
+          · simpa [h] using hf z h'
+      · have hs : ∀ (g : Qiraa → Bool), (E.any fun z => g (if z = e then q else f z)) = E.any fun z => g (f z) := by
+          intro g
+          rw [Bool.eq_iff_iff, List.any_eq_true, List.any_eq_true]
+          constructor
+          · rintro ⟨z, hz, h⟩
+            have hne : z ≠ e := fun h' => hn (h' ▸ hz)
+            exact ⟨z, hz, by simpa [hne] using h⟩
+          · rintro ⟨z, hz, h⟩
+            have hne : z ≠ e := fun h' => hn (h' ▸ hz)
+            exact ⟨z, hz, by simpa [hne] using h⟩
+        have h1 := hs (yadam s)
+        have h2 := hs (yaqdah s)
+        simp only [hala, khatwa, List.any_cons, ↓reduceIte, Prod.mk.injEq]
+        exact ⟨by rw [h1], by rw [h2]⟩
+
+/-- حكمُ nabt على متّجه حالات. -/
+def hukmHal {n : Nat} (st : Fin n → Bool × Bool) : Verdict :=
+  judge (fun _ => true) { positive := fun i => (st i).1, negative := fun i => (st i).2 }
+
+/-- كلُّ التراكيب الممكنة لحالات المطلوبات. -/
+def kull : (n : Nat) → (Fin n → List (Bool × Bool)) → List (Fin n → Bool × Bool)
+  | 0, _ => [fun i => i.elim0]
+  | n + 1, H => (kull n fun i => H i.succ).flatMap fun st => (H 0).map fun x => Fin.cases x st
+
+theorem mem_kull : ∀ (n : Nat) (H : Fin n → List (Bool × Bool)) (st : Fin n → Bool × Bool), (∀ i, st i ∈ H i) → st ∈ kull n H
+  | 0, _, st, _ => by simp only [kull, List.mem_singleton]; funext i; exact i.elim0
+  | n + 1, H, st, h => by
+      simp only [kull, List.mem_flatMap, List.mem_map]
+      refine ⟨fun i => st i.succ, mem_kull n _ _ (fun i => h i.succ), st 0, h 0, ?_⟩
+      funext i
+      refine Fin.cases ?_ (fun j => ?_) i <;> simp
+
+/-- ما يُنطق به: الحكمُ، ومعه الناقصُ بأسمائه إن كان الحكمُ تعليقًا. -/
+def natija {n : Nat} (st : Fin n → Bool × Bool) : Verdict × List (Fin n) :=
+  (hukmHal st, if hukmHal st = .pending then (List.finRange n).filter fun i => st i = (false, false) else [])
+
+/-- **الحراسةُ بالمجموعات:** يُنطق بالحكم والناقص إن اتّفقت التراكيبُ كلُّها، وإلّا امتناع. -/
+def hirasa (S : μ → σ → List Qiraa) {n : Nat} (T : Fin n → Matlub μ) (E : List σ) : Option (Verdict × List (Fin n)) :=
+  match (kull n fun i => halat (T i).shart (S (T i).qadiyya) E).map natija with
+  | [] => none
+  | v :: vs => if vs.all (fun w => decide (w = v)) then some v else none
+
+section
+variable (γ : μ → σ → Qiraa) {n : Nat} (T : Fin n → Matlub μ) (E : List σ)
+
+theorem thabit_hala (i : Fin n) : thabit γ T E i = (hala (T i).shart (γ (T i).qadiyya) E).1 := by
+  rw [Bool.eq_iff_iff, thabit_iff]; simp only [hala, List.any_eq_true]
+theorem maqduh_hala (i : Fin n) : maqduh γ T E i = (hala (T i).shart (γ (T i).qadiyya) E).2 := by
+  rw [Bool.eq_iff_iff, maqduh_iff]; simp only [hala, List.any_eq_true]
+
+/-- حكمُ الشبكة هو حكمُ متّجه الحالات. -/
+theorem hukm_hala : hukm γ T E = hukmHal fun i => hala (T i).shart (γ (T i).qadiyya) E := by
+  rw [shabaka_hiya_alqadi]
+  have a : thabit γ T E = fun i => (hala (T i).shart (γ (T i).qadiyya) E).1 := funext (thabit_hala γ T E)
+  have b : maqduh γ T E = fun i => (hala (T i).shart (γ (T i).qadiyya) E).2 := funext (maqduh_hala γ T E)
+  simp only [hukmHal, daftar, a, b]
+
+/-- وخليّةُ «ناقص» هي الحالةُ الخالية من داعمٍ وقادح. -/
+theorem naqis_hala (i : Fin n) : naqis γ T E i = true ↔ hala (T i).shart (γ (T i).qadiyya) E = (false, false) := by
+  rw [naqis_iff, thabit_hala, maqduh_hala, Prod.ext_iff]
+
+/-- **سلامةُ الحراسة:** إن كانت قيمُ المرجع داخل المجموعات، فكلُّ ما تنطق به الحراسةُ (الحكمُ، والناقصُ بأسمائه عند التعليق) هو ما في المرجع. -/
+theorem hirasa_salima (S : μ → σ → List Qiraa) (v : Verdict) (D : List (Fin n)) (h : hirasa S T E = some (v, D))
+    (hγ : ∀ i, ∀ e ∈ E, γ (T i).qadiyya e ∈ S (T i).qadiyya e) :
+    hukm γ T E = v ∧ (v = .pending → ∀ i, i ∈ D ↔ naqis γ T E i = true) := by
+  have hm : natija (fun i => hala (T i).shart (γ (T i).qadiyya) E) ∈ (kull n fun i => halat (T i).shart (S (T i).qadiyya) E).map natija :=
+    List.mem_map.mpr ⟨_, mem_kull n _ _ (fun i => halat_tashmal _ _ _ E (hγ i)), rfl⟩
+  have hv : natija (fun i => hala (T i).shart (γ (T i).qadiyya) E) = (v, D) := by
+    unfold hirasa at h
+    split at h
+    · cases h
+    · rename_i w ws hw
+      split at h
+      · rename_i ha
+        injection h with h
+        rw [hw] at hm
+        rcases List.mem_cons.mp hm with h1 | h1
+        · rw [h1, h]
+        · have := List.all_eq_true.mp ha _ h1
+          rw [of_decide_eq_true this, h]
+      · cases h
+  rw [hukm_hala]
+  have h1 : hukmHal (fun i => hala (T i).shart (γ (T i).qadiyya) E) = v := congrArg Prod.fst hv
+  refine ⟨h1, fun hp i => ?_⟩
+  have h2 : (natija fun i => hala (T i).shart (γ (T i).qadiyya) E).2 = D := congrArg Prod.snd hv
+  rw [naqis_hala, ← h2]
+  simp [natija, h1, hp, List.mem_filter, List.mem_finRange]
+
+/-- **لا ترخيصَ صامتٌ من شكّ:** إن رخّصت الحراسةُ فالمرجعُ مرخِّص، ما دامت قيمُه داخل المجموعات. -/
+theorem hirasa_la_turakhkhis_zuran (S : μ → σ → List Qiraa) (D : List (Fin n)) (h : hirasa S T E = some (.licensed, D))
+    (hγ : ∀ i, ∀ e ∈ E, γ (T i).qadiyya e ∈ S (T i).qadiyya e) : hukm γ T E = .licensed := (hirasa_salima γ T E S _ D h hγ).1
+end
+
+/-- على الشاهد: خليّةٌ بين «أثبت» و«لم يبتّ» لا تمنع النطقَ إن كان للشرط داعمٌ آخر، وتمنعه إن لم يكن. -/
+theorem shahid_hirasa :
+    let T : Fin 1 → Matlub Nat := fun _ => ⟨0, true⟩
+    let S : Nat → Nat → List Qiraa := fun _ e => if e = 0 then [.athbat] else [.athbat, .lamYabutt]
+    hirasa S T [0, 1] = some (.licensed, []) ∧ hirasa S T [1] = none := by decide
+
+end HirasaMajmuat
+end Nizam

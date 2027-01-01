@@ -1,0 +1,453 @@
+/-
+  Nizam/ShabakaShaffafa.lean — الطبقةُ المحسوبة من الشبكة الشفّافة فوق جيس: أوزانٌ صحيحةٌ تُحسب ولا تُدرَّب، ومفهومٌ ناقصٌ باسمه.
+
+  **الطلب.** أمرُ المالك (2026-12-29): «درب jais وفق هذه المنهجية وعلى ما تم بنائه في mashru andnabt … ونبني شبكة عصبية شفافة وفق
+  المعرفة المحسوبة والتنبوء بالمفهوم الناقص». والتصميمُ قرارُ البنّاء.
+
+  **الشبكة ثلاثُ طبقات.** (أ) عمودُ جيس مجمَّدًا. (ب) قارئٌ مدرَّب `ρ`: لكلّ مطلوبٍ وشاهدٍ قراءةٌ من أربع: أثبت، نفى، لم يبتّ، لم تُقرأ.
+  (ج) ما في هذا الملفّ: خلايا عتبةٍ بأوزانٍ صحيحةٍ (1، −1، −n) تُخرج الحكمَ والناقص. ولا فرضَ هنا على `ρ`: كلُّ مبرهنةٍ لأيّ قارئ،
+  فلا تزعم شيئًا عن صواب قراءة جيس؛ ذلك يُقاس.
+
+  **ما يُبنى عليه:** `Nabt.PropertyEvidence.judge` (دفترُ nabt: تعارض، مردود، معلَّق، مرخَّص) بنصّه، وهو نفسُه الذي أسقط عليه
+  `Madlul/NaqsWiratha.lean` النقصَ Δ.
+
+  الوسم: «لكلّ» ما بُرهن على كلّ عددٍ من المطلوبات والشواهد وكلّ قارئ؛ و«على الشاهد» ما بُرهن بـ decide على مجالٍ منتهٍ (اثنتان: `jidd_muntahi`
+  و`tariq_yakfi`)؛ بلا sorry ولا axiom ولا native_decide.
+-/
+import Nabt.PropertyEvidence
+
+set_option autoImplicit false
+
+namespace Nizam
+namespace ShabakaShaffafa
+open Nabt.PropertyEvidence
+
+/-! ## ١. القراءةُ ومساهمتُها -/
+
+/-- ما يُخرجه القارئُ المدرَّب عن شاهدٍ واحدٍ في مطلوبٍ واحد. -/
+inductive Qiraa | athbat | nafa | lamYabutt | lamTuqra
+  deriving DecidableEq, Repr
+
+/-- مطلوبٌ وإشارتُه: `true` شرطٌ يُطلب ثبوتُه، و`false` مانعٌ يُطلب انتفاؤه. -/
+structure Matlub (μ : Type) where
+  qadiyya : μ
+  shart : Bool
+
+/-- القراءةُ تدعم المطلوب: شرطٌ أُثبت، أو مانعٌ نُفي. -/
+def yadam : Bool → Qiraa → Bool
+  | true, .athbat => true
+  | false, .nafa => true
+  | _, _ => false
+
+/-- القراءةُ تقدح فيه: شرطٌ نُفي، أو مانعٌ أُثبت. -/
+def yaqdah : Bool → Qiraa → Bool
+  | true, .nafa => true
+  | false, .athbat => true
+  | _, _ => false
+
+/-- مواصفةُ الدعم: شرطٌ أُثبت أو مانعٌ نُفي، ولا شيءَ غيرُهما؛ فـ«لم يبتّ» و«لم تُقرأ» لا تدعمان. -/
+theorem yadam_iff (s : Bool) (q : Qiraa) : yadam s q = true ↔ (s = true ∧ q = .athbat) ∨ (s = false ∧ q = .nafa) := by
+  cases s <;> cases q <;> simp [yadam]
+
+/-- مواصفةُ القدح: شرطٌ نُفي أو مانعٌ أُثبت، ولا شيءَ غيرُهما. -/
+theorem yaqdah_iff (s : Bool) (q : Qiraa) : yaqdah s q = true ↔ (s = true ∧ q = .nafa) ∨ (s = false ∧ q = .athbat) := by
+  cases s <;> cases q <;> simp [yaqdah]
+
+theorem yadam_yaqdah (s : Bool) (q : Qiraa) : ¬ (yadam s q = true ∧ yaqdah s q = true) := by
+  cases s <;> cases q <;> simp [yadam, yaqdah]
+
+variable {μ σ : Type}
+
+/-! ## ٢. خلايا العتبة -/
+
+/-- مجموعُ الداخل إلى الخليّة على شواهدَ بوزن 1 لكلٍّ. -/
+def majmu (f : σ → Bool) : List σ → Nat
+  | [] => 0
+  | e :: E => (if f e then 1 else 0) + majmu f E
+
+theorem majmu_mujib (f : σ → Bool) : ∀ E : List σ, 1 ≤ majmu f E ↔ ∃ e ∈ E, f e = true
+  | [] => by simp [majmu]
+  | e :: E => by
+    have ih := majmu_mujib f E
+    by_cases h : f e = true
+    · simp only [majmu, h, ite_true, List.mem_cons, exists_eq_or_imp, true_or, iff_true]; omega
+    · simp only [majmu, h, Bool.false_eq_true, ite_false, Nat.zero_add, List.mem_cons, exists_eq_or_imp, false_or]
+      exact ih
+
+/-- مجموعُ الداخل على المطلوبات (n منها). -/
+def majmuF : (n : Nat) → (Fin n → Bool) → Nat
+  | 0, _ => 0
+  | n + 1, f => (if f 0 then 1 else 0) + majmuF n (fun i => f i.succ)
+
+theorem majmuF_mujib : ∀ (n : Nat) (f : Fin n → Bool), 1 ≤ majmuF n f ↔ ∃ i, f i = true
+  | 0, f => by simp only [majmuF]; exact ⟨fun h => by omega, fun ⟨i, _⟩ => i.elim0⟩
+  | n + 1, f => by
+    have ih := majmuF_mujib n (fun i => f i.succ)
+    constructor
+    · intro h
+      by_cases h0 : f 0 = true
+      · exact ⟨0, h0⟩
+      · simp only [majmuF, h0, Bool.false_eq_true, ite_false, Nat.zero_add] at h
+        obtain ⟨i, hi⟩ := ih.1 h
+        exact ⟨i.succ, hi⟩
+    · rintro ⟨i, hi⟩
+      simp only [majmuF]
+      by_cases h0 : f 0 = true
+      · simp only [h0, ite_true]; omega
+      · refine Fin.cases (fun hz => absurd hz h0) (fun j hj => ?_) i hi
+        have := ih.2 ⟨j, hj⟩
+        omega
+
+theorem majmuF_le : ∀ (n : Nat) (f : Fin n → Bool), majmuF n f ≤ n
+  | 0, _ => by simp [majmuF]
+  | n + 1, f => by
+    have := majmuF_le n (fun i => f i.succ)
+    simp only [majmuF]; split <;> omega
+
+/-! ## ٣. طبقاتُ الشبكة المحسوبة -/
+
+section
+variable (ρ : μ → σ → Qiraa) {n : Nat} (T : Fin n → Matlub μ) (E : List σ)
+
+/-- خليّةُ «ثابت»: وزنُ كلّ شاهدٍ داعمٍ 1، والعتبة 1. -/
+def thabit (i : Fin n) : Bool := decide (1 ≤ majmu (fun e => yadam (T i).shart (ρ (T i).qadiyya e)) E)
+/-- خليّةُ «مقدوح». -/
+def maqduh (i : Fin n) : Bool := decide (1 ≤ majmu (fun e => yaqdah (T i).shart (ρ (T i).qadiyya e)) E)
+
+/-- الخليّةُ عددًا: 1 إن أطلقت و0 إن لم تُطلق. -/
+def bit (b : Bool) : Int := if b then 1 else 0
+
+/-- خليّةُ «ناقص»: ‎1 − ثابت − مقدوح ≥ 1‎. -/
+def naqis (i : Fin n) : Bool := decide (1 ≤ 1 - bit (thabit ρ T E i) - bit (maqduh ρ T E i))
+/-- خليّةُ «ممنوع»: ‎مقدوح − ثابت ≥ 1‎. -/
+def mamnu (i : Fin n) : Bool := decide (1 ≤ bit (maqduh ρ T E i) - bit (thabit ρ T E i))
+/-- خليّةُ «متعارض»: ‎ثابت + مقدوح ≥ 2‎. -/
+def mutaarid (i : Fin n) : Bool := decide (2 ≤ bit (thabit ρ T E i) + bit (maqduh ρ T E i))
+
+/-- خلايا الحكم الأربع، أوزانُها 1 و−1 و−n. -/
+def kharjTaarud : Bool := decide (1 ≤ (majmuF n (mutaarid ρ T E) : Int))
+def kharjMardud : Bool := decide (1 ≤ (majmuF n (mamnu ρ T E) : Int) - n * (majmuF n (mutaarid ρ T E) : Int))
+def kharjMuallaq : Bool :=
+  decide (1 ≤ (majmuF n (naqis ρ T E) : Int) - n * (majmuF n (mutaarid ρ T E) : Int) - n * (majmuF n (mamnu ρ T E) : Int))
+def kharjMurakhkhas : Bool :=
+  decide (1 ≤ 1 - (majmuF n (mutaarid ρ T E) : Int) - (majmuF n (mamnu ρ T E) : Int) - (majmuF n (naqis ρ T E) : Int))
+
+/-- الحكمُ الذي تُخرجه الشبكة: الخليّةُ التي أطلقت. -/
+def hukm : Verdict :=
+  if kharjTaarud ρ T E then .conflict else if kharjMardud ρ T E then .rejected
+  else if kharjMuallaq ρ T E then .pending else .licensed
+
+/-- دفترُ nabt من القراءات: كلُّ مطلوبٍ مطلوب. -/
+def daftar : Ledger n := { positive := thabit ρ T E, negative := maqduh ρ T E }
+end
+
+/-! ## ٤. الشبكةُ هي حكمُ nabt بعينه -/
+
+section
+variable (ρ : μ → σ → Qiraa) {n : Nat} (T : Fin n → Matlub μ) (E : List σ)
+
+theorem thabit_iff (i : Fin n) : thabit ρ T E i = true ↔ ∃ e ∈ E, yadam (T i).shart (ρ (T i).qadiyya e) = true := by
+  simp only [thabit, decide_eq_true_eq, majmu_mujib]
+theorem maqduh_iff (i : Fin n) : maqduh ρ T E i = true ↔ ∃ e ∈ E, yaqdah (T i).shart (ρ (T i).qadiyya e) = true := by
+  simp only [maqduh, decide_eq_true_eq, majmu_mujib]
+
+theorem naqis_iff (i : Fin n) : naqis ρ T E i = true ↔ thabit ρ T E i = false ∧ maqduh ρ T E i = false := by
+  unfold naqis bit; cases thabit ρ T E i <;> cases maqduh ρ T E i <;> simp
+theorem mamnu_iff (i : Fin n) : mamnu ρ T E i = true ↔ thabit ρ T E i = false ∧ maqduh ρ T E i = true := by
+  unfold mamnu bit; cases thabit ρ T E i <;> cases maqduh ρ T E i <;> simp
+theorem mutaarid_iff (i : Fin n) : mutaarid ρ T E i = true ↔ thabit ρ T E i = true ∧ maqduh ρ T E i = true := by
+  unfold mutaarid bit; cases thabit ρ T E i <;> cases maqduh ρ T E i <;> simp
+
+theorem sifr_iff (f : Fin n → Bool) : majmuF n f = 0 ↔ ¬ ∃ i, f i = true := by
+  rw [← majmuF_mujib]; omega
+
+theorem kharjTaarud_iff : kharjTaarud ρ T E = true ↔ Conflict (fun _ => true) (daftar ρ T E) := by
+  simp only [kharjTaarud, decide_eq_true_eq, Conflict, daftar, true_and]
+  rw [show ((1 : Int) ≤ (majmuF n (mutaarid ρ T E) : Int)) ↔ 1 ≤ majmuF n (mutaarid ρ T E) by omega, majmuF_mujib]
+  simp only [mutaarid_iff]
+
+/-- وزنُ ‎−n‎ يكبت الخليّةَ متى أطلق ما قبلها، لأنّ مجموعَها لا يزيد على n. -/
+theorem kabt (a c : Nat) (ha : a ≤ n) : (1 ≤ (a : Int) - n * (c : Int)) ↔ 1 ≤ a ∧ c = 0 := by
+  constructor
+  · intro h
+    by_cases hc : c = 0
+    · subst hc; simp at h; exact ⟨by omega, rfl⟩
+    · exfalso
+      have h1 : 1 ≤ c := by omega
+      have h2 : (n : Int) * 1 ≤ n * (c : Int) := Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
+      omega
+  · rintro ⟨h, rfl⟩; simp; omega
+
+theorem kharjMardud_iff : kharjMardud ρ T E = true ↔
+    Negative (fun _ => true) (daftar ρ T E) ∧ ¬ Conflict (fun _ => true) (daftar ρ T E) := by
+  simp only [kharjMardud, decide_eq_true_eq]
+  rw [kabt _ _ (majmuF_le n _), majmuF_mujib, sifr_iff]
+  simp only [mamnu_iff, mutaarid_iff, Negative, Conflict, daftar, true_and]
+
+theorem kharjMuallaq_iff : kharjMuallaq ρ T E = true ↔ Missing (fun _ => true) (daftar ρ T E) ∧
+    ¬ Conflict (fun _ => true) (daftar ρ T E) ∧ ¬ Negative (fun _ => true) (daftar ρ T E) := by
+  simp only [kharjMuallaq, decide_eq_true_eq]
+  have hd : (majmuF n (naqis ρ T E) : Int) - n * (majmuF n (mutaarid ρ T E) : Int) - n * (majmuF n (mamnu ρ T E) : Int)
+      = (majmuF n (naqis ρ T E) : Int) - n * ((majmuF n (mutaarid ρ T E) + majmuF n (mamnu ρ T E) : Nat) : Int) := by
+    rw [Int.natCast_add, Int.mul_add]; omega
+  rw [hd, kabt _ _ (majmuF_le n _), majmuF_mujib]
+  rw [show (majmuF n (mutaarid ρ T E) + majmuF n (mamnu ρ T E) = 0) ↔
+      (majmuF n (mutaarid ρ T E) = 0 ∧ majmuF n (mamnu ρ T E) = 0) by omega, sifr_iff, sifr_iff]
+  simp only [naqis_iff, mamnu_iff, mutaarid_iff, Missing, Negative, Conflict, daftar, true_and]
+
+/-- **الشبكةُ المحسوبة هي قاضي nabt:** لكلّ قارئٍ ولكلّ عددٍ من المطلوبات والشواهد، الخليّةُ التي تُطلق هي حكمُ الدفتر بعينه.
+فأوزانُ هذه الطبقة محسوبةٌ من القاعدة، لا مدرَّبةٌ ولا مقدَّرة. -/
+theorem shabaka_hiya_alqadi : hukm ρ T E = judge (fun _ => true) (daftar ρ T E) := by
+  unfold hukm judge
+  by_cases c : Conflict (fun _ => true) (daftar ρ T E)
+  · simp [(kharjTaarud_iff ρ T E).2 c, c]
+  · have hc : kharjTaarud ρ T E = false := by
+      cases h : kharjTaarud ρ T E
+      · rfl
+      · exact absurd ((kharjTaarud_iff ρ T E).1 h) c
+    by_cases r : Negative (fun _ => true) (daftar ρ T E)
+    · simp [hc, (kharjMardud_iff ρ T E).2 ⟨r, c⟩, c, r]
+    · have hr : kharjMardud ρ T E = false := by
+        cases h : kharjMardud ρ T E
+        · rfl
+        · exact absurd ((kharjMardud_iff ρ T E).1 h).1 r
+      by_cases m : Missing (fun _ => true) (daftar ρ T E)
+      · simp [hc, hr, (kharjMuallaq_iff ρ T E).2 ⟨m, c, r⟩, c, r, m]
+      · have hm : kharjMuallaq ρ T E = false := by
+          cases h : kharjMuallaq ρ T E
+          · rfl
+          · exact absurd ((kharjMuallaq_iff ρ T E).1 h).1 m
+        simp [hc, hr, hm, c, r, m]
+
+/-- وخليّةُ «مرخَّص» تُطلق إذا وفقط إذا كان الحكمُ مرخَّصًا: فالأربعُ واحدةٌ منها تُطلق. -/
+theorem kharjMurakhkhas_iff : kharjMurakhkhas ρ T E = true ↔ hukm ρ T E = .licensed := by
+  rw [shabaka_hiya_alqadi, licensed_iff]
+  simp only [kharjMurakhkhas, decide_eq_true_eq]
+  rw [show ((1 : Int) ≤ 1 - (majmuF n (mutaarid ρ T E) : Int) - (majmuF n (mamnu ρ T E) : Int) - (majmuF n (naqis ρ T E) : Int)) ↔
+      (majmuF n (mutaarid ρ T E) = 0 ∧ majmuF n (mamnu ρ T E) = 0 ∧ majmuF n (naqis ρ T E) = 0) by omega, sifr_iff, sifr_iff, sifr_iff]
+  simp only [naqis_iff, mamnu_iff, mutaarid_iff, daftar, true_implies]
+  constructor
+  · rintro ⟨h1, h2, h3⟩ i
+    cases ht : thabit ρ T E i <;> cases hm : maqduh ρ T E i
+    · exact absurd ⟨i, ht, hm⟩ h3
+    · exact absurd ⟨i, ht, hm⟩ h2
+    · exact ⟨rfl, rfl⟩
+    · exact absurd ⟨i, ht, hm⟩ h1
+  · intro h
+    refine ⟨?_, ?_, ?_⟩ <;> rintro ⟨i, ht, hm⟩ <;> simp [(h i).1, (h i).2] at ht hm
+
+/-! ## ٥. لا ترخيصَ بلا شاهد، والناقصُ باسمه -/
+
+/-- **لا ترخيصَ بلا شاهدٍ مسمًّى:** الحكمُ «مرخَّص» إذا وفقط إذا كان لكلّ مطلوبٍ شاهدٌ من الشواهد المعطاة يدعمه، ولا شاهدَ يقدح في مطلوب. -/
+theorem murakhkhas_iff : hukm ρ T E = .licensed ↔
+    ∀ i, (∃ e ∈ E, yadam (T i).shart (ρ (T i).qadiyya e) = true) ∧ ∀ e ∈ E, yaqdah (T i).shart (ρ (T i).qadiyya e) = false := by
+  rw [shabaka_hiya_alqadi, licensed_iff]
+  simp only [daftar, true_implies]
+  constructor
+  · intro h i
+    refine ⟨(thabit_iff ρ T E i).1 (h i).1, fun e he => ?_⟩
+    cases hq : yaqdah (T i).shart (ρ (T i).qadiyya e)
+    · rfl
+    · have := (maqduh_iff ρ T E i).2 ⟨e, he, hq⟩
+      rw [(h i).2] at this; cases this
+  · intro h i
+    refine ⟨(thabit_iff ρ T E i).2 (h i).1, ?_⟩
+    cases hm : maqduh ρ T E i
+    · rfl
+    · obtain ⟨e, he, hq⟩ := (maqduh_iff ρ T E i).1 hm
+      rw [(h i).2 e he] at hq; cases hq
+
+/-- **المعلَّق ⟺ الناقصُ وحدَه يمنع:** لا قادحَ في مطلوبٍ، ومطلوبٌ على الأقلّ لا شاهدَ له. -/
+theorem muallaq_iff : hukm ρ T E = .pending ↔ (∀ i, maqduh ρ T E i = false) ∧ ∃ i, naqis ρ T E i = true := by
+  rw [shabaka_hiya_alqadi, pending_iff]
+  simp only [Conflict, Negative, Missing, daftar, true_and, naqis_iff]
+  constructor
+  · rintro ⟨hc, hn, hm⟩
+    refine ⟨fun i => ?_, hm⟩
+    cases h : maqduh ρ T E i
+    · rfl
+    · cases ht : thabit ρ T E i
+      · exact absurd ⟨i, ht, h⟩ hn
+      · exact absurd ⟨i, ht, h⟩ hc
+  · rintro ⟨h, hm⟩
+    refine ⟨?_, ?_, hm⟩
+    · rintro ⟨i, _, hi⟩
+      rw [h i] at hi; cases hi
+    · rintro ⟨i, _, hi⟩
+      rw [h i] at hi; cases hi
+
+theorem thabit_dam (X : List σ) (i : Fin n) : thabit ρ T (E ++ X) i = (thabit ρ T E i || thabit ρ T X i) := by
+  rw [Bool.eq_iff_iff, Bool.or_eq_true, thabit_iff, thabit_iff, thabit_iff]
+  simp only [List.mem_append]
+  constructor
+  · rintro ⟨e, he | he, h⟩
+    · exact Or.inl ⟨e, he, h⟩
+    · exact Or.inr ⟨e, he, h⟩
+  · rintro (⟨e, he, h⟩ | ⟨e, he, h⟩)
+    · exact ⟨e, Or.inl he, h⟩
+    · exact ⟨e, Or.inr he, h⟩
+
+theorem maqduh_dam (X : List σ) (i : Fin n) : maqduh ρ T (E ++ X) i = (maqduh ρ T E i || maqduh ρ T X i) := by
+  rw [Bool.eq_iff_iff, Bool.or_eq_true, maqduh_iff, maqduh_iff, maqduh_iff]
+  simp only [List.mem_append]
+  constructor
+  · rintro ⟨e, he | he, h⟩
+    · exact Or.inl ⟨e, he, h⟩
+    · exact Or.inr ⟨e, he, h⟩
+  · rintro (⟨e, he, h⟩ | ⟨e, he, h⟩)
+    · exact ⟨e, Or.inl he, h⟩
+    · exact ⟨e, Or.inr he, h⟩
+
+theorem murakhkhas_daftar : hukm ρ T E = .licensed ↔ ∀ i, thabit ρ T E i = true ∧ maqduh ρ T E i = false := by
+  rw [shabaka_hiya_alqadi, licensed_iff]; simp only [daftar, true_implies]
+
+/-- **الناقصُ لازم:** أيُّ شواهدَ تُضاف فتُرخِّص المعلَّقَ فيها شاهدٌ لكلّ ناقصٍ سمّته الشبكة. فتسميتُها تنبّؤٌ بما لا بدّ منه. -/
+theorem naqs_lazim (X : List σ) (h : hukm ρ T (E ++ X) = .licensed) (i : Fin n) (hi : naqis ρ T E i = true) :
+    ∃ e ∈ X, yadam (T i).shart (ρ (T i).qadiyya e) = true := by
+  have h1 := ((murakhkhas_daftar ρ T (E ++ X)).1 h i).1
+  rw [thabit_dam, ((naqis_iff ρ T E i).1 hi).1, Bool.false_or] at h1
+  exact (thabit_iff ρ T X i).1 h1
+
+/-- **والناقصُ كافٍ:** إن كان الحكمُ معلَّقًا فشواهدُ تدعم كلَّ ناقصٍ ولا تقدح في مطلوبٍ تُرخِّصه. فلا يُطلب فوق ما سُمّي شيء. -/
+theorem naqs_kafi (X : List σ) (h : hukm ρ T E = .pending)
+    (hd : ∀ i, naqis ρ T E i = true → ∃ e ∈ X, yadam (T i).shart (ρ (T i).qadiyya e) = true)
+    (hq : ∀ i, ∀ e ∈ X, yaqdah (T i).shart (ρ (T i).qadiyya e) = false) : hukm ρ T (E ++ X) = .licensed := by
+  obtain ⟨hm, -⟩ := (muallaq_iff ρ T E).1 h
+  rw [murakhkhas_daftar]
+  intro i
+  rw [thabit_dam, maqduh_dam, hm i, Bool.false_or]
+  constructor
+  · cases ht : thabit ρ T E i
+    · rw [Bool.false_or]
+      exact (thabit_iff ρ T X i).2 (hd i ((naqis_iff ρ T E i).2 ⟨ht, hm i⟩))
+    · rfl
+  · cases hx : maqduh ρ T X i
+    · rfl
+    · obtain ⟨e, he, h'⟩ := (maqduh_iff ρ T X i).1 hx
+      rw [hq i e he] at h'; cases h'
+
+/-- **ما قُدح فيه لا تُرخِّصه زيادة:** الشواهدُ الجديدة تنقل المردودَ إلى التعارض لا إلى الترخيص؛ لا يُرفع القادحُ إلّا بسحبه. -/
+theorem maqduh_la_yurakhkhas (X : List σ) (i : Fin n) (h : maqduh ρ T E i = true) : hukm ρ T (E ++ X) ≠ .licensed := by
+  intro hl
+  have := ((murakhkhas_daftar ρ T (E ++ X)).1 hl i).2
+  rw [maqduh_dam, h, Bool.true_or] at this; cases this
+
+/-- **التكرارُ لا يرفع:** إعادةُ شاهدٍ موجودٍ لا تغيّر الحكم (المادّة 16 من دستور الوكيل). -/
+theorem tikrar_la_yarfa (e : σ) (he : e ∈ E) : hukm ρ T (E ++ [e]) = hukm ρ T E := by
+  have key : ∀ f : σ → Bool, (∃ x ∈ E ++ [e], f x = true) ↔ ∃ x ∈ E, f x = true := by
+    intro f
+    simp only [List.mem_append, List.mem_singleton]
+    constructor
+    · rintro ⟨x, hx | rfl, h⟩
+      · exact ⟨x, hx, h⟩
+      · exact ⟨_, he, h⟩
+    · rintro ⟨x, hx, h⟩
+      exact ⟨x, Or.inl hx, h⟩
+  have h1 : thabit ρ T (E ++ [e]) = thabit ρ T E := by
+    funext i; rw [Bool.eq_iff_iff, thabit_iff, thabit_iff]; exact key _
+  have h2 : maqduh ρ T (E ++ [e]) = maqduh ρ T E := by
+    funext i; rw [Bool.eq_iff_iff, maqduh_iff, maqduh_iff]; exact key _
+  rw [shabaka_hiya_alqadi, shabaka_hiya_alqadi]; simp only [daftar, h1, h2]
+
+/-! ## ٦. السحبُ والردّ -/
+
+/-- سحبُ الشاهد e. -/
+def sahb [DecidableEq σ] (e : σ) : List σ := E.filter (fun x => x != e)
+
+/-- **سحبُ آخر شاهدٍ يُسمّي مطلوبَه ناقصًا:** إن لم يدعم المطلوبَ i إلّا e ولم يقدح فيه شيء، صار i ناقصًا بسحب e. -/
+theorem sahb_yusammi [DecidableEq σ] (e : σ) (i : Fin n)
+    (hw : ∀ x ∈ E, yadam (T i).shart (ρ (T i).qadiyya x) = true → x = e) (hq : maqduh ρ T E i = false) :
+    naqis ρ T (sahb E e) i = true := by
+  rw [naqis_iff]
+  constructor
+  · cases h : thabit ρ T (sahb E e) i
+    · rfl
+    · obtain ⟨x, hx, hs⟩ := (thabit_iff ρ T _ i).1 h
+      simp only [sahb, List.mem_filter, bne_iff_ne, ne_eq] at hx
+      exact absurd (hw x hx.1 hs) hx.2
+  · cases h : maqduh ρ T (sahb E e) i
+    · rfl
+    · obtain ⟨x, hx, hs⟩ := (maqduh_iff ρ T _ i).1 h
+      simp only [sahb, List.mem_filter] at hx
+      have := (maqduh_iff ρ T E i).2 ⟨x, hx.1, hs⟩
+      rw [hq] at this; cases this
+
+/-- **سحبُ ما لا يخصّ لا يغيّر:** شاهدٌ لا يدعم مطلوبًا ولا يقدح فيه، حكمُ ما بقي بعده هو الحكم. -/
+theorem sahb_ghayr_muathir [DecidableEq σ] (e : σ)
+    (h1 : ∀ i, yadam (T i).shart (ρ (T i).qadiyya e) = false) (h2 : ∀ i, yaqdah (T i).shart (ρ (T i).qadiyya e) = false) :
+    hukm ρ T (sahb E e) = hukm ρ T E := by
+  have key : ∀ (f : σ → Bool), f e = false → ((∃ x ∈ sahb E e, f x = true) ↔ ∃ x ∈ E, f x = true) := by
+    intro f hf
+    simp only [sahb, List.mem_filter, bne_iff_ne, ne_eq]
+    constructor
+    · rintro ⟨x, ⟨hx, -⟩, h⟩; exact ⟨x, hx, h⟩
+    · rintro ⟨x, hx, h⟩
+      refine ⟨x, ⟨hx, ?_⟩, h⟩
+      rintro rfl; rw [hf] at h; cases h
+  have a : thabit ρ T (sahb E e) = thabit ρ T E := by
+    funext i; rw [Bool.eq_iff_iff, thabit_iff, thabit_iff]; exact key _ (h1 i)
+  have b : maqduh ρ T (sahb E e) = maqduh ρ T E := by
+    funext i; rw [Bool.eq_iff_iff, maqduh_iff, maqduh_iff]; exact key _ (h2 i)
+  rw [shabaka_hiya_alqadi, shabaka_hiya_alqadi]; simp only [daftar, a, b]
+end
+
+/-! ## ٧. الخطأُ له اسم، والامتناعُ آمن -/
+
+/-- **الخطأُ مُعيَّن:** إن خالف حكمُ قارئٍ حكمَ المرجع فثمّة مطلوبٌ وشاهدٌ بعينهما خالفت فيهما القراءةُ المرجعَ. لا خطأَ في الطبقة المحسوبة. -/
+theorem khata_muayyan (ρ γ : μ → σ → Qiraa) {n : Nat} (T : Fin n → Matlub μ) (E : List σ) (h : hukm ρ T E ≠ hukm γ T E) :
+    ∃ i, ∃ e ∈ E, ρ (T i).qadiyya e ≠ γ (T i).qadiyya e := by
+  apply Classical.byContradiction
+  intro hn
+  apply h
+  have he : ∀ i, ∀ e ∈ E, ρ (T i).qadiyya e = γ (T i).qadiyya e := fun i e he =>
+    Classical.byContradiction fun hne => hn ⟨i, e, he, hne⟩
+  have a : thabit ρ T E = thabit γ T E := by
+    funext i; rw [Bool.eq_iff_iff, thabit_iff, thabit_iff]
+    exact ⟨fun ⟨e, h1, h2⟩ => ⟨e, h1, by rw [← he i e h1]; exact h2⟩, fun ⟨e, h1, h2⟩ => ⟨e, h1, by rw [he i e h1]; exact h2⟩⟩
+  have b : maqduh ρ T E = maqduh γ T E := by
+    funext i; rw [Bool.eq_iff_iff, maqduh_iff, maqduh_iff]
+    exact ⟨fun ⟨e, h1, h2⟩ => ⟨e, h1, by rw [← he i e h1]; exact h2⟩, fun ⟨e, h1, h2⟩ => ⟨e, h1, by rw [he i e h1]; exact h2⟩⟩
+  rw [shabaka_hiya_alqadi, shabaka_hiya_alqadi]; simp only [daftar, a, b]
+
+/-- الحكمُ المحروس: لا ترخيصَ ما دامت خليّةٌ لم تُقرأ؛ يُعلَّق باسم «لم تُقرأ». -/
+def mahrus (ρ : μ → σ → Qiraa) {n : Nat} (T : Fin n → Matlub μ) (E : List σ) : Option Verdict :=
+  if ∃ i, ∃ e ∈ E, ρ (T i).qadiyya e = .lamTuqra then none else some (hukm ρ T E)
+
+/-- **الامتناعُ آمن:** إن كانت كلُّ خليّةٍ إمّا موافقةً للمرجع وإمّا «لم تُقرأ»، فكلُّ حكمٍ يُخرجه المحروسُ هو حكمُ المرجع. فلا ترقيةَ صامتةً
+إلّا من قراءةٍ واثقةٍ خاطئة. -/
+theorem imtina_amin (ρ γ : μ → σ → Qiraa) {n : Nat} (T : Fin n → Matlub μ) (E : List σ)
+    (h : ∀ i, ∀ e ∈ E, ρ (T i).qadiyya e = γ (T i).qadiyya e ∨ ρ (T i).qadiyya e = .lamTuqra) (v : Verdict)
+    (hv : mahrus ρ T E = some v) : hukm γ T E = v := by
+  unfold mahrus at hv
+  split at hv
+  · cases hv
+  · rename_i hn
+    injection hv with hv
+    rw [← hv]
+    apply Classical.byContradiction
+    intro hne
+    obtain ⟨i, e, he, hd⟩ := khata_muayyan ρ γ T E (fun h' => hne h'.symm)
+    rcases h i e he with h1 | h1
+    · exact hd h1
+    · exact hn ⟨i, e, he, h1⟩
+
+/-! ## ٨. لماذا طبقتان: حاصلُ الإشارة والقراءة لا يحسبه رأسٌ خطّيٌّ واحد -/
+
+/-- **لا رأسَ خطّيًّا يحسب الترخيصَ من الدور والقيمة:** «شرطٌ ثابت» و«مانعٌ منفيّ» يُرخَّصان، و«شرطٌ منفيّ» و«مانعٌ ثابت» لا؛ ولا أوزانَ صحيحةً
+‎w₁, w₂, b‎ تفصل بينهما، مهما طال التدريب. فالرأسُ المباشرُ على تمثيلٍ خطّيٍّ فيهما يتعلّم ما لا يقدر عليه. -/
+theorem la_ras_khatti (w₁ w₂ b : Int) :
+    ¬ ((0 < w₁ * 1 + w₂ * 1 + b) ∧ (0 < w₁ * 0 + w₂ * 0 + b) ∧ ¬ (0 < w₁ * 1 + w₂ * 0 + b) ∧ ¬ (0 < w₁ * 0 + w₂ * 1 + b)) := by
+  omega
+
+/-- وخليّتان وسيطتان مسمّاتان تكفيان (على الشاهد: القيمُ الأربع): «داعم» إمّا شرطٌ أُثبت وإمّا مانعٌ نُفي. -/
+theorem tariq_yakfi : ∀ s v : Bool, (yadam s (if v then .athbat else .nafa) = true) ↔ s = v := by decide
+
+/-- على الشاهد: قارئٌ على مطلوبين وشاهدين يبلغ الأحكامَ الأربعة، فلا خليّةَ من خلايا الحكم زائدة. -/
+theorem jidd_muntahi :
+    let T : Fin 2 → Matlub Nat := fun i => ⟨i.val, i.val == 0⟩
+    let ρ : Nat → Nat × Nat → Qiraa := fun t e => if e.1 = t then (if e.2 = 0 then .athbat else .nafa) else .lamYabutt
+    hukm ρ T [(0, 0), (1, 1)] = .licensed ∧ hukm ρ T [(0, 0)] = .pending ∧ hukm ρ T [(0, 0), (1, 0)] = .rejected ∧
+    hukm ρ T [(0, 0), (0, 1)] = .conflict ∧ naqis ρ T [(0, 0)] 1 = true ∧ naqis ρ T [(0, 0)] 0 = false := by decide
+
+end ShabakaShaffafa
+end Nizam

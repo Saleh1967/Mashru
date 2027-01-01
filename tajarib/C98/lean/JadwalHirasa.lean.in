@@ -1,0 +1,17 @@
+import Nizam.HirasaMajmuat
+open Nizam.ShabakaShaffafa Nizam.HirasaMajmuat Nabt.PropertyEvidence
+/-- جدولُ الحراسة: كلُّ مجموعةٍ غيرِ خاليةٍ من {أثبت، نفى، لم يبتّ} في كلّ خليّة. -/
+def majmua (m : Nat) : List Qiraa :=
+  (if m % 2 == 1 then [.athbat] else []) ++ (if m / 2 % 2 == 1 then [.nafa] else []) ++ (if m / 4 % 2 == 1 then [.lamYabutt] else [])
+def v : Verdict → String | .conflict => "C" | .rejected => "R" | .pending => "P" | .licensed => "L"
+def row (n m signs code : Nat) : String :=
+  let T : Fin n → Matlub Nat := fun i => ⟨i.val, (signs / 2 ^ i.val) % 2 == 1⟩
+  let S : Nat → Nat → List Qiraa := fun i j => majmua ((code / 7 ^ (i * m + j)) % 7 + 1)
+  match hirasa S T (List.range m) with
+  | none => "-"
+  | some (w, D) => v w ++ String.join ((List.finRange n).map fun i => if i ∈ D then "1" else "0")
+def main : IO Unit := do
+  let out ← IO.getStdout
+  for (n, m) in [(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (3, 1)] do
+    for s in List.range (2 ^ n) do
+      for c in List.range (7 ^ (n * m)) do out.putStrLn (row n m s c)
