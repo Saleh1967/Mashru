@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""٥ت٤٥. الأوزانُ المبنيّة وطبقةُ المفهوم (Nizam/AwzanMabniya.lean وNizam/BitaqaNaqis.lean، والأداة naqis --awzan / --bitaqa، والمرآة scripts/awzan_mabniya.py).
+
+١. المرآة: أوزانُ الطبقة W[a][q][q'] = [δ q a = q'] تقابل run القانون على كلّ زوجٍ وعلى 50,000 كلمةٍ عشوائيّة (مخرجُ المرآة «المخالف: 0»).
+٢. الأداةُ مقابلَ المرآة على 400 تسلسل خلايا عشوائيٍّ بذرتُه ثابتة: الحالةُ، والوقف، وعددُ المتنبَّأ به، وطولُ الإكمال الأقصر (بحثٌ بالعرض في المرآة،
+   مستقلٌّ عن بحث Lean بالطبقات).
+٣. توقّعاتٌ كتبها البنّاءُ باليد: من الابتداء المتنبَّأُ به 84 (عددُ المالك `SLGE.Law.cell_count`)، و«كَتَ» (32,72) حالتُها 1 وموقوفٌ عليها والإكمالُ «[]»،
+   والخليّة 3 (همزةٌ ساكنةٌ أوّلًا) تُميت؛ والبطاقة: خواصُّ 5 ومطلوبٌ 0,1,2 ← الناقصُ 2، ومعها مانعٌ 2 ← «-»، وخواصُّ 7 ← 0.
+٤. المُدخَلُ المعيب يخرج 2 بلا مخرج.
+طفراتُه P2399 وما بعدها (tafrat.json).
+"""
+import pathlib, random, subprocess, sys, importlib.util
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+NAQIS = ROOT / ".lake/build/bin/naqis"
+spec = importlib.util.spec_from_file_location("awzan_mabniya", ROOT / "scripts/awzan_mabniya.py")
+am = importlib.util.module_from_spec(spec); spec.loader.exec_module(am)
+fails = 0; checks = 0
+
+def check(c, msg):
+    global fails, checks
+    checks += 1
+    if not c:
+        fails += 1; print("فشل:", msg)
+
+def tool(*args):
+    p = subprocess.run([str(NAQIS), *args], capture_output=True, text=True)
+    return p.returncode, p.stdout.strip(), p.stderr.strip()
+
+if not NAQIS.exists():
+    print("الأداة غير مبنيّة: naqis"); sys.exit(1)
+
+# ١
+p = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/awzan_mabniya.py")], capture_output=True, text=True)
+check(p.returncode == 0 and p.stdout.count("المخالف: 0") == 2, "المرآة: " + p.stdout)
+
+# ٢
+W = am.awzan(); d = am.masafa(W)
+rng = random.Random(20270102)
+for _ in range(400):
+    cells = [rng.randrange(116) for _ in range(rng.randint(0, 5))]
+    if rng.random() < 0.5:  # كلماتٌ حيّة: خلايا متحرّكةٌ بعد متحرّك
+        cells = [rng.randrange(29) * 4 + rng.randrange(3) for _ in range(rng.randint(0, 5))]
+    q = am.bh.run(am.T, 0, cells)
+    h = am.wahid(q)
+    n = len(am.tanabbu(W, h)) if q < 97 else 0
+    ik = d[q] if d[q] is not None and d[q] <= 8 else None
+    rc, out, _ = tool("--awzan", ",".join(map(str, cells)))
+    f = out.split("\t")
+    check(rc == 0 and len(f) == 4, f"{cells}: {out}")
+    if len(f) != 4: continue
+    check(int(f[0]) == q, f"الحالة {cells}: {f[0]} ≠ {q}")
+    check(f[1] == str(int(am.WAQF[q])), f"الوقف {cells}")
+    check(int(f[2]) == n, f"المتنبَّأ {cells}: {f[2]} ≠ {n}")
+    if ik is None:
+        check(f[3] == "-", f"الإكمال {cells}: {f[3]}")
+    else:
+        w = [] if f[3] == "[]" else [int(x) for x in f[3].split(",")]
+        check(len(w) == ik, f"طولُ الإكمال {cells}: {len(w)} ≠ {ik}")
+        check(am.WAQF[am.bh.run(am.T, q, w)] == 1, f"الإكمالُ لا يقف {cells}")
+
+# ٣
+check(tool("--awzan")[1] == "0\t0\t84\t0", "الابتداء: " + tool("--awzan")[1])
+check(tool("--awzan", "32,72")[1] == "1\t1\t113\t[]", "كَتَ")
+check(tool("--awzan", "3")[1] == "96\t0\t0\t-", "الخليّة 3")
+check(tool("--bitaqa", "5", "0", "0,1,2")[1] == "2", "البطاقة 5")
+check(tool("--bitaqa", "5", "2", "0,1,2")[1] == "-", "البطاقة بمانع")
+check(tool("--bitaqa", "7", "0", "0,1,2")[1] == "0", "البطاقة التامّة")
+
+# ٤
+for args in (["--awzan", "200"], ["--awzan", "x"], ["--awzan", "1", "2"], ["--bitaqa", "5"], ["--bitaqa", "a", "0", "1"]):
+    rc, out, _ = tool(*args)
+    check(rc == 2 and out == "", f"المعيب {args}: {rc} {out!r}")
+
+print(f"{'مرّ' if fails == 0 else 'فشل ' + str(fails)} {checks - fails} من {checks}: الأوزان المبنيّة وطبقة المفهوم")
+sys.exit(1 if fails else 0)

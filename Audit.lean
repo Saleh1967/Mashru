@@ -130,6 +130,8 @@ import Nizam.AtharQiyas
 import Dal.Tahsil
 import Dal.QiraaTahsil
 import Dal.GhayrMashkul
+import Nizam.AwzanMabniya
+import Nizam.BitaqaNaqis
 import Jisr.Abniya
 import Jisr.AbniyaDabit
 import Jisr.AbniyaQiyas
@@ -7828,3 +7830,33 @@ import Nizam.NaqisIkhtiar
 #print axioms Nizam.NaqisIkhtiar.shahid_aswa
 #print axioms Nizam.NaqisIkhtiar.shahid_yufarriq
 #print axioms Nizam.NaqisIkhtiar.shahid_la_tafrid
+#print axioms Nizam.AwzanMabniya.majmu_wahid_aux
+#print axioms Nizam.AwzanMabniya.delta_lt
+#print axioms Nizam.AwzanMabniya.khatwa_wahid
+#print axioms Nizam.AwzanMabniya.amam_wahid
+#print axioms Nizam.AwzanMabniya.qabul_wahid
+#print axioms Nizam.AwzanMabniya.run_lt
+#print axioms Nizam.AwzanMabniya.shabaka_hiya_qanun
+#print axioms Nizam.AwzanMabniya.tanabbu_iff
+#print axioms Nizam.AwzanMabniya.grp_sibawayhi
+#print axioms Nizam.AwzanMabniya.weak_sibawayhi
+#print axioms Nizam.AwzanMabniya.conflict_sibawayhi
+#print axioms Nizam.AwzanMabniya.wasil_iff
+#print axioms Nizam.AwzanMabniya.ikmal_sahih
+#print axioms Nizam.AwzanMabniya.ikmal_isSome
+#print axioms Nizam.AwzanMabniya.getD_range_map
+#print axioms Nizam.AwzanMabniya.any_tatabuq
+#print axioms Nizam.AwzanMabniya.wasilJ_eq
+#print axioms Nizam.AwzanMabniya.ikmalJ_eq
+#print axioms Nizam.AwzanMabniya.ikmal_aqsar
+#print axioms Nizam.AwzanMabniya.aqsarJ_sahih
+#print axioms Nizam.AwzanMabniya.aqsar_ikmal
+#print axioms Nizam.BitaqaNaqis.naqis_iff
+#print axioms Nizam.BitaqaNaqis.testBit_qat
+#print axioms Nizam.BitaqaNaqis.tamm_iff
+#print axioms Nizam.BitaqaNaqis.qabiliyya_la_tukmil
+#print axioms Nizam.BitaqaNaqis.wiratha_la_tazid
+#print axioms Nizam.BitaqaNaqis.bitaqa_wiratha
+#print axioms Nizam.BitaqaNaqis.murakhkhas_bitaqa
+#print axioms Nizam.BitaqaNaqis.mardud_bitaqa
+#print axioms Nizam.BitaqaNaqis.shahid_bitaqa
