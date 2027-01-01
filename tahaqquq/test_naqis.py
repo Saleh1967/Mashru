@@ -19,6 +19,12 @@
    والمتنبَّأُ بلزومه بتقاطع الإكمالات الدنيا لكلّ فرضيّةٍ باقية؛ على جداولَ عشوائيّةٍ صغيرةٍ بذرتُها ثابتة، وعلى حالاتٍ كتبتُها بيدي، وعلى سلّم المرفق (الترشيحُ وحده:
    ذرّاتُه فوق الستّ عشرة فلا عدّ غاشمَ للإكمال المشترك، وفيه حالتان بيدي). وملاحظاتٌ معيبةٌ تُردّ بخروج 2 وبلا شيءٍ على المخرج.
 
+٥. **وصلُ الوراثة** (`naqis --wiratha`؛ Nizam/NaqisWiratha.lean): عقدةٌ بخواصّها الخمس (1 نعم، 0 لا، ? لا حكم) ← لكلّ قسمٍ من الأربعة حكمُ المتبقّي والمتبقّي والناقصُ وما تصنّفه
+   `Tayin.sannif`. يُقابَل المخرجُ على **كلّ** العقد الـ243 بمرجعٍ في بايثون لا يقرأ شفرةَ Lean: الإكمالاتُ الدنيا بالاستنفاد على مجموعات الخواصّ الجزئيّة (إكمالٌ = مجموعةٌ
+   لا تمسّ المنفيّ ويصير بها كلُّ ما يطلبه القسمُ في المعلوم؛ أدناها بالاحتواء)، والناقصُ ما يطلبه القسمُ وهو «?» في العقدة، والتصنيفُ بوصف `Madlul/Tayin.lean` لـ`sannif` (الجمادُ ثلاثُ «لا»
+   تغذّيًا ونموًّا وانتقالًا؛ الحيُّ ثلاثُ «نعم» في التغذّي والنموّ والموت؛ ثمّ الانتقالُ ثمّ العقل). **ومُدخَلٌ مشتركٌ لا يفحصه هذا الاختبار:** جدولُ ما يطلبه كلُّ قسم (`TALAB` هنا، و`matlub` في
+   `Madlul/NaqsWiratha.lean`)؛ وكتبتُه من وصف `sannif` لا من الشفرة، وسلامتُه للّغة غيرُ مفحوصة. وستُّ عقدٍ بيدي، وأخطاءُ الاستعمال تُردّ بخروج 2 وبلا شيءٍ على المخرج.
+
 الطفرات (P2310 وما بعدها في tahaqquq/tafrat.json): يقتلها هذا الاختبار بعد بناء الأداة (وبعضُها `lake build` قبله).
 
 التشغيل: python3 -I tahaqquq/test_naqis.py
@@ -329,6 +335,205 @@ SAI = {
 }
 
 
+# ٥. وصلُ الوراثة: المرجعُ المستقلّ
+KHAWASS = ["taghadhdhi", "numuw", "mawt", "intiqal", "aql"]
+# ما يطلبه كلُّ قسمٍ (0 لا، 1 نعم) من وصف `sannif` في Madlul/Tayin.lean — مُدخَلٌ مشتركٌ مع Lean لا يُفحص هنا
+TALAB = {
+    "jamad": {"taghadhdhi": 0, "numuw": 0, "intiqal": 0},
+    "nabat": {"taghadhdhi": 1, "numuw": 1, "mawt": 1, "intiqal": 0},
+    "hayawan": {"taghadhdhi": 1, "numuw": 1, "mawt": 1, "intiqal": 1, "aql": 0},
+    "insan": {x: 1 for x in KHAWASS},
+}
+AQSAM = ["jamad", "nabat", "hayawan", "insan"]
+
+
+def sannif_marja(g):
+    """التصنيفُ بوصف `Madlul/Tayin.lean`: الجمادُ ثلاثُ «لا» (التغذّي والنموّ والانتقال)، ثمّ الحيُّ ثلاثُ «نعم» (التغذّي والنموّ والموت)،
+    فالانتقالُ «لا» نبات، و«نعم» مع العقل «لا» حيوان، ومعه «نعم» إنسان."""
+    t, n, m, i, a = (g[x] for x in KHAWASS)
+    if t == 0 and n == 0 and i == 0:
+        return "jamad"
+    if t == 1 and n == 1 and m == 1:
+        if i == 0:
+            return "nabat"
+        if i == 1 and a == 0:
+            return "hayawan"
+        if i == 1 and a == 1:
+            return "insan"
+    return "-"
+
+
+def satr_marja(g, q):
+    """سطرُ القسم بالاستنفاد: الإكمالاتُ الدنيا من كلّ المجموعات الجزئيّة لخواصّ العقدة الخمس."""
+    talab = TALAB[q]
+    معلوم = frozenset(x for x in talab if g[x] == talab[x])
+    منفيّ = frozenset(x for x in talab if g[x] is not None and g[x] != talab[x])
+    اكمالات = []
+    for r in range(len(KHAWASS) + 1):
+        for c in itertools.combinations(KHAWASS, r):
+            s = frozenset(c)
+            if s & منفيّ:
+                continue
+            if frozenset(talab) <= (معلوم | s):
+                اكمالات.append(s)
+    دنيا = [s for s in اكمالات if not any(t < s for t in اكمالات)]
+    ترتيب = lambda ms: ",".join(x for x in KHAWASS if x in ms)
+    if not دنيا:
+        hukm, islah = MAMTANIA, "-"
+    else:
+        hukm = TAMMA if frozenset() in دنيا else NAQISA
+        islah = "|".join("{" + ترتيب(s) + "}" for s in sorted(دنيا, key=lambda s: [x in s for x in KHAWASS]))
+    naqs = ترتيب(frozenset(x for x in talab if g[x] is None))
+    return "\t".join([q, hukm, islah, naqs or "-", sannif_marja(g)])
+
+
+def fahs_wiratha(fahs):
+    sh = lambda *a: subprocess.run([str(ADAT), "--wiratha", *a], capture_output=True, text=True, timeout=300)
+    # كلُّ العقد: 3^5 = 243، بالخواصّ المذكورة كلِّها صراحةً
+    adad = 0
+    for qs in itertools.product([0, 1, None], repeat=5):
+        g = dict(zip(KHAWASS, qs))
+        r = sh(*[f"{x}={'?' if g[x] is None else g[x]}" for x in KHAWASS])
+        mutawaqqa = [satr_marja(g, q) for q in AQSAM]
+        fahs(r.returncode == 0 and r.stdout.splitlines() == mutawaqqa, f"٨ عقدة {qs}: {r.stdout.splitlines()} لا {mutawaqqa} ({r.stderr[-80:]})")
+        adad += 1
+    fahs(adad == 243, "٨ عدد العقد")
+    # ما لم يُذكر «?» لا حكم
+    for ذكر in ([], ["aql=0"], ["taghadhdhi=1", "mawt=1"], ["intiqal=1", "aql=1", "numuw=0"]):
+        g = {x: None for x in KHAWASS}
+        for t in ذكر:
+            k, v = t.split("=")
+            g[k] = int(v)
+        r = sh(*ذكر)
+        fahs(r.returncode == 0 and r.stdout.splitlines() == [satr_marja(g, q) for q in AQSAM], f"٨ ما لم يُذكر لا حكم {ذكر}: {r.stdout.splitlines()}")
+    # ستُّ عقدٍ بيدي (استدلالًا من وصف الأقسام): النبات التامّ، والجمادُ تامّ والموتُ لا يُسأل عنه، وعقلٌ «لا» يردّ الإنسانَ ولا يردّ الحيوان
+    يدويّ = {
+        ("taghadhdhi=1", "numuw=1", "mawt=1", "intiqal=0"): [
+            "jamad\tممتنعة\t-\t-\tnabat", "nabat\tتامّة\t{}\t-\tnabat",
+            "hayawan\tممتنعة\t-\taql\tnabat", "insan\tممتنعة\t-\taql\tnabat"],
+        ("taghadhdhi=0", "numuw=0", "mawt=1", "intiqal=0"): [
+            "jamad\tتامّة\t{}\t-\tjamad", "nabat\tممتنعة\t-\t-\tjamad",
+            "hayawan\tممتنعة\t-\taql\tjamad", "insan\tممتنعة\t-\taql\tjamad"],
+        ("taghadhdhi=1", "aql=0"): [
+            "jamad\tممتنعة\t-\tnumuw,intiqal\t-", "nabat\tناقصة\t{numuw,mawt,intiqal}\tnumuw,mawt,intiqal\t-",
+            "hayawan\tناقصة\t{numuw,mawt,intiqal}\tnumuw,mawt,intiqal\t-", "insan\tممتنعة\t-\tnumuw,mawt,intiqal\t-"],
+        ("taghadhdhi=1", "numuw=1", "mawt=1", "intiqal=1", "aql=1"): [
+            "jamad\tممتنعة\t-\t-\tinsan", "nabat\tممتنعة\t-\t-\tinsan",
+            "hayawan\tممتنعة\t-\t-\tinsan", "insan\tتامّة\t{}\t-\tinsan"],
+        (): [
+            "jamad\tناقصة\t{taghadhdhi,numuw,intiqal}\ttaghadhdhi,numuw,intiqal\t-",
+            "nabat\tناقصة\t{taghadhdhi,numuw,mawt,intiqal}\ttaghadhdhi,numuw,mawt,intiqal\t-",
+            "hayawan\tناقصة\t{taghadhdhi,numuw,mawt,intiqal,aql}\ttaghadhdhi,numuw,mawt,intiqal,aql\t-",
+            "insan\tناقصة\t{taghadhdhi,numuw,mawt,intiqal,aql}\ttaghadhdhi,numuw,mawt,intiqal,aql\t-"],
+        ("taghadhdhi=1", "numuw=1", "mawt=1", "intiqal=1", "aql=0"): [
+            "jamad\tممتنعة\t-\t-\thayawan", "nabat\tممتنعة\t-\t-\thayawan",
+            "hayawan\tتامّة\t{}\t-\thayawan", "insan\tممتنعة\t-\t-\thayawan"],
+    }
+    for ذكر, متوقَّع in يدويّ.items():
+        r = sh(*ذكر)
+        fahs(r.returncode == 0 and r.stdout.splitlines() == متوقَّع, f"٨ يدويّ {ذكر}: {r.stdout.splitlines()}")
+    # أخطاء الاستعمال: خروج 2 وبلا شيءٍ على المخرج، وتسمّي المعيب
+    for مدخل, اسم in ((["foo=1"], "foo"), (["aql=2"], "aql=2"), (["aql"], "aql"), (["aql=1", "aql=0"], "aql"), (["numuw=1", "aql=1", "numuw=0"], "numuw"),
+                      (["aql=1=0"], "aql=1=0"), (["=1"], "مجهولة")):
+        r = sh(*مدخل)
+        fahs(r.returncode == 2 and r.stdout == "" and اسم in r.stderr, f"٨ خطأ {مدخل}: خروج {r.returncode}، مخرج «{r.stdout[:40]}»، {r.stderr[-80:]}")
+
+
+
+# ===== اختيارُ الشاهد التالي (`--ikhtar`) =====
+def ikhtar_marja(hyp, cands):
+    """مرجعٌ مستقلّ: hyp الباقيةُ [(اسم، مسارات)]، cands [(رمز، مجموعةُ ذرّات)]. أسوأُ ما يبقى لكلّ مرشَّح، والمختارُ أصغرُهم (الأسبقُ عند التعادل)."""
+    out, asw = [], []
+    for t, W in cands:
+        v = [any(p <= W for p in ms) for _, ms in hyp]
+        a = max((sum(1 for y in v if y == x) for x in v), default=0)
+        asw.append(a)
+        out.append(f"{t}\t{a}")
+    if not hyp or not cands:
+        out.append("ikhtar\t-\t-")
+    else:
+        b = min(range(len(cands)), key=lambda i: (asw[i], i))
+        out.append(f"ikhtar\t{cands[b][0]}\t{asw[b]}")
+    return out
+
+
+# حالاتٌ بيدي على T3 (ثلاثُ فرضيّاتٍ ذرّيّة A={a} وB={b} وC={c}): الوسائط ← الأسطرُ المتوقَّعة
+YAD_I = [
+    (["~a,b,c", "~a", "~a,b"], ["~a,b,c\t3", "~a\t2", "~a,b\t2", "ikhtar\t~a\t2"]),
+    (["@a=0", "~a", "~b"], ["~a\t2", "~b\t1", "ikhtar\t~b\t1"]),          # بعد سقوط A: «~b» يفرّق B عن C
+    (["~c", "~a"], ["~c\t2", "~a\t2", "ikhtar\t~c\t2"]),                     # التعادلُ للأسبق
+    (["@a=1", "@a=0", "~a"], ["~a\t0", "ikhtar\t-\t-"]),                     # ملاحظتان متعارضتان: فضاءٌ فارغ
+    (["@a=1", "~b", "~a"], ["~b\t1", "~a\t1", "ikhtar\t~b\t1"]),             # فرضيّةٌ واحدة: لا ما يُفرَّق، فالأوّل
+    ([], ["ikhtar\t-\t-"]),                                                  # بلا مرشَّح
+    (["~", "~a"], ["~\t3", "~a\t2", "ikhtar\t~a\t2"]),                       # العالمُ الفارغ كلُّها كاذبةٌ فيه
+    (["~b,a", "~a,b"], ["~b,a\t2", "~a,b\t2", "ikhtar\t~b,a\t2"]),           # قناعٌ واحد برمزَين: الأوّلُ يُسمّى
+    (["@a=?", "~a"], ["~a\t2", "ikhtar\t~a\t2"]),                            # بلا تسميةٍ لا ترشيح
+    (["~a", "@a=0"], ["~a\t2", "ikhtar\t~a\t2"]),                            # ترتيبُ الوسائط لا يغيّر: `@` و`~` تُفرزان
+]
+SAI_I = [["-a"], ["+a"], ["!a"], ["~zzz"], ["@a=2"], ["@z=1"], ["a"], ["@a=1", "x"], ["~a", "@="]]
+
+
+def fahs_ikhtar(fahs):
+    def shaghghil_i(nz, *ws):
+        with tempfile.TemporaryDirectory() as d:
+            pth = pathlib.Path(d) / "j.tsv"
+            pth.write_text(nz, encoding="utf-8")
+            return subprocess.run([str(ADAT), "--ikhtar", str(pth), *ws], capture_output=True, text=True, timeout=300)
+
+    for ws, mtw in YAD_I:
+        r = shaghghil_i(T3, *ws)
+        fahs(r.returncode == 0, f"٨ بيدي {ws}: خروج {r.returncode} {r.stderr[-100:]}")
+        fahs(r.stdout.splitlines() == mtw, f"٨ بيدي {ws}: المخرج {r.stdout.splitlines()} والمتوقَّع بيدي {mtw}")
+    # المرجعُ المستقلّ على جداولَ عشوائيّة (بذرةٌ ثابتة) وملاحظاتٍ ومرشَّحين عشوائيّين
+    rnd = random.Random(20261233)
+    for k in range(40):
+        nz, ذ = jadwal_ashwai(rnd)
+        d2, h2, hyp = qara_t(nz)
+        ahd, ahd_tok = [], []
+        for _ in range(rnd.randint(0, 3)):
+            W = frozenset(a for a in ذ if rnd.random() < 0.5)
+            lb = rnd.choice([True, False, None])
+            ahd.append((W, lb))
+            ahd_tok.append("@" + ",".join(a for a in ذ if a in W) + "=" + {True: "1", False: "0", None: "?"}[lb])
+        cands, cand_tok = [], []
+        for _ in range(rnd.randint(0, 4)):
+            W = frozenset(a for a in ذ if rnd.random() < 0.5)
+            t = "~" + ",".join(a for a in ذ if a in W)
+            cands.append((t, W))
+            cand_tok.append(t)
+        r = shaghghil_i(nz, *ahd_tok, *cand_tok)
+        fahs(r.returncode == 0, f"٨ عشوائيّ {k} {ahd_tok} {cand_tok}: خروج {r.returncode} {r.stderr[-100:]}")
+        if r.returncode == 0:
+            baq = tarshih(hyp, ahd, d2)
+            fahs(r.stdout.splitlines() == ikhtar_marja(baq, cands),
+                 f"٨ عشوائيّ {k} {ahd_tok} {cand_tok}: المخرج {r.stdout.splitlines()} والمرجع {ikhtar_marja(baq, cands)}")
+    # سلّمُ المرفق: المدمَجُ في Lean = الملفّ، والمرجعُ على الترشيح وحدَه (35 ذرّةً)
+    dh, hy, sg, tartib = qara(JADWAL.read_text(encoding="utf-8"))
+    hyp = [(n, sg[n]) for n in tartib]
+    حيّة = [a for a in dh if a in hy]
+    for ws, cs in ((["@" + ",".join(حيّة) + "=0"], ["~clock", "~token1", "~token1,clock"]),
+                   (["@=0"], ["~token1", "~"]), ([], ["~token1,clock,direct", "~clock"])):
+        r1 = subprocess.run([str(ADAT), "--ikhtar", "--sullam", *ws, *cs], capture_output=True, text=True, timeout=300)
+        r2 = subprocess.run([str(ADAT), "--ikhtar", str(JADWAL), *ws, *cs], capture_output=True, text=True, timeout=300)
+        fahs(r1.returncode == 0 and r1.stdout == r2.stdout, f"٨ سلّم {ws[:1]}: المدمَجُ غيرُ الملفّ")
+        ahd = []
+        for w in ws:
+            lhs, rhs = w[1:].split("=")
+            ahd.append((frozenset(x for x in lhs.split(",") if x), {"1": True, "0": False, "?": None}[rhs]))
+        cands = [(c, frozenset(x for x in c[1:].split(",") if x)) for c in cs]
+        fahs(r1.stdout.splitlines() == ikhtar_marja(tarshih(hyp, ahd, dh), cands), f"٨ سلّم {ws[:1]} {cs}: {r1.stdout.splitlines()}")
+    # أخطاءٌ: خروج 2 وبلا شيءٍ على المخرج
+    for ws in SAI_I:
+        r = shaghghil_i(T3, *ws)
+        fahs(r.returncode == 2 and r.stdout == "" and r.stderr != "", f"٨ وسيطٌ معيب {ws}: خروج {r.returncode}، مخرج «{r.stdout[:40]}»")
+    r = shaghghil_i(T3, "~zzz")
+    fahs("zzz" in r.stderr, "٨ الذرّةُ المجهولة في المرشَّح تُسمّى")
+    r = shaghghil_i(T3, "-a")
+    fahs("-a" in r.stderr, "٨ الوسيطُ الذي ليس `@` ولا `~` يُسمّى")
+    r = subprocess.run([str(ADAT), "--ikhtar"], capture_output=True, text=True, timeout=300)
+    fahs(r.returncode == 2 and r.stdout == "", f"٨ --ikhtar بلا جدول: خروج {r.returncode}")
+
+
 def main():
     if not ADAT.exists():
         print("الأداة naqis غير مبنيّة")
@@ -472,6 +677,9 @@ def main():
     fahs("z" in r.stderr, "٧ الذرّةُ المجهولة في الملاحظة تُسمّى")
     r = subprocess.run([str(ADAT), "--taallum"], capture_output=True, text=True, timeout=300)
     fahs(r.returncode == 2 and r.stdout == "", f"٧ --taallum بلا جدول: خروج {r.returncode}")
+
+    fahs_wiratha(fahs)
+    fahs_ikhtar(fahs)
 
     # ٦. المولِّدُ والجدولُ والملفّ المولَّد متّسقة: Nizam/NaqisSullam.lean هو ما يولّده scripts/bina_naqis_sullam.py من الجدول (لا يُحرَّر يدويًّا)
     r = subprocess.run([sys.executable, "-I", str(JADHR / "scripts" / "bina_naqis_sullam.py"), "--check"], capture_output=True, text=True, timeout=300)

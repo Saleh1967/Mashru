@@ -13480,5 +13480,245 @@
   "milaf": "Nizam/Mudir.lean",
   "min": "  if d2 == 0 then \"لا_حكم\" else if d3 == 1 then \"مرشَّحٌ_واحد\" else if d3 == 0 then \"القانون_وحده\" else \"محتمَل\"\n",
   "ila": "  if d2 == 0 then \"لا_حكم\" else if d3 == 1 then \"مرشَّحٌ_واحد\" else \"محتمَل\"\n"
+ },
+ {
+  "ism": "P2353_wiratha_muwafiq_aks",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "| some v => g x == v",
+  "ila": "| some v => g x != v"
+ },
+ {
+  "ism": "P2354_wiratha_mukhalif_la_hukm",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "| some v => g x != v && g x != .laHukm",
+  "ila": "| some v => g x != v"
+ },
+ {
+  "ism": "P2355_wiratha_naqs_la",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "(matlub q x).isSome && g x == .laHukm",
+  "ila": "(matlub q x).isSome && g x == .la"
+ },
+ {
+  "ism": "P2356_wiratha_talab_kull",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "def talabP (q : Qism) (x : Khassa) : Bool := (matlub q x).isSome",
+  "ila": "def talabP (q : Qism) (x : Khassa) : Bool := true"
+ },
+ {
+  "ism": "P2357_wiratha_raqm_izaha",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "def raqm (x : Khassa) : Nat := (idx x).val",
+  "ila": "def raqm (x : Khassa) : Nat := (idx x).val + 1"
+ },
+ {
+  "ism": "P2358_wiratha_qinaa_aks",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "Naqis.maskOf ((Khassa.all.filter p).map raqm)",
+  "ila": "Naqis.maskOf ((Khassa.all.filter fun x => !p x).map raqm)"
+ },
+ {
+  "ism": "P2359_wiratha_sigha_farigha",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "def sighaQism (q : Qism) : Sigha := Naqis.masar (talab q)",
+  "ila": "def sighaQism (q : Qism) : Sigha := Naqis.masar []"
+ },
+ {
+  "ism": "P2360_wiratha_maalum_naqs",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "def maalum (q : Qism) (g : Khassa → Qima) : Nat := qinaa (muwafiq q g)",
+  "ila": "def maalum (q : Qism) (g : Khassa → Qima) : Nat := qinaa (naqsP q g)"
+ },
+ {
+  "ism": "P2361_wiratha_manfi_sifr",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "def manfi (q : Qism) (g : Khassa → Qima) : Nat := qinaa (mukhalif q g)",
+  "ila": "def manfi (q : Qism) (g : Khassa → Qima) : Nat := 0"
+ },
+ {
+  "ism": "P2362_wiratha_shahid_insan",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "(sighaQism .insan) = [30] := by",
+  "ila": "(sighaQism .insan) = [31] := by"
+ },
+ {
+  "ism": "P2363_wiratha_qism_maalum",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "Khassa.all.any (mukhalif q g) = false ∧ x = naqsMask q g",
+  "ila": "Khassa.all.any (mukhalif q g) = false ∧ x = maalum q g"
+ },
+ {
+  "ism": "P2364_wiratha_lazim_mardud",
+  "milaf": "Nizam/NaqisWiratha.lean",
+  "min": "theorem lazim_iff_naqs (q : Qism) (k : Khawass) (h : mardud q k = false)",
+  "ila": "theorem lazim_iff_naqs (q : Qism) (k : Khawass) (h : mardud q k = true)"
+ },
+ {
+  "ism": "P2365_wiratha_qiraa_naam",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if v == \"1\" then pure Madlul.Tayin.Qima.naam",
+  "ila": "if v == \"1\" then pure Madlul.Tayin.Qima.la"
+ },
+ {
+  "ism": "P2366_wiratha_qiraa_la",
+  "milaf": "Qari/Naqis.lean",
+  "min": "else if v == \"0\" then pure Madlul.Tayin.Qima.la",
+  "ila": "else if v == \"0\" then pure Madlul.Tayin.Qima.laHukm"
+ },
+ {
+  "ism": "P2367_wiratha_hukm_tabdil",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if b.isEmpty then \"ممتنعة\" else if b.contains 0 then \"تامّة\" else \"ناقصة\"",
+  "ila": "if b.isEmpty then \"ممتنعة\" else if b.contains 0 then \"ناقصة\" else \"تامّة\""
+ },
+ {
+  "ism": "P2368_wiratha_aql_mawt",
+  "milaf": "Qari/Naqis.lean",
+  "min": "| \"aql\" => k := { k with aql := q }",
+  "ila": "| \"aql\" => k := { k with mawt := q }"
+ },
+ {
+  "ism": "P2369_wiratha_takrar_masmuh",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if ra.contains n then throw s!\"خاصّةٌ مكرَّرة: {n}\"",
+  "ila": "if false then throw s!\"خاصّةٌ مكرَّرة: {n}\""
+ },
+ {
+  "ism": "P2370_wiratha_asma_izaha",
+  "milaf": "Qari/Naqis.lean",
+  "min": "m.testBit (NaqisWiratha.raqm x)",
+  "ila": "m.testBit (NaqisWiratha.raqm x + 1)"
+ },
+ {
+  "ism": "P2371_wiratha_sannif_qism",
+  "milaf": "Qari/Naqis.lean",
+  "min": "| some q' => ismQism q'",
+  "ila": "| some q' => ismQism q"
+ },
+ {
+  "ism": "P2372_wiratha_ism_nabat",
+  "milaf": "Qari/Naqis.lean",
+  "min": "| .nabat => \"nabat\"",
+  "ila": "| .nabat => \"jamad\""
+ },
+ {
+  "ism": "P2373_wiratha_naqs_awwal",
+  "milaf": "Qari/Naqis.lean",
+  "min": "(Madlul.NaqsWiratha.naqs q k).map ismKhassa",
+  "ila": "(Madlul.NaqsWiratha.naqs q k).map ismKhassa |>.take 1"
+ },
+ {
+  "ism": "P2374_wiratha_ism_numuw",
+  "milaf": "Qari/Naqis.lean",
+  "min": "| .numuw => \"numuw\"",
+  "ila": "| .numuw => \"mawt\""
+ },
+ {
+  "ism": "P2375_ikhtiar_saf_ikhtilaf",
+  "milaf": "Nizam/NaqisIkhtiar.lean",
+  "min": "taqyim g W == taqyim f W",
+  "ila": "taqyim g W != taqyim f W"
+ },
+ {
+  "ism": "P2376_ikhtiar_aswa_adna",
+  "milaf": "Nizam/NaqisIkhtiar.lean",
+  "min": "fun m f => max m (saf fs W f)",
+  "ila": "fun m f => min m (saf fs W f)"
+ },
+ {
+  "ism": "P2377_ikhtiar_ta3adul_akhir",
+  "milaf": "Nizam/NaqisIkhtiar.lean",
+  "min": "if aswa fs W ≤ aswa fs V then some W else some V",
+  "ila": "if aswa fs W < aswa fs V then some W else some V"
+ },
+ {
+  "ism": "P2378_ikhtiar_farigh_la_yakhtar",
+  "milaf": "Nizam/NaqisIkhtiar.lean",
+  "min": "| none => some W",
+  "ila": "| none => none"
+ },
+ {
+  "ism": "P2379_ikhtiar_mulahaza_azaha",
+  "milaf": "Nizam/NaqisIkhtiar.lean",
+  "min": ".known W (taqyim t W)",
+  "ila": ".known W (taqyim t (W + 1))"
+ },
+ {
+  "ism": "P2380_ikhtiar_yufarriq_musawa",
+  "milaf": "Nizam/NaqisIkhtiar.lean",
+  "min": "taqyim f W ≠ taqyim g W",
+  "ila": "taqyim f W = taqyim g W"
+ },
+ {
+  "ism": "P2381_ikhtiar_shahid_tawazun",
+  "milaf": "Nizam/NaqisIkhtiar.lean",
+  "min": "ikhtar fada4 [1, 2, 3] = some 3",
+  "ila": "ikhtar fada4 [1, 2, 3] = some 1"
+ },
+ {
+  "ism": "P2382_ikhtiar_fada4_mukarrar",
+  "milaf": "Nizam/NaqisIkhtiar.lean",
+  "min": "[.dharra 0, .dharra 1, .dharra 2, .dharra 3]",
+  "ila": "[.dharra 0, .dharra 1, .dharra 1, .dharra 3]"
+ },
+ {
+  "ism": "P2383_ikhtiar_aswa_bidaya",
+  "milaf": "Nizam/NaqisIkhtiar.lean",
+  "min": "(saf fs W f)) 0",
+  "ila": "(saf fs W f)) 1"
+ },
+ {
+  "ism": "P2384_ikhtiar_qari_farz_marshah",
+  "milaf": "Qari/Naqis.lean",
+  "min": "toks.partition (·.startsWith \"~\")",
+  "ila": "toks.partition (·.startsWith \"@\")"
+ },
+ {
+  "ism": "P2385_ikhtiar_qari_mulahazat_tuhmal",
+  "milaf": "Qari/Naqis.lean",
+  "min": "let g := masarTaallum (hy.map (·.2)) os",
+  "ila": "let g := masarTaallum (hy.map (·.2)) []"
+ },
+ {
+  "ism": "P2386_ikhtiar_qari_fadha_la_yakhtar",
+  "milaf": "Qari/Naqis.lean",
+  "min": "match (if g.isEmpty then none else NaqisIkhtiar.ikhtar g ws) with",
+  "ila": "match NaqisIkhtiar.ikhtar g ws with"
+ },
+ {
+  "ism": "P2387_ikhtiar_qari_ism_akhir",
+  "milaf": "Qari/Naqis.lean",
+  "min": "((cT.zip ws).find? (·.2 == W))",
+  "ila": "((cT.zip ws).reverse.find? (·.2 == W))"
+ },
+ {
+  "ism": "P2388_ikhtiar_qari_alam_farigh",
+  "milaf": "Qari/Naqis.lean",
+  "min": "  qina d (if ds.isEmpty then [] else ds.splitOn \",\")",
+  "ila": "  qina d (ds.splitOn \",\")"
+ },
+ {
+  "ism": "P2389_ikhtiar_qari_tartib_satr",
+  "milaf": "Qari/Naqis.lean",
+  "min": "pure (satrat ++ [akhir])",
+  "ila": "pure ([akhir] ++ satrat)"
+ },
+ {
+  "ism": "P2390_ikhtiar_qari_la_yakhtar_satr",
+  "milaf": "Qari/Naqis.lean",
+  "min": "| none => \"ikhtar\\t-\\t-\"",
+  "ila": "| none => \"ikhtar\\t-\""
+ },
+ {
+  "ism": "P2391_ikhtiar_qari_wasit",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if let \"--ikhtar\" :: rest := args then",
+  "ila": "if let \"--ikhtaar\" :: rest := args then"
+ },
+ {
+  "ism": "P2392_ikhtiar_qari_wasit_majhul",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if let some t := other.head? then",
+  "ila": "if let some t := other.tail.head? then"
  }
 ]

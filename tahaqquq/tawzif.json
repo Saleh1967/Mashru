@@ -3,6 +3,8 @@
  "khulasa": {
   "wahdat": 565,
   "muwazzafa": 397,
+  "wahdat": 566,
+  "muwazzafa": 398,
   "ghayr_muwazzafa": 168,
   "mudaat": 67,
   "mudaat_ghayr_mustamala": 14,
@@ -24,7 +26,7 @@
    "mudir": 98,
    "mufrad": 34,
    "nabtBridge": 20,
-   "naqis": 54,
+   "naqis": 66,
    "qanunJadwal": 4,
    "qari": 62,
    "rabt": 85,
@@ -1147,6 +1149,7 @@
    "mudir",
    "mufrad",
    "nabtBridge",
+   "naqis",
    "qari",
    "rabt",
    "rawabit",
@@ -1986,6 +1989,7 @@
    "jami",
    "masarat",
    "mudir",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2122,6 +2126,7 @@
    "jami",
    "masarat",
    "mudir",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2133,6 +2138,7 @@
    "jami",
    "masarat",
    "mudir",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2212,7 +2218,8 @@
   ],
   "Madlul.NTP.Muallij": [
    "jabr",
-   "mudir"
+   "mudir",
+   "naqis"
   ],
   "Madlul.NTP.Mukhassas": [
    "mudir"
@@ -2225,12 +2232,14 @@
   ],
   "Madlul.NTP.Wasl": [
    "jabr",
-   "mudir"
+   "mudir",
+   "naqis"
   ],
   "Madlul.Naht": [],
   "Madlul.NahtData": [],
   "Madlul.NaqsWiratha": [
-   "jabr"
+   "jabr",
+   "naqis"
   ],
   "Madlul.Nawat": [
    "rabt"
@@ -2266,6 +2275,7 @@
    "masarat",
    "mizan",
    "mudir",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2279,6 +2289,7 @@
    "masarat",
    "mizan",
    "mudir",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2441,7 +2452,8 @@
   "Nabt.ProductiveForms": [],
   "Nabt.Program": [],
   "Nabt.PropertyEvidence": [
-   "jabr"
+   "jabr",
+   "naqis"
   ],
   "Nabt.ProsodicUnits": [],
   "Nabt.QatrReading": [],
@@ -2708,10 +2720,16 @@
   "Nizam.Naqis": [
    "naqis"
   ],
+  "Nizam.NaqisIkhtiar": [
+   "naqis"
+  ],
   "Nizam.NaqisSullam": [
    "naqis"
   ],
   "Nizam.NaqisTaallum": [
+   "naqis"
+  ],
+  "Nizam.NaqisWiratha": [
    "naqis"
   ],
   "Nizam.Phi": [
