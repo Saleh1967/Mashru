@@ -13774,5 +13774,11 @@
   "milaf": "Qari/Naqis.lean",
   "min": "\"|\".intercalate (l.eraseDups.map (kitabaMajmua m.dharrat))",
   "ila": "\"|\".intercalate ((l.take 1).map (kitabaMajmua m.dharrat))"
+ },
+ {
+  "ism": "P2408_iktimal_qari_taarud",
+  "milaf": "Qari/Naqis.lean",
+  "min": "toString (ws.filter (IktimalLuqta.mutaarid kd.1 kd.2)).length",
+  "ila": "toString (ws.filter (IktimalLuqta.mutaarid kd.1 0)).length"
  }
 ]

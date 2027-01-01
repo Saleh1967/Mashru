@@ -7844,3 +7844,11 @@ import Nizam.IktimalLuqta
 #print axioms Nizam.IktimalLuqta.bila_fard_la_tuayyin
 #print axioms Nizam.IktimalLuqta.waqf_sitt
 #print axioms Nizam.IktimalLuqta.la_alam_bila_muwarrid
+#print axioms Nizam.IktimalLuqta.taarud_khafi
+#print axioms Nizam.IktimalLuqta.musaddaq_yabqa
+#print axioms Nizam.IktimalLuqta.mumtani_thabit
+#print axioms Nizam.IktimalLuqta.taghtiya_la_tanqus
+#print axioms Nizam.IktimalLuqta.mumtani_adad_thabit
+#print axioms Nizam.IktimalLuqta.dhayl_la_yazid
+#print axioms Nizam.IktimalLuqta.bitaqa_tusaddiq
+#print axioms Nizam.IktimalLuqta.shart_manfi_lazim

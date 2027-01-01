@@ -26,7 +26,7 @@ import Nizam.IktimalLuqta
   naqis --iktimal <جدول.tsv>|--sullam [±ذرّة|!ذرّة ...]   الاكتمالُ عند لقطة (`Nizam/IktimalLuqta.lean`): لكلّ صيغةٍ سطرٌ «الاسم⇥القرار⇥البطاقات» — القرارُ
       `Nizam.IktimalLuqta.qarar`: مصدَّقة، أو معلَّقة ببطاقاتها (الإصلاحاتُ الدنيا)، أو ممتنعة (لا بطاقةَ تُغلقها) —، ثمّ سطرُ العدّ
       `taghtiya⇥مصدَّق⇥معلَّق⇥ممتنع⇥الكلّ` (`adadQ`؛ والثلاثةُ مجموعُها الكلّ: `taqsim`)، ثمّ سطرُ `istiqlal⇥عدُّ السجلّ⇥عدُّ الشجرة⇥مرفوع|غير_مرفوع`
-      للمعاجم الأربعة المختومة عند العتبة 2 (`NTP.Silsila.yuqbalS`).
+      للمعاجم الأربعة المختومة عند العتبة 2 (`NTP.Silsila.yuqbalS`)؛ وقبله سطرُ `taarud⇥عددُ الصيغ التي فيها ذرّةٌ حيّةٌ منفيّة` (`Nizam.Baqi.natija`؛ والقرارُ لا يراها).
   `-ذرّة` تسحب ذرّةً من الحيّ، و`+ذرّة` تضيفها، و`!ذرّة` تمنعها (منفيّة: لا تدخل إصلاحًا).
 لكلّ صيغةٍ سطرٌ بحقوله مفصولةً بجدولة: الاسم، والحكم (تامّة: يكمل بما هو حيّ، ناقصة: لها إصلاح، ممتنعة: لا إصلاح بلا منفيّ)، والإصلاحاتُ الدنيا
 `{أ,ب}|{ج}`، واللازمُ (ما في كلّ إصلاح)، والممكنُ (ما في بعضها)؛ وما لا شيء فيه «-».
@@ -138,6 +138,7 @@ def tashgheelIktimal (m : Mudakhkhal) (toks : List String) : Except String (List
   let shajara := NTP.Silsila.adadS NTP.SilsilaMaajim.shajara NTP.SilsilaMaajim.waqud (sh.map (·.masdar))
   pure (satrat ++
     ["\t".intercalate ["taghtiya", adad IktimalLuqta.huwaMusaddaq, adad IktimalLuqta.huwaMuallaq, adad IktimalLuqta.huwaMumtani, toString ws.length],
+     "taarud\t" ++ toString (ws.filter (IktimalLuqta.mutaarid kd.1 kd.2)).length,
      "\t".intercalate ["istiqlal", toString (NTP.adad sh), toString shajara,
        if NTP.Silsila.yuqbalS 2 NTP.SilsilaMaajim.shajara NTP.SilsilaMaajim.waqud sh then "مرفوع" else "غير_مرفوع"]])
 

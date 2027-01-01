@@ -10,26 +10,45 @@ import Dal.WaqfSibawayhi
 (`independent_reference_complete`، `arabic_open_world_complete`، `complete_certification`، `waqf_qiraat_complete`) ومبرهنةٌ `completeness_at`
 بلا برهان، وجدولُ توزيعٍ من سبعة بنود. والمقابلةُ والتصميمُ قرارُ البنّاء، والتفصيلُ في `hawkama/مقابلة_الاكتمال.md`.
 
-**ما لم يُقرأ.** أسماءُ المرفق `no_self_adoption` و`judge_sadd_requires` و`sand_requires_sadr` و«C99» لا توجد في Mashru ولا في
-`sonaiso/nabt` (بحثٌ بالأداة في الفرعين الرئيسين، 2027-01-01)؛ ووثيقةُ nabt `docs/KIMI_C1_C107_FDE_INTAKE_AR.md` تقول إنّ حزمة C1–C107
-«لا تُنقل إلى Git». فلا يُبنى هنا على شيءٍ منها، ولا يُقال فيها شيء.
+**ما لم يُقرأ.** أسماءُ المرفق `no_self_adoption` و`judge_sadd_requires` و`sand_requires_sadr` لا توجد في Mashru ولا في `sonaiso/nabt`
+(بحثٌ بالأداة في الفرعين الرئيسين، 2027-01-01). و«C99» اسمُ مجلّدٍ في جرد أرشيفٍ هناك (`NABT_Bloom_Progressive_C99` في
+`evidence/research/kimi_c86_c107/archive_inventory.json`) ومحتواه ليس في Git: وثيقةُ nabt `docs/KIMI_C1_C107_FDE_INTAKE_AR.md` تقول إنّ
+الحزمة «لا تُنقل إلى Git»، وتصف فيها فحصَ «اعتماد ذاتي» (رقعة C103) وهو أقربُ ما هناك إلى `no_self_adoption`. فلا يُبنى هنا على شيءٍ منها.
 
-**ما يُبرهَن هنا** (بلا `sorry` ولا مسلّمةٍ جديدة):
+**ما في Mashru قبل هذه القطعة** (فأكثرُها جمعٌ وتسمية لا كشف): القرارُ الثلاثيّ `Nizam.Baqi.hukmBaqi` (P/N/U، و`P_iff` و`N_iff`)
+والأداةُ `naqis` تطبع «تامّة/ناقصة/ممتنعة» بإصلاحاتها؛ والتعارضُ `Nizam.Baqi.natija` و`taarud_yukhfa`؛ والعدُّ `Nizam/Qiyas.lean`؛ والترخيصُ
+بمقدّماتٍ مشهودةٍ أو «لم تُفحص» `Nizam/Shahada.lean` (`murakhkhas_iff`) و`Nizam.Silsila.silsila_murakhkhas` — وهما أقربُ الموجود إلى حقل
+المرفق `complete_certification` —؛ والبصماتُ والسجلّ `Aql/Idaa.lean` و`Faahis/SijillMakhtum.lean`، وسلسلةُ `qablaha` في سجلّات الضوابط؛
+والاستقلالُ `NTP.SilsilaMaajim.adad_arbaa` و`Silsila.jidd_wahid_la_yuqbal` و`NTP.Mukhassas.la_yuqbal_bi_shajara`.
 
-١. **القرارُ ثلاثيٌّ لا ثنائيّ** (`qarar` على `Nizam.Baqi.baqi`): مصدَّق، أو معلَّقٌ ببطاقاتٍ هي الإصلاحاتُ الدنيا، أو ممتنع. المرفقُ يقول
-   «مرخَّص، أو معلَّق ببطاقة، ولا ثالث»؛ والثالثُ موجود (`thalith_mawjud`): ما لا إكمالَ له بلا منفيٍّ لا بطاقةَ تُغلقه.
-   `musaddaq_iff`، `mumtani_iff`، `muallaq_bitaqat` (كلُّ بطاقةٍ إكمالٌ أدنى غيرُ خالٍ، وكلُّ إكمالٍ يحوي بطاقة)، `thulathiyya`،
-   و`la_baqiya_khafiyya` (غيرُ المصدَّق الذي له إكمالٌ له بطاقة: هذا ما يصحّ من `hiddenResidual → False`).
-٢. **التغطيةُ عدٌّ لا طرح** (`taqsim`): المصدَّقُ والمعلَّقُ والممتنعُ مجموعُها الكلّ؛ و`taghtiya_tamma_iff`. وصيغةُ المرفق
-   `coverage = 1 - tail.length` تطرح عددًا من نسبة.
-٣. **الاستقلال** على شجرة النقل (`NTP.Silsila`): شرطُ المرفق `∀ w₁ w₂ ∈ witnesses, CommonSource … → False` بحرفه لا يستوفيه إلّا
-   الفراغ (`shart_harfi_farigh`: الشاهدُ يلتقي بنفسه)؛ والمفاتيحُ المتمايزةُ (عدُّ السجلّ) ليست استقلالًا (`tawqi_laysa_istiqlal`)؛
-   وعلمُ الاستقلال **لا يُرفع اليوم** على المعاجم الأربعة المختومة عند أيّ عتبةٍ من اثنين فأكثر (`alam_istiqlal_la_yurfa`).
-٤. **سلسلةُ اللقطات**: رأسُ السلسلة يعيّن محتواها **بفرض** أنّ دالّةَ البصمة متباينةٌ ولا تُخرج بصمةَ الفراغ (`silsila_tuayyin`)، وبلا الفرض
-   لا (`bila_fard_la_tuayyin`). فـ`verifyChain` في المرفق «برهان عدم العبث» بقدر ذلك الفرض، وهو خارجَ Lean.
-٥. **الوقف**: ستٌّ من ظواهر المرفق السبع لها حكمٌ في `Dal.WaqfSibawayhi.hukm` (`waqf_sitt`، على الشاهد)؛ و«القراءات» لا حكمَ لها في
-   المستودع (بحثٌ بالأداة في ملفّات Lean عن «القراءات السبع» و«القرّاء»: ثلاثةُ تعليقاتٍ بلا تعريف)، فعلمُها لا يُرفع.
-٦. **لا علمَ قبل مورِّده** (`la_alam_bila_muwarrid`): بترتيب المرفق، سقوطُ علم الاستقلال يُسقط علمَي العالَم والتصديق.
+**ما يُبرهَن هنا** (بلا `sorry` ولا مسلّمةٍ جديدة؛ والمقابلةُ بين أسماء المرفق وتعريفات Mashru **قراءةُ البنّاء** في كلّ بند):
+
+١. **القرارُ ببطاقاته** (`qarar`: `Nizam.Baqi.hukmBaqi` ومعه قائمةُ الإصلاحات الدنيا): مصدَّق، أو معلَّقٌ ببطاقاته، أو ممتنع. المرفقُ يقول
+   «مرخَّص، أو معلَّق ببطاقة، ولا ثالث» ولا منفيَّ في نموذجه؛ وفي نموذج Mashru (معلومٌ ومنفيّ) ثالثٌ (`thalith_mawjud`): ما لا إكمالَ له بلا
+   منفيٍّ لا بطاقةَ تُغلقه. `musaddaq_iff` و`mumtani_iff` (صيغتا `P_iff` و`N_iff` على `qarar`)، `muallaq_bitaqat` (كلُّ بطاقةٍ إكمالٌ أدنى غيرُ
+   خالٍ، وكلُّ إكمالٍ يحوي بطاقة — ونظيرُه في المرفق حقلُ `tailClosed`)، `thulathiyya`، `la_baqiya_khafiyya`.
+   **وحدُّه:** `qarar` لا يرى التعارض (ذرّةٌ معلومةٌ منفيّة): `taarud_khafi` على الشاهد؛ والأداةُ تعدّه في سطرٍ وحده من `Nizam.Baqi.natija`.
+٢. **التغطيةُ عدٌّ لا طرح** (`taqsim`، `taghtiya_tamma_iff`). وصيغةُ المرفق `coverage = 1 - tail.length` تطرح عددًا من نسبة.
+٣. **الاستقلال** على شجرة النقل (`NTP.Silsila`): `shart_harfi_farigh` — إن قُرئ شرطُ المرفق `∀ w₁ w₂ ∈ witnesses, CommonSource … → False` على كلّ
+   زوجٍ ومنه الشاهدُ ونفسُه (و`CommonSource` غيرُ معرَّفةٍ فيه؛ وهنا «يلتقيان في الشجرة»، وهي انعكاسيّة) لم يستوفه إلّا الفراغ؛ فالشرطُ يلزمه
+   `w₁ ≠ w₂`. و`tawqi_laysa_istiqlal` **إعادةٌ** لـ`NTP.SilsilaMaajim.adad_arbaa` على قائمة الشهود هنا (أربعةٌ متمايزون في السجلّ، واحدٌ على
+   الشجرة)، و`alam_istiqlal_la_yurfa` **لازمتُها**: القبولُ بالشجرة لا يقع على المعاجم الأربعة عند عتبةٍ من اثنين فأكثر. والعدُّ واحدٌ لأنّ
+   لسان–مخصّص ولسان–مقاييس «لا حكم» (مصادرُ لم تُقرأ)، لا لثبوت النقل بينهما.
+٤. **سلسلةُ اللقطات**: الرأسُ يعيّن المحتوى **بفرض** أنّ البصمةَ متباينةٌ ولا تُخرج بصمةَ الفراغ (`silsila_tuayyin`)، وبلا الفرضين لا
+   (`bila_fard_la_tuayyin`، تُسقطهما معًا). والفرضُ **كاذبٌ لكلّ بصمةٍ ثابتة العرض** (المدخلاتُ أكثرُ من المخرجات)، لا غيرُ مبرهنٍ فقط؛ وشاهدُ
+   المبرهنة زوجُ المالك `SLGE.pair` غيرُ المحدود. فـ`verifyChain` «برهان عدم العبث» في المرفق فرضٌ تشفيريٌّ لا مبرهنة.
+٥. **الوقف**: لكلٍّ من ستّ ظواهر في المرفق (التنوين، التاء المربوطة، المنقوص، الإشمام، الروم، التضعيف) مدخلٌ واحدٌ اختاره البنّاء ليس
+   «لا حكم» في `Dal.WaqfSibawayhi.hukm` (`waqf_sitt`، على الشاهد). و«القراءات السبع» لا حكمَ لها في المستودع؛ أقربُ الموجود مدُّ الفرق
+   (`A116/Hadd.lean`، «اصطلاح القرّاء»)، و«القراءات السبع» في `Dal/GhayrMashkul.lean` سبعُ قراءاتٍ مرشَّحة لكلمة لا قراءاتُ القرّاء.
+٦. **لا علمَ قبل مورِّده** (`la_alam_bila_muwarrid`، تعريفيّة): بترتيب المرفق، سقوطُ علم الاستقلال يُسقط علمَي العالَم والتصديق.
+
+٧. **قانونُ التعميق** (للمرفق الثاني، «خطة التدريب الفراكتالي»): بإضافة معلومٍ لا يمسّ المنفيَّ المصدَّقُ يبقى (`musaddaq_yabqa`، بلا
+   شرط)، والممتنعُ لا يُنشأ ولا يُرفع (`mumtani_thabit`)، فالتغطيةُ لا تنقص (`taghtiya_la_tanqus`) وعددُ الممتنع ثابت
+   (`mumtani_adad_thabit`) والذيلُ لا يزيد (`dhayl_la_yazid`)؛ ومن أضاف بطاقةً كلَّها صُدِّق (`bitaqa_tusaddiq`)؛ والشرطُ لازم
+   (`shart_manfi_lazim`). هذا ما يصحّ من «الذيل يتقلّص» و«read + gap = total»: خاصّةُ القرار، **لا خاصّةُ شبكةٍ تُدرَّب**.
+
+**العدّ:** 23 مبرهنة: 14 لكلّ، 3 تعريفيّة (`musaddaq_iff`، `thulathiyya`، `la_alam_bila_muwarrid`)، 6 على الشاهد (`thalith_mawjud`،
+`taarud_khafi`، `tawqi_laysa_istiqlal`، `waqf_sitt`، `bila_fard_la_tuayyin`، `shart_manfi_lazim`).
 
 **حدُّه.** الذرّاتُ في الصيغ أسماءُ شواهد معطاة لا معرفةٌ لغويّة؛ وشجرةُ النقل شجرةُ كتبٍ لا رواة، وهي للمعاجم الأربعة وحدها؛ ولا توقيعَ
 ولا مفتاحَ ولا عتبةَ تشفيريّةً في Lean؛ وعدُّ «البتّات» في بطاقة المرفق لم يُبنَ؛ وغيرُ موصولٍ بالقارئ ولا بالمحرّك.
@@ -120,6 +139,15 @@ theorem la_baqiya_khafiyya (K D : Nat) (f : Sigha) (s : Nat) (hn : qarar K D f �
 /-- **الثالثُ موجود:** ذرّةٌ منفيّةٌ غيرُ معلومة: لا تصديقَ ولا بطاقة. -/
 theorem thalith_mawjud : qarar 0 1 (.dharra 0) = .mumtani ∧ qarar 0 0 (.dharra 0) = .muallaq [1] ∧ qarar 1 0 (.dharra 0) = .musaddaq := by
   decide
+
+/-- **حدُّ القرار:** ذرّةٌ معلومةٌ منفيّةٌ معًا «مصدَّقة» هنا، و`Nizam.Baqi.natija` يسمّيها تعارضًا. -/
+theorem taarud_khafi : qarar 1 1 (.dharra 0) = .musaddaq ∧ natija 1 1 (.dharra 0) = .taarud 1 := by decide
+
+/-- في الصيغة ذرّةٌ معلومةٌ منفيّة (من `Nizam.Baqi.natija`). -/
+def mutaarid (K D : Nat) (f : Sigha) : Bool :=
+  match natija K D f with
+  | .taarud _ => true
+  | .hukm _ => false
 
 /-! ## ٢. التغطيةُ عدّ -/
 
@@ -231,6 +259,71 @@ def murattab (a : Alam) : Prop := (a.alam = true → a.istiqlal = true) ∧ (a.t
 theorem la_alam_bila_muwarrid (a : Alam) (h : murattab a) (hi : a.istiqlal = false) : a.alam = false ∧ a.tasdiq = false := by
   obtain ⟨h1, h2⟩ := h
   cases ha : a.alam <;> cases ht : a.tasdiq <;> simp_all
+
+/-! ## ٧. قانونُ التعميق: ما يتغيّر في القرار حين يُضاف شاهد
+
+المرفقُ الثاني (المالك 2027-01-01، 23:22: «طبق البرهان بعد فهمه وتحليل البرهان وتطويره»، على نصٍّ ملصقٍ عنوانُه «خطة تدريبٍ مبنية على
+خوارزمية التحويل إلى فراكتال») يجعل نجاحَ التدريب «عددُ بتاتٍ انتقلت من مجهول إلى معلن» وبوّابتَه «الذيل يتقلّص دفعةً بعد دفعة» و«read + gap = total».
+وهذا ما يُبرهَن منه على `qarar`: إضافةُ معلومٍ `S` لا يمسّ المنفيَّ لا تُسقط مصدَّقًا، ولا تُنشئ ممتنعًا ولا ترفعه، فلا ينقص المصدَّق ولا يزيد
+المعلَّق. ولا يُبرهَن هنا شيءٌ عن شبكةٍ ولا عن أوزانها. -/
+
+/-- **المصدَّقُ لا يسقط بالزيادة.** -/
+theorem musaddaq_yabqa (K D S : Nat) (f : Sigha) (h : qarar K D f = .musaddaq) : qarar (K ||| S) D f = .musaddaq := by
+  rw [musaddaq_iff] at h ⊢
+  exact qima_ratiba _ _ (fun i hi => by simp [Nat.testBit_or, hi]) f h
+
+/-- **الممتنعُ لا يُنشأ ولا يُرفع** بمعلومٍ لا يمسّ المنفيّ. -/
+theorem mumtani_thabit (K D S : Nat) (f : Sigha) (hS : S &&& D = 0) :
+    qarar (K ||| S) D f = .mumtani ↔ qarar K D f = .mumtani := by
+  rw [mumtani_iff, mumtani_iff]
+  constructor
+  · rintro h ⟨s, hs⟩
+    exact h ⟨_, yukmil_qat hS hs⟩
+  · rintro h ⟨s, hs⟩
+    exact h ⟨_, (yukmil_zid hS s).1 hs⟩
+
+private theorem adad_le (p : Qarar → Bool) (K K' D : Nat) (ws : List Sigha)
+    (h : ∀ f, p (qarar K D f) = true → p (qarar K' D f) = true) : adadQ p K D ws ≤ adadQ p K' D ws := by
+  induction ws with
+  | nil => exact Nat.le_refl _
+  | cons f r ih =>
+    rw [adadQ_cons, adadQ_cons]
+    have := h f
+    cases h1 : p (qarar K D f) <;> cases h2 : p (qarar K' D f) <;> simp_all <;> omega
+
+/-- **التغطيةُ لا تنقص بالزيادة.** -/
+theorem taghtiya_la_tanqus (K D S : Nat) (ws : List Sigha) :
+    adadQ huwaMusaddaq K D ws ≤ adadQ huwaMusaddaq (K ||| S) D ws :=
+  adad_le _ _ _ _ _ fun f h => by
+    have : qarar K D f = .musaddaq := by cases hq : qarar K D f <;> simp [hq, huwaMusaddaq] at h ⊢
+    simp [musaddaq_yabqa K D S f this, huwaMusaddaq]
+
+/-- **عددُ الممتنع ثابت** بمعلومٍ لا يمسّ المنفيّ. -/
+theorem mumtani_adad_thabit (K D S : Nat) (ws : List Sigha) (hS : S &&& D = 0) :
+    adadQ huwaMumtani (K ||| S) D ws = adadQ huwaMumtani K D ws := by
+  have hm : ∀ K' f, huwaMumtani (qarar K' D f) = true ↔ qarar K' D f = .mumtani := fun K' f => by
+    cases hq : qarar K' D f <;> simp [huwaMumtani]
+  apply Nat.le_antisymm
+  · exact adad_le _ _ _ _ _ fun f h => (hm _ _).2 ((mumtani_thabit K D S f hS).1 ((hm _ _).1 h))
+  · exact adad_le _ _ _ _ _ fun f h => (hm _ _).2 ((mumtani_thabit K D S f hS).2 ((hm _ _).1 h))
+
+/-- **الذيلُ لا يزيد:** المعلَّقُ بعد الزيادة لا يزيد على ما كان. -/
+theorem dhayl_la_yazid (K D S : Nat) (ws : List Sigha) (hS : S &&& D = 0) :
+    adadQ huwaMuallaq (K ||| S) D ws ≤ adadQ huwaMuallaq K D ws := by
+  have a := taqsim K D ws
+  have b := taqsim (K ||| S) D ws
+  have c := taghtiya_la_tanqus K D S ws
+  have d := mumtani_adad_thabit K D S ws hS
+  omega
+
+/-- **من اتّبع بطاقةً صُدِّق:** إضافةُ بطاقةٍ كلِّها تجعل المعلَّقَ مصدَّقًا. -/
+theorem bitaqa_tusaddiq (K D : Nat) (f : Sigha) (l : List Nat) (x : Nat) (h : qarar K D f = .muallaq l) (hx : x ∈ l) :
+    qarar (K ||| x) D f = .musaddaq := by
+  rw [musaddaq_iff]
+  exact ((muallaq_bitaqat K D f l h).2.2.1 x hx).2.1.2
+
+/-- **وبالمنفيّ يزيد الذيلُ أو الممتنع** (على الشاهد): الشرطُ `S &&& D = 0` لازم — معلومٌ يمسّ المنفيَّ يرفع ممتنعًا إلى مصدَّق. -/
+theorem shart_manfi_lazim : qarar 0 1 (.dharra 0) = .mumtani ∧ qarar (0 ||| 1) 1 (.dharra 0) = .musaddaq := by decide
 
 end IktimalLuqta
 end Nizam
