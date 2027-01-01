@@ -1,0 +1,10 @@
+namespace Yad.Iktimal
+open Nizam.IktimalLuqta
+
+/-! ما فرضُه دالّةُ بصمةٍ متباينةٌ لا تُخرج صفرًا: زوجُ المالك `SLGE.pair` مزيدًا واحدًا (غيرُ محدود العرض: لا بصمةَ ثابتةَ العرض متباينة). -/
+def H (a b : Nat) : Nat := SLGE.pair a b + 1
+theorem hInj : ∀ a b a' b', H a b = H a' b' → a = a' ∧ b = b' := fun _ _ _ _ h => SLGE.pair_injective (Nat.succ.inj h)
+theorem hNZ : ∀ a b, H a b ≠ 0 := fun _ _ => Nat.succ_ne_zero _
+theorem hras : ras H [1, 2] = ras H [1, 2] := rfl
+shahid silsila_tuayyin H hInj hNZ [1, 2] [1, 2] hras
+end Yad.Iktimal
