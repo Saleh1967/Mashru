@@ -225,8 +225,7 @@ theorem taarud_iff (b : Bitaqa) (p : List Nat) :
     taarud b p = true ↔ ∃ j ∈ p, b.khawass.testBit j = true ∧ b.mawani.testBit j = true := by
   simp [taarud, List.any_eq_true]
 
-/-- **حدٌّ معلَن، على الشاهد:** بطاقةٌ ذرّتُها المطلوبةُ الوحيدةُ معلومةٌ ممنوعةٌ يُخرج متبقّيها الإكمالَ الفارغ؛ وعمومًا يعدّ المتبقّي الذرّةَ المتعارضةَ
-معلومةً (`naqis_iff`)، فلا يراها. -/
+/-- **حدٌّ معلَن، على الشاهد:** البطاقةُ ⟨1, 0, 0, 1⟩ (خاصّتُها ومانعُها الذرّةُ 0) على المطلوب [0]: متبقّيها [0] (الإكمالُ الفارغ)، وتعارضُها `true`. -/
 theorem taarud_khafi : naqis ⟨1, 0, 0, 1⟩ [0] = [0] ∧ taarud ⟨1, 0, 0, 1⟩ [0] = true := by decide
 
 end Nizam.BitaqaNaqis
