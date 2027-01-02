@@ -1,0 +1,33 @@
+namespace Yad.Aqd
+open Nizam.AqdMuqtarih Nizam.IktimalLuqta Nizam.Baqi
+
+/-! معطياتُ عقد المقترِح: المعلومُ `a` (القناع 1)، والمودَعُ `b` و`c` (6)، والصيغةُ `a ∧ b`، ومقترِحٌ يقترح كلَّ ما لم يُعلم من ثلاث ذرّات. -/
+def f : Sigha := .wa (.dharra 0) (.dharra 1)
+def p (K : Nat) : Nat := 7 ^^^ K
+theorem hYabur : qarar (dawrat 6 [2] 1) 0 f = .musaddaq := by decide
+theorem hMuq : qarar (tashghil p 6 1 1) 0 f = .musaddaq := by decide
+theorem hQabl : qarar 3 0 f = .musaddaq := by decide
+theorem hW : (6 : Nat) &&& 8 = 0 := by decide
+theorem hKamil : dimn 6 7 = true := by decide
+theorem hIsaba : maqbul 6 2 = maqbul 6 3 := by decide
+theorem hHaws : maqbul 6 8 = 0 := by decide
+theorem hBitaqa : bitaqaMaqbula 1 0 f 2 = true := by decide
+shahid dimn_maqbul 6 3
+shahid maqbul_mardud 6 3
+shahid dimn_baad 1 6 3
+shahid dimn_dawrat 6 [2, 4] 1
+shahid la_yabur 6 [2] 1 0 f hYabur
+shahid tashghil_dawrat p 6 2 1
+shahid la_yabur_muqtarih p 6 1 1 0 f hMuq
+shahid musaddaq_yabqa_dawrat 6 [4] 3 0 f hQabl
+shahid mumtani_la_yumass 6 [2] 1 8 f hW
+shahid taghtiya_bayna_haddayn 6 [2] 1 0 [f, .dharra 2]
+shahid samit 6 3 1
+shahid kamil 6 7 [0] 1 hKamil
+shahid baad_isaba 1 6 2 3 hIsaba
+shahid haws_la_yughayyir 1 6 8 hHaws
+shahid iitimad_yusqit 1 0 f
+shahid iitimad_thunai 1 0 f [2]
+shahid bitaqa_maqbula_iff 1 0 f 2
+shahid bitaqa_talab_la_ilm 1 0 f 2 hBitaqa
+end Yad.Aqd

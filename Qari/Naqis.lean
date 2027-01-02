@@ -3,6 +3,7 @@ import Nizam.NaqisTaallum
 import Nizam.NaqisWiratha
 import Nizam.NaqisIkhtiar
 import Nizam.IktimalLuqta
+import Nizam.SanadMudaa
 
 /-!
 # الأداة `naqis`: صيغةٌ موجبةٌ من مسارات ← حكمُها وإصلاحُها الأدنى واللازمُ والممكن
@@ -27,6 +28,13 @@ import Nizam.IktimalLuqta
       `Nizam.IktimalLuqta.qarar`: مصدَّقة، أو معلَّقة ببطاقاتها (الإصلاحاتُ الدنيا)، أو ممتنعة (لا بطاقةَ تُغلقها) —، ثمّ سطرُ العدّ
       `taghtiya⇥مصدَّق⇥معلَّق⇥ممتنع⇥الكلّ` (`adadQ`؛ والثلاثةُ مجموعُها الكلّ: `taqsim`)، ثمّ سطرُ `istiqlal⇥عدُّ السجلّ⇥عدُّ الشجرة⇥مرفوع|غير_مرفوع`
       للمعاجم الأربعة المختومة عند العتبة 2 (`NTP.Silsila.yuqbalS`)؛ وقبله سطرُ `taarud⇥عددُ الصيغ التي فيها ذرّةٌ حيّةٌ منفيّة` (`Nizam.Baqi.natija`؛ والقرارُ لا يراها).
+  naqis --aqd <جدول.tsv>|--sullam [±ذرّة|!ذرّة|^ذرّات|?ذرّات|=اسم:ذرّات ...]   عقدُ المقترِح (`Nizam/AqdMuqtarih.lean`): `^أ,ب` ذرّاتٌ لها شاهدٌ في المودَع
+      (قناعٌ يُعطى، يتراكم)، و`?أ,ب` مقترَحُ دورةٍ بترتيبها (`?` وحدها دورةٌ صامتة)، و`=اسم:أ,ب` بطاقةُ نقصٍ مقترَحة للصيغة `اسم`. لكلّ صيغةٍ سطرٌ
+      «الاسم⇥قبل⇥بعد⇥الحدّ⇥اعتماد»: قرارُها (`Nizam.IktimalLuqta.qarar`) على المعلوم، وبعد الدورات (`dawrat`: يُقبل من المقترَح ما في المودَع وحده)، وعلى
+      المعلوم والمودَع كلِّه، وبعد الاعتماد الذاتيّ على المعلوم قبل الدورات (`iitimad`)؛ ثمّ `qubul⇥{المقبول}⇥{المردود}`، ثمّ `taghtiya⇥قبل⇥بعد⇥الحدّ⇥الكلّ` (عددُ المصدَّق في كلٍّ)،
+      ثمّ لكلّ بطاقةٍ `bitaqa⇥الاسم⇥{ذرّاتها}⇥مقبولة|مردودة` (`bitaqaMaqbula` على المعلوم بعد الدورات).
+      و`^@mulhaq` يزيد في المودَع ما اسمُه من الذرّات رقمُ صفٍّ في ملحق الأدوات المختوم (`Nizam.SanadMudaa.qinaSanad` على `Jisr.AdawatMulhaq.arqam`: «م1»، «م2»)،
+      ويُطبع آخرًا `sanad⇥adawat_mulhaq.tsv⇥بصمتُه⇥{ما له سندٌ فيه}`؛ و`^@` بغير هذا الاسم خطأ (لا مودَعَ سندٍ غيرُه).
   `-ذرّة` تسحب ذرّةً من الحيّ، و`+ذرّة` تضيفها، و`!ذرّة` تمنعها (منفيّة: لا تدخل إصلاحًا).
 لكلّ صيغةٍ سطرٌ بحقوله مفصولةً بجدولة: الاسم، والحكم (تامّة: يكمل بما هو حيّ، ناقصة: لها إصلاح، ممتنعة: لا إصلاح بلا منفيّ)، والإصلاحاتُ الدنيا
 `{أ,ب}|{ج}`، واللازمُ (ما في كلّ إصلاح)، والممكنُ (ما في بعضها)؛ وما لا شيء فيه «-».
@@ -280,6 +288,61 @@ def tashgheelIkhtar (m : Mudakhkhal) (toks : List String) : Except String (List 
     | none => "ikhtar\t-\t-"
   pure (satrat ++ [akhir])
 
+/-- وصفُ القرار بلا بطاقاته. -/
+def wasfQarar : IktimalLuqta.Qarar → String
+  | .musaddaq => "مصدَّقة"
+  | .muallaq _ => "معلَّقة"
+  | .mumtani => "ممتنعة"
+
+/-- سطورُ عقد المقترِح (`Nizam/AqdMuqtarih.lean`): `^ذرّات` ما له شاهدٌ في المودَع (يتراكم)، و`?ذرّات` مقترَحُ دورةٍ بترتيبها، و`=اسم:ذرّات` بطاقةُ نقصٍ
+مقترَحة للصيغة `اسم`. لكلّ صيغةٍ قرارُها قبل الدورات وبعدها وعند الحدّ (المعلومُ والمودَعُ كلُّه) وبعد الاعتماد الذاتيّ؛ ثمّ سطرُ المقبول والمردود، ثمّ
+التغطيةُ في الثلاثة، ثمّ حكمُ كلّ بطاقةٍ على المعلوم بعد الدورات. -/
+def tashgheelAqd (m : Mudakhkhal) (toks : List String) : Except String (List String) := do
+  let mut kd : Nat × Nat := (m.k0, 0)
+  let mut w : Nat := 0
+  let mut ms : List Nat := []
+  let mut bs : List (String × Nat) := []
+  let mut sanad := false
+  for t in toks do
+    if t == "^@mulhaq" then
+      if !SanadMudaa.makhtum then throw "مودَعُ السند ليس في السجلّ المختوم: adawat_mulhaq.tsv"
+      w := w ||| SanadMudaa.qinaSanad Jisr.AdawatMulhaq.arqam m.dharrat
+      sanad := true
+    else if t.startsWith "^@" then
+      throw s!"مودَعُ سندٍ مجهول: {t}"
+    else if t.startsWith "^" then
+      w := w ||| (← qiraaMurashshah m.dharrat t)
+    else if t.startsWith "?" then
+      ms := ms ++ [← qiraaMurashshah m.dharrat t]
+    else if t.startsWith "=" then
+      match ((t.drop 1).toString).splitOn ":" with
+      | [n, s] => bs := bs ++ [(n, ← qina m.dharrat (if s.isEmpty then [] else s.splitOn ","))]
+      | _ => throw s!"بطاقةٌ ليست على صورة «اسم:ذرّات»: {t}"
+    else
+      kd ← tabbiq m.dharrat kd t
+  let fs ← farDiyyat m
+  let r := AqdMuqtarih.dawrat w ms kd.1
+  let hadd := kd.1 ||| w
+  let satrat := fs.map fun (n, f) => "\t".intercalate
+    [n, wasfQarar (IktimalLuqta.qarar kd.1 kd.2 f), wasfQarar (IktimalLuqta.qarar r kd.2 f),
+     wasfQarar (IktimalLuqta.qarar hadd kd.2 f), wasfQarar (IktimalLuqta.qarar (AqdMuqtarih.iitimad kd.1 kd.2 f) kd.2 f)]
+  let ws := fs.map (·.2)
+  let adad := fun k => toString (IktimalLuqta.adadQ IktimalLuqta.huwaMusaddaq k kd.2 ws)
+  let maqbul := ms.foldl (fun a x => a ||| AqdMuqtarih.maqbul w x) 0
+  let mardud := ms.foldl (fun a x => a ||| AqdMuqtarih.mardud w x) 0
+  let mut bitaqat : List String := []
+  for (n, c) in bs do
+    match fs.find? (·.1 == n) with
+    | some (_, f) =>
+      bitaqat := bitaqat ++ ["\t".intercalate ["bitaqa", n, kitabaMajmua m.dharrat c,
+        if AqdMuqtarih.bitaqaMaqbula r kd.2 f c then "مقبولة" else "مردودة"]]
+    | none => throw s!"صيغةٌ مجهولة: {n}"
+  pure (satrat ++
+    ["\t".intercalate ["qubul", kitabaMajmua m.dharrat maqbul, kitabaMajmua m.dharrat mardud],
+     "\t".intercalate ["taghtiya", adad kd.1, adad r, adad hadd, toString ws.length]] ++ bitaqat ++
+    (if sanad then ["\t".intercalate ["sanad", "adawat_mulhaq.tsv", Jisr.AdawatMulhaq.basma,
+      kitabaMajmua m.dharrat (SanadMudaa.qinaSanad Jisr.AdawatMulhaq.arqam m.dharrat)]] else []))
+
 def tahmil (args : List String) : IO (Except String (Mudakhkhal × List String)) := do
   match args with
   | "--sullam" :: toks => pure (.ok (mudakhkhalSullam, toks))
@@ -306,6 +369,19 @@ def main (args : List String) : IO UInt32 := do
       return 2
     | .ok (m, toks) =>
       match tashgheelIktimal m toks with
+      | .ok ls => do
+        for l in ls do IO.println l
+        return 0
+      | .error e => do
+        IO.eprintln s!"naqis: {e}"
+        return 2
+  if let "--aqd" :: rest := args then
+    match ← tahmil rest with
+    | .error e => do
+      IO.eprintln s!"naqis: {e}"
+      return 2
+    | .ok (m, toks) =>
+      match tashgheelAqd m toks with
       | .ok ls => do
         for l in ls do IO.println l
         return 0
