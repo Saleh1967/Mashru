@@ -265,6 +265,7 @@ import Nizam.NaqisSullam
 import Nizam.NaqisTaallum
 import Nizam.NaqisWiratha
 import Nizam.NaqisIkhtiar
+import Nizam.IktimalLuqta
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7828,3 +7829,26 @@ import Nizam.NaqisIkhtiar
 #print axioms Nizam.NaqisIkhtiar.shahid_aswa
 #print axioms Nizam.NaqisIkhtiar.shahid_yufarriq
 #print axioms Nizam.NaqisIkhtiar.shahid_la_tafrid
+#print axioms Nizam.IktimalLuqta.musaddaq_iff
+#print axioms Nizam.IktimalLuqta.mumtani_iff
+#print axioms Nizam.IktimalLuqta.muallaq_bitaqat
+#print axioms Nizam.IktimalLuqta.thulathiyya
+#print axioms Nizam.IktimalLuqta.la_baqiya_khafiyya
+#print axioms Nizam.IktimalLuqta.thalith_mawjud
+#print axioms Nizam.IktimalLuqta.taqsim
+#print axioms Nizam.IktimalLuqta.taghtiya_tamma_iff
+#print axioms Nizam.IktimalLuqta.shart_harfi_farigh
+#print axioms Nizam.IktimalLuqta.tawqi_laysa_istiqlal
+#print axioms Nizam.IktimalLuqta.alam_istiqlal_la_yurfa
+#print axioms Nizam.IktimalLuqta.silsila_tuayyin
+#print axioms Nizam.IktimalLuqta.bila_fard_la_tuayyin
+#print axioms Nizam.IktimalLuqta.waqf_sitt
+#print axioms Nizam.IktimalLuqta.la_alam_bila_muwarrid
+#print axioms Nizam.IktimalLuqta.taarud_khafi
+#print axioms Nizam.IktimalLuqta.musaddaq_yabqa
+#print axioms Nizam.IktimalLuqta.mumtani_thabit
+#print axioms Nizam.IktimalLuqta.taghtiya_la_tanqus
+#print axioms Nizam.IktimalLuqta.mumtani_adad_thabit
+#print axioms Nizam.IktimalLuqta.dhayl_la_yazid
+#print axioms Nizam.IktimalLuqta.bitaqa_tusaddiq
+#print axioms Nizam.IktimalLuqta.shart_manfi_lazim

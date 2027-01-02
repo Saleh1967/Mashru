@@ -13720,5 +13720,65 @@
   "milaf": "Qari/Naqis.lean",
   "min": "if let some t := other.head? then",
   "ila": "if let some t := other.tail.head? then"
+ },
+ {
+  "ism": "P2399_iktimal_mumtani_muallaq",
+  "milaf": "Nizam/IktimalLuqta.lean",
+  "min": "    | [] => .mumtani\n",
+  "ila": "    | [] => .muallaq []\n"
+ },
+ {
+  "ism": "P2400_iktimal_musaddaq_bil_manfi",
+  "milaf": "Nizam/IktimalLuqta.lean",
+  "min": "  if qima (fun i => K.testBit i) f then .musaddaq",
+  "ila": "  if qima (fun i => (K ||| D).testBit i) f then .musaddaq"
+ },
+ {
+  "ism": "P2401_iktimal_ras_bila_silsila",
+  "milaf": "Nizam/IktimalLuqta.lean",
+  "min": "  | c :: r => H (ras H r) c",
+  "ila": "  | c :: _ => H 0 c"
+ },
+ {
+  "ism": "P2402_iktimal_tartib_alam",
+  "milaf": "Nizam/IktimalLuqta.lean",
+  "min": "(a.tasdiq = true → a.alam = true)",
+  "ila": "(a.tasdiq = true → a.tasdiq = true)"
+ },
+ {
+  "ism": "P2403_iktimal_shuhud_mukarrar",
+  "milaf": "Nizam/IktimalLuqta.lean",
+  "min": "⟨lisan, \"lisan\"⟩, ⟨maqayis",
+  "ila": "⟨mukhassas, \"lisan\"⟩, ⟨maqayis"
+ },
+ {
+  "ism": "P2404_iktimal_qari_mumtani",
+  "milaf": "Qari/Naqis.lean",
+  "min": "    | .mumtani => n ++ \"\\tممتنعة\\t-\"",
+  "ila": "    | .mumtani => n ++ \"\\tمعلَّقة\\t-\""
+ },
+ {
+  "ism": "P2405_iktimal_qari_adad",
+  "milaf": "Qari/Naqis.lean",
+  "min": "adad IktimalLuqta.huwaMuallaq, adad IktimalLuqta.huwaMumtani, toString ws.length]",
+  "ila": "adad IktimalLuqta.huwaMumtani, adad IktimalLuqta.huwaMuallaq, toString ws.length]"
+ },
+ {
+  "ism": "P2406_iktimal_qari_ataba",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if NTP.Silsila.yuqbalS 2 NTP.SilsilaMaajim.shajara",
+  "ila": "if NTP.Silsila.yuqbalS 1 NTP.SilsilaMaajim.shajara"
+ },
+ {
+  "ism": "P2407_iktimal_qari_bitaqat",
+  "milaf": "Qari/Naqis.lean",
+  "min": "\"|\".intercalate (l.eraseDups.map (kitabaMajmua m.dharrat))",
+  "ila": "\"|\".intercalate ((l.take 1).map (kitabaMajmua m.dharrat))"
+ },
+ {
+  "ism": "P2408_iktimal_qari_taarud",
+  "milaf": "Qari/Naqis.lean",
+  "min": "toString (ws.filter (IktimalLuqta.mutaarid kd.1 kd.2)).length",
+  "ila": "toString (ws.filter (IktimalLuqta.mutaarid kd.1 0)).length"
  }
 ]
