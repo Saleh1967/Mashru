@@ -3,7 +3,7 @@ open SLGE.Law Nizam.AwzanMabniya Nizam.BitaqaNaqis
 
 /-! ## الأوزانُ المبنيّة وطبقةُ المفهوم: تطبيقاتٌ مغلقة
 
-الحالةُ 0 (الابتداء)، والخليّةُ 32 («كَ»)، والحالةُ 1 بعدها موقوفٌ عليها؛ والبطاقةُ ⟨5,0,0,0⟩ على المطلوب [0,1,2]؛ والعقدةُ `Madlul.Tayin.Khawass`
+الحالةُ 0 (الابتداء)، والخليّةُ 32 («كَ»)، والحالةُ 1 بعدها موقوفٌ عليها؛ والبطاقةُ ⟨5,0,0,0⟩ على المطلوب [0,1,2]، وبطاقتا أبٍ وابنٍ صغيرتان للوراثة؛ والعقدةُ `Madlul.Tayin.Khawass`
 بلا حكمٍ في خواصّها على الإنسان. وحدُّ هذه الشواهد: تُثبت أنّ فروضَ كلِّ مبرهنةٍ تجتمع على هذه المعطيات، لا أنّ المبرهنةَ مفيدة. -/
 
 theorem w1 : ikmal 1 1 = some [] := by decide
@@ -35,7 +35,17 @@ shahid naqis_iff ⟨5, 0, 0, 0⟩ [0, 1, 2] 2
 shahid testBit_qat 5 7 1
 shahid tamm_iff ⟨7, 0, 0, 0⟩ [0, 1, 2]
 shahid qabiliyya_la_tukmil ⟨5, 0, 0, 0⟩ 1 1 [0]
-shahid wiratha_la_tazid ⟨1, 0, 0, 0⟩ ⟨4, 0, 0, 0⟩ [0, 1, 2] 1 (by decide)
+shahid wiratha_la_tazid ⟨1, 0, 0, 0⟩ ⟨4, 0, 0, 0⟩ [0, 1, 2] 1 (by decide) (by decide)
+shahid warith_khawass ⟨1, 0, 0, 0⟩ ⟨4, 0, 0, 0⟩ 0
+shahid warith_mawani ⟨0, 0, 0, 1⟩ ⟨1, 0, 0, 0⟩ 0
+shahid wiratha_la_yunaqid ⟨0, 0, 0, 1⟩ ⟨1, 0, 0, 0⟩ 0 (by decide)
+shahid wiratha_yabutt ⟨0, 0, 0, 0⟩ ⟨1, 0, 0, 0⟩ 0 (by decide)
+shahid muwafiq_wafq .insan (fun _ => .naam) .taghadhdhi
+shahid mukhalif_khilaf .insan (fun _ => .la) .taghadhdhi
+shahid matlub_batt .insan .taghadhdhi
+shahid warith_battQ .insan ⟨.naam, .laHukm, .laHukm, .laHukm, .laHukm, []⟩ ⟨.la, .naam, .laHukm, .laHukm, .laHukm, []⟩
+shahid taarud_iff ⟨1, 0, 0, 1⟩ [0]
+shahid wasil_awzan 0 0
 shahid bitaqa_wiratha .insan ⟨.laHukm, .laHukm, .laHukm, .laHukm, .laHukm, []⟩
 shahid murakhkhas_bitaqa .insan ⟨.laHukm, .laHukm, .laHukm, .laHukm, .laHukm, []⟩
 shahid mardud_bitaqa .insan ⟨.laHukm, .laHukm, .laHukm, .laHukm, .laHukm, []⟩

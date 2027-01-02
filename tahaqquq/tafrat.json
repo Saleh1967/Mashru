@@ -13802,8 +13802,8 @@
  {
   "ism": "P2412_bitaqa_warith_wa",
   "milaf": "Nizam/BitaqaNaqis.lean",
-  "min": "khawass := ab.khawass ||| ibn.khawass",
-  "ila": "khawass := ab.khawass &&& ibn.khawass"
+  "min": "khawass := ab.khawass ||| Naqis.qat (ab.khawass ||| ab.mawani) ibn.khawass",
+  "ila": "khawass := ab.khawass &&& Naqis.qat (ab.khawass ||| ab.mawani) ibn.khawass"
  },
  {
   "ism": "P2413_bitaqa_mawani_maalum",
@@ -13820,14 +13820,14 @@
  {
   "ism": "P2415_qari_bitaqa_farigh",
   "milaf": "Qari/Naqis.lean",
-  "min": "pure (if r = [] then \"-\" else",
-  "ila": "pure (if r = [] then \"[]\" else"
+  "min": "pure ((if r = [] then \"-\" else",
+  "ila": "pure ((if r = [] then \"[]\" else"
  },
  {
   "ism": "P2416_qari_awzan_hadd_117",
   "milaf": "Qari/Naqis.lean",
   "min": "| some n => if n < 116 then pure n else throw s!\"خليّةٌ ليست دون 116: {x}\"",
-  "ila": "| some n => if n < 201 then pure n else throw s!\"خليّةٌ ليست دون 116: {x}\""
+  "ila": "| some n => if n < 117 then pure n else throw s!\"خليّةٌ ليست دون 116: {x}\""
  },
  {
   "ism": "P2417_mira_masafa_zaid",
@@ -13864,5 +13864,113 @@
   "milaf": "Qari/Naqis.lean",
   "min": "  let hayy := if q != 96 then \"1\" else \"0\"",
   "ila": "  let hayy := if q != 96 then \"0\" else \"1\""
+ },
+ {
+  "ism": "P2423_bitaqa_warith_bila_qat",
+  "milaf": "Nizam/BitaqaNaqis.lean",
+  "min": "khawass := ab.khawass ||| Naqis.qat (ab.khawass ||| ab.mawani) ibn.khawass",
+  "ila": "khawass := ab.khawass ||| ibn.khawass"
+ },
+ {
+  "ism": "P2424_bitaqa_mawani_ibn_wahdah",
+  "milaf": "Nizam/BitaqaNaqis.lean",
+  "min": "mawani := ab.mawani ||| Naqis.qat (ab.khawass ||| ab.mawani) ibn.mawani",
+  "ila": "mawani := ibn.mawani"
+ },
+ {
+  "ism": "P2425_bitaqa_taarud_aw",
+  "milaf": "Nizam/BitaqaNaqis.lean",
+  "min": "p.any fun j => b.khawass.testBit j && b.mawani.testBit j",
+  "ila": "p.any fun j => b.khawass.testBit j || b.mawani.testBit j"
+ },
+ {
+  "ism": "P2426_muqtarih_sijill_bila_fahs",
+  "milaf": "Nizam/Muqtarih.lean",
+  "min": "| .mudaa b => b != \"\" && sijill.contains b",
+  "ila": "| .mudaa b => b != \"\""
+ },
+ {
+  "ism": "P2427_shahid_qawl_yashhad",
+  "milaf": "Nizam/MuqtarihShahid.lean",
+  "min": "  | .qawl _ => false\n  | .namudhaj => false",
+  "ila": "  | .qawl _ => true\n  | .namudhaj => false"
+ },
+ {
+  "ism": "P2428_shahid_mudaa_bila_sijill",
+  "milaf": "Nizam/MuqtarihShahid.lean",
+  "min": "  | .mudaa b => !b.isEmpty && sijill.contains b",
+  "ila": "  | .mudaa b => !b.isEmpty"
+ },
+ {
+  "ism": "P2429_shahid_fiil_la_yamhu",
+  "milaf": "Nizam/MuqtarihShahid.lean",
+  "min": "if yashhad sijill s.muqtarih then s.muqaddima else { s.muqaddima with sanad := \"\" }",
+  "ila": "if yashhad sijill s.muqtarih then s.muqaddima else s.muqaddima"
+ },
+ {
+  "ism": "P2441_sadd_qabl_adad_maqlub",
+  "milaf": "Nizam/MuqtarihShahid.lean",
+  "min": "decide (adadQina x < adadQina y) || (adadQina x == adadQina y",
+  "ila": "decide (adadQina y < adadQina x) || (adadQina x == adadQina y"
+ },
+ {
+  "ism": "P2442_sadd_lex_maqlub",
+  "milaf": "Nizam/MuqtarihShahid.lean",
+  "min": "  | a :: as, b :: bs => decide (a < b) || (a == b && lexLe as bs)",
+  "ila": "  | a :: as, b :: bs => decide (b < a) || (a == b && lexLe as bs)"
+ },
+ {
+  "ism": "P2443_sadd_bila_tartib",
+  "milaf": "Nizam/MuqtarihShahid.lean",
+  "min": "if qima (fun i => K.testBit i) f then [] else tartibSadd (baqi K D f)",
+  "ila": "if qima (fun i => K.testBit i) f then [] else baqi K D f"
+ },
+ {
+  "ism": "P2444_zawj_bila_kanun",
+  "milaf": "Nizam/MuqtarihShahid.lean",
+  "min": "if kanun p = jawabNawat K D f then none",
+  "ila": "if p = jawabNawat K D f then none"
+ },
+ {
+  "ism": "P2445_zawj_maqlub",
+  "milaf": "Nizam/MuqtarihShahid.lean",
+  "min": "else some ⟨jawabNawat K D f, p⟩",
+  "ila": "else some ⟨p, jawabNawat K D f⟩"
+ },
+ {
+  "ism": "P2446_mithal_zawj_mudaa",
+  "milaf": "Nizam/MuqtarihShahid.lean",
+  "min": "(zawj K D f p).map fun z => ⟨z, .mushtaqNamudhaj⟩",
+  "ila": "(zawj K D f p).map fun z => ⟨z, .mudaa \"x\"⟩"
+ },
+ {
+  "ism": "P2447_qari_basma_haql_khata",
+  "milaf": "Qari/Naqis.lean",
+  "min": "    | \"mudaa\" :: b :: _ => some b",
+  "ila": "    | \"mudaa\" :: _ :: b :: _ => some b"
+ },
+ {
+  "ism": "P2448_qari_azwaj_dakhil_kull",
+  "milaf": "Qari/Naqis.lean",
+  "min": "let dakhil := (Nizam.Muqtarih.bayanatQawaid basamatMakhtuma amthila).length",
+  "ila": "let dakhil := amthila.length"
+ },
+ {
+  "ism": "P2449_qari_sadd_adad_qina",
+  "milaf": "Qari/Naqis.lean",
+  "min": "\",\".intercalate (l.map fun c => toString (MuqtarihShahid.adadQina c))",
+  "ila": "\",\".intercalate (l.map fun c => toString c)"
+ },
+ {
+  "ism": "P2439_qari_bitaqa_bila_warith",
+  "milaf": "Qari/Naqis.lean",
+  "min": "pure (Nizam.BitaqaNaqis.warith ⟨kan, 0, 0, dan⟩ ibn)",
+  "ila": "pure ibn"
+ },
+ {
+  "ism": "P2440_qari_shahid_maalum_hayy",
+  "milaf": "Qari/Naqis.lean",
+  "min": "let K := MuqtarihShahid.maalumMin sij ws",
+  "ila": "let K := MuqtarihShahid.maalumMin sij ws ||| m.k0"
  }
 ]

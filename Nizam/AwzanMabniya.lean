@@ -14,7 +14,10 @@ import Dal.Makharij
 
 وثمّ قولُه (23:01) «ابني … واعد بناء البرهان من lean سيبويه»، فزيد:
 * **مخارجُ سيبويه:** مخرجُ الحامل في القانون (`grp`) هو مخرجُه في `Dal/Makharij.lean` (`grp_sibawayhi`)، والمستثنى ا ي و (`weak_sibawayhi`)،
-  فالتجاورُ اتّحادُ المخرج عند سيبويه (`conflict_sibawayhi`). وقراءةُ «اعد بناء البرهان من lean سيبويه» هذا الوصلَ قراءةُ البنّاء.
+  فالتجاورُ اتّحادُ المخرج عند سيبويه (`conflict_sibawayhi`). وليس التجاورُ بوّابةَ ‎δ‎ الوحيدةَ التي تقرأ الحامل: تقرؤه بوّابةُ الألف
+  (‎a / 4 = 2‎)، وبوّابتا التضعيف (تقابلان الحاملَ بالحامل الذي قبله)، وبوّابةُ المدّ على الجدول `SLGE.maddOf` («وسيطٌ معلَن» في رأس
+  `SLGE/Law.lean`)، وحواملُه ا و ي بعد الفتحة والضمّة والكسرة (`madd_sibawayhi`). فجدولُ المخارج في الأوزان جدولُ سيبويه، وجدولُ المدّ جدولٌ
+  آخر. وقراءةُ «اعد بناء البرهان من lean سيبويه» هذا الوصلَ قراءةُ البنّاء.
 * **أقصرُ إكمالٍ إلى الوقف:** `wasil k q` ⟺ إكمالٌ طولُه ‎k‎ فما دون يقف (`wasil_iff`)، و`ikmal` يبني واحدًا صحيحًا (`ikmal_sahih`، `ikmal_isSome`)،
   وأوّلُ ‎k‎ يبلغ فيه الوقفَ يعطي إكمالًا لا أقصرَ منه (`ikmal_aqsar`، `aqsar_ikmal`)؛ والجدولان `wasilJ`/`ikmalJ` هما الطبقاتُ نفسُها محسوبةً
   مرّةً واحدة (`wasilJ_eq`، `ikmalJ_eq`)، وبهما تحسب الأداة `naqis --awzan`.
@@ -132,8 +135,10 @@ theorem tanabbu_iff (p a : Nat) (hp : p < 97) : a ∈ tanabbu (wahid p) ↔ a < 
 
 /-! ## مخارجُ سيبويه في الأوزان
 
-البوّابةُ الوحيدة في ‎δ‎ التي تقرأ الحامل نفسَه هي التجاور (`conflict`)، ومخرجُه `grp`. وهو مخرجُ الحامل في جدول سيبويه (ج4 ص431) كما أودعه المالك
-في `Dal/Makharij.lean` (`Dal.makhraj`)، وحروفُ العلّة المستثناةُ هي ا ي و بعينها: فأوزانُ هذه الشبكة مبنيّةٌ من مخارج سيبويه لا من جدولٍ آخر. -/
+بوّابةُ التجاور (`conflict`) هي التي تقرأ مخرجَ الحامل (`grp`)، وهو مخرجُه في جدول سيبويه (ج4 ص431) كما أودعه المالك في `Dal/Makharij.lean`
+(`Dal.makhraj`)، وحروفُ العلّة المستثناةُ هي ا ي و بعينها. وغيرُها من بوّابات ‎δ‎ يقرأ الحاملَ نفسَه بلا مخرج: بوّابةُ الألف (‎a / 4 = 2‎)،
+وبوّابتا التضعيف (‎a / 4 = q - 6‎، ‎a / 4 = q - 38‎: الحاملُ هو الذي قبله)، وبوّابةُ المدّ (‎a / 4 = maddOf (q - 1)‎) على جدول `SLGE.maddOf`،
+«وسيطٌ معلَن» في رأس `SLGE/Law.lean`؛ وحواملُه ا و ي (`madd_sibawayhi`). -/
 
 /-- مخرجُ كلّ حاملٍ في القانون هو مخرجُه عند سيبويه. -/
 theorem grp_sibawayhi : ∀ c : Fin 29, grp c.val = (Dal.makhraj c).1 := by decide
@@ -146,13 +151,38 @@ theorem conflict_sibawayhi (k m : Fin 29) :
     conflict k.val m.val = ((Dal.makhraj k).1 == (Dal.makhraj m).1 && k.val != m.val && !weak k.val && !weak m.val) := by
   simp only [conflict, grp_sibawayhi k, grp_sibawayhi m]
 
+/-- **حواملُ جدول المدّ** `SLGE.maddOf`: الألفُ بعد الفتحة، والواوُ بعد الضمّة، والياءُ بعد الكسرة، ولا غيرُها. -/
+theorem madd_sibawayhi :
+    Dal.harf ⟨SLGE.maddOf 0, by decide⟩ = 'ا' ∧ Dal.harf ⟨SLGE.maddOf 1, by decide⟩ = 'و' ∧
+      Dal.harf ⟨SLGE.maddOf 2, by decide⟩ = 'ي' ∧ ∀ h, weak (SLGE.maddOf h) = true := by
+  refine ⟨by decide, by decide, by decide, fun h => ?_⟩
+  unfold SLGE.maddOf
+  split
+  · rfl
+  · split <;> rfl
+
 /-! ## أقصرُ إكمالٍ إلى الوقف (رأسُ النقص، الجزءُ الثاني)
 
-`wasil k q`: من الحالة ‎q‎ يبلغ الوقفَ إكمالٌ طولُه ‎k‎ فما دون، خلاياه دون 116. وهو الأوزانُ نفسُها مقروءةً عكسًا طبقةً طبقة. -/
+`wasil k q`: من الحالة ‎q‎ يبلغ الوقفَ إكمالٌ طولُه ‎k‎ فما دون، خلاياه دون 116. وهو معرَّفٌ على ‎δ‎، وكلُّ طبقةٍ منه تبحث عن وزنٍ 1 إلى حالةٍ
+يبلغ منها ما بقي الوقف (`wasil_awzan`). -/
 
 def wasil : Nat → Nat → Bool
   | 0, q => Fwaqf q
   | k + 1, q => Fwaqf q || (List.range 116).any (fun a => wasil k (δ q a))
+
+/-- **الطبقةُ على الأوزان:** يبلغ الوقفَ بـ‎k + 1‎ إن وقف، أو كان وزنٌ 1 بخليّةٍ دون 116 إلى حالةٍ يبلغ منها بـ‎k‎. -/
+theorem wasil_awzan (k q : Nat) :
+    wasil (k + 1) q = true ↔ Fwaqf q = true ∨ ∃ a < 116, ∃ q', W a q q' = 1 ∧ wasil k q' = true := by
+  simp only [wasil, Bool.or_eq_true, List.any_eq_true, List.mem_range]
+  constructor
+  · rintro (h | ⟨a, ha, h⟩)
+    · exact .inl h
+    · exact .inr ⟨a, ha, δ q a, by simp [W], h⟩
+  · rintro (h | ⟨a, ha, q', hw, h⟩)
+    · exact .inl h
+    · refine .inr ⟨a, ha, ?_⟩
+      have : δ q a = q' := by unfold W at hw; split at hw <;> simp_all
+      rw [this]; exact h
 
 /-- إكمالٌ يُبنى من الطبقات نفسها: أوّلُ خليّةٍ تُبقي الوصولَ ممكنًا. -/
 def ikmal : Nat → Nat → Option (List Nat)

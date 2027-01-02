@@ -2,7 +2,7 @@ namespace Yad.Muqtarih
 open SLGE.Law Nizam.AwzanMabniya Nizam.Muqtarih
 
 /-! ## المقترِحُ المنضبط: تطبيقاتٌ مغلقة
-الفاحصُ `(· < 2)` على القائمة [0, 3]، والحالةُ 0 والخليّةُ 32 («كَ»)، والدرجاتُ الثابتة؛ والمثالُ المودَعُ ببصمة "b". وحدُّ هذه الشواهد: تُثبت
+الفاحصُ `(· < 2)` على القائمة [0, 3]، والحالةُ 0 والخليّةُ 32 («كَ»)، والدرجاتُ الثابتة؛ والمثالُ المودَعُ ببصمة "b" في سجلٍّ هي وحدها فيه. وحدُّ هذه الشواهد: تُثبت
 أنّ فروضَ كلِّ مبرهنةٍ تجتمع على هذه المعطيات، لا أنّ المبرهنةَ مفيدة. -/
 
 def m0 : Mithal Nat := ⟨0, .mudaa "b"⟩
@@ -18,6 +18,7 @@ shahid ikhtar_none_iff (fun _ => 0) []
 shahid ikhtar_la_yumit (fun _ => 0) 0 (hayya 0).head! (by decide)
 shahid tawlid_hayy (fun _ _ => 0) 1 0 (by decide)
 shahid tawlid_khalaya (fun _ _ => 0) 1 0 (tawlid (fun _ _ => 0) 1 0).head! (by decide)
-shahid bayanat_la_namudhaj [m0] m0 (List.mem_filter.2 ⟨List.mem_singleton_self _, by decide⟩)
-shahid bayanat_bila_namudhaj [m0]
-shahid fahis_mustaqill (fun l => l.length) [m0] [m0] rfl
+shahid bayanat_la_namudhaj ["b"] [m0] m0 (List.mem_filter.2 ⟨List.mem_singleton_self _, by decide⟩)
+shahid bayanat_makhtum ["b"] [m0] m0 (List.mem_filter.2 ⟨List.mem_singleton_self _, by decide⟩)
+shahid bayanat_bila_namudhaj ["b"] [m0]
+shahid fahis_mustaqill ["b"] (fun l => l.length) [m0] [m0] rfl

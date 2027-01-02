@@ -9,16 +9,20 @@ import Nizam.AwzanMabniya
 
 **ما يُبرهَن** (بلا `sorry` ولا مسلّمةٍ جديدة؛ والمقابلةُ بأسماء المرفق قراءةُ البنّاء):
 
-١. **البوّابة** (نظيرُ «واجهة العقد المكتوبة» §٢ في المرفق): لكلّ فاحصٍ وكلّ قائمةٍ يقترحها أيُّ مقترِح، المقبولُ ما يقبله الفاحص
-   (`la_tarkhis_kadhib`)، وكلُّ مقترَحٍ مقبولٌ أو مردودٌ إلى النقص لا ثالثَ ولا ضائع (`la_daya`، `la_yajtamian`)، وحكمُ الفاحص على مقترَحٍ
+١. **البوّابة** (نظيرُ «واجهة العقد المكتوبة» §٢ في المرفق): لكلّ فاحصٍ وكلّ قائمةٍ يقترحها أيُّ مقترِح، كلُّ مقبولٍ يقبله الفاحص
+   (`la_tarkhis_kadhib`، في هذا الاتّجاه وحده)، وكلُّ مقترَحٍ مقبولٌ أو مردودٌ إلى النقص لا ثالثَ ولا ضائع (`la_daya`، `la_yajtamian`)، وحكمُ الفاحص على مقترَحٍ
    لا يتبع المقترِح (`hukm_la_yatbau`). فـ«يستحيل `false_license`» في المرفق **صادقٌ بالتعريف** لأيّ بوّابةٍ هذه صورتُها، لا بتدريب.
 ٢. **فكُّ التوليد بالقناع** (نظيرُ «Constrained Decoding» §٢): لكلّ دالّةِ درجاتٍ على الخلايا (متعلَّمةٍ أو عشوائيّة) أعلى خليّةٍ داخل قناع
-   القانون `hayya` لا تُميت (`ikhtar_la_yumit`)، والقناعُ هو رأسُ النقص في الأوزان المبنيّة بعينه (`hayya_tanabbu`)، وتوليدُ ‎k‎ خلايا خطوةً
-   خطوةً بأيّ درجاتٍ في كلّ خطوة لا يبلغ الحالةَ الميّتة (`tawlid_hayy`)، ولا يُختار شيءٌ من قائمةٍ خالية (`ikhtar_none_iff`).
+   القانون `hayya` لا تُميت (`ikhtar_la_yumit`)، والقناعُ هو رأسُ النقص في الأوزان المبنيّة بعينه لكلّ حالةٍ دون 97 (`hayya_tanabbu`)،
+   والتوليدُ خطوةً خطوةً بأيّ درجاتٍ في كلّ خطوة، من حالةٍ غيرِ الميّتة، لا يبلغ الحالةَ الميّتة (`tawlid_hayy`)، ولا يُختار شيءٌ من قائمةٍ خالية
+   (`ikhtar_none_iff`). **وحدُّه:** التوليدُ يقف قبل ‎k‎ خلايا حيث لا خليّةَ حيّة (الحالة 35 مثلًا: `naqis --tawlid 5 4` يقف بعد ثلاث خلايا)،
+   فـ‎k‎ حدٌّ أعلى لا طول.
 ٣. **لا يشهد النموذجُ لنفسه** (نظيرُ «نسبُ التدريب … `model_derived`» §٣): المثالُ مودَعٌ ببصمته أو مشتقٌّ من النموذج؛ وبياناتُ القواعد ما كان
-   مودَعًا بصمتُه غيرُ فارغة (`bayanat_la_namudhaj`)، وفاحصٌ يُبنى منها لا يتغيّر بزيادة ما اشتقّه النموذج أو حذفِه (`fahis_mustaqill`).
+   مودَعًا بصمتُه غيرُ فارغةٍ وهي في السجلّ المعطى (`bayanat_makhtum`)، فليس فيها ما اشتقّه النموذج (`bayanat_la_namudhaj`)، وفاحصٌ يُبنى منها لا
+   يتغيّر بزيادة ما اشتقّه النموذج أو حذفِه (`fahis_mustaqill`). **والسجلُّ معاملٌ:** لا يُفحص هنا أنّه سجلُّ `mudaat/sijill.json` المختوم؛
+   والأداةُ في `Nizam/MuqtarihShahid.lean` تمرّر بصماتِ `Faahis/SijillMakhtum.lean`. وكان `yaslahQaida` قبل هذا التصحيح يقبل أيَّ بصمةٍ غيرِ فارغة.
 
-**ما لا يُبرهَن هنا:** DPO وRLVR و«مكافأةُ العملية» و«غسيلُ الفاحق» (§٣–§٥ في المرفق، ولفظُه «الفاحق») خواصُّ تدريبٍ لا تُبرهَن على تعريف؛ ولا رأسَ متعلَّمًا
+**ما لا يُبرهَن هنا:** DPO وRLVR و«مكافأة العملية» و«غسيلُ الفاحق» (§٣–§٥ في المرفق، ولفظُه «الفاحق») خواصُّ تدريبٍ لا تُبرهَن على تعريف؛ ولا رأسَ متعلَّمًا
 في المستودع؛ والذرّاتُ في البوّابة معطاة.
 -/
 
@@ -137,31 +141,43 @@ structure Mithal (α : Type) where
   qawl : α
   masdar : Masdar
 
-/-- يصلح مثالًا للقواعد: مودَعٌ ببصمةٍ غيرِ فارغة. -/
-def yaslahQaida {α : Type} (m : Mithal α) : Bool :=
+/-- يصلح مثالًا للقواعد: مودَعٌ ببصمةٍ غيرِ فارغةٍ في السجلّ `sijill`. -/
+def yaslahQaida {α : Type} (sijill : List String) (m : Mithal α) : Bool :=
   match m.masdar with
-  | .mudaa b => b != ""
+  | .mudaa b => b != "" && sijill.contains b
   | .mushtaqNamudhaj => false
 
-def bayanatQawaid {α : Type} (d : List (Mithal α)) : List (Mithal α) := d.filter yaslahQaida
+def bayanatQawaid {α : Type} (sijill : List String) (d : List (Mithal α)) : List (Mithal α) := d.filter (yaslahQaida sijill)
 
-theorem bayanat_la_namudhaj {α : Type} (d : List (Mithal α)) (m : Mithal α) (h : m ∈ bayanatQawaid d) :
-    m.masdar ≠ .mushtaqNamudhaj := by
+theorem bayanat_la_namudhaj {α : Type} (sijill : List String) (d : List (Mithal α)) (m : Mithal α)
+    (h : m ∈ bayanatQawaid sijill d) : m.masdar ≠ .mushtaqNamudhaj := by
   simp only [bayanatQawaid, List.mem_filter] at h
   intro e; simp [yaslahQaida, e] at h
 
+/-- **بياناتُ القواعد مختومة:** كلُّ مثالٍ فيها مودَعٌ ببصمةٍ غيرِ فارغةٍ في السجلّ. -/
+theorem bayanat_makhtum {α : Type} (sijill : List String) (d : List (Mithal α)) (m : Mithal α)
+    (h : m ∈ bayanatQawaid sijill d) : ∃ b, m.masdar = .mudaa b ∧ b ≠ "" ∧ b ∈ sijill := by
+  simp only [bayanatQawaid, List.mem_filter] at h
+  obtain ⟨_, h⟩ := h
+  unfold yaslahQaida at h
+  split at h
+  · rename_i b e
+    simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, List.contains_iff_mem] at h
+    exact ⟨b, e, h.1, h.2⟩
+  · simp at h
+
 /-- حذفُ ما اشتقّه النموذجُ لا يغيّر بياناتِ القواعد. -/
-theorem bayanat_bila_namudhaj {α : Type} (d : List (Mithal α)) :
-    bayanatQawaid (d.filter (fun m => m.masdar != .mushtaqNamudhaj)) = bayanatQawaid d := by
+theorem bayanat_bila_namudhaj {α : Type} (sijill : List String) (d : List (Mithal α)) :
+    bayanatQawaid sijill (d.filter (fun m => m.masdar != .mushtaqNamudhaj)) = bayanatQawaid sijill d := by
   simp only [bayanatQawaid, List.filter_filter]
   apply List.filter_congr
   intro m _
   cases hm : m.masdar <;> simp [yaslahQaida, hm]
 
 /-- **فاحصٌ يُبنى من بيانات القواعد مستقلٌّ عمّا اشتقّه النموذج:** بياناتٌ تختلف فيما اشتقّه وحده تعطي الفاحصَ نفسَه. -/
-theorem fahis_mustaqill {α β : Type} (bina : List (Mithal α) → β) (d₁ d₂ : List (Mithal α))
+theorem fahis_mustaqill {α β : Type} (sijill : List String) (bina : List (Mithal α) → β) (d₁ d₂ : List (Mithal α))
     (h : d₁.filter (fun m => m.masdar != .mushtaqNamudhaj) = d₂.filter (fun m => m.masdar != .mushtaqNamudhaj)) :
-    bina (bayanatQawaid d₁) = bina (bayanatQawaid d₂) := by
-  rw [← bayanat_bila_namudhaj d₁, ← bayanat_bila_namudhaj d₂, h]
+    bina (bayanatQawaid sijill d₁) = bina (bayanatQawaid sijill d₂) := by
+  rw [← bayanat_bila_namudhaj sijill d₁, ← bayanat_bila_namudhaj sijill d₂, h]
 
 end Nizam.Muqtarih
