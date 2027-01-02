@@ -266,6 +266,7 @@ import Nizam.NaqisTaallum
 import Nizam.NaqisWiratha
 import Nizam.NaqisIkhtiar
 import Nizam.IktimalLuqta
+import Nizam.TartibShahid
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7852,3 +7853,29 @@ import Nizam.IktimalLuqta
 #print axioms Nizam.IktimalLuqta.dhayl_la_yazid
 #print axioms Nizam.IktimalLuqta.bitaqa_tusaddiq
 #print axioms Nizam.IktimalLuqta.shart_manfi_lazim
+#print axioms Nizam.TartibShahid.hulul_salih
+#print axioms Nizam.TartibShahid.le3_refl
+#print axioms Nizam.TartibShahid.le3_total
+#print axioms Nizam.TartibShahid.le3_trans
+#print axioms Nizam.TartibShahid.le3_antisymm
+#print axioms Nizam.TartibShahid.adna_none_iff
+#print axioms Nizam.TartibShahid.adna_adna
+#print axioms Nizam.TartibShahid.sadd_laSadd_iff
+#print axioms Nizam.TartibShahid.sadd_wahid
+#print axioms Nizam.TartibShahid.sadd_muallaq
+#print axioms Nizam.TartibShahid.sadd_la_yatbau_dhati
+#print axioms Nizam.TartibShahid.saqf_le
+#print axioms Nizam.TartibShahid.saqf_jam
+#print axioms Nizam.TartibShahid.yaqin_iff
+#print axioms Nizam.TartibShahid.ray_iff
+#print axioms Nizam.TartibShahid.jam_la_yarfa
+#print axioms Nizam.TartibShahid.afdal_la_inikas
+#print axioms Nizam.TartibShahid.afdal_la_tanazur
+#print axioms Nizam.TartibShahid.afdal_taaddi
+#print axioms Nizam.TartibShahid.mardud_la_yufaddal
+#print axioms Nizam.TartibShahid.mem_azwaj
+#print axioms Nizam.TartibShahid.ishara_la_tatbau_daraja
+#print axioms Nizam.TartibShahid.mukhtar_la_yufdal
+#print axioms Nizam.TartibShahid.shahid_sadd
+#print axioms Nizam.TartibShahid.shahid_martaba
+#print axioms Nizam.TartibShahid.shahid_azwaj

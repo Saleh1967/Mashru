@@ -1,0 +1,11 @@
+namespace Yad.TartibShahid
+open Nizam.TartibShahid
+
+/-! ما فرضاه تفضيلان متتاليان: مقبولٌ بأسوأ 1، ثمّ 2، ثمّ 3. -/
+def a : Iqtirah := ⟨true, 1, 0, 0⟩
+def b : Iqtirah := ⟨true, 2, 0, 0⟩
+def c : Iqtirah := ⟨true, 3, 0, 0⟩
+theorem hab : afdal a b := by decide
+theorem hbc : afdal b c := by decide
+shahid afdal_taaddi a b c hab hbc
+end Yad.TartibShahid
