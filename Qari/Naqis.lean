@@ -34,7 +34,7 @@ import Nizam.SanadMudaa
       المعلوم والمودَع كلِّه، وبعد الاعتماد الذاتيّ على المعلوم قبل الدورات (`iitimad`)؛ ثمّ `qubul⇥{المقبول}⇥{المردود}`، ثمّ `taghtiya⇥قبل⇥بعد⇥الحدّ⇥الكلّ` (عددُ المصدَّق في كلٍّ)،
       ثمّ لكلّ بطاقةٍ `bitaqa⇥الاسم⇥{ذرّاتها}⇥مقبولة|مردودة` (`bitaqaMaqbula` على المعلوم بعد الدورات).
       و`^@mulhaq` يزيد في المودَع ما اسمُه من الذرّات رقمُ صفٍّ في ملحق الأدوات المختوم (`Nizam.SanadMudaa.qinaSanad` على `Jisr.AdawatMulhaq.arqam`: «م1»، «م2»)،
-      ويُطبع آخرًا `sanad⇥adawat_mulhaq.tsv⇥بصمتُه⇥{ما له سندٌ فيه}`؛ و`^@` بغير هذا الاسم خطأ (لا مودَعَ سندٍ غيرُه).
+      ويُطبع آخرًا `sanad⇥adawat_mulhaq.tsv⇥بصمتُه⇥{ما له سندٌ فيه}` (والبصمةُ ثابتُ الجدول المولَّد `Jisr.AdawatMulhaq.basma`، ولا تقرأ الأداةُ المودَعَ ولا السجلَّ وقتَ التشغيل)؛ و`^@` بغير هذا الاسم خطأ (لا مودَعَ سندٍ غيرُه).
   `-ذرّة` تسحب ذرّةً من الحيّ، و`+ذرّة` تضيفها، و`!ذرّة` تمنعها (منفيّة: لا تدخل إصلاحًا).
 لكلّ صيغةٍ سطرٌ بحقوله مفصولةً بجدولة: الاسم، والحكم (تامّة: يكمل بما هو حيّ، ناقصة: لها إصلاح، ممتنعة: لا إصلاح بلا منفيّ)، والإصلاحاتُ الدنيا
 `{أ,ب}|{ج}`، واللازمُ (ما في كلّ إصلاح)، والممكنُ (ما في بعضها)؛ وما لا شيء فيه «-».
@@ -305,7 +305,7 @@ def tashgheelAqd (m : Mudakhkhal) (toks : List String) : Except String (List Str
   let mut sanad := false
   for t in toks do
     if t == "^@mulhaq" then
-      if !SanadMudaa.makhtum then throw "مودَعُ السند ليس في السجلّ المختوم: adawat_mulhaq.tsv"
+      if !SanadMudaa.makhtum then throw "سطرُ مودَع السند ليس في السجلّ المضمَّن عند البناء: adawat_mulhaq.tsv"
       w := w ||| SanadMudaa.qinaSanad Jisr.AdawatMulhaq.arqam m.dharrat
       sanad := true
     else if t.startsWith "^@" then
