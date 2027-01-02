@@ -4,6 +4,7 @@ import Nizam.NaqisWiratha
 import Nizam.NaqisIkhtiar
 import Nizam.AwzanMabniya
 import Nizam.BitaqaNaqis
+import Nizam.IktimalLuqta
 
 /-!
 # الأداة `naqis`: صيغةٌ موجبةٌ من مسارات ← حكمُها وإصلاحُها الأدنى واللازمُ والممكن
@@ -28,6 +29,10 @@ import Nizam.BitaqaNaqis
   naqis --ikhtar <جدول.tsv>|--sullam [@ذرّات=1|0|? ...] [~ذرّات ...]   اختيارُ الشاهد التالي (`Nizam/NaqisIkhtiar.lean`): بعد الملاحظات `@…` (كما في `--taallum`) يُطبع لكلّ مرشَّحٍ
       `~أ,ب` (عالمٌ ذرّاتُه الصادقة أ وب؛ و`~` وحدها العالمُ الفارغ) سطرٌ «المرشَّح⇥أسوأُ ما يبقى من الفضاء إن كانت أيُّ فرضيّةٍ باقيةٍ هي الصادقة»، ثمّ سطرُ
       `ikhtar⇥المختار⇥أسوؤه`: أوّلُ ما أصغرُ أسوئه (أدنى الأسوأ في خطوةٍ واحدة لا في تسلسل)، و`ikhtar⇥-⇥-` إن لم يكن مرشَّحٌ أو كان الفضاءُ فارغًا. وغيرُ `@` و`~` وسيطٌ مجهول.
+  naqis --iktimal <جدول.tsv>|--sullam [±ذرّة|!ذرّة ...]   الاكتمالُ عند لقطة (`Nizam/IktimalLuqta.lean`): لكلّ صيغةٍ سطرٌ «الاسم⇥القرار⇥البطاقات» — القرارُ
+      `Nizam.IktimalLuqta.qarar`: مصدَّقة، أو معلَّقة ببطاقاتها (الإصلاحاتُ الدنيا)، أو ممتنعة (لا بطاقةَ تُغلقها) —، ثمّ سطرُ العدّ
+      `taghtiya⇥مصدَّق⇥معلَّق⇥ممتنع⇥الكلّ` (`adadQ`؛ والثلاثةُ مجموعُها الكلّ: `taqsim`)، ثمّ سطرُ `istiqlal⇥عدُّ السجلّ⇥عدُّ الشجرة⇥مرفوع|غير_مرفوع`
+      للمعاجم الأربعة المختومة عند العتبة 2 (`NTP.Silsila.yuqbalS`)؛ وقبله سطرُ `taarud⇥عددُ الصيغ التي فيها ذرّةٌ حيّةٌ منفيّة` (`Nizam.Baqi.natija`؛ والقرارُ لا يراها).
   `-ذرّة` تسحب ذرّةً من الحيّ، و`+ذرّة` تضيفها، و`!ذرّة` تمنعها (منفيّة: لا تدخل إصلاحًا).
 لكلّ صيغةٍ سطرٌ بحقوله مفصولةً بجدولة: الاسم، والحكم (تامّة: يكمل بما هو حيّ، ناقصة: لها إصلاح، ممتنعة: لا إصلاح بلا منفيّ)، والإصلاحاتُ الدنيا
 `{أ,ب}|{ج}`، واللازمُ (ما في كلّ إصلاح)، والممكنُ (ما في بعضها)؛ وما لا شيء فيه «-».
@@ -113,6 +118,35 @@ def satr (d : List String) (K D : Nat) (n : String) (ps : List (List String)) : 
   let islah := if b.isEmpty then "-" else "|".intercalate (b.map (kitabaMajmua d))
   let lz := if b.isEmpty then 0 else lazimMask b
   pure ("\t".intercalate [n, hukm, islah, wasfMask d lz, wasfMask d (mumkinMask b)])
+
+/-- سطورُ الاكتمال عند لقطة: القرارُ ببطاقاته لكلّ صيغة، ثمّ العدّ، ثمّ علمُ الاستقلال. -/
+def tashgheelIktimal (m : Mudakhkhal) (toks : List String) : Except String (List String) := do
+  let mut kd : Nat × Nat := (m.k0, 0)
+  for t in toks do
+    kd ← tabbiq m.dharrat kd t
+  let mut fs : List (String × Sigha) := []
+  for (n, ps) in m.siyagh do
+    let mut ids : List (List Nat) := []
+    for p in ps do
+      let mut q : List Nat := []
+      for a in p do
+        q := q ++ [← raqm m.dharrat a]
+      ids := ids ++ [q]
+    fs := fs ++ [(n, sighaOf ids)]
+  let satrat := fs.map fun (n, f) =>
+    match IktimalLuqta.qarar kd.1 kd.2 f with
+    | .musaddaq => n ++ "\tمصدَّقة\t-"
+    | .muallaq l => n ++ "\tمعلَّقة\t" ++ "|".intercalate (l.eraseDups.map (kitabaMajmua m.dharrat))
+    | .mumtani => n ++ "\tممتنعة\t-"
+  let ws := fs.map (·.2)
+  let adad := fun p => toString (IktimalLuqta.adadQ p kd.1 kd.2 ws)
+  let sh := IktimalLuqta.shuhudArbaa
+  let shajara := NTP.Silsila.adadS NTP.SilsilaMaajim.shajara NTP.SilsilaMaajim.waqud (sh.map (·.masdar))
+  pure (satrat ++
+    ["\t".intercalate ["taghtiya", adad IktimalLuqta.huwaMusaddaq, adad IktimalLuqta.huwaMuallaq, adad IktimalLuqta.huwaMumtani, toString ws.length],
+     "taarud\t" ++ toString (ws.filter (IktimalLuqta.mutaarid kd.1 kd.2)).length,
+     "\t".intercalate ["istiqlal", toString (NTP.adad sh), toString shajara,
+       if NTP.Silsila.yuqbalS 2 NTP.SilsilaMaajim.shajara NTP.SilsilaMaajim.waqud sh then "مرفوع" else "غير_مرفوع"]])
 
 def tashgheel (m : Mudakhkhal) (toks : List String) : Except String (List String) := do
   let mut kd : Nat × Nat := (m.k0, 0)
@@ -313,6 +347,19 @@ def main (args : List String) : IO UInt32 := do
       for q in [Madlul.Tayin.Qism.jamad, .nabat, .hayawan, .insan] do
         IO.println (satrWiratha k q)
       return 0
+  if let "--iktimal" :: rest := args then
+    match ← tahmil rest with
+    | .error e => do
+      IO.eprintln s!"naqis: {e}"
+      return 2
+    | .ok (m, toks) =>
+      match tashgheelIktimal m toks with
+      | .ok ls => do
+        for l in ls do IO.println l
+        return 0
+      | .error e => do
+        IO.eprintln s!"naqis: {e}"
+        return 2
   if let "--ikhtar" :: rest := args then
     match ← tahmil rest with
     | .error e => do

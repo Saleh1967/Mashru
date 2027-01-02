@@ -3,6 +3,8 @@
  "khulasa": {
   "wahdat": 569,
   "muwazzafa": 401,
+  "wahdat": 568,
+  "muwazzafa": 400,
   "ghayr_muwazzafa": 168,
   "mudaat": 67,
   "mudaat_ghayr_mustamala": 14,
@@ -25,6 +27,7 @@
    "mufrad": 34,
    "nabtBridge": 20,
    "naqis": 68,
+   "naqis": 70,
    "qanunJadwal": 4,
    "qari": 62,
    "rabt": 85,
@@ -1612,7 +1615,8 @@
    "jabr"
   ],
   "Dal.WaqfSibawayhi": [
-   "jabr"
+   "jabr",
+   "naqis"
   ],
   "Dal.WaqfSibawayhiDawabit": [],
   "Dal.WaqfSibawayhiQiyas": [],
@@ -2223,10 +2227,12 @@
    "mudir"
   ],
   "Madlul.NTP.Silsila": [
-   "mudir"
+   "mudir",
+   "naqis"
   ],
   "Madlul.NTP.SilsilaMaajim": [
-   "mudir"
+   "mudir",
+   "naqis"
   ],
   "Madlul.NTP.Wasl": [
    "jabr",
@@ -2665,6 +2671,9 @@
   ],
   "Nizam.Iisal": [
    "bitat"
+  ],
+  "Nizam.IktimalLuqta": [
+   "naqis"
   ],
   "Nizam.JabrTadriji": [
    "jabr",
