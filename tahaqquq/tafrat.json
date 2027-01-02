@@ -13912,5 +13912,23 @@
   "milaf": "Qari/Naqis.lean",
   "min": "  let maqbul := ms.foldl (fun a x => a ||| AqdMuqtarih.maqbul w x) 0",
   "ila": "  let maqbul := ms.foldl (fun _ x => AqdMuqtarih.maqbul w x) 0"
+ },
+ {
+  "ism": "P2445_mulhaq_masdar_basma_ukhra",
+  "milaf": "scripts/bina_adawat_mulhaq.py",
+  "min": "\"alfiyya.txt\": \"13b351a0a02d9060fdedbb5db568544718eb4e89bef323f5572b8a26c0921ca0\"}",
+  "ila": "\"alfiyya.txt\": \"13b351a0a02d9060fdedbb5db568544718eb4e89bef323f5572b8a26c0921ca1\"}"
+ },
+ {
+  "ism": "P2446_mulhaq_khiyar_majhul_yamurr",
+  "milaf": "scripts/bina_adawat_mulhaq.py",
+  "min": "if x.startswith(\"--\") and x not in (\"--lean\", \"--check\")]",
+  "ila": "if x.startswith(\"--\") and x not in (\"--lean\", \"--check\", x)]"
+ },
+ {
+  "ism": "P2447_mulhaq_haykal_bila_tajrid",
+  "milaf": "Jisr/AdawatMulhaq.lean",
+  "min": "  s.toList.filter fun c => !((0x64B ≤ c.toNat && c.toNat ≤ 0x652) || c.toNat == 0x670)",
+  "ila": "  s.toList.filter fun _ => true"
  }
 ]

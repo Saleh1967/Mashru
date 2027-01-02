@@ -1,8 +1,8 @@
 import Jisr.AdawatJadwal
 
 /-
-  Jisr/AdawatMulhaqJadwal.lean — مولَّدٌ بـ `python3 -I scripts/bina_adawat_mulhaq.py --lean` من «جدول الأدوات والمبنيّات — القطعة الثانية
-  (ملحق الجسر: ياء المتكلم، و«ذلكم»)» (adawat_mulhaq.tsv، 78aa2e28f33b872e8dc43e59f75e42cea927a876c7dcd11fa5c368c095f8517c). لا يُحرَّر يدويًّا.
+  Jisr/AdawatMulhaqJadwal.lean — مولَّدٌ بـ `python3 -I scripts/bina_adawat_mulhaq.py --lean` من صفوف المولِّد (ثوابتُه، بلا مودَع)، وبصمتُها بصمةُ المودَع المختوم
+  «جدول الأدوات والمبنيّات — القطعة الثانية (ملحق الجسر: ياء المتكلم، و«ذلكم»)» (adawat_mulhaq.tsv، 78aa2e28f33b872e8dc43e59f75e42cea927a876c7dcd11fa5c368c095f8517c): يردّ المولِّدُ ما خالفها قبل الكتابة. لا يُحرَّر يدويًّا.
 -/
 
 namespace Jisr.AdawatMulhaq

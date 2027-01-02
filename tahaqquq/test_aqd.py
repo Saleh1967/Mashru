@@ -18,22 +18,26 @@ scripts/bina_adawat_mulhaq.py؛ طلبُ المالك 2027-01-02، 07:26 بتو�
 ٥. سندُ المودَع (`^@mulhaq`): مثالُ الجسر باليد (ذرّاتٌ أسماؤها «ابن» و«م1» و«م2» و«م9»: يُقبل من المقترَح «م1» ويُردّ «م9»، وسطرُ
    `sanad` ببصمة المودَع وما له سندٌ فيه)، وجدولٌ بلا ذرّةٍ اسمُها رقمُ صفّ، وغيابُ سطر السند بلا `^@mulhaq`، و`^@` بغير اسمه خطأ، وأربعون
    جدولًا عشوائيًّا على أسماءٍ تشبه الرقمين (بذرةٌ ثابتة): ما له سندٌ هو ما اسمُه «م1» أو «م2» بعينه.
-٦. المودَعُ ومولِّدُه وسجلُّه، بلا مودَع: بصمةُ ما يكتبه المولِّد، وصفّاه وسنداهما، وفحصُ السند على أسطرٍ مصنوعة (تُقبل، وثلاثةُ أعطابٍ
-   كلٌّ بخطأٍ واحدٍ باسم صفّه)، وصفٌّ مغيَّرٌ يُردّ بالبصمة، وأصنافُ المولِّد هي أصنافُ القطعة الأولى في `Jisr/AdawatJadwal.lean`، و`--lean --check`،
-   وسطرُ المودَع في `mudaat/sijill.tsv` و`Faahis/SijillMakhtum.lean`. وبالمودَع إن حضر هو ومصدراه: `--check` عليه؛ وإلّا سطرُ «لم يُشغَّل».
+٦. المودَعُ ومولِّدُه وسجلُّه، بلا مودَع: بصمةُ ما يكتبه المولِّد، وصفّاه وسطرا سندَيهما، وبصمتا مصدرَيه هما المختومتان في
+   `mudaat/sijill.json`، وفحصُ ورود العبارة على أسطرٍ مصنوعة (تُقبل، وثلاثةُ أعطابٍ كلٌّ بخطأٍ واحدٍ باسم صفّه)، وصفٌّ مغيَّرٌ يُردّ بالبصمة،
+   وأصنافُ المولِّد هي أصنافُ القطعة الأولى في `Jisr/AdawatJadwal.lean`، و`--lean --check`، وخيارٌ مجهولٌ يُردّ باسمه بلا كتابة، وسطرُ المودَع في
+   `mudaat/sijill.tsv` و`Faahis/SijillMakhtum.lean`. وبالمودَع إن حضر هو ومصدراه: `--check` عليه؛ وإلّا سطرُ «لم يُشغَّل».
+   ولا يفحص هذا القسمُ صنفَ الصفّين ولا بابَيهما على مصدر (عيوبُهما المعلنة في رأس المولِّد).
 
 حدُّه: جداولُ الاختبار وحدها؛ والذرّاتُ أسماءُ شواهد لا معرفةٌ لغويّة؛ و`^` قناعٌ يُعطى، و`^@mulhaq` مطابقةُ اسمٍ برقم صفّ لا فحصُ معنى؛
 ولا نموذجَ هنا ولا تدريب. وتوقّعاتُ ٥ و٦ كتبها البنّاءُ مع الشفرة، لا قبلها.
-الطفرات P2423–P2444. الأربعَ عشرةَ الأولى (وكانت أرقامُها P2409–P2422، وغُيّرت لأنّ طلبين مفتوحين #182 و#183 أخذاها) شُغّلت بـ
-tahaqquq/tafrat_juz.py على نسخةٍ من الشجرة قبل سند المودَع (2027-01-02، 08:56–08:59 +0300، MUDAA_DIR غيرُ معيَّن): قُتلت 14 من 14،
-السبعُ على Nizam/AqdMuqtarih.lean بالبناء، والسبعُ على Qari/Naqis.lean بهذا الاختبار. **ولم تُشغَّل بعدُ على هذا الإيداع، ولا الثماني
-بعدها (P2437–P2444)**؛ فقاتلُ كلٍّ يُكتب هنا من سجلّ تشغيلها عليه، لا قبله.
+الطفرات P2423–P2447. الاثنتان والعشرون الأولى (P2423–P2444؛ وكانت أرقامُ الأربعَ عشرةَ الأولى P2409–P2422، وغُيّرت لأنّ طلبين مفتوحين #182
+و#183 أخذاها) شُغّلت بـ tahaqquq/tafrat_juz.py على الإيداع bfcad61 (شجرةٌ نظيفة، 2027-01-02، 09:56–10:02 +0300، MUDAA_DIR غيرُ معيَّن ولا .mudaa):
+قُتلت 22 من 22 — P2423–P2429 بالبناء (Nizam/AqdMuqtarih.lean)، وP2437–P2438 بالبناء (Nizam/SanadMudaa.lean)، والثلاثَ عشرةَ الأخرى بهذا الاختبار.
+**وعُدّل بعد ذلك الإيداع المولِّدُ وهذا الاختبارُ ووحدتا الملحق والسند، وزيدت P2445–P2447: فلم تُشغَّل الخمسُ والعشرون على هذا الإيداع بعد**؛
+وقاتلُ كلٍّ عليه يُكتب هنا من سجلّ تشغيلها، لا قبله.
 
 التشغيل: python3 -I tahaqquq/test_aqd.py
 """
 import hashlib
 import importlib.util
 import itertools
+import json
 import os
 import pathlib
 import random
@@ -285,6 +289,10 @@ def main():
     fahs(hashlib.sha256(raw).hexdigest() == BASMA == gen.BASMA, "٦ بصمةُ الصفّين ليست المختومة")
     fahs([x[0] for x in sufuf] == MULHAQ and [(x[5], x[6]) for x in sufuf] == [("alfiyya.txt", "107"), ("sibawayhi.txt", "9867")]
          and all(len(x) == 9 and x[8] == "" for x in sufuf), f"٦ الصفّان: {sufuf}")
+    sij = {m.get("milaf"): m for m in json.loads((JADHR / "mudaat" / "sijill.json").read_text(encoding="utf-8"))["sijill"]}
+    fahs(sorted(gen.MASADIR) == ["alfiyya.txt", "sibawayhi.txt"]
+         and all(f in sij and sij[f]["sha256"] == b and sij[f]["hala"] == "مختوم" for f, b in gen.MASADIR.items()),
+         "٦ بصمتا مصدرَي المولِّد ليستا بصمتَي الألفيّة والكتاب المختومتين في mudaat/sijill.json")
     sah = {"alfiyya.txt": ["س"] * 106 + ["# " + sufuf[0][4] + " ... تتمّة"], "sibawayhi.txt": ["س"] * 9866 + ["# قبل " + sufuf[1][4] + " بعد"]}
     fahs(gen.sanad(sah) == [], f"٦ سندٌ صحيحٌ مردود: {gen.sanad(sah)}")
     for wasf, nus, ism in (
@@ -305,6 +313,10 @@ def main():
     fahs([x.strip().strip('"') for x in asn.split(",")] == gen.ASNAF, "٦ أصنافُ المولِّد ليست أصنافَ القطعة الأولى")
     r = subprocess.run([sys.executable, "-I", str(JADHR / "scripts" / "bina_adawat_mulhaq.py"), "--lean", "--check"], capture_output=True, text=True, timeout=300)
     fahs(r.returncode == 0 and "مطابق" in r.stdout, f"٦ المولَّدُ Jisr/AdawatMulhaqJadwal.lean لا يطابق: {r.stdout[:80]}")
+    with tempfile.TemporaryDirectory() as td:   # خيارٌ مجهول (خطأٌ إملائيّ في --check) يُردّ باسمه ولا يُكتب شيء
+        r = subprocess.run([sys.executable, "-I", str(JADHR / "scripts" / "bina_adawat_mulhaq.py"), "--chek", td], capture_output=True, text=True, timeout=300)
+        fahs(r.returncode == 2 and "خيارٌ مجهول: --chek" in r.stdout and os.listdir(td) == [],
+             f"٦ خيارٌ مجهول لم يُردّ باسمه: {r.returncode} {r.stdout[:80]} {os.listdir(td)}")
     satr = f"mudaa\t{BASMA}\tمعلومات-سابقة\t{ISM_MULHAQ}"
     fahs(satr in (JADHR / "mudaat" / "sijill.tsv").read_text(encoding="utf-8").split("\n"), "٦ سطرُ الملحق ليس في mudaat/sijill.tsv")
     fahs('"' + satr.replace("\t", "\\t") + '"' in (JADHR / "Faahis" / "SijillMakhtum.lean").read_text(encoding="utf-8"),
