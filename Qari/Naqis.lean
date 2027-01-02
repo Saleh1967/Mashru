@@ -2,6 +2,8 @@ import Nizam.NaqisSullam
 import Nizam.NaqisTaallum
 import Nizam.NaqisWiratha
 import Nizam.NaqisIkhtiar
+import Nizam.AwzanMabniya
+import Nizam.BitaqaNaqis
 import Nizam.IktimalLuqta
 
 /-!
@@ -17,6 +19,10 @@ import Nizam.IktimalLuqta
       (قراءةُ البنّاء للجدول، لا نصُّ المرفق)، والملاحظةُ `@أ,ب=1` عالمٌ ذرّاتُه الصادقة أ وب وتسميتُه «تتحقّق» (`0` لا تتحقّق، `?` بلا تسمية)؛ فيُطبع لكلّ خطوةٍ
       (0 قبل أيّ ملاحظة ثمّ بعد كلّ واحدة): التسمية، وعددُ الفرضيّات الباقية وأسماؤها، والحالُ (فضاءٌ فارغ / تامّ / ناقص / ممتنع) للإكمال اليقينيّ
       (ما يُكمل **كلَّ** فرضيّةٍ باقية: `baqi K D (jami fs)`)، وإصلاحاتُه الدنيا، والذرّاتُ المتنبَّأ بلزومها (`tanabbuMask`).
+  naqis --awzan [خليّة,خليّة,...]   الأوزانُ المبنيّة من القانون (`Nizam/AwzanMabniya.lean`): بعد الخلايا (أرقامٌ دون 116 كما يُخرجها `qari --khalaya`)
+      سطرٌ بحقولٍ مفصولةٍ بجدولة: الحالةُ المشتعلة، وموقوفٌ عليها (1/0)، وعددُ الخلايا المتنبَّأ بها للموضع التالي (`tanabbu`)، وأقصرُ إكمالٍ إلى الوقف
+      بثمانِ خلايا فما دون، لا أقصرَ منه (`aqsar_ikmal`)، أو «-»؛ والإكمالُ الفارغ «[]».
+  naqis --bitaqa <خواصّ> <موانع> <ذرّة,ذرّة,...>   طبقةُ المفهوم (`Nizam/BitaqaNaqis.lean`): المتبقّي أرقامًا مفصولةً بفاصلة، أو «-» إن لم يكن إكمال.
   naqis --wiratha [<خاصّة>=1|0|? ...]   وصلُ المتبقّي بدفتر الوراثة (`Nizam/NaqisWiratha.lean`): عقدةٌ بخواصّها الخمس (taghadhdhi numuw mawt intiqal aql؛ وما لم يُذكر «?» لا حكم)،
       ولكلّ قسمٍ من الأقسام الأربعة (jamad nabat hayawan insan) سطرٌ بحقوله مفصولةً بجدولة: القسم، والحكم (تامّة: العقدةُ تستوفيه كلَّه، ناقصة: لها إكمالٌ،
       ممتنعة: خاصّةٌ مخالفةٌ لما يطلبه)، والمتبقّي `baqi (maalum) (manfi) (sighaQism)`، والناقصُ `naqs q k` من دفتر الوراثة، والقسمُ الذي تحكم به `Tayin.sannif` على العقدة.
@@ -289,7 +295,49 @@ def tahmil (args : List String) : IO (Except String (Mudakhkhal × List String))
     | .error e => pure (.error s!"لا أقرأ الملفّ {path}: {e}")
   | [] => pure (.error "الاستعمال: naqis [--taallum] <جدول.tsv>|--sullam [±ذرّة|!ذرّة|@ذرّات=1|0|? ...]")
 
+/-- `naqis --awzan`: قراءةُ الخلايا بالأوزان المبنيّة. -/
+def tashgheelAwzan (toks : List String) : Except String String := do
+  let cells ← match toks with
+    | [] => pure []
+    | [t] => (t.splitOn ",").filter (· ≠ "") |>.mapM (fun x => match x.toNat? with
+        | some n => if n < 116 then pure n else throw s!"خليّةٌ ليست دون 116: {x}"
+        | none => throw s!"ليست رقمًا: {x}")
+    | _ => throw "الاستعمال: naqis --awzan [خليّة,خليّة,...]"
+  -- الحالةُ المشتعلة بعد الخلايا هي ‎run 0‎ (`amam_wahid`)؛ وتمريرُ الدالّة نفسِها يعيد حسابَ ما قبلها فيتضاعف.
+  let q := SLGE.Law.run 0 cells
+  let h := Nizam.AwzanMabniya.wahid q
+  let waqf := if Nizam.AwzanMabniya.qabul h then "1" else "0"
+  let n := (Nizam.AwzanMabniya.tanabbu h).length
+  -- أقصرُ طولٍ دون 9 (`aqsarJ`) ثمّ الإكمالُ به (`ikmalJ`، وهو `ikmal`: `ikmalJ_eq`)؛ فلا أقصرَ منه (`aqsar_ikmal`).
+  let ik := match Nizam.AwzanMabniya.aqsarJ q 9 0 with
+    | some k => match Nizam.AwzanMabniya.ikmalJ k q with
+      | some w => ",".intercalate (w.map toString)
+      | none => "-"
+    | none => "-"
+  let ik := if ik = "" then "[]" else ik
+  pure s!"{q}\t{waqf}\t{n}\t{ik}"
+
+/-- `naqis --bitaqa`: ناقصُ البطاقة. -/
+def tashgheelBitaqa (toks : List String) : Except String String := do
+  match toks with
+  | [k, d, p] =>
+    let some kn := k.toNat? | throw s!"ليست رقمًا: {k}"
+    let some dn := d.toNat? | throw s!"ليست رقمًا: {d}"
+    let atoms ← ((p.splitOn ",").filter (· ≠ "")).mapM (fun x => match x.toNat? with
+      | some n => pure n | none => throw s!"ليست رقمًا: {x}")
+    let r := Nizam.BitaqaNaqis.naqis ⟨kn, 0, 0, dn⟩ atoms
+    pure (if r = [] then "-" else ",".intercalate (r.map toString))
+  | _ => throw "الاستعمال: naqis --bitaqa <خواصّ> <موانع> <ذرّة,ذرّة,...>"
+
 def main (args : List String) : IO UInt32 := do
+  if let "--awzan" :: rest := args then
+    match tashgheelAwzan rest with
+    | .ok l => do IO.println l; return 0
+    | .error e => do IO.eprintln s!"naqis: {e}"; return 2
+  if let "--bitaqa" :: rest := args then
+    match tashgheelBitaqa rest with
+    | .ok l => do IO.println l; return 0
+    | .error e => do IO.eprintln s!"naqis: {e}"; return 2
   if let "--wiratha" :: rest := args then
     match qiraaKhawass rest with
     | .error e => do
