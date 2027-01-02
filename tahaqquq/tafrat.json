@@ -13722,58 +13722,6 @@
   "ila": "if let some t := other.tail.head? then"
  },
  {
-  "ism": "P2399_awzan_wazn_maqlub",
-  "milaf": "Nizam/AwzanMabniya.lean",
-  "min": "def W (a q q' : Nat) : Nat := if δ q a = q' then 1 else 0",
-  "ila": "def W (a q q' : Nat) : Nat := if δ q a = q' then 0 else 1"
- },
- {
-  "ism": "P2400_awzan_utba_2",
-  "milaf": "Nizam/AwzanMabniya.lean",
-  "min": "if 1 ≤ majmu a h q' then 1 else 0",
-  "ila": "if 2 ≤ majmu a h q' then 1 else 0"
- },
- {
-  "ism": "P2401_awzan_wasil_sifr",
-  "milaf": "Nizam/AwzanMabniya.lean",
-  "min": "  | 0, q => Fwaqf q\n  | k + 1, q => Fwaqf q || (List.range 116).any (fun a => wasil k (δ q a))",
-  "ila": "  | 0, q => true\n  | k + 1, q => Fwaqf q || (List.range 116).any (fun a => wasil k (δ q a))"
- },
- {
-  "ism": "P2402_bitaqa_warith_wa",
-  "milaf": "Nizam/BitaqaNaqis.lean",
-  "min": "khawass := ab.khawass ||| ibn.khawass",
-  "ila": "khawass := ab.khawass &&& ibn.khawass"
- },
- {
-  "ism": "P2403_bitaqa_mawani_maalum",
-  "milaf": "Nizam/BitaqaNaqis.lean",
-  "min": "    mawani := Nizam.NaqisWiratha.manfi q",
-  "ila": "    mawani := Nizam.NaqisWiratha.maalum q"
- },
- {
-  "ism": "P2404_qari_awzan_waqf_maqlub",
-  "milaf": "Qari/Naqis.lean",
-  "min": "let waqf := if Nizam.AwzanMabniya.qabul h then \"1\" else \"0\"",
-  "ila": "let waqf := if Nizam.AwzanMabniya.qabul h then \"0\" else \"1\""
- },
- {
-  "ism": "P2405_qari_bitaqa_farigh",
-  "milaf": "Qari/Naqis.lean",
-  "min": "pure (if r = [] then \"-\" else",
-  "ila": "pure (if r = [] then \"[]\" else"
- },
- {
-  "ism": "P2406_qari_awzan_hadd_117",
-  "milaf": "Qari/Naqis.lean",
-  "min": "| some n => if n < 116 then pure n else throw s!\"خليّةٌ ليست دون 116: {x}\"",
-  "ila": "| some n => if n < 201 then pure n else throw s!\"خليّةٌ ليست دون 116: {x}\""
- },
- {
-  "ism": "P2407_mira_masafa_zaid",
-  "milaf": "scripts/awzan_mabniya.py",
-  "min": "if d[s] is None: d[s] = d[t] + 1; dq.append(s)",
-  "ila": "if d[s] is None: d[s] = d[t] + 2; dq.append(s)"
   "ism": "P2399_iktimal_mumtani_muallaq",
   "milaf": "Nizam/IktimalLuqta.lean",
   "min": "    | [] => .mumtani\n",
@@ -13832,5 +13780,59 @@
   "milaf": "Qari/Naqis.lean",
   "min": "toString (ws.filter (IktimalLuqta.mutaarid kd.1 kd.2)).length",
   "ila": "toString (ws.filter (IktimalLuqta.mutaarid kd.1 0)).length"
+ },
+ {
+  "ism": "P2409_awzan_wazn_maqlub",
+  "milaf": "Nizam/AwzanMabniya.lean",
+  "min": "def W (a q q' : Nat) : Nat := if δ q a = q' then 1 else 0",
+  "ila": "def W (a q q' : Nat) : Nat := if δ q a = q' then 0 else 1"
+ },
+ {
+  "ism": "P2410_awzan_utba_2",
+  "milaf": "Nizam/AwzanMabniya.lean",
+  "min": "if 1 ≤ majmu a h q' then 1 else 0",
+  "ila": "if 2 ≤ majmu a h q' then 1 else 0"
+ },
+ {
+  "ism": "P2411_awzan_wasil_sifr",
+  "milaf": "Nizam/AwzanMabniya.lean",
+  "min": "  | 0, q => Fwaqf q\n  | k + 1, q => Fwaqf q || (List.range 116).any (fun a => wasil k (δ q a))",
+  "ila": "  | 0, q => true\n  | k + 1, q => Fwaqf q || (List.range 116).any (fun a => wasil k (δ q a))"
+ },
+ {
+  "ism": "P2412_bitaqa_warith_wa",
+  "milaf": "Nizam/BitaqaNaqis.lean",
+  "min": "khawass := ab.khawass ||| ibn.khawass",
+  "ila": "khawass := ab.khawass &&& ibn.khawass"
+ },
+ {
+  "ism": "P2413_bitaqa_mawani_maalum",
+  "milaf": "Nizam/BitaqaNaqis.lean",
+  "min": "    mawani := Nizam.NaqisWiratha.manfi q",
+  "ila": "    mawani := Nizam.NaqisWiratha.maalum q"
+ },
+ {
+  "ism": "P2414_qari_awzan_waqf_maqlub",
+  "milaf": "Qari/Naqis.lean",
+  "min": "let waqf := if Nizam.AwzanMabniya.qabul h then \"1\" else \"0\"",
+  "ila": "let waqf := if Nizam.AwzanMabniya.qabul h then \"0\" else \"1\""
+ },
+ {
+  "ism": "P2415_qari_bitaqa_farigh",
+  "milaf": "Qari/Naqis.lean",
+  "min": "pure (if r = [] then \"-\" else",
+  "ila": "pure (if r = [] then \"[]\" else"
+ },
+ {
+  "ism": "P2416_qari_awzan_hadd_117",
+  "milaf": "Qari/Naqis.lean",
+  "min": "| some n => if n < 116 then pure n else throw s!\"خليّةٌ ليست دون 116: {x}\"",
+  "ila": "| some n => if n < 201 then pure n else throw s!\"خليّةٌ ليست دون 116: {x}\""
+ },
+ {
+  "ism": "P2417_mira_masafa_zaid",
+  "milaf": "scripts/awzan_mabniya.py",
+  "min": "if d[s] is None: d[s] = d[t] + 1; dq.append(s)",
+  "ila": "if d[s] is None: d[s] = d[t] + 2; dq.append(s)"
  }
 ]
