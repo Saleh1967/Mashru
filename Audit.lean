@@ -230,6 +230,7 @@ import Jisr.IlalDabit
 import Jisr.IlalShawahid
 import Jisr.IlalQiyas
 import Jisr.Adawat
+import Jisr.AdawatMulhaq
 import Jisr.IstirjaIlal
 import Nizam.TartibMubarhanat
 import Jisr.MufradShawahid
@@ -268,6 +269,8 @@ import Nizam.NaqisTaallum
 import Nizam.NaqisWiratha
 import Nizam.NaqisIkhtiar
 import Nizam.IktimalLuqta
+import Nizam.AqdMuqtarih
+import Nizam.SanadMudaa
 import Nizam.Muqtarih
 import Nizam.MuqtarihShahid
 
@@ -7899,6 +7902,37 @@ import Nizam.MuqtarihShahid
 #print axioms Nizam.IktimalLuqta.dhayl_la_yazid
 #print axioms Nizam.IktimalLuqta.bitaqa_tusaddiq
 #print axioms Nizam.IktimalLuqta.shart_manfi_lazim
+#print axioms Nizam.AqdMuqtarih.dimn_maqbul
+#print axioms Nizam.AqdMuqtarih.maqbul_mardud
+#print axioms Nizam.AqdMuqtarih.dimn_baad
+#print axioms Nizam.AqdMuqtarih.dimn_dawrat
+#print axioms Nizam.AqdMuqtarih.la_yabur
+#print axioms Nizam.AqdMuqtarih.tashghil_dawrat
+#print axioms Nizam.AqdMuqtarih.la_yabur_muqtarih
+#print axioms Nizam.AqdMuqtarih.musaddaq_yabqa_dawrat
+#print axioms Nizam.AqdMuqtarih.mumtani_la_yumass
+#print axioms Nizam.AqdMuqtarih.shart_mudaa_lazim
+#print axioms Nizam.AqdMuqtarih.taghtiya_bayna_haddayn
+#print axioms Nizam.AqdMuqtarih.samit
+#print axioms Nizam.AqdMuqtarih.kamil
+#print axioms Nizam.AqdMuqtarih.baad_isaba
+#print axioms Nizam.AqdMuqtarih.haws_la_yughayyir
+#print axioms Nizam.AqdMuqtarih.iitimad_yusqit
+#print axioms Nizam.AqdMuqtarih.iitimad_thunai
+#print axioms Nizam.AqdMuqtarih.iitimad_fawqa_mudaa
+#print axioms Nizam.AqdMuqtarih.bitaqa_maqbula_iff
+#print axioms Nizam.AqdMuqtarih.bitaqa_talab_la_ilm
+#print axioms Nizam.AqdMuqtarih.bitaqa_mukhtalaqa_marduda
+#print axioms Nizam.AqdMuqtarih.ghasil_bila_sanad
+#print axioms Nizam.AqdMuqtarih.mushtaqq_la_yudaa
+#print axioms Jisr.AdawatMulhaq.jadwal_salim
+#print axioms Jisr.AdawatMulhaq.sinf_mabni
+#print axioms Jisr.AdawatMulhaq.mulhaq_jadid
+#print axioms Nizam.SanadMudaa.qinaSanad_testBit
+#print axioms Nizam.SanadMudaa.maqbul_sanad
+#print axioms Nizam.SanadMudaa.sanad_hadd
+#print axioms Nizam.SanadMudaa.mulhaq_makhtum
+#print axioms Nizam.SanadMudaa.shahid_mulhaq
 #print axioms Nizam.Muqtarih.la_tarkhis_kadhib
 #print axioms Nizam.Muqtarih.mem_bawwaba
 #print axioms Nizam.Muqtarih.la_daya

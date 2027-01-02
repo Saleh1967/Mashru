@@ -13782,6 +13782,156 @@
   "ila": "toString (ws.filter (IktimalLuqta.mutaarid kd.1 0)).length"
  },
  {
+  "ism": "P2500_aqd_maqbul_bila_sanad",
+  "milaf": "Nizam/AqdMuqtarih.lean",
+  "min": "def maqbul (W m : Nat) : Nat := m &&& W",
+  "ila": "def maqbul (W m : Nat) : Nat := m"
+ },
+ {
+  "ism": "P2501_aqd_mardud_kull",
+  "milaf": "Nizam/AqdMuqtarih.lean",
+  "min": "def mardud (W m : Nat) : Nat := qat W m",
+  "ila": "def mardud (W m : Nat) : Nat := m"
+ },
+ {
+  "ism": "P2502_aqd_baad_yansa_maalum",
+  "milaf": "Nizam/AqdMuqtarih.lean",
+  "min": "def baad (K W m : Nat) : Nat := K ||| maqbul W m",
+  "ila": "def baad (K W m : Nat) : Nat := maqbul W m"
+ },
+ {
+  "ism": "P2503_aqd_dawrat_bila_fahs",
+  "milaf": "Nizam/AqdMuqtarih.lean",
+  "min": "  | m :: ms, K => dawrat W ms (baad K W m)",
+  "ila": "  | m :: ms, K => dawrat W ms (K ||| m)"
+ },
+ {
+  "ism": "P2504_aqd_tashghil_bila_fahs",
+  "milaf": "Nizam/AqdMuqtarih.lean",
+  "min": "  | n + 1, K => tashghil p W n (baad K W (p K))",
+  "ila": "  | n + 1, K => tashghil p W n (K ||| p K)"
+ },
+ {
+  "ism": "P2505_aqd_iitimad_la_yazid",
+  "milaf": "Nizam/AqdMuqtarih.lean",
+  "min": "  | .muallaq (x :: _) => K ||| x",
+  "ila": "  | .muallaq (_ :: _) => K"
+ },
+ {
+  "ism": "P2506_aqd_bitaqa_kull_maqbul",
+  "milaf": "Nizam/AqdMuqtarih.lean",
+  "min": "  | .muallaq l => l.contains c",
+  "ila": "  | .muallaq l => l.contains c || true"
+ },
+ {
+  "ism": "P2507_aqd_qari_hadd_bila_mudaa",
+  "milaf": "Qari/Naqis.lean",
+  "min": "  let hadd := kd.1 ||| w",
+  "ila": "  let hadd := kd.1"
+ },
+ {
+  "ism": "P2508_aqd_qari_bitaqa_qabl",
+  "milaf": "Qari/Naqis.lean",
+  "min": "if AqdMuqtarih.bitaqaMaqbula r kd.2 f c then",
+  "ila": "if AqdMuqtarih.bitaqaMaqbula kd.1 kd.2 f c then"
+ },
+ {
+  "ism": "P2509_aqd_qari_mardud_maqbul",
+  "milaf": "Qari/Naqis.lean",
+  "min": "a ||| AqdMuqtarih.mardud w x",
+  "ila": "a ||| AqdMuqtarih.maqbul w x"
+ },
+ {
+  "ism": "P2510_aqd_qari_bila_dawrat",
+  "milaf": "Qari/Naqis.lean",
+  "min": "  let r := AqdMuqtarih.dawrat w ms kd.1",
+  "ila": "  let r := kd.1"
+ },
+ {
+  "ism": "P2511_aqd_qari_iitimad_qabl",
+  "milaf": "Qari/Naqis.lean",
+  "min": "(AqdMuqtarih.iitimad kd.1 kd.2 f)",
+  "ila": "kd.1"
+ },
+ {
+  "ism": "P2512_aqd_qari_mudaa_akhir",
+  "milaf": "Qari/Naqis.lean",
+  "min": "      w := w ||| (← qiraaMurashshah m.dharrat t)",
+  "ila": "      w := (← qiraaMurashshah m.dharrat t)"
+ },
+ {
+  "ism": "P2513_aqd_qari_sigha_majhula",
+  "milaf": "Qari/Naqis.lean",
+  "min": "    | none => throw s!\"صيغةٌ مجهولة: {n}\"",
+  "ila": "    | none => pure ()"
+ },
+ {
+  "ism": "P2514_sanad_kull_dharra",
+  "milaf": "Nizam/SanadMudaa.lean",
+  "min": "  | n :: ns => (if sufuf.contains n then 1 else 0) + 2 * qinaSanad sufuf ns",
+  "ila": "  | n :: ns => 1 + 2 * qinaSanad sufuf ns"
+ },
+ {
+  "ism": "P2515_sanad_naw_ghayr_makhtum",
+  "milaf": "Nizam/SanadMudaa.lean",
+  "min": "\"\\tمعلومات-سابقة\\tجدول الأدوات والمبنيّات — القطعة الثانية",
+  "ila": "\"\\tوضع\\tجدول الأدوات والمبنيّات — القطعة الثانية"
+ },
+ {
+  "ism": "P2516_sanad_qari_kull_ism",
+  "milaf": "Qari/Naqis.lean",
+  "min": "      w := w ||| SanadMudaa.qinaSanad Jisr.AdawatMulhaq.arqam m.dharrat",
+  "ila": "      w := w ||| SanadMudaa.qinaSanad m.dharrat m.dharrat"
+ },
+ {
+  "ism": "P2517_sanad_qari_ayy_mudaa",
+  "milaf": "Qari/Naqis.lean",
+  "min": "    if t == \"^@mulhaq\" then",
+  "ila": "    if t.startsWith \"^@\" then"
+ },
+ {
+  "ism": "P2518_mulhaq_ibara_marratayn",
+  "milaf": "scripts/bina_adawat_mulhaq.py",
+  "min": "s[n - 1].count(ib) != 1",
+  "ila": "s[n - 1].count(ib) < 1"
+ },
+ {
+  "ism": "P2519_mulhaq_bila_basma",
+  "milaf": "scripts/bina_adawat_mulhaq.py",
+  "min": "    if hashlib.sha256(t).hexdigest() != BASMA:",
+  "ila": "    if False:"
+ },
+ {
+  "ism": "P2520_aqd_qari_kull_zaid",
+  "milaf": "Qari/Naqis.lean",
+  "min": "adad hadd, toString ws.length]]",
+  "ila": "adad hadd, toString (ws.length + 1)]]"
+ },
+ {
+  "ism": "P2521_aqd_qari_maqbul_akhir_dawra",
+  "milaf": "Qari/Naqis.lean",
+  "min": "  let maqbul := ms.foldl (fun a x => a ||| AqdMuqtarih.maqbul w x) 0",
+  "ila": "  let maqbul := ms.foldl (fun _ x => AqdMuqtarih.maqbul w x) 0"
+ },
+ {
+  "ism": "P2522_mulhaq_masdar_basma_ukhra",
+  "milaf": "scripts/bina_adawat_mulhaq.py",
+  "min": "\"alfiyya.txt\": \"13b351a0a02d9060fdedbb5db568544718eb4e89bef323f5572b8a26c0921ca0\"}",
+  "ila": "\"alfiyya.txt\": \"13b351a0a02d9060fdedbb5db568544718eb4e89bef323f5572b8a26c0921ca1\"}"
+ },
+ {
+  "ism": "P2523_mulhaq_khiyar_majhul_yamurr",
+  "milaf": "scripts/bina_adawat_mulhaq.py",
+  "min": "if x.startswith(\"--\") and x not in (\"--lean\", \"--check\")]",
+  "ila": "if x.startswith(\"--\") and x not in (\"--lean\", \"--check\", x)]"
+ },
+ {
+  "ism": "P2524_mulhaq_haykal_bila_tajrid",
+  "milaf": "Jisr/AdawatMulhaq.lean",
+  "min": "  s.toList.filter fun c => !((0x64B ≤ c.toNat && c.toNat ≤ 0x652) || c.toNat == 0x670)",
+  "ila": "  s.toList.filter fun _ => true"
+ },
+ {
   "ism": "P2409_awzan_wazn_maqlub",
   "milaf": "Nizam/AwzanMabniya.lean",
   "min": "def W (a q q' : Nat) : Nat := if δ q a = q' then 1 else 0",

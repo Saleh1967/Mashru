@@ -4,7 +4,7 @@
   "wahdat": 572,
   "muwazzafa": 404,
   "ghayr_muwazzafa": 168,
-  "mudaat": 67,
+  "mudaat": 68,
   "mudaat_ghayr_mustamala": 14,
   "mudaat_la_tujlab": 38,
   "tanfidhiyyat": {
@@ -24,6 +24,7 @@
    "mudir": 98,
    "mufrad": 34,
    "nabtBridge": 20,
+   "naqis": 107,
    "naqis": 78,
    "qanunJadwal": 4,
    "qari": 62,
@@ -1160,6 +1161,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -1179,6 +1181,7 @@
    "masarat",
    "mufrad",
    "nabtBridge",
+   "naqis",
    "qari",
    "rabt",
    "rawabit",
@@ -1201,6 +1204,7 @@
    "masarat",
    "mufrad",
    "nabtBridge",
+   "naqis",
    "qari",
    "rabt",
    "rawabit",
@@ -1218,6 +1222,7 @@
    "masarat",
    "mufrad",
    "nabtBridge",
+   "naqis",
    "qari",
    "rabt",
    "rawabit",
@@ -1263,6 +1268,7 @@
    "masarat",
    "mufrad",
    "nabtBridge",
+   "naqis",
    "qari",
    "rabt",
    "rawabit",
@@ -1298,6 +1304,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "qari",
    "rabt",
    "rawabit",
@@ -1564,6 +1571,7 @@
    "jami",
    "masarat",
    "mudir",
+   "naqis",
    "qari",
    "rabt",
    "rawabit",
@@ -1579,6 +1587,7 @@
    "jami",
    "masarat",
    "mudir",
+   "naqis",
    "qari",
    "rabt",
    "rawabit",
@@ -1643,14 +1652,22 @@
   "Jisr.AbniyaQiyas": [],
   "Jisr.Adawat": [
    "imtidad",
-   "jami"
+   "jami",
+   "naqis"
   ],
   "Jisr.AdawatJadwal": [
    "imtidad",
    "jami",
    "masarat",
+   "naqis",
    "taghyir",
    "thunai"
+  ],
+  "Jisr.AdawatMulhaq": [
+   "naqis"
+  ],
+  "Jisr.AdawatMulhaqJadwal": [
+   "naqis"
   ],
   "Jisr.AqsamAwamil": [
    "athar",
@@ -1658,6 +1675,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -1740,6 +1758,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -1874,6 +1893,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -1895,6 +1915,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -1952,6 +1973,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "qari",
    "rabt",
    "rawabit",
@@ -2031,6 +2053,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2046,6 +2069,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2115,6 +2139,7 @@
    "masarat",
    "mufrad",
    "nabtBridge",
+   "naqis",
    "qari",
    "rabt",
    "rawabit",
@@ -2152,6 +2177,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2202,6 +2228,7 @@
    "jami",
    "masarat",
    "mizan",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2255,6 +2282,7 @@
    "jami",
    "masarat",
    "mizan",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2311,6 +2339,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2346,6 +2375,7 @@
    "masarat",
    "mufrad",
    "nabtBridge",
+   "naqis",
    "qanunJadwal",
    "rabt",
    "rawabit",
@@ -2393,6 +2423,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2407,6 +2438,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2484,6 +2516,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2497,6 +2530,7 @@
    "masarat",
    "mufrad",
    "nabtBridge",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2563,6 +2597,9 @@
    "taghyir",
    "thunai"
   ],
+  "Nizam.AqdMuqtarih": [
+   "naqis"
+  ],
   "Nizam.AqdTamthil": [
    "bitat"
   ],
@@ -2590,6 +2627,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "taghyir",
@@ -2774,6 +2812,9 @@
    "taghyir",
    "thunai"
   ],
+  "Nizam.SanadMudaa": [
+   "naqis"
+  ],
   "Nizam.Shahada": [
    "athar",
    "imtidad",
@@ -2797,6 +2838,7 @@
    "jabr",
    "jami",
    "masarat",
+   "naqis",
    "rabt",
    "rawabit",
    "silsila",
@@ -3414,6 +3456,7 @@
    "mustamil": [
     "Dal/WaqfSibawayhi.lean",
     "Jisr/AdawatJadwal.lean",
+    "Jisr/AdawatMulhaqJadwal.lean",
     "Jisr/AqsamAwamil.lean",
     "Jisr/BabFa.lean",
     "Jisr/BabJaza.lean",
@@ -3425,6 +3468,7 @@
     "Madlul/MizanSarfi.lean",
     "Qari/Mizan.lean",
     "scripts/bina_adawat.py",
+    "scripts/bina_adawat_mulhaq.py",
     "scripts/bina_awzan.py",
     "tahaqquq/dawabit/athar/fahs_cases.py",
     "tahaqquq/dawabit/fa/fahs_cases.py",
@@ -3439,6 +3483,7 @@
     "tahaqquq/dawabit/sakk/fahs_cases.py",
     "tahaqquq/dawabit/wadaa/fahs_cases.py",
     "tahaqquq/dawabit/waqf/fahs_cases.py",
+    "tahaqquq/test_aqd.py",
     "tahaqquq/test_aqsam.py",
     "tahaqquq/test_athar_dabit.py",
     "tahaqquq/test_awwaliyyat.py",
@@ -3564,6 +3609,7 @@
     "A116/Qism.lean",
     "Jisr/Abniya.lean",
     "Jisr/AdawatJadwal.lean",
+    "Jisr/AdawatMulhaqJadwal.lean",
     "Jisr/AqsamAwamil.lean",
     "Jisr/Damir.lean",
     "Jisr/IbdalAlfiyya.lean",
@@ -3574,6 +3620,7 @@
     "Jisr/MufradShawahid.lean",
     "Jisr/SakkJumla.lean",
     "scripts/bina_adawat.py",
+    "scripts/bina_adawat_mulhaq.py",
     "scripts/bina_awzan.py",
     "tahaqquq/dawabit/abniya/fahs_cases.py",
     "tahaqquq/dawabit/athar/fahs_cases.py",
@@ -3592,6 +3639,7 @@
     "tahaqquq/dawabit/sual/bina_cases.py",
     "tahaqquq/dawabit/sual/fahs_cases.py",
     "tahaqquq/test_abniya.py",
+    "tahaqquq/test_aqd.py",
     "tahaqquq/test_aqsam.py",
     "tahaqquq/test_athar_dabit.py",
     "tahaqquq/test_damir.py",
@@ -4309,6 +4357,7 @@
     "Jisr/AdawatJadwal.lean",
     "mudaat/test_idaa.py",
     "scripts/bina_adawat.py",
+    "scripts/bina_adawat_mulhaq.py",
     "tahaqquq/test_qari_jami.py"
    ]
   },
@@ -4321,6 +4370,20 @@
     "mudaat/test_idaa.py",
     "scripts/fahs_shawahid.py",
     "scripts/shawahid_mubarhanat.py"
+   ]
+  },
+  "adawat_mulhaq.tsv": {
+   "ism": "جدول الأدوات والمبنيّات — القطعة الثانية (ملحق الجسر: ياء المتكلم، و«ذلكم»)",
+   "hala": "مختوم",
+   "naw": "معلومات-سابقة",
+   "yujlab": true,
+   "mustamil": [
+    "Jisr/AdawatMulhaq.lean",
+    "Jisr/AdawatMulhaqJadwal.lean",
+    "Qari/Naqis.lean",
+    "mudaat/test_idaa.py",
+    "scripts/bina_adawat_mulhaq.py",
+    "tahaqquq/test_aqd.py"
    ]
   }
  }
