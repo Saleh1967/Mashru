@@ -5,6 +5,7 @@ import Nizam.NaqisIkhtiar
 import Nizam.AwzanMabniya
 import Nizam.BitaqaNaqis
 import Nizam.IktimalLuqta
+import Nizam.Muqtarih
 
 /-!
 # الأداة `naqis`: صيغةٌ موجبةٌ من مسارات ← حكمُها وإصلاحُها الأدنى واللازمُ والممكن
@@ -329,7 +330,38 @@ def tashgheelBitaqa (toks : List String) : Except String String := do
     pure (if r = [] then "-" else ",".intercalate (r.map toString))
   | _ => throw "الاستعمال: naqis --bitaqa <خواصّ> <موانع> <ذرّة,ذرّة,...>"
 
+/-- درجاتٌ عشوائيّةٌ حتميّة من بذرة: مقامُ نموذجٍ لا يُعرف ما تعلّمه. -/
+def darajat (bidhra : Nat) (q a : Nat) : Int :=
+  let h := (a * 2654435761 + q * 40503 + bidhra * 7919 + 1) % 4294967296
+  let h := ((h ^^^ (h >>> 13)) * 1274126177) % 4294967296
+  Int.ofNat (h ^^^ (h >>> 16))
+
+/-- `naqis --tawlid <k> <بذرة> [--bila-qina]`: توليدُ ‎k‎ خلايا بالدرجات داخل قناع القانون (`Nizam.Muqtarih.tawlid`)، أو بلا قناع للمقابلة. -/
+def tashgheelTawlid (toks : List String) : Except String String := do
+  let (k, b, qina) ← match toks with
+    | [k, b] => pure (k, b, true)
+    | [k, b, "--bila-qina"] => pure (k, b, false)
+    | _ => throw "الاستعمال: naqis --tawlid <عدد> <بذرة> [--bila-qina]"
+  let some kn := k.toNat? | throw s!"ليست رقمًا: {k}"
+  let some bn := b.toNat? | throw s!"ليست رقمًا: {b}"
+  let S := darajat bn
+  let w := if qina then Nizam.Muqtarih.tawlid S kn 0 else bilaQina S kn 0
+  let q := SLGE.Law.run 0 w
+  let hayy := if q != 96 then "1" else "0"
+  let waqf := if SLGE.Law.Fwaqf q then "1" else "0"
+  pure s!"{",".intercalate (w.map toString)}\t{q}\t{hayy}\t{waqf}"
+where
+  bilaQina (S : Nat → Nat → Int) : Nat → Nat → List Nat
+    | 0, _ => []
+    | k + 1, q => match Nizam.Muqtarih.ikhtar (S q) (List.range 116) with
+      | none => []
+      | some a => a :: bilaQina S k (SLGE.Law.δ q a)
+
 def main (args : List String) : IO UInt32 := do
+  if let "--tawlid" :: rest := args then
+    match tashgheelTawlid rest with
+    | .ok l => do IO.println l; return 0
+    | .error e => do IO.eprintln s!"naqis: {e}"; return 2
   if let "--awzan" :: rest := args then
     match tashgheelAwzan rest with
     | .ok l => do IO.println l; return 0

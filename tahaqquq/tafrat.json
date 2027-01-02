@@ -13834,5 +13834,35 @@
   "milaf": "scripts/awzan_mabniya.py",
   "min": "if d[s] is None: d[s] = d[t] + 1; dq.append(s)",
   "ila": "if d[s] is None: d[s] = d[t] + 2; dq.append(s)"
+ },
+ {
+  "ism": "P2418_muqtarih_bawwaba_maqluba",
+  "milaf": "Nizam/Muqtarih.lean",
+  "min": "  (iqtirah.filter fahis, iqtirah.filter (fun x => !fahis x))",
+  "ila": "  (iqtirah.filter (fun x => !fahis x), iqtirah.filter fahis)"
+ },
+ {
+  "ism": "P2419_muqtarih_qina_mayyit",
+  "milaf": "Nizam/Muqtarih.lean",
+  "min": "def hayya (q : Nat) : List Nat := (List.range 116).filter (fun a => δ q a != 96)",
+  "ila": "def hayya (q : Nat) : List Nat := (List.range 116).filter (fun a => δ q a != 95)"
+ },
+ {
+  "ism": "P2420_muqtarih_bayanat_namudhaj",
+  "milaf": "Nizam/Muqtarih.lean",
+  "min": "  | .mushtaqNamudhaj => false",
+  "ila": "  | .mushtaqNamudhaj => true"
+ },
+ {
+  "ism": "P2421_qari_tawlid_bila_qina",
+  "milaf": "Qari/Naqis.lean",
+  "min": "  let w := if qina then Nizam.Muqtarih.tawlid S kn 0 else bilaQina S kn 0",
+  "ila": "  let w := bilaQina S kn 0"
+ },
+ {
+  "ism": "P2422_qari_tawlid_hayy_maqlub",
+  "milaf": "Qari/Naqis.lean",
+  "min": "  let hayy := if q != 96 then \"1\" else \"0\"",
+  "ila": "  let hayy := if q != 96 then \"0\" else \"1\""
  }
 ]

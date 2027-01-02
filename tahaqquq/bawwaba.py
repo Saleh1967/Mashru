@@ -239,6 +239,8 @@
       وإصلاحاتُها الدنيا ولازمُها وممكنُها) يطابق عدًّا بالقوّة الغاشمة في بايثون من تعريف «أصغر إصلاح» وحده، وتوقّعاتٍ كتبها البنّاءُ باليد على سلّم المرفق (الحيّةُ 34
       والصيغ 11) وعلى جداولَ صغيرةٍ (3)، وثلاثين تسلسلَ تعديلٍ عشوائيٍّ بذرتُه ثابتة (والتوقّعاتُ باليد على 12 تعديلًا)، والمدمَجُ في Lean (`--sullam`) والملفّ سواء، والمولِّدُ `--check` يمرّ؛ ووسيطٌ أو جدولٌ معيبٌ يخرج 2 بلا
       مخرج؛ والمرفقُ إن عُيّن في NAQIS_MURFAQ يُطابَق على بصمته وذرّاته ومساراته؛ طفراتُه P2308 وما بعدها.
+  ٥ت٤٧. المقترِحُ المنضبط (tahaqquq/test_muqtarih.py؛ Nizam/Muqtarih.lean والأداة naqis --tawlid؛ أمرُ المالك 2027-01-02 07:22 على مرفق «Jais مقترِح»): الأداةُ
+      مقابلَ مرآةٍ مستقلّة على 60 بذرةً وثلاثة أطوالٍ بالقناع وبلاه، وبالقناع لا تموت الكلمة، وبلاه يُعدّ ما مات؛ والمعيبُ يخرج 2؛ طفراتُه P2418–P2422.
   ٥ت٤٦. الأوزانُ المبنيّة وطبقةُ المفهوم (tahaqquq/test_awzan_mabniya.py؛ Nizam/AwzanMabniya.lean وNizam/BitaqaNaqis.lean والأداة naqis --awzan/--bitaqa
       والمرآة scripts/awzan_mabniya.py؛ أمرُ المالك 2027-01-01 14:47 و23:01): المرآةُ تقابل القانونَ على كلّ زوجٍ وعلى 50,000 كلمة، والأداةُ تقابل المرآةَ على 100
       تسلسلٍ بذرتُه ثابتة (الحالة والوقف وعددُ المتنبَّأ به وطولُ أقصر إكمالٍ ببحثٍ بالعرض مستقلٍّ عن بحث Lean)، وتوقّعاتٌ باليد، والمعيبُ يخرج 2 بلا مخرج؛ طفراتُه P2409–P2417.
@@ -461,6 +463,8 @@ IKHTIBARAT_TAFRAT = (
     "tahaqquq/test_naqis.py",
     # ثوانٍ معدودة (وحده في الجلسة 2027-01-02). يشغّل naqis --awzan و--bitaqa والمرآةَ scripts/awzan_mabniya.py؛ وطفراتُ ما تحته القائمةُ يقتلها البناءُ أو ما قبله.
     "tahaqquq/test_awzan_mabniya.py",
+    # نصفُ دقيقةٍ تقريبًا (وحده في الجلسة 2027-01-02). يشغّل naqis --tawlid 360 مرّةً والمرآةَ scripts/awzan_mabniya.py.
+    "tahaqquq/test_muqtarih.py",
     # ثوانٍ معدودة (وحده في الجلسة 2027-01-01). يشغّل naqis --iktimal على جداولَ يكتبها.
     "tahaqquq/test_iktimal.py",
     # تسعةٌ هي الأثقلُ زمنًا بأقلّ تشغيلين في الجلسة 2026-12-28 (آلةٌ بنواتين وبالمودَعات: من 9.4 ث إلى 75.7) بعد استثناء test_sura.py (12.6)،
@@ -1744,6 +1748,10 @@ def band_5(report, fails, run):
     report.append(f"٥ت٤٤ {out.strip().splitlines()[-1] if out.strip() else 'المفهوم الناقص: ?'}")
     if code != 0:
         fails.append("اختبار المفهوم الناقص فشل:\n" + out[-800:])
+    code, out = run([sys.executable, "-I", "tahaqquq/test_muqtarih.py"])
+    report.append(f"٥ت٤٧ {out.strip().splitlines()[-1] if out.strip() else 'المقترِح المنضبط: ?'}")
+    if code != 0:
+        fails.append("اختبار المقترِح المنضبط فشل:\n" + out[-800:])
     code, out = run([sys.executable, "-I", "tahaqquq/test_awzan_mabniya.py"])
     report.append(f"٥ت٤٦ {out.strip().splitlines()[-1] if out.strip() else 'الأوزان المبنيّة: ?'}")
     if code != 0:

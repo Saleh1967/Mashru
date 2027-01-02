@@ -5069,6 +5069,16 @@ Nizam.Mudir.tashkil_shahid	مغلقة	-	Nizam.Mudir.tashkilNass A116.Tashkil.muj
 Nizam.Mudir.thiql_ashadd	تطبيق	-	(Nizam.Mudir.ashadd Nizam.Mudir.Natija.najah Nizam.Mudir.Natija.najah).thiql = max Nizam.Mudir.Natija.najah.thiql Nizam.Mudir.Natija.najah.thiql
 Nizam.Mudir.thiql_khata	تطبيق	-	Nizam.Mudir.Natija.khata = Nizam.Mudir.Natija.khata
 Nizam.Mudir.thiql_le_3	تطبيق	-	List.foldl (fun m x => max m x.thiql) 0 [] ≤ 3
+Nizam.Muqtarih.bayanat_bila_namudhaj	تطبيق	يد/muqtarih	Nizam.Muqtarih.bayanatQawaid (List.filter (fun m => m.masdar != Nizam.Muqtarih.Masdar.mushtaqNamudhaj) [{ qawl := 0, masdar := Nizam.Muqtarih.Masdar.mudaa "b" }]) = Nizam.Muqtarih.bayanatQawaid [{ qawl := 0, masdar := Nizam.Muqtarih.Masdar.mudaa "b" }]
+Nizam.Muqtarih.bayanat_la_namudhaj	تطبيق	يد/muqtarih	{ qawl := 0, masdar := Nizam.Muqtarih.Masdar.mudaa "b" }.masdar ≠ Nizam.Muqtarih.Masdar.mushtaqNamudhaj
+Nizam.Muqtarih.bila_qina_yumit	مغلقة	-	Nizam.Muqtarih.ikhtar (fun a => if a = 3 then 1 else 0) (List.range 116) = some 3 ∧ SLGE.Law.δ 0 3 = 96
+Nizam.Muqtarih.hukm_la_yatbau	تطبيق	يد/muqtarih	0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0]).fst ↔ 0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0, 3]).fst
+Nizam.Muqtarih.ikhtar_mem	تطبيق	يد/muqtarih	32 ∈ [32]
+Nizam.Muqtarih.ikhtar_none_iff	تطبيق	يد/muqtarih	Nizam.Muqtarih.ikhtar (fun x => 0) [] = none ↔ [] = []
+Nizam.Muqtarih.la_daya	تطبيق	يد/muqtarih	0 ∈ [0, 3] ↔ 0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0, 3]).fst ∨ 0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0, 3]).snd
+Nizam.Muqtarih.la_tarkhis_kadhib	تطبيق	يد/muqtarih	(fun x => decide (x < 2)) 0 = true
+Nizam.Muqtarih.la_yajtamian	تطبيق	يد/muqtarih	¬(0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0, 3]).fst ∧ 0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0, 3]).snd)
+Nizam.Muqtarih.mem_hayya	تطبيق	يد/muqtarih	32 ∈ Nizam.Muqtarih.hayya 0 ↔ 32 < 116 ∧ SLGE.Law.δ 0 32 ≠ 96
 Nizam.Nand.Ibara.adadNand_ikhtar	تطبيق	-	((Nizam.Nand.Ibara.thabit false).ikhtar (Nizam.Nand.Ibara.thabit false) (Nizam.Nand.Ibara.thabit false)).adadNand = 3 * (Nizam.Nand.Ibara.thabit false).adadNand + (Nizam.Nand.Ibara.thabit false).adadNand + (Nizam.Nand.Ibara.thabit false).adadNand + 4
 Nizam.Nand.Ibara.adadNand_rafa	تطبيق	-	(Nizam.Nand.Ibara.thabit false).rafa.adadNand = (Nizam.Nand.Ibara.thabit false).adadNand
 Nizam.Nand.Ibara.brecOn.eq	تطبيق	-	⋯ = ⋯
@@ -6969,6 +6979,8 @@ Nizam.Mudir.khittaAmr_mutaallim	تطبيق	-	Nizam.Mudir.Amr.taallam = Nizam.Mud
 Nizam.Mudir.taallam_malik	تطبيق	يد/wiratha	Nizam.Mudir.Qanat.malik = Nizam.Mudir.Qanat.malik
 Nizam.Mudir.tashkilKalima_laHukm	تطبيق	-	Nizam.Mudir.tashkilKalima A116.Tashkil.mujam "" = toString "" ++ toString "\t" ++ toString (Nizam.Mudir.tajrid "") ++ toString "\tلا_حكم\t"
 Nizam.Mudir.thiql_foldl	تطبيق	-	(List.foldl Nizam.Mudir.ashadd Nizam.Mudir.Natija.najah []).thiql = List.foldl (fun m x => max m x.thiql) Nizam.Mudir.Natija.najah.thiql []
+Nizam.Muqtarih.fahis_mustaqill	تطبيق	يد/muqtarih	(fun x => x.length) (Nizam.Muqtarih.bayanatQawaid [{ qawl := 0, masdar := Nizam.Muqtarih.Masdar.mudaa "b" }]) = (fun x => x.length) (Nizam.Muqtarih.bayanatQawaid [{ qawl := 0, masdar := Nizam.Muqtarih.Masdar.mudaa "b" }])
+Nizam.Muqtarih.ikhtar_la_yumit	تطبيق	يد/muqtarih	(Nizam.Muqtarih.hayya 0).head! < 116 ∧ SLGE.Law.δ 0 (Nizam.Muqtarih.hayya 0).head! ≠ 96
 Nizam.Nand.mem_kull	تطبيق	-	(fun x => false) ∈ Nizam.Nand.kull 0
 Nizam.Nand.qayyim_fasl	تطبيق	-	((Nizam.Nand.fasl []).qayyim fun x => false) = [].any fun a => (Nizam.Nand.hadd a).qayyim fun x => false
 Nizam.Nand.qayyim_harf	تطبيق	-	((Nizam.Nand.harf (fun x => false) ⟨0, ⋯⟩).qayyim fun x => false) = ((fun x => false) ⟨0, ⋯⟩ == (fun x => false) ⟨0, ⋯⟩)
@@ -7758,6 +7770,8 @@ Nizam.Mudir.khata_yaghlib	تطبيق	-	Nizam.Mudir.jam [Nizam.Mudir.Natija.khata
 Nizam.Mudir.mutaallim_malik	تطبيق	يد/wiratha	Nizam.Mudir.Qanat.malik = Nizam.Mudir.Qanat.malik
 Nizam.Mudir.najah_iff	تطبيق	-	Nizam.Mudir.jam [] = Nizam.Mudir.Natija.najah ↔ ∀ (x : Nizam.Mudir.Natija), x ∈ [] → x = Nizam.Mudir.Natija.najah
 Nizam.Mudir.tashkilKalima_wahid	تطبيق	يد/baqi	Nizam.Mudir.tashkilKalima A116.Tashkil.mujam "قال" = toString "قال" ++ toString "\t" ++ toString (Nizam.Mudir.tajrid "قال") ++ toString "\tمرشَّحٌ_واحد\t" ++ toString "قَالَ" ∧ "قَالَ" ∈ A116.Tashkil.marashshahun A116.Tashkil.mujam (Nizam.Mudir.tajrid "قال")
+Nizam.Muqtarih.tawlid_hayy	تطبيق	يد/muqtarih	SLGE.Law.run 0 (Nizam.Muqtarih.tawlid (fun x x_1 => 0) 1 0) ≠ 96
+Nizam.Muqtarih.tawlid_khalaya	تطبيق	يد/muqtarih	(Nizam.Muqtarih.tawlid (fun x x_1 => 0) 1 0).head! < 116
 Nizam.Nand.hirasaKhaliya_adad	مغلقة	-	Nizam.Nand.hirasaKhaliya.adadNand = 508
 Nizam.Nand.hirasaKhaliya_sahih	تطبيق	-	(Nizam.Nand.hirasaKhaliya.qayyim fun x => false) = (Nizam.Bitat.minBitat7 (Nizam.Nand.qaimaBitat fun x => false)).isSome
 Nizam.Nand.qayyim_haddQaima	تطبيق	-	((Nizam.Nand.haddQaima (fun x => false) []).qayyim fun x => false) = [].all fun i => (fun x => false) i == (fun x => false) i
@@ -8262,6 +8276,7 @@ Nizam.Kifaya.adad_sahbFaqat	تطبيق	يد/kifaya	(List.map (Nizam.Jada.Min.mk 
 Nizam.MarifaMahsuba.khanat	تطبيق	-	(∃ e, (∀ (a : Nat), a ∈ Nizam.MarifaMahsuba.mustamala → (e a).length = 0) ∧ ∀ (a : Nat), a ∈ Nizam.MarifaMahsuba.mustamala → ∀ (b : Nat), b ∈ Nizam.MarifaMahsuba.mustamala → e a = e b → a = b) ↔ 7 ≤ 0
 Nizam.MarifaMahsuba.lic_iff	تطبيق	-	SLGE.Law.Msent.Lic 0 Jisr.NafyFil.Qiyas.majalAadad ↔ Dal.Thulathiyya.f Jisr.NafyFil.Qiyas.majalAadad = true
 Nizam.Mudir.khata_jami	تطبيق	-	Nizam.Mudir.natijaJamia (Nizam.Mudir.Qarar.qiraa "") [Nizam.Mudir.Natija.khata] = Nizam.Mudir.Natija.khata
+Nizam.Muqtarih.hayya_tanabbu	تطبيق	يد/muqtarih	32 ∈ Nizam.Muqtarih.hayya 0 ↔ 32 ∈ Nizam.AwzanMabniya.tanabbu (Nizam.AwzanMabniya.wahid 0)
 Nizam.Nand.hadd_iff	تطبيق	-	((Nizam.Nand.hadd fun x => false).qayyim fun x => false) = true ↔ (fun x => false) = fun x => false
 Nizam.Nand.kamal	تطبيق	-	∃ p, ∀ (x : Fin 0 → Bool), Nizam.Nand.qayyimB p x = (fun x => x) x
 Nizam.NaqisIkhtiar.khutwa_hadd	تطبيق	يد/naqis_ikhtiar	(Nabt.RuleLearning.update Nizam.NaqisTaallum.taqyim Nizam.NaqisTaallum.fada3 (Nizam.NaqisIkhtiar.mulahaza (Nizam.Baqi.Sigha.dharra 0) 1)).length ≤ Nizam.NaqisIkhtiar.aswa Nizam.NaqisTaallum.fada3 1

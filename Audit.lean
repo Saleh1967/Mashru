@@ -268,6 +268,7 @@ import Nizam.NaqisTaallum
 import Nizam.NaqisWiratha
 import Nizam.NaqisIkhtiar
 import Nizam.IktimalLuqta
+import Nizam.Muqtarih
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7884,3 +7885,18 @@ import Nizam.IktimalLuqta
 #print axioms Nizam.IktimalLuqta.dhayl_la_yazid
 #print axioms Nizam.IktimalLuqta.bitaqa_tusaddiq
 #print axioms Nizam.IktimalLuqta.shart_manfi_lazim
+#print axioms Nizam.Muqtarih.la_tarkhis_kadhib
+#print axioms Nizam.Muqtarih.la_daya
+#print axioms Nizam.Muqtarih.la_yajtamian
+#print axioms Nizam.Muqtarih.hukm_la_yatbau
+#print axioms Nizam.Muqtarih.mem_hayya
+#print axioms Nizam.Muqtarih.hayya_tanabbu
+#print axioms Nizam.Muqtarih.ikhtar_mem
+#print axioms Nizam.Muqtarih.ikhtar_none_iff
+#print axioms Nizam.Muqtarih.ikhtar_la_yumit
+#print axioms Nizam.Muqtarih.tawlid_hayy
+#print axioms Nizam.Muqtarih.tawlid_khalaya
+#print axioms Nizam.Muqtarih.bila_qina_yumit
+#print axioms Nizam.Muqtarih.bayanat_la_namudhaj
+#print axioms Nizam.Muqtarih.bayanat_bila_namudhaj
+#print axioms Nizam.Muqtarih.fahis_mustaqill

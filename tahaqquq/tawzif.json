@@ -1,8 +1,8 @@
 {
  "_": "مولَّدٌ بـ python3 -I scripts/bina_tawzif.py؛ لا يُحرَّر يدويًّا.",
  "khulasa": {
-  "wahdat": 570,
-  "muwazzafa": 402,
+  "wahdat": 571,
+  "muwazzafa": 403,
   "ghayr_muwazzafa": 168,
   "mudaat": 67,
   "mudaat_ghayr_mustamala": 14,
@@ -24,7 +24,7 @@
    "mudir": 98,
    "mufrad": 34,
    "nabtBridge": 20,
-   "naqis": 72,
+   "naqis": 73,
    "qanunJadwal": 4,
    "qari": 62,
    "rabt": 85,
@@ -2723,6 +2723,9 @@
   ],
   "Nizam.Mudir": [
    "mudir"
+  ],
+  "Nizam.Muqtarih": [
+   "naqis"
   ],
   "Nizam.Nand": [
    "bitat"
