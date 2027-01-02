@@ -7900,6 +7900,7 @@ import Nizam.MuqtarihShahid
 #print axioms Nizam.IktimalLuqta.bitaqa_tusaddiq
 #print axioms Nizam.IktimalLuqta.shart_manfi_lazim
 #print axioms Nizam.Muqtarih.la_tarkhis_kadhib
+#print axioms Nizam.Muqtarih.mem_bawwaba
 #print axioms Nizam.Muqtarih.la_daya
 #print axioms Nizam.Muqtarih.la_yajtamian
 #print axioms Nizam.Muqtarih.hukm_la_yatbau

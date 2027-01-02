@@ -10,7 +10,8 @@ import Nizam.AwzanMabniya
 **ما يُبرهَن** (بلا `sorry` ولا مسلّمةٍ جديدة؛ والمقابلةُ بأسماء المرفق قراءةُ البنّاء):
 
 ١. **البوّابة** (نظيرُ «واجهة العقد المكتوبة» §٢ في المرفق): لكلّ فاحصٍ وكلّ قائمةٍ يقترحها أيُّ مقترِح، كلُّ مقبولٍ يقبله الفاحص
-   (`la_tarkhis_kadhib`، في هذا الاتّجاه وحده)، وكلُّ مقترَحٍ مقبولٌ أو مردودٌ إلى النقص لا ثالثَ ولا ضائع (`la_daya`، `la_yajtamian`)، وحكمُ الفاحص على مقترَحٍ
+   (`la_tarkhis_kadhib`)، والمقبولُ ما في المقترَح ممّا يقبله الفاحص في الاتّجاهين (`mem_bawwaba`)، وكلُّ مقترَحٍ مقبولٌ أو مردودٌ إلى النقص لا ثالثَ ولا
+   ضائع (`la_daya`، `la_yajtamian`)، وحكمُ الفاحص على مقترَحٍ
    لا يتبع المقترِح (`hukm_la_yatbau`). فـ«يستحيل `false_license`» في المرفق **صادقٌ بالتعريف** لأيّ بوّابةٍ هذه صورتُها، لا بتدريب.
 ٢. **فكُّ التوليد بالقناع** (نظيرُ «Constrained Decoding» §٢): لكلّ دالّةِ درجاتٍ على الخلايا (متعلَّمةٍ أو عشوائيّة) أعلى خليّةٍ داخل قناع
    القانون `hayya` لا تُميت (`ikhtar_la_yumit`)، والقناعُ هو رأسُ النقص في الأوزان المبنيّة بعينه لكلّ حالةٍ دون 97 (`hayya_tanabbu`)،
@@ -38,6 +39,11 @@ def bawwaba {α : Type} (fahis : α → Bool) (iqtirah : List α) : List α × L
 theorem la_tarkhis_kadhib {α : Type} (fahis : α → Bool) (l : List α) (x : α) (h : x ∈ (bawwaba fahis l).1) :
     fahis x = true := by
   simp only [bawwaba, List.mem_filter] at h; exact h.2
+
+/-- المقبولُ ما في المقترَح ممّا يقبله الفاحص، في الاتّجاهين (نظيرُ `Nizam.JabrTadriji.mem_qubul`). -/
+theorem mem_bawwaba {α : Type} (fahis : α → Bool) (l : List α) (x : α) :
+    x ∈ (bawwaba fahis l).1 ↔ x ∈ l ∧ fahis x = true := by
+  simp only [bawwaba, List.mem_filter]
 
 theorem la_daya {α : Type} (fahis : α → Bool) (l : List α) (x : α) :
     x ∈ l ↔ x ∈ (bawwaba fahis l).1 ∨ x ∈ (bawwaba fahis l).2 := by

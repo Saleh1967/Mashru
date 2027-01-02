@@ -5087,6 +5087,7 @@ Nizam.Muqtarih.ikhtar_none_iff	تطبيق	يد/muqtarih	Nizam.Muqtarih.ikhtar (f
 Nizam.Muqtarih.la_daya	تطبيق	يد/muqtarih	0 ∈ [0, 3] ↔ 0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0, 3]).fst ∨ 0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0, 3]).snd
 Nizam.Muqtarih.la_tarkhis_kadhib	تطبيق	يد/muqtarih	(fun x => decide (x < 2)) 0 = true
 Nizam.Muqtarih.la_yajtamian	تطبيق	يد/muqtarih	¬(0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0, 3]).fst ∧ 0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0, 3]).snd)
+Nizam.Muqtarih.mem_bawwaba	تطبيق	يد/muqtarih	0 ∈ (Nizam.Muqtarih.bawwaba (fun x => decide (x < 2)) [0, 3]).fst ↔ 0 ∈ [0, 3] ∧ (fun x => decide (x < 2)) 0 = true
 Nizam.Muqtarih.mem_hayya	تطبيق	يد/muqtarih	32 ∈ Nizam.Muqtarih.hayya 0 ↔ 32 < 116 ∧ SLGE.Law.δ 0 32 ≠ 96
 Nizam.MuqtarihShahid.dharratQina_murattab	تطبيق	يد/muqtarih_shahid	List.Pairwise (fun x1 x2 => x1 < x2) (Nizam.MuqtarihShahid.dharratQina 5)
 Nizam.MuqtarihShahid.fiil_ghayrMafhus	تطبيق	يد/muqtarih_shahid	(Nizam.MuqtarihShahid.ShahidM.fiil ["b"] { muqaddima := { ism := "مدخل", naw := Nizam.Shahada.Naw.madkhal, hal := Nizam.Shahada.Hal.mashhud, sanad := "s" }, muqtarih := Nizam.MuqtarihShahid.Muqtarih.namudhaj }).halFiil = Nizam.Shahada.Hal.ghayrMafhus

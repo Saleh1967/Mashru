@@ -20,8 +20,9 @@ import Nizam.NaqisWiratha
   - `wiratha_la_yunaqid` و`wiratha_yabutt` نظيرا `Madlul.Wiratha.warrith_la_yunaqid` و`warrith_yabutt`.
   - `wiratha_la_tazid`: حيث لا مانعَ للأب، كلُّ بتٍّ ناقصٍ بعد الوراثة كان ناقصًا قبلها. وبمانعٍ للأب يُردّ ما أثبته الابن (`shahid_wiratha`).
     وكانت `warith` قبل هذا التصحيح تأخذ خواصَّ الأب بـOR وموانعَ الابن وحدها، فكانت بطاقةُ الشاهد تامّةً، خلافَ `warrith_la_yunaqid`.
-* **التعارض** (`taarud`): ذرّةٌ مطلوبةٌ في الخواصّ والموانع معًا. وفي المرفق قناعُ الموانع «يوقف الوراثة أو الترقية عند تعارض مثبت». المتبقّي لا يراه
-  (`taarud_khafi`: يُخرج الإكمالَ الفارغ)، فالأداةُ تطبعه بعد المتبقّي؛ حدٌّ معلَنٌ كـ`Nizam.IktimalLuqta.taarud_khafi`.
+* **التعارض** (`taarud`): ذرّةٌ مطلوبةٌ في الخواصّ والموانع معًا. وفي المرفق قناعُ الموانع «يوقف الوراثة أو الترقية عند تعارض مثبت». المتبقّي يعدّ
+  الذرّةَ المتعارضةَ معلومةً فلا يراها (`naqis_iff`، `testBit_qat`)، وعلى الشاهد ⟨1,0,0,1⟩ [0] يُخرج الإكمالَ الفارغ (`taarud_khafi`)؛ فالأداةُ تطبع
+  التعارضَ بعد المتبقّي؛ حدٌّ معلَنٌ كـ`Nizam.IktimalLuqta.taarud_khafi`.
 * `bitaqa_wiratha`: بطاقةُ عقدة الوراثة (الخواصُّ الموافقة، والموانعُ المخالِفة) تعطي متبقّيَ `Nizam.NaqisWiratha` بعينه، فالطبقةُ موصولةٌ بأحكام
   الأقسام الأربعة (`murakhkhas_iff_baqi`، `mardud_iff_baqi`).
 -/
@@ -224,7 +225,8 @@ theorem taarud_iff (b : Bitaqa) (p : List Nat) :
     taarud b p = true ↔ ∃ j ∈ p, b.khawass.testBit j = true ∧ b.mawani.testBit j = true := by
   simp [taarud, List.any_eq_true]
 
-/-- **حدٌّ معلَن:** المتبقّي لا يرى التعارض: ذرّةٌ معلومةٌ ممنوعةٌ تُخرج الإكمالَ الفارغ. -/
+/-- **حدٌّ معلَن، على الشاهد:** بطاقةٌ ذرّتُها المطلوبةُ الوحيدةُ معلومةٌ ممنوعةٌ يُخرج متبقّيها الإكمالَ الفارغ؛ وعمومًا يعدّ المتبقّي الذرّةَ المتعارضةَ
+معلومةً (`naqis_iff`)، فلا يراها. -/
 theorem taarud_khafi : naqis ⟨1, 0, 0, 1⟩ [0] = [0] ∧ taarud ⟨1, 0, 0, 1⟩ [0] = true := by decide
 
 end Nizam.BitaqaNaqis

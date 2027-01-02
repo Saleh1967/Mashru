@@ -8,6 +8,7 @@ open SLGE.Law Nizam.AwzanMabniya Nizam.Muqtarih
 def m0 : Mithal Nat := ⟨0, .mudaa "b"⟩
 
 shahid la_tarkhis_kadhib (fun x => decide (x < 2)) [0, 3] 0 (by decide)
+shahid mem_bawwaba (fun x => decide (x < 2)) [0, 3] 0
 shahid la_daya (fun x => decide (x < 2)) [0, 3] 0
 shahid la_yajtamian (fun x => decide (x < 2)) [0, 3] 0
 shahid hukm_la_yatbau (fun x => decide (x < 2)) [0] [0, 3] 0 (by decide) (by decide)
