@@ -13780,5 +13780,59 @@
   "milaf": "Qari/Naqis.lean",
   "min": "toString (ws.filter (IktimalLuqta.mutaarid kd.1 kd.2)).length",
   "ila": "toString (ws.filter (IktimalLuqta.mutaarid kd.1 0)).length"
+ },
+ {
+  "ism": "P2430_tartib_salih_mushtaqq",
+  "milaf": "Nizam/TartibShahid.lean",
+  "min": "w.asl != muqtarih && !w.mushtaqq",
+  "ila": "w.asl != muqtarih"
+ },
+ {
+  "ism": "P2431_tartib_miftah_kulfa",
+  "milaf": "Nizam/TartibShahid.lean",
+  "min": "(W.length, (W.map (·.kulfa)).sum,",
+  "ila": "(W.length, 0,"
+ },
+ {
+  "ism": "P2432_tartib_le3_sarim",
+  "milaf": "Nizam/TartibShahid.lean",
+  "min": "(a.2.1 = b.2.1 ∧ a.2.2 ≤ b.2.2)))",
+  "ila": "(a.2.1 = b.2.1 ∧ a.2.2 < b.2.2)))"
+ },
+ {
+  "ism": "P2433_tartib_saqf_farigh",
+  "milaf": "Nizam/TartibShahid.lean",
+  "min": "  | [] => 6\n",
+  "ila": "  | [] => 7\n"
+ },
+ {
+  "ism": "P2434_tartib_yaqin_bila_itimad",
+  "milaf": "Nizam/TartibShahid.lean",
+  "min": "if ataba ≤ saqf W ∧ itimad = true then .yaqin",
+  "ila": "if ataba ≤ saqf W ∧ (itimad = true ∨ True) then .yaqin"
+ },
+ {
+  "ism": "P2435_tartib_afdal_ghayr_sarim",
+  "milaf": "Nizam/TartibShahid.lean",
+  "min": "(b.maqbul = false ∨ a.aswa < b.aswa ∨",
+  "ila": "(b.maqbul = false ∨ a.aswa ≤ b.aswa ∨"
+ },
+ {
+  "ism": "P2436_tartib_qari_itimad",
+  "milaf": "Qari/Naqis.lean",
+  "min": "TartibShahid.martaba a (i == 1) s",
+  "ila": "TartibShahid.martaba a true s"
+ },
+ {
+  "ism": "P2437_tartib_qari_aks",
+  "milaf": "Qari/Naqis.lean",
+  "min": "decide (TartibShahid.afdal p.1.1 p.2.1)",
+  "ila": "decide (TartibShahid.afdal p.2.1 p.1.1)"
+ },
+ {
+  "ism": "P2438_tartib_qari_huqul",
+  "milaf": "Qari/Naqis.lean",
+  "min": "pure (⟨asl, mu == 1, sq, ku, um⟩ : TartibShahid.Shahid)",
+  "ila": "pure (⟨asl, mu == 1, sq, um, ku⟩ : TartibShahid.Shahid)"
  }
 ]

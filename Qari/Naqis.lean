@@ -3,6 +3,7 @@ import Nizam.NaqisTaallum
 import Nizam.NaqisWiratha
 import Nizam.NaqisIkhtiar
 import Nizam.IktimalLuqta
+import Nizam.TartibShahid
 
 /-!
 # الأداة `naqis`: صيغةٌ موجبةٌ من مسارات ← حكمُها وإصلاحُها الأدنى واللازمُ والممكن
@@ -27,6 +28,10 @@ import Nizam.IktimalLuqta
       `Nizam.IktimalLuqta.qarar`: مصدَّقة، أو معلَّقة ببطاقاتها (الإصلاحاتُ الدنيا)، أو ممتنعة (لا بطاقةَ تُغلقها) —، ثمّ سطرُ العدّ
       `taghtiya⇥مصدَّق⇥معلَّق⇥ممتنع⇥الكلّ` (`adadQ`؛ والثلاثةُ مجموعُها الكلّ: `taqsim`)، ثمّ سطرُ `istiqlal⇥عدُّ السجلّ⇥عدُّ الشجرة⇥مرفوع|غير_مرفوع`
       للمعاجم الأربعة المختومة عند العتبة 2 (`NTP.Silsila.yuqbalS`)؛ وقبله سطرُ `taarud⇥عددُ الصيغ التي فيها ذرّةٌ حيّةٌ منفيّة` (`Nizam.Baqi.natija`؛ والقرارُ لا يراها).
+  naqis --sadd <المقترِح> <العتبة> <اعتماد 0|1> <حلّ>...   ترتيبُ قوى الشاهد (`Nizam/TartibShahid.lean`): كلُّ حلٍّ شواهدُ يفصلها «+»، وكلُّ شاهدٍ
+      `أصل.مشتقّ.سقف.كلفة.عمق` (أعدادٌ، والمشتقُّ 0 أو 1). سطران: `sadd⇥wahid|muallaq|la_sadd⇥أرقامُ الحلول من 1` و`martaba⇥يقين|راجح|معلَّق|رأي⇥السقف|-`.
+  naqis --tafdil <اقتراح>...   أزواجُ التفضيل (`azwaj`): كلُّ اقتراحٍ `مقبول.أسوأ.كلفة.درجة` (المقبولُ 0 أو 1، والدرجةُ لا تُقرأ)؛ لكلّ زوجٍ سطرٌ `i>j` بأرقام
+      الاقتراحين من 1، ثمّ سطرُ `azwaj⇥العدد`.
   `-ذرّة` تسحب ذرّةً من الحيّ، و`+ذرّة` تضيفها، و`!ذرّة` تمنعها (منفيّة: لا تدخل إصلاحًا).
 لكلّ صيغةٍ سطرٌ بحقوله مفصولةً بجدولة: الاسم، والحكم (تامّة: يكمل بما هو حيّ، ناقصة: لها إصلاح، ممتنعة: لا إصلاح بلا منفيّ)، والإصلاحاتُ الدنيا
 `{أ,ب}|{ج}`، واللازمُ (ما في كلّ إصلاح)، والممكنُ (ما في بعضها)؛ وما لا شيء فيه «-».
@@ -141,6 +146,47 @@ def tashgheelIktimal (m : Mudakhkhal) (toks : List String) : Except String (List
      "taarud\t" ++ toString (ws.filter (IktimalLuqta.mutaarid kd.1 kd.2)).length,
      "\t".intercalate ["istiqlal", toString (NTP.adad sh), toString shajara,
        if NTP.Silsila.yuqbalS 2 NTP.SilsilaMaajim.shajara NTP.SilsilaMaajim.waqud sh then "مرفوع" else "غير_مرفوع"]])
+
+/-- أعدادٌ يفصلها محرف، بعددٍ معلوم. -/
+def adadMafsula (fasil : Char) (n : Nat) (s : String) : Except String (List Nat) := do
+  let qs := s.splitOn (String.singleton fasil)
+  if qs.length != n then throw s!"«{s}»: المتوقَّع {n} حقولٍ يفصلها «{fasil}»"
+  qs.mapM fun q => match q.toNat? with
+    | some v => pure v
+    | none => throw s!"«{q}» ليس عددًا في «{s}»"
+
+def tashgheelSadd (args : List String) : Except String (List String) := do
+  match args with
+  | m :: a :: i :: hs =>
+    let [m, a, i] ← [m, a, i].mapM (fun q => match q.toNat? with | some v => pure v | none => throw s!"«{q}» ليس عددًا")
+      | throw "وسائط"
+    if i > 1 then throw "الاعتماد 0 أو 1"
+    if hs.isEmpty then throw "لا حلول"
+    let cands ← hs.mapM fun h => (h.splitOn "+").mapM fun w => do
+      let [asl, mu, sq, ku, um] ← adadMafsula '.' 5 w | throw "شاهد"
+      if mu > 1 then throw s!"المشتقُّ 0 أو 1 في «{w}»"
+      pure (⟨asl, mu == 1, sq, ku, um⟩ : TartibShahid.Shahid)
+    let raqm := fun (W : List TartibShahid.Shahid) => (cands.zipIdx.filter (·.1 == W)).map (fun p => toString (p.2 + 1))
+    let s := TartibShahid.sadd m cands
+    let satr := match s with
+      | .wahid W => "sadd\twahid\t" ++ ",".intercalate (raqm W).eraseDups
+      | .muallaq ws => "sadd\tmuallaq\t" ++ ",".intercalate (ws.flatMap raqm).eraseDups
+      | .laSadd => "sadd\tla_sadd\t-"
+    let mr := match TartibShahid.martaba a (i == 1) s with
+      | .yaqin => "يقين" | .rajih => "راجح" | .muallaq => "معلَّق" | .ray => "رأي"
+    let sq := match s with | .wahid W => toString (TartibShahid.saqf W) | _ => "-"
+    pure [satr, s!"martaba\t{mr}\t{sq}"]
+  | _ => throw "الاستعمال: naqis --sadd <المقترِح> <العتبة> <اعتماد> <حلّ>..."
+
+def tashgheelTafdil (args : List String) : Except String (List String) := do
+  if args.isEmpty then throw "لا اقتراحات"
+  let qs ← args.mapM fun s => do
+    let [mq, aw, ku, da] ← adadMafsula '.' 4 s | throw "اقتراح"
+    if mq > 1 then throw s!"المقبولُ 0 أو 1 في «{s}»"
+    pure (⟨mq == 1, aw, ku, da⟩ : TartibShahid.Iqtirah)
+  let ix := qs.zipIdx
+  let zs := (ix.flatMap fun a => ix.map fun b => (a, b)).filter fun p => decide (TartibShahid.afdal p.1.1 p.2.1)
+  pure (zs.map (fun p => s!"{p.1.2 + 1}>{p.2.2 + 1}") ++ [s!"azwaj\t{zs.length}"])
 
 def tashgheel (m : Mudakhkhal) (toks : List String) : Except String (List String) := do
   let mut kd : Nat × Nat := (m.k0, 0)
@@ -299,6 +345,22 @@ def main (args : List String) : IO UInt32 := do
       for q in [Madlul.Tayin.Qism.jamad, .nabat, .hayawan, .insan] do
         IO.println (satrWiratha k q)
       return 0
+  if let "--sadd" :: rest := args then
+    match tashgheelSadd rest with
+    | .ok ls => do
+      for l in ls do IO.println l
+      return 0
+    | .error e => do
+      IO.eprintln s!"naqis: {e}"
+      return 2
+  if let "--tafdil" :: rest := args then
+    match tashgheelTafdil rest with
+    | .ok ls => do
+      for l in ls do IO.println l
+      return 0
+    | .error e => do
+      IO.eprintln s!"naqis: {e}"
+      return 2
   if let "--iktimal" :: rest := args then
     match ← tahmil rest with
     | .error e => do
