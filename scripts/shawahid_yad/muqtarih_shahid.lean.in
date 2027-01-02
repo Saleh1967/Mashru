@@ -1,0 +1,88 @@
+namespace Yad.MuqtarihShahid
+open Nizam.Baqi Nizam.Naqis Nizam.MuqtarihShahid Nizam.Shahada
+
+/-! ## المقترِحُ لا يشهد: تطبيقاتٌ مغلقة
+
+السجلُّ `["b"]`؛ وشاهدٌ اقترحه فحصٌ في النواة (`.nawat "t"`) وآخرُ اقترحه نموذج؛ والانتقالُ `naqlaShahid .manfi` من `Nizam/Shahada.lean` بمقدّماته الثلاث؛
+والصيغةُ `(masar [0]).aw (masar [1, 2])` على معلومٍ ومنفيٍّ فارغين (سدُّها [1, 6])، و`masar [0]` بمعلومها (مصدَّقة) وبمنفيّها (ممتنعة).
+وحدُّ هذه الشواهد: تُثبت أنّ فروضَ كلِّ مبرهنةٍ تجتمع على هذه المعطيات، لا أنّ المبرهنةَ مفيدة. -/
+
+def m0 : Muqaddima := ⟨"مدخل", .madkhal, .mashhud, "s"⟩
+def sN : ShahidM := ⟨m0, .nawat "t"⟩
+def sM : ShahidM := ⟨m0, .namudhaj⟩
+def wsN : List ShahidM :=
+  [⟨⟨"مدخل", .madkhal, .mashhud, "s"⟩, .nawat "t"⟩, ⟨⟨"شرط", .shart, .mashhud, "s"⟩, .nawat "t"⟩,
+   ⟨⟨"مانع", .mani, .manfi, "s"⟩, .nawat "t"⟩]
+def f0 : Sigha := (masar [0]).aw (masar [1, 2])
+
+shahid yashhad_namudhaj ["b"]
+shahid yashhad_qawl ["b"] "q"
+shahid yashhad_mudaa ["b"] "b"
+shahid fiil_ghayrMafhus ["b"] sM (by decide)
+shahid fiil_mahfuz ["b"] sN (by decide)
+shahid fiil_naw ["b"] sN
+shahid murakhkhas_yashhad (naqlaShahid .manfi) ["b"] wsN (by decide) ⟨⟨"مدخل", .madkhal, .mashhud, "s"⟩, .nawat "t"⟩ (by decide)
+shahid namudhaj_la_yurakhkhis (naqlaShahid .manfi) ["b"] [sM] ⟨sM, List.mem_singleton_self _, rfl⟩
+shahid la_yashhad_madkhal_yuallaq (naqlaShahid .manfi) ["b"] [sM] (by decide) (by decide) sM (List.mem_singleton_self _) rfl (by decide)
+shahid naqlaM_mahfuz (naqlaShahid .manfi) ["b"] wsN (by decide)
+shahid testBit_maalumMin ["b"] [(0, .nawat "t")] 0
+shahid maalum_bi_shuhud ["b"] [(0, .nawat "t")] [(0, .nawat "t")] (fun _ => Iff.rfl)
+shahid maalum_la_yatbau ["b"] [(0, .nawat "t")] [(1, .namudhaj)] (by decide)
+
+shahid mem_dharratQina 5 0
+shahid dharratQina_murattab 5
+shahid dharratQina_hadd 5 3 (by decide)
+shahid dharratQina_inj (a := 5) (b := 5) rfl
+shahid adadQina_dimn 1 3 (by decide)
+shahid lexLe_nafs [1]
+shahid lexLe_kulli [1] [2]
+shahid lexLe_trans [0] [1] [2] (by decide) (by decide)
+shahid lexLe_antisymm [1] [1] (by decide) (by decide)
+shahid qabl_nafs 1
+shahid qabl_kulli 1 2
+shahid qabl_trans 1 2 4 (by decide) (by decide)
+shahid qabl_antisymm 1 1 (by decide) (by decide)
+shahid qabl_adad (x := 1) (y := 3) (by decide)
+shahid mem_adkhil 1 1 [2]
+shahid adkhil_murattab 1 [2] (by decide)
+shahid adkhil_farid 1 [2] (by decide) (by decide)
+shahid mem_tartibSadd [6, 1] 1
+shahid tartibSadd_murattab [6, 1]
+shahid tartibSadd_farid [6, 1, 6]
+shahid tartibSadd_mustaqill [6, 1, 6] [1, 6] (fun x => by
+  simp only [List.mem_cons, List.not_mem_nil, or_false]
+  constructor
+  · rintro (h | h | h) <;> simp [h]
+  · rintro (h | h) <;> simp [h])
+shahid awwal_qabl [2, 1] [2] 1 (by decide) 2 (by decide)
+
+shahid mem_sadd 0 0 f0 1
+shahid sadd_qarar 0 0 f0 [1, 6] (by decide)
+shahid sadd_dalali 0 0 f0 f0 (fun _ => rfl)
+shahid sadd_awwal_aqall 0 0 f0 1 [6] (by decide)
+shahid tartibSadd_nil_iff []
+shahid jawabNawat_musaddaq 0 0 f0
+shahid jawabNawat_mumtani 0 0 f0
+shahid jawabNawat_muallaq 0 0 f0 [1, 6]
+shahid jawabNawat_qarar 0 0 f0 [1, 6] (by decide)
+shahid jawabNawat_dalali 0 0 f0 f0 (fun _ => rfl)
+shahid zawj_iff 0 0 f0 .musaddaq ⟨.muallaq [1, 6], .musaddaq⟩
+shahid zawj_none_iff 0 0 f0 .musaddaq
+shahid tartibSadd_tartib [6, 1]
+shahid sadd_tartib 0 0 f0
+shahid tartib_la_yurfad 0 0 f0 [6, 1, 6] (by decide) (fun x => by
+  rw [show sadd 0 0 f0 = [1, 6] from by decide]
+  simp only [List.mem_cons, List.not_mem_nil, or_false]
+  constructor
+  · rintro (h | h | h) <;> simp [h]
+  · rintro (h | h) <;> simp [h])
+shahid mukhtar_mustaqill 0 0 f0 .musaddaq .mumtani ⟨.muallaq [1, 6], .musaddaq⟩ ⟨.muallaq [1, 6], .mumtani⟩ (by decide) (by decide)
+shahid jazm_bila_sanad 0 0 f0 (by decide)
+shahid mukhtar_musaddaq 1 0 (masar [0]) .mumtani ⟨.musaddaq, .mumtani⟩ (by decide) rfl
+shahid mukhtar_mumtani 0 1 (masar [0]) .musaddaq ⟨.mumtani, .musaddaq⟩ (by decide) rfl
+shahid mukhtar_bitaqa_sadiqa 0 0 f0 .musaddaq ⟨.muallaq [1, 6], .musaddaq⟩ (by decide) 1 [6] rfl
+shahid zawj_la_yatbau ["b"] [(0, .nawat "t")] [(1, .namudhaj)] 0 f0 .musaddaq (by decide)
+shahid azwaj_la_tadkhul ["b"] 0 0 f0 [.musaddaq]
+shahid fahis_la_yatbau_azwaj ["b"] (fun l => l.length) [] 0 0 f0 [.musaddaq]
+
+end Yad.MuqtarihShahid

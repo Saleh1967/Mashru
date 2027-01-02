@@ -130,6 +130,8 @@ import Nizam.AtharQiyas
 import Dal.Tahsil
 import Dal.QiraaTahsil
 import Dal.GhayrMashkul
+import Nizam.AwzanMabniya
+import Nizam.BitaqaNaqis
 import Jisr.Abniya
 import Jisr.AbniyaDabit
 import Jisr.AbniyaQiyas
@@ -269,6 +271,8 @@ import Nizam.NaqisIkhtiar
 import Nizam.IktimalLuqta
 import Nizam.AqdMuqtarih
 import Nizam.SanadMudaa
+import Nizam.Muqtarih
+import Nizam.MuqtarihShahid
 
 -- المرحلة ١: الدال وحده
 #print axioms Dal.n_injective
@@ -7832,6 +7836,49 @@ import Nizam.SanadMudaa
 #print axioms Nizam.NaqisIkhtiar.shahid_aswa
 #print axioms Nizam.NaqisIkhtiar.shahid_yufarriq
 #print axioms Nizam.NaqisIkhtiar.shahid_la_tafrid
+#print axioms Nizam.AwzanMabniya.majmu_wahid_aux
+#print axioms Nizam.AwzanMabniya.delta_lt
+#print axioms Nizam.AwzanMabniya.khatwa_wahid
+#print axioms Nizam.AwzanMabniya.amam_wahid
+#print axioms Nizam.AwzanMabniya.qabul_wahid
+#print axioms Nizam.AwzanMabniya.run_lt
+#print axioms Nizam.AwzanMabniya.shabaka_hiya_qanun
+#print axioms Nizam.AwzanMabniya.tanabbu_iff
+#print axioms Nizam.AwzanMabniya.grp_sibawayhi
+#print axioms Nizam.AwzanMabniya.weak_sibawayhi
+#print axioms Nizam.AwzanMabniya.conflict_sibawayhi
+#print axioms Nizam.AwzanMabniya.wasil_iff
+#print axioms Nizam.AwzanMabniya.ikmal_sahih
+#print axioms Nizam.AwzanMabniya.ikmal_isSome
+#print axioms Nizam.AwzanMabniya.getD_range_map
+#print axioms Nizam.AwzanMabniya.any_tatabuq
+#print axioms Nizam.AwzanMabniya.wasilJ_eq
+#print axioms Nizam.AwzanMabniya.ikmalJ_eq
+#print axioms Nizam.AwzanMabniya.ikmal_aqsar
+#print axioms Nizam.AwzanMabniya.aqsarJ_sahih
+#print axioms Nizam.AwzanMabniya.aqsar_ikmal
+#print axioms Nizam.AwzanMabniya.madd_sibawayhi
+#print axioms Nizam.AwzanMabniya.wasil_awzan
+#print axioms Nizam.BitaqaNaqis.naqis_iff
+#print axioms Nizam.BitaqaNaqis.testBit_qat
+#print axioms Nizam.BitaqaNaqis.tamm_iff
+#print axioms Nizam.BitaqaNaqis.qabiliyya_la_tukmil
+#print axioms Nizam.BitaqaNaqis.wiratha_la_tazid
+#print axioms Nizam.BitaqaNaqis.bitaqa_wiratha
+#print axioms Nizam.BitaqaNaqis.murakhkhas_bitaqa
+#print axioms Nizam.BitaqaNaqis.mardud_bitaqa
+#print axioms Nizam.BitaqaNaqis.shahid_bitaqa
+#print axioms Nizam.BitaqaNaqis.warith_khawass
+#print axioms Nizam.BitaqaNaqis.warith_mawani
+#print axioms Nizam.BitaqaNaqis.wiratha_la_yunaqid
+#print axioms Nizam.BitaqaNaqis.wiratha_yabutt
+#print axioms Nizam.BitaqaNaqis.shahid_wiratha
+#print axioms Nizam.BitaqaNaqis.muwafiq_wafq
+#print axioms Nizam.BitaqaNaqis.mukhalif_khilaf
+#print axioms Nizam.BitaqaNaqis.matlub_batt
+#print axioms Nizam.BitaqaNaqis.warith_battQ
+#print axioms Nizam.BitaqaNaqis.taarud_iff
+#print axioms Nizam.BitaqaNaqis.taarud_khafi
 #print axioms Nizam.IktimalLuqta.musaddaq_iff
 #print axioms Nizam.IktimalLuqta.mumtani_iff
 #print axioms Nizam.IktimalLuqta.muallaq_bitaqat
@@ -7886,3 +7933,78 @@ import Nizam.SanadMudaa
 #print axioms Nizam.SanadMudaa.sanad_hadd
 #print axioms Nizam.SanadMudaa.mulhaq_makhtum
 #print axioms Nizam.SanadMudaa.shahid_mulhaq
+#print axioms Nizam.Muqtarih.la_tarkhis_kadhib
+#print axioms Nizam.Muqtarih.mem_bawwaba
+#print axioms Nizam.Muqtarih.la_daya
+#print axioms Nizam.Muqtarih.la_yajtamian
+#print axioms Nizam.Muqtarih.hukm_la_yatbau
+#print axioms Nizam.Muqtarih.mem_hayya
+#print axioms Nizam.Muqtarih.hayya_tanabbu
+#print axioms Nizam.Muqtarih.ikhtar_mem
+#print axioms Nizam.Muqtarih.ikhtar_none_iff
+#print axioms Nizam.Muqtarih.ikhtar_la_yumit
+#print axioms Nizam.Muqtarih.tawlid_hayy
+#print axioms Nizam.Muqtarih.tawlid_khalaya
+#print axioms Nizam.Muqtarih.bila_qina_yumit
+#print axioms Nizam.Muqtarih.bayanat_la_namudhaj
+#print axioms Nizam.Muqtarih.bayanat_bila_namudhaj
+#print axioms Nizam.Muqtarih.fahis_mustaqill
+#print axioms Nizam.Muqtarih.bayanat_makhtum
+#print axioms Nizam.MuqtarihShahid.yashhad_namudhaj
+#print axioms Nizam.MuqtarihShahid.yashhad_qawl
+#print axioms Nizam.MuqtarihShahid.yashhad_mudaa
+#print axioms Nizam.MuqtarihShahid.fiil_ghayrMafhus
+#print axioms Nizam.MuqtarihShahid.fiil_mahfuz
+#print axioms Nizam.MuqtarihShahid.fiil_naw
+#print axioms Nizam.MuqtarihShahid.murakhkhas_yashhad
+#print axioms Nizam.MuqtarihShahid.namudhaj_la_yurakhkhis
+#print axioms Nizam.MuqtarihShahid.la_yashhad_madkhal_yuallaq
+#print axioms Nizam.MuqtarihShahid.naqlaM_mahfuz
+#print axioms Nizam.MuqtarihShahid.testBit_maalumMin
+#print axioms Nizam.MuqtarihShahid.maalum_bi_shuhud
+#print axioms Nizam.MuqtarihShahid.maalum_la_yatbau
+#print axioms Nizam.MuqtarihShahid.mem_dharratQina
+#print axioms Nizam.MuqtarihShahid.dharratQina_murattab
+#print axioms Nizam.MuqtarihShahid.dharratQina_hadd
+#print axioms Nizam.MuqtarihShahid.dharratQina_inj
+#print axioms Nizam.MuqtarihShahid.adadQina_dimn
+#print axioms Nizam.MuqtarihShahid.lexLe_nafs
+#print axioms Nizam.MuqtarihShahid.lexLe_kulli
+#print axioms Nizam.MuqtarihShahid.lexLe_trans
+#print axioms Nizam.MuqtarihShahid.lexLe_antisymm
+#print axioms Nizam.MuqtarihShahid.qabl_nafs
+#print axioms Nizam.MuqtarihShahid.qabl_kulli
+#print axioms Nizam.MuqtarihShahid.qabl_trans
+#print axioms Nizam.MuqtarihShahid.qabl_antisymm
+#print axioms Nizam.MuqtarihShahid.qabl_adad
+#print axioms Nizam.MuqtarihShahid.mem_adkhil
+#print axioms Nizam.MuqtarihShahid.adkhil_murattab
+#print axioms Nizam.MuqtarihShahid.adkhil_farid
+#print axioms Nizam.MuqtarihShahid.mem_tartibSadd
+#print axioms Nizam.MuqtarihShahid.tartibSadd_murattab
+#print axioms Nizam.MuqtarihShahid.tartibSadd_farid
+#print axioms Nizam.MuqtarihShahid.tartibSadd_mustaqill
+#print axioms Nizam.MuqtarihShahid.awwal_qabl
+#print axioms Nizam.MuqtarihShahid.mem_sadd
+#print axioms Nizam.MuqtarihShahid.sadd_qarar
+#print axioms Nizam.MuqtarihShahid.sadd_dalali
+#print axioms Nizam.MuqtarihShahid.sadd_awwal_aqall
+#print axioms Nizam.MuqtarihShahid.tartibSadd_nil_iff
+#print axioms Nizam.MuqtarihShahid.jawabNawat_musaddaq
+#print axioms Nizam.MuqtarihShahid.jawabNawat_mumtani
+#print axioms Nizam.MuqtarihShahid.jawabNawat_muallaq
+#print axioms Nizam.MuqtarihShahid.jawabNawat_qarar
+#print axioms Nizam.MuqtarihShahid.jawabNawat_dalali
+#print axioms Nizam.MuqtarihShahid.zawj_iff
+#print axioms Nizam.MuqtarihShahid.zawj_none_iff
+#print axioms Nizam.MuqtarihShahid.tartibSadd_tartib
+#print axioms Nizam.MuqtarihShahid.sadd_tartib
+#print axioms Nizam.MuqtarihShahid.tartib_la_yurfad
+#print axioms Nizam.MuqtarihShahid.mukhtar_mustaqill
+#print axioms Nizam.MuqtarihShahid.jazm_bila_sanad
+#print axioms Nizam.MuqtarihShahid.mukhtar_musaddaq
+#print axioms Nizam.MuqtarihShahid.mukhtar_mumtani
+#print axioms Nizam.MuqtarihShahid.mukhtar_bitaqa_sadiqa
+#print axioms Nizam.MuqtarihShahid.zawj_la_yatbau
+#print axioms Nizam.MuqtarihShahid.azwaj_la_tadkhul
+#print axioms Nizam.MuqtarihShahid.fahis_la_yatbau_azwaj
